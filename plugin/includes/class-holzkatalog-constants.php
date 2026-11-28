@@ -90,6 +90,9 @@ final class HOLZKATALOG_OPTIONS
     public const PRIORITY = 'priority';
     public const ADMIN = 'admin';
     public const READONLY = 'readonly';
+    public const ALLOW_PAN = 'allow_pan';
+    public const ALLOW_ZOOM = 'allow_zoom';
+    
     
     
 }

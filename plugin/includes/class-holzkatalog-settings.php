@@ -775,21 +775,43 @@ class HOLZKATALOG_Settings
                     </tr>
                     <tr>
                         <th scope="row">
-                            <label for="hk-map-readonly">
-                                Karte ist fest
+                            <label for="hk-map-allowzoom">
+                                Karte ist zoombar
                             </label>
                         </th>
                         <td>
                             <input
                                 type="checkbox"
-                                id="hk-map-readonly"
-                                name="hk_map_settings[readonly]"
+                                id="hk-map-allowzoom"
+                                name="hk_map_settings[allowzoom]"
 
                                 <?php checked(
-                                    !empty($settings[HOLZKATALOG_OPTIONS::READONLY])
+                                    !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM])
                                 ); ?>
                                 <p class="description">
-                            Wenn gesetzt, kann der Shopbesucher nicht mit der Karte interagieren. Das reduziert die API-Zugriffe auf den Kachelanbieter – interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
+                            Wenn gesetzt, kann der Shopbesucher mit der Karte interagieren. 
+                            Das verbraucht mehr API-Zugriffe auf den Kachelanbieter – eine Sperre ist interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
+                            </p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="hk-map-allowzoom">
+                                Karte ist verschieblich
+                            </label>
+                        </th>
+                        <td>
+                            <input
+                                type="checkbox"
+                                id="hk-map-allowpan"
+                                name="hk_map_settings[allowpan]"
+
+                                <?php checked(
+                                    !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])
+                                ); ?>
+                                <p class="description">
+                            Wenn gesetzt, kann der Shopbesucher mit der Karte interagieren. 
+                            Das verbraucht mehr API-Zugriffe auf den Kachelanbieter – eine Sperre ist interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
                             </p>
                         </td>
                     </tr>

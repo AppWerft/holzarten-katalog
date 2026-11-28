@@ -291,7 +291,11 @@ public function render_map()
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,
                 HOLZKATALOG_OPTIONS::WIDTH  => 100,
                 HOLZKATALOG_OPTIONS::RADIUS  => 0,
-                HOLZKATALOG_OPTIONS::POSITION => 'left'
+                HOLZKATALOG_OPTIONS::POSITION => 'left',
+                HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
+                HOLZKATALOG_OPTIONS::ALLOW_PAN => 1,
+                
+                
             ]
         );
         $options = [
@@ -302,7 +306,9 @@ public function render_map()
             HOLZKATALOG_OPTIONS::HEIGHT  => (int) $settings[HOLZKATALOG_OPTIONS::HEIGHT],
             HOLZKATALOG_OPTIONS::WIDTH  => $settings[HOLZKATALOG_OPTIONS::WIDTH],
             HOLZKATALOG_OPTIONS::RADIUS => (int) $settings[HOLZKATALOG_OPTIONS::RADIUS],
-            HOLZKATALOG_OPTIONS::POSITION  => $settings[HOLZKATALOG_OPTIONS::POSITION]
+            HOLZKATALOG_OPTIONS::POSITION  => $settings[HOLZKATALOG_OPTIONS::POSITION],
+            HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
+            HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
         
