@@ -57,7 +57,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const ADMIN = 'holzkat-admin';
     public const HOLZARTEN = 'holzkat-holzarten';
     public const GEOPOSITION_MAP = 'holzkat-geopositions-map';
-    public const HOLZCAT_ORIGIN_PICKER = 'holzkat-origin-picker';
+    public const ORIGIN_MAP = 'holzkat-origin-picker';
     public const WC_ENHANCED_SELECT = 'wc-enhanced-select';
 }
 
@@ -106,7 +106,7 @@ final class HOLZKATALOG_JS
     public const PRODUKT_GEOSETTINGS = 'assets/js/produkt-geosettings.js';
     public const D3V5 = 'assets/vendor/d3/d3v5.js';
     public const GEOPOSITION_MAP = 'assets/js/geoposition-map.js';
-    public const POSITION_PICKER = 'assets/js/hk-origin-map.js';
+    public const ORIGIN_MAP = 'assets/js/hk-origin-map.js';
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
 }

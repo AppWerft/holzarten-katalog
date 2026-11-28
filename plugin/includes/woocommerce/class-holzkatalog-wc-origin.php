@@ -240,7 +240,7 @@ class HOLZKATALOG_WC_Origin
 
         // Origin Picker für die Produktherkunft
         wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_ORIGIN_PICKER,
+            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PRODUKT_GEOSETTINGS,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
@@ -261,13 +261,7 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
-        error_log(
-            'POSITION_PICKER: ' .
-                (wp_script_is(
-                    HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_ORIGIN_PICKER,
-                    'enqueued'
-                ) ? 'enqueued' : 'NOT enqueued')
-        );
+        
     }
 
     public function enqueue_geosuche_assets($hook)
@@ -305,10 +299,10 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
-        $handle = HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_ORIGIN_PICKER;
+        $handle = HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP;
         wp_enqueue_script(
             $handle,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::POSITION_PICKER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ORIGIN_MAP,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
