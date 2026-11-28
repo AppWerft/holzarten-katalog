@@ -8,9 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         zoomField = document.getElementById('_hk_origin_zoom');
     let clearButton = null;
     if (!mapContainer || !latField || !lngField) return;
-    const options = JSON.parse(mapContainer.dataset.options)
-    console.log('Tile provider:', options.tile_provider);
-    console.log('L.TileLayer.Provider=',L.TileLayer.Provider)
+    const options = JSON.parse(mapContainer.dataset.options) 
     pingColor = options.pingcolor || '#4285F4',
         tileProvider = options.tile_provider,
         zoom = parseInt(options.zoom, 10),
