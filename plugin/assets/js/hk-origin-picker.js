@@ -1,7 +1,5 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('#################')
-    console.log(L)
     
     const STANDARDPOSITION = [51.33, 12.42],
         mapContainer = document.getElementById('hk-origin-map'),
@@ -12,7 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!mapContainer || !latField || !lngField) return;
     const options = JSON.parse(mapContainer.dataset.options)
     console.log('Map options:', options);
-console.log('Tile provider:', options.tile_provider);
+    console.log('Tile provider:', options.tile_provider);
+    console.log(L.TileLayer.Provider)
     pingColor = options.pingcolor || '#4285F4',
         tileProvider = options.tileprovider,
         zoom = parseInt(options.zoom, 10),
