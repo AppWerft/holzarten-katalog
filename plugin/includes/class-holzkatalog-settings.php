@@ -893,8 +893,7 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::HEIGHT => max(100, min(800, absint($input[HOLZKATALOG_OPTIONS::HEIGHT] ?? 200))),
             HOLZKATALOG_OPTIONS::WIDTH => max(20, min(100, absint($input[HOLZKATALOG_OPTIONS::WIDTH] ?? 100))),
             HOLZKATALOG_OPTIONS::RADIUS => max(0, min(50, absint($input[HOLZKATALOG_OPTIONS::RADIUS] ?? 0))),
-            HOLZKATALOG_OPTIONS::READONLY => $input[HOLZKATALOG_OPTIONS::READONLY] ?? 1,
-
+            HOLZKATALOG_OPTIONS::READONLY => !empty($input[HOLZKATALOG_OPTIONS::READONLY]) ? 1 : 0,
             HOLZKATALOG_OPTIONS::POSITION => in_array(
                 $input[HOLZKATALOG_OPTIONS::POSITION] ?? '',
                 ['left', 'center', 'right'],
