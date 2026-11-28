@@ -88,6 +88,8 @@ final class HOLZKATALOG_OPTIONS
     public const APIKEY_KEY = 'apikey_key';
     public const APIKEY = 'apikey';
     public const PRIORITY = 'priority';
+    public const ADMIN = 'admin';
+    
 }
 
 final class HOLZKATALOG_JS
@@ -104,7 +106,7 @@ final class HOLZKATALOG_JS
     public const PRODUKT_GEOSETTINGS = 'assets/js/produkt-geosettings.js';
     public const D3V5 = 'assets/vendor/d3/d3v5.js';
     public const GEOPOSITION_MAP = 'assets/js/geoposition-map.js';
-    public const POSITION_PICKER = 'assets/js/hk-origin-picker.js';
+    public const POSITION_PICKER = 'assets/js/hk-origin-map.js';
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
 }

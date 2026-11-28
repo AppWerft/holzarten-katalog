@@ -30,10 +30,6 @@ class HOLZKATALOG_WC_Origin
             ['priority' => 35]
         );
 
-        /*add_action(
-            'admin_enqueue_scripts',
-            [$this, 'enqueue_geosuche_assets']
-        );*/
 
         // Frontend: Read-only-Karte
         add_action(
@@ -117,80 +113,9 @@ class HOLZKATALOG_WC_Origin
         }
     }
     /**
-     * Karte auf der ProduktAdminseite anzeigen.
-     */
-    /*
-    public function render_map_picker()
-    {
-        error_log('>>>>>> render_map_picker');
-        global $post;
-        if (!$post || $post->post_type !== 'product') {
-            error_log('kein Produkt-Post');
-            return;
-        }
-
-        $product_id = $post->ID;
-        $product = wc_get_product($product_id);
-
-        // Koordinaten auslesen.
-        $lat = get_post_meta($product_id, '_hk_origin_lat', true);
-        $lng = get_post_meta($product_id, '_hk_origin_lng', true);
-        $zoom = get_post_meta($product_id, '_hk_origin_zoom', true);
-        $zoom = $zoom !== '' ? (int) $zoom : 6;
-        if ($lat === '' || $lng === '') {
-            $product->update_meta_data('_hk_origin_zoom', 6);
-            return;
-        }
-        $zoom_terms = wc_get_product_terms(
-            $product_id,
-            'pa_zoomlevel',
-            ['fields' => 'names']
-        );
-        $zoom = !empty($zoom_terms)
-            ? absint($zoom_terms[0])
-            : 6;
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::GEOPOSITION_MAP,
-            plugins_url(HOLZKATALOG_JS::GEOPOSITION_MAP, HOLZKATALOG_PLUGIN_FILE),
-            [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-            '1.0.0',
-            true
-        );
-        $settings = wp_parse_args(
-            get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
-            [
-                HOLZKATALOG_OPTIONS::HEIGHT => 200,
-                HOLZKATALOG_OPTIONS::WIDTH => 100,
-                HOLZKATALOG_OPTIONS::POSITION => 'center',
-            ]
-        );
-
-        $margin = match ($settings[HOLZKATALOG_OPTIONS::POSITION]) {
-            'left'  => '0 auto 0 0',
-            'right' => '0 0 0 auto',
-            default => '0 auto',
-        };
-
-        $html = sprintf(
-            '<div 
-                data-geo="%s"
-                data-tile-provider="%s"
-                class="geopositions_map"
-                style="height:%dpx;width:%d%%;margin:%s">
-            </div>',
-            esc_attr($lat . ',' . $lng),
-            $settings[HOLZKATALOG_OPTIONS::TILE_PROVIDER],
-
-            absint($settings[HOLZKATALOG_OPTIONS::HEIGHT]),
-            absint($settings[HOLZKATALOG_OPTIONS::WIDTH]),
-            esc_attr($margin)
-        );
-        error_log($html);
-        print($html);
-    }*/
-    /**
      * Read-only-Karte auf der Produktseite anzeigen.
      */
+
     public function render_map()
     {
         global $product;
@@ -266,6 +191,7 @@ class HOLZKATALOG_WC_Origin
         echo $html;
         error_log($html);
     }
+
     public function enqueue_admin_scripts($hook)
     {
         if (!in_array($hook, ['post.php', 'post-new.php'], true)) {
@@ -398,7 +324,8 @@ class HOLZKATALOG_WC_Origin
         error_log('Source: ' . ($scripts->registered[$handle]->src ?? 'MISSING'));
         error_log('Dependencies: ' . print_r($scripts->registered[$handle]->deps ?? [], true));
     }
-    public function render_geosuche($zoom = 6)
+
+    public function render_geosuche($zoom = 6, $admin = true)
     {
         error_log('render_geosuche');
         $settings = wp_parse_args(
@@ -413,6 +340,7 @@ class HOLZKATALOG_WC_Origin
             ]
         );
         $options = [
+            HOLZKATALOG_OPTIONS::ADMIN => $admin ? 1 : 0,
             HOLZKATALOG_OPTIONS::PINGCOLOR    => $settings[HOLZKATALOG_OPTIONS::PINGCOLOR],
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $settings[HOLZKATALOG_OPTIONS::TILE_PROVIDER],
             HOLZKATALOG_OPTIONS::ZOOM  => $zoom,
@@ -424,9 +352,10 @@ class HOLZKATALOG_WC_Origin
         $json = esc_attr(wp_json_encode($options));
         error_log($json);
         return '
-        <div id="hk-origin-map-wrapper">
+        <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
+                class="hk-origin-map"
                 data-options="' . $json . '"
             ></div>
         </div>
