@@ -89,6 +89,8 @@ final class HOLZKATALOG_OPTIONS
     public const APIKEY = 'apikey';
     public const PRIORITY = 'priority';
     public const ADMIN = 'admin';
+    public const READONLY = 'readonly';
+    
     
 }
 
