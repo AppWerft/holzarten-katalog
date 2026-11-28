@@ -227,35 +227,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function startPing(position) {
 
-            if (!pingLayer) return;
+    if (!pingLayer) return;
 
-            clearPing();
+    clearPing();
 
-            pingLayer.addTo(map);
-            addPing(position);
+    pingLayer.addTo(map);
+    addPing(position);
 
-            // Im Frontend bleibt der Ping an der gespeicherten Position.
-            // Im Admin werden Änderungen der Eingabefelder berücksichtigt.
+    pingTimer = setInterval(() => {
 
-            if (canEdit) {
-                pingTimer = setInterval(() => {
+        let currentPosition = position;
 
-                    const currentLat = parseFloat(latField.value);
-                    const currentLng = parseFloat(lngField.value);
+        // Im Backend aktuelle Eingabefelder berücksichtigen
+        if (canEdit) {
 
-                    if (
-                        Number.isFinite(currentLat) &&
-                        Number.isFinite(currentLng)
-                    ) {
-                        addPing({
-                            lat: currentLat,
-                            lng: currentLng
-                        });
-                    }
+            const currentLat = parseFloat(latField.value);
+            const currentLng = parseFloat(lngField.value);
 
-                }, 2500);
+            if (
+                !Number.isFinite(currentLat) ||
+                !Number.isFinite(currentLng)
+            ) {
+                return;
             }
+
+            currentPosition = {
+                lat: currentLat,
+                lng: currentLng
+            };
         }
+
+        addPing(currentPosition);
+
+    }, 2500);
+}
 
         // Vorhandene Position anzeigen
         if (hasPosition) {
