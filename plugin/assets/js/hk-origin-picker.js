@@ -1,5 +1,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
+    console.log('#################')
     console.log(L)
     
     const STANDARDPOSITION = [51.33, 12.42],
