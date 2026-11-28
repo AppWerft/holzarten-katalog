@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('Tile provider:', options.tile_provider);
     console.log('L.TileLayer.Provider=',L.TileLayer.Provider)
     pingColor = options.pingcolor || '#4285F4',
-        tileProvider = options.tileprovider,
+        tileProvider = options.tile_provider,
         zoom = parseInt(options.zoom, 10),
         height = parseInt(options.height, 10),
         width = options.width,
