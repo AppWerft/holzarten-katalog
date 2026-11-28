@@ -29,12 +29,11 @@ class HOLZKATALOG_WC_Origin
             get_option('hk_map_settings', []),
             ['priority' => 35]
         );
-       
-        // Backend: Positionsauswahl
-       /* add_action(
-            HOLZKATALOG_HOOKS::WC_PRODUCT_OPTIONS_GENERAL_PRODUCT_DATA,
-            [$this, 'render_map_picker']
-        );*/
+
+        add_action(
+            'admin_enqueue_scripts',
+            [$this, 'enqueue_geosuche_assets']
+        );
 
         // Frontend: Read-only-Karte
         add_action(
@@ -120,6 +119,7 @@ class HOLZKATALOG_WC_Origin
     /**
      * Karte auf der ProduktAdminseite anzeigen.
      */
+    /*
     public function render_map_picker()
     {
         error_log('>>>>>> render_map_picker');
@@ -187,7 +187,7 @@ class HOLZKATALOG_WC_Origin
         );
         error_log($html);
         print($html);
-    }
+    }*/
     /**
      * Read-only-Karte auf der Produktseite anzeigen.
      */
@@ -344,9 +344,55 @@ class HOLZKATALOG_WC_Origin
         );
     }
 
+    public function enqueue_geosuche_assets($hook)
+    {
+        if (!in_array($hook, ['post.php', 'post-new.php'], true)) {
+            return;
+        }
 
+        $screen = get_current_screen();
+
+        if (!$screen || $screen->post_type !== 'product') {
+            return;
+        }
+
+        wp_enqueue_style(
+            HOLZKATALOG_STYLE_HANDLES::LEAFLET,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
+            [],
+            '1.9.4'
+        );
+
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
+            [],
+            '1.9.4',
+            true
+        );
+
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
+            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+            HOLZKATALOG_VERSION,
+            true
+        );
+
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_ORIGIN_PICKER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PRODUKT_GEOSETTINGS,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
+    }
     public function render_geosuche($zoom = 6)
-    {   error_log('render_geosuche');
+    {
+        error_log('render_geosuche');
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
