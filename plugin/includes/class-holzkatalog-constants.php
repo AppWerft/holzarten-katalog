@@ -50,11 +50,9 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const LEAFLET_PROVIDERS = 'holzkat-leaflet-providers';
     public const GEOSETTINGS = 'holzkat-holzarten-geosettings_js';
     public const HOLZCAT_PINGLAYER = 'holzkat-ping-layer';
-   // public const HOLZCAT_HOLZARTEN_SETTING = 'holzkat-holzarten-settings';
     public const HOLZARTEN_SETTINGS = 'holzkat-holzarten-settings';
     public const LEAFLET = 'leaflet';
     public const D3 = 'holzkat-d3';
-  //  public const HOLZCAT_HOLZARTEN = 'holzkat-holzarten';
     public const JQUERY = 'jquery';
     public const ADMIN = 'holzkat-admin';
     public const HOLZARTEN = 'holzkat-holzarten';
