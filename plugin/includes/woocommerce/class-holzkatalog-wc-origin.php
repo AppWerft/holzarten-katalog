@@ -345,7 +345,7 @@ class HOLZKATALOG_WC_Origin
     }
 
     public function enqueue_geosuche_assets($hook)
-    {
+    {   error_log('enqueue_geosuche_assets');
         if (!in_array($hook, ['post.php', 'post-new.php'], true)) {
             return;
         }
@@ -389,6 +389,8 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
+        error_log('ende');
+        
     }
     public function render_geosuche($zoom = 6)
     {
