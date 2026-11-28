@@ -30,7 +30,6 @@ class HOLZKATALOG_WC_Origin
             ['priority' => 35]
         );
 
-
         // Frontend: Read-only-Karte
         add_action(
             HOLZKATALOG_HOOKS::WC_SINGLE_PRODUCT_SUMMARY,
@@ -113,84 +112,55 @@ class HOLZKATALOG_WC_Origin
         }
     }
     /**
-     * Read-only-Karte auf der Produktseite anzeigen.
-     */
+ * Read-only-Karte auf der Produktseite anzeigen.
+ */
+public function render_map()
+{
+    global $product;
 
-    public function render_map()
-    {
-        global $product;
-        if ($product instanceof WC_Product) {
-            error_log('Produkt-ID: ' . $product->get_id());
-            error_log('Produktname: ' . $product->get_name());
-        } else {
-            error_log('Globales $product ist nicht gesetzt!');
-        }
-        if (!$product instanceof WC_Product) {
-            return;
-        }
-        $product_id = $product->get_id();
-        $lat = get_post_meta($product_id, '_hk_origin_lat', true);
-        $lng = get_post_meta($product_id, '_hk_origin_lng', true);
-        $settings = wp_parse_args(
-            get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
-            [
-                HOLZKATALOG_OPTIONS::HEIGHT => 200,
-                HOLZKATALOG_OPTIONS::WIDTH => 100,
-                HOLZKATALOG_OPTIONS::POSITION => 'center',
-                HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik'
-            ]
-        );
-
-        $margin = match ($settings[HOLZKATALOG_OPTIONS::POSITION]) {
-            'left'  => '0 auto 0 0',
-            'right' => '0 0 0 auto',
-            default => '0 auto',
-        };
-        $lat = get_post_meta($product_id, '_hk_origin_lat', true);
-        $lng = get_post_meta($product_id, '_hk_origin_lng', true);
-        $zoom = get_post_meta($product_id, '_hk_origin_zoom', true);
-
-        if ($lat === '' || $lng === '') {
-            return;
-        }
-        // Providerliste laden:
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-            HOLZKATALOG_VERSION,
-            true
-        );
-        // JavaScript für die Karte laden
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::GEOPOSITION_MAP,
-            plugins_url(
-                HOLZKATALOG_JS::GEOPOSITION_MAP,
-                HOLZKATALOG_PLUGIN_FILE
-            ),
-            [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-            '1.0.0',
-            true
-        );
-
-        $html = sprintf(
-            '<div
-                data-geo="%s"
-                data-zoom="%d"
-                data-tile-provider="%s"
-                class="geopositions_map"
-                style="height:%dpx;width:%d%%;margin:%s">
-            </div>',
-            esc_attr($lat . ',' . $lng),
-            absint($zoom),
-            esc_attr($settings[HOLZKATALOG_OPTIONS::TILE_PROVIDER]),
-            absint($settings[HOLZKATALOG_OPTIONS::HEIGHT]),
-            absint($settings[HOLZKATALOG_OPTIONS::WIDTH]),
-            esc_attr($margin)
-        );
-        echo $html;
-        error_log($html);
+    if (!($product instanceof WC_Product)) {
+        return;
     }
+
+    $product_id = $product->get_id();
+
+    $lat = get_post_meta($product_id, '_hk_origin_lat', true);
+    $lng = get_post_meta($product_id, '_hk_origin_lng', true);
+    $zoom = get_post_meta($product_id, '_hk_origin_zoom', true);
+
+    if ($lat === '' || $lng === '') {
+        return;
+    }
+
+    // Gemeinsame Karten-Assets laden
+    wp_enqueue_script(
+        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
+        [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+        HOLZKATALOG_VERSION,
+        true
+    );
+
+    wp_enqueue_script(
+        HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ORIGIN_MAP,
+        [
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+            // PingLayer-Abhängigkeit ergänzen, falls benötigt
+        ],
+        HOLZKATALOG_VERSION,
+        true
+    );
+
+    echo wp_kses_post(
+        $this->render_geomap(
+            (int) ($zoom ?: 6),
+            false,
+            $lat . ',' . $lng
+        )
+    );
+}
 
     public function enqueue_admin_scripts($hook)
     {
@@ -261,7 +231,6 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
-        
     }
 
     public function enqueue_geosuche_assets($hook)
@@ -310,18 +279,10 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
-        $scripts = wp_scripts();
-
-        error_log('Handle: ' . $handle);
-        error_log('Registered: ' . (wp_script_is($handle, 'registered') ? 'YES' : 'NO'));
-        error_log('Enqueued: ' . (wp_script_is($handle, 'enqueued') ? 'YES' : 'NO'));
-        error_log('Source: ' . ($scripts->registered[$handle]->src ?? 'MISSING'));
-        error_log('Dependencies: ' . print_r($scripts->registered[$handle]->deps ?? [], true));
     }
 
-    public function render_geosuche($zoom = 6, $admin = true)
+    public function render_geomap($zoom = 6, $admin = true,$lat='',$lng='')
     {
-        error_log('render_geosuche');
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
@@ -344,12 +305,13 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_OPTIONS::POSITION  => $settings[HOLZKATALOG_OPTIONS::POSITION]
         ];
         $json = esc_attr(wp_json_encode($options));
-        error_log($json);
+        
         return '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
                 class="hk-origin-map"
+                data-geo="' . esc_attr($lat . ',' . $lng) . '"
                 data-options="' . $json . '"
             ></div>
         </div>
@@ -388,7 +350,7 @@ class HOLZKATALOG_WC_Origin
 
         echo '</div>';
 
-        echo wp_kses_post($this->render_geosuche($zoom));
+        echo wp_kses_post($this->render_geomap($zoom, true));
 
         echo '<div style="margin-bottom:20px; display:flex; align-items:center; gap:10px;">';
 
