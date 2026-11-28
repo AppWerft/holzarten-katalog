@@ -773,6 +773,23 @@ class HOLZKATALOG_Settings
                             </p>
                         </td>
                     </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="hk-map-readonly">
+                                Karte ist fest
+                            </label>
+                        </th>
+                        <td>
+                            <input
+                                type="checkbox"
+                                id="hk-map-readonly"
+                                name="hk_map_settings[readonly]"
+                                value="<?php echo esc_attr($settings['readonly']); ?>">
+                            <p class="description">
+                                Wenn gesetzt, kann der Shopbesucher nicht mit der Karte interagieren. Das reduziert die API-Zugriffe auf den Kachelanbieter – interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
+                            </p>
+                        </td>
+                    </tr>
 
                 </table>
 
