@@ -551,15 +551,15 @@ class HOLZKATALOG_Settings
             </fieldset>
             <h2>Verwendung auf öffentlicher Seite (Frontend)</h2>
             <p>
-                Diese Hölzerübersicht kann auf jeder Seite mit dem Shortcode <code>[hk_holzarten]</code> eingebunden werden. 
+                Diese Hölzerübersicht kann auf jeder Seite mit dem Shortcode <code>[hk_holzarten]</code> eingebunden werden.
                 Falls Elementor eingesetzt wird, muss man im Widget-Suchfeld nach <b>Shortcode</b>, um dort <code>[hk_holzarten]</code>
-                einzutragen.<br>    
+                einzutragen.<br>
                 <img
-                                        style="width:200px;"
-                                        src="<?php echo esc_url(
-                                                    HOLZKATALOG_URL . 'assets/images/shortcode.png'
-                                                ); ?>"
-                                        alt="Shortcode"><br>
+                    style="width:200px;"
+                    src="<?php echo esc_url(
+                                HOLZKATALOG_URL . 'assets/images/shortcode.png'
+                            ); ?>"
+                    alt="Shortcode"><br>
                 Zukünftig wird es auch Parameter geben.
             </p>
         </div>
@@ -784,9 +784,12 @@ class HOLZKATALOG_Settings
                                 type="checkbox"
                                 id="hk-map-readonly"
                                 name="hk_map_settings[readonly]"
-                                value="<?php echo esc_attr($settings['readonly']); ?>">
-                            <p class="description">
-                                Wenn gesetzt, kann der Shopbesucher nicht mit der Karte interagieren. Das reduziert die API-Zugriffe auf den Kachelanbieter – interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
+
+                                <?php checked(
+                                    !empty($settings[HOLZKATALOG_OPTIONS::READONLY])
+                                ); ?>
+                                <p class="description">
+                            Wenn gesetzt, kann der Shopbesucher nicht mit der Karte interagieren. Das reduziert die API-Zugriffe auf den Kachelanbieter – interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
                             </p>
                         </td>
                     </tr>
@@ -891,7 +894,7 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::WIDTH => max(20, min(100, absint($input[HOLZKATALOG_OPTIONS::WIDTH] ?? 100))),
             HOLZKATALOG_OPTIONS::RADIUS => max(0, min(50, absint($input[HOLZKATALOG_OPTIONS::RADIUS] ?? 0))),
             HOLZKATALOG_OPTIONS::READONLY => $input[HOLZKATALOG_OPTIONS::READONLY] ?? 1,
-                                    
+
             HOLZKATALOG_OPTIONS::POSITION => in_array(
                 $input[HOLZKATALOG_OPTIONS::POSITION] ?? '',
                 ['left', 'center', 'right'],
