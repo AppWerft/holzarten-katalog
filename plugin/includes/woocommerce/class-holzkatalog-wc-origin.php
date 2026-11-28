@@ -345,7 +345,8 @@ class HOLZKATALOG_WC_Origin
     }
 
     public function enqueue_geosuche_assets($hook)
-    {   error_log('enqueue_geosuche_assets');
+    {
+        error_log('enqueue_geosuche_assets');
         if (!in_array($hook, ['post.php', 'post-new.php'], true)) {
             return;
         }
@@ -378,9 +379,9 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
-
+        $handle = HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_ORIGIN_PICKER;
         wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_ORIGIN_PICKER,
+            $handle,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::POSITION_PICKER,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
@@ -389,9 +390,13 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
+        $scripts = wp_scripts();
 
-        
-        
+        error_log('Handle: ' . $handle);
+        error_log('Registered: ' . (wp_script_is($handle, 'registered') ? 'YES' : 'NO'));
+        error_log('Enqueued: ' . (wp_script_is($handle, 'enqueued') ? 'YES' : 'NO'));
+        error_log('Source: ' . ($scripts->registered[$handle]->src ?? 'MISSING'));
+        error_log('Dependencies: ' . print_r($scripts->registered[$handle]->deps ?? [], true));
     }
     public function render_geosuche($zoom = 6)
     {
