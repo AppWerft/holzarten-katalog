@@ -30,10 +30,10 @@ class HOLZKATALOG_WC_Origin
             ['priority' => 35]
         );
 
-        add_action(
+        /*add_action(
             'admin_enqueue_scripts',
             [$this, 'enqueue_geosuche_assets']
-        );
+        );*/
 
         // Frontend: Read-only-Karte
         add_action(
