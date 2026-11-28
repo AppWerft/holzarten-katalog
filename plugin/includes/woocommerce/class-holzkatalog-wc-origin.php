@@ -381,7 +381,7 @@ class HOLZKATALOG_WC_Origin
 
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_ORIGIN_PICKER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PRODUKT_GEOSETTINGS,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::POSITION_PICKER,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
@@ -389,7 +389,8 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
-        error_log('ende');
+
+        
         
     }
     public function render_geosuche($zoom = 6)
