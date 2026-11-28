@@ -11,6 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
     let clearButton = null;
     if (!mapContainer || !latField || !lngField) return;
     const options = JSON.parse(mapContainer.dataset.options)
+    console.log('Map options:', options);
+console.log('Tile provider:', options.tile_provider);
     pingColor = options.pingcolor || '#4285F4',
         tileProvider = options.tileprovider,
         zoom = parseInt(options.zoom, 10),
