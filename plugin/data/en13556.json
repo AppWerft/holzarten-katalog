@@ -1,0 +1,1052 @@
+{
+    "AAXX": [
+        "Andira"
+    ],
+    "ABAL": [
+        "Abies alba"
+    ],
+    "ABAM": [
+        "Abies amabilis"
+    ],
+    "ABBL": [
+        "Abies balsamea"
+    ],
+    "ABGR": [
+        "Abies grandis"
+    ],
+    "ABLS": [
+        "Abies lasiocarpa"
+    ],
+    "ABPR": [
+        "Abies procera"
+    ],
+    "ACCM": [
+        "Acer campestre"
+    ],
+    "ACPL": [
+        "Acer platanoides"
+    ],
+    "ACPS": [
+        "Acer pseudoplatanus"
+    ],
+    "ACSC": [
+        "Acer saccharum"
+    ],
+    "ADCR": [
+        "Adina cordifolia"
+    ],
+    "AEHP": [
+        "Aesculus hippocastanum"
+    ],
+    "AFXX": [
+        "Afzelia"
+    ],
+    "AGAS": [
+        "Agathis australis"
+    ],
+    "AGDM": [
+        "Agathis dammara"
+    ],
+    "AIAL": [
+        "Ailanthus altissima"
+    ],
+    "ALGL": [
+        "Alnus glutinosa"
+    ],
+    "ALIN": [
+        "Alnus incana"
+    ],
+    "AMCR": [
+        "Amburana cearensis"
+    ],
+    "ANXX": [
+        "Anisoptera"
+    ],
+    "AOCO": [
+        "Alstonia congensis"
+    ],
+    "AOXX": [
+        "Alstonia"
+    ],
+    "APPT": [
+        "Amphimas pterocarpoides"
+    ],
+    "AQXX": [
+        "Aningeria"
+    ],
+    "ARAN": [
+        "Araucaria angustifolia"
+    ],
+    "ARAR": [
+        "Araucaria araucana"
+    ],
+    "ASXX": [
+        "Aspidosperma polyneuron",
+        "Aspidosperma quebracho-blanco"
+    ],
+    "ATTX": [
+        "Antiaris toxicaria"
+    ],
+    "AUKL": [
+        "Aucoumea klaineana"
+    ],
+    "AVXX": [
+        "Astronium"
+    ],
+    "AWCO": [
+        "Autranella congolensis"
+    ],
+    "AZXX": [
+        "Albizia"
+    ],
+    "BEXX": [
+        "Berlinia bracteosa",
+        "Berlinia confusa",
+        "Berlinia grandiflora"
+    ],
+    "BFRD": [
+        "Balfourodendron riedelianum"
+    ],
+    "BGGN": [
+        "Bagassa guianensis"
+    ],
+    "BIXX": [
+        "Beilschmiedia"
+    ],
+    "BLTX": [
+        "Baillonella toxisperma"
+    ],
+    "BMBN": [
+        "Bombax buonopozense"
+    ],
+    "BOXX": [
+        "Bowdichia",
+        "Diplotropis"
+    ],
+    "BRXB": [
+        "Brachystegia laurentii",
+        "Brachystegia milbraedii"
+    ],
+    "BRXN": [
+        "Brachystegia cynometrides",
+        "Brachystegia eurocyma",
+        "Brachystegia leonensis",
+        "Brachystegia nigerica"
+    ],
+    "BSGN": [
+        "Brosimum guianense"
+    ],
+    "BSRB": [
+        "Brosimum rubescens"
+    ],
+    "BTAL": [
+        "Betula alleghaniensis"
+    ],
+    "BTPP": [
+        "Betula papyrifera"
+    ],
+    "BTXX": [
+        "Betula pendula",
+        "Betula pubescens"
+    ],
+    "BXSM": [
+        "Buxus sempervirens"
+    ],
+    "BYHT": [
+        "Brachylaena huillensis"
+    ],
+    "CAPR": [
+        "Casearia praecox"
+    ],
+    "CAXX": [
+        "Carya"
+    ],
+    "CBPN": [
+        "Ceiba pentandra"
+    ],
+    "CCDC": [
+        "Calocedrus decurrens"
+    ],
+    "CDXX": [
+        "Cedrus atlantica",
+        "Cedrus deodara",
+        "Cedrus libani"
+    ],
+    "CEXX": [
+        "Cedrela",
+        "Cedrela odorata",
+        "Cedrela fissilis"
+    ],
+    "CFSL": [
+        "Copaifera salikounda"
+    ],
+    "CFXX": [
+        "Copaifera",
+        "Copaifera multijuga"
+    ],
+    "CGCT": [
+        "Cedrelinga cateniformis"
+    ],
+    "CHLW": [
+        "Chamaecyparis lawsoniana"
+    ],
+    "CHNT": [
+        "Chamaecyparis nootkatensis"
+    ],
+    "CHRD": [
+        "Chlorocardium rodiei"
+    ],
+    "CHTH": [
+        "Chamaecyparis thyoides"
+    ],
+    "CIXX": [
+        "Couratari"
+    ],
+    "CJAT": [
+        "Celtis adolfi-friderici",
+        "Celtis tessmannii"
+    ],
+    "CJXX": [
+        "Celtis"
+    ],
+    "CKGB": [
+        "Cylicodiscus gabunensis"
+    ],
+    "CLBR": [
+        "Calophyllum brasiliense"
+    ],
+    "CLXX": [
+        "Calophyllum"
+    ],
+    "CMXX": [
+        "Centrolobium"
+    ],
+    "CNSC": [
+        "Canarium schweinfurthii"
+    ],
+    "CNXX": [
+        "Canarium"
+    ],
+    "COGL": [
+        "Cordia goeldiana"
+    ],
+    "COXA": [
+        "Cordia aliodora",
+        "Cordia trichotoma"
+    ],
+    "COXB": [
+        "Cordia"
+    ],
+    "CPBT": [
+        "Carpinus betulus"
+    ],
+    "CQXX": [
+        "Caryocar",
+        "Caryocar villosum"
+    ],
+    "CRGN": [
+        "Carapa guianensis"
+    ],
+    "CSEC": [
+        "Paubrasilia echinata"
+    ],
+    "CSGR": [
+        "Caesalpinia granadillo"
+    ],
+    "CTST": [
+        "Castanea sativa"
+    ],
+    "CUXX": [
+        "Cupressus"
+    ],
+    "CVPR": [
+        "Coelocaryon preussii"
+    ],
+    "CWXX": [
+        "Cratoxylum"
+    ],
+    "CXRC": [
+        "Clarisia racemosa"
+    ],
+    "CYJP": [
+        "Cryptomeria japonica"
+    ],
+    "CZXX": [
+        "Cariniana",
+        "Cariniana legalis"
+    ],
+    "DABT": [
+        "Dacryodes buttneri"
+    ],
+    "DAHT": [
+        "Dacryodes heterotricha"
+    ],
+    "DCST": [
+        "Dactylocladus stenostachys"
+    ],
+    "DDBR": [
+        "Didelotia brevipaniculata"
+    ],
+    "DDXX": [
+        "Didelotia idae",
+        "Didelotia ietoutzeyi",
+        "Didelotia africana"
+    ],
+    "DEEX": [
+        "Dinizia excelsa"
+    ],
+    "DIXX": [
+        "Dicorynia",
+        "Dicorynia guianensis"
+    ],
+    "DLCR": [
+        "Dalbergia cearensis"
+    ],
+    "DLLT": [
+        "Dalbergia latifolia"
+    ],
+    "DLML": [
+        "Dalbergia melanoxylon"
+    ],
+    "DLNG": [
+        "Dalbergia nigra"
+    ],
+    "DLRT": [
+        "Dalbergia retusa"
+    ],
+    "DLST": [
+        "Dalbergia stevensonii"
+    ],
+    "DLTC": [
+        "Dalbergia tucurensis"
+    ],
+    "DLXX": [
+        "Dalbergia decipularis",
+        "Dalbergia frutescens"
+    ],
+    "DMDA": [
+        "Dracontomelon dao"
+    ],
+    "DNXX": [
+        "Daniellia klainei",
+        "Daniellia ogea",
+        "Daniellia thurifera"
+    ],
+    "DPXX": [
+        "Dipterocarpus"
+    ],
+    "DRXX": [
+        "Dryobalanops"
+    ],
+    "DSCL": [
+        "Diospyros celebica"
+    ],
+    "DSEB": [
+        "Diospyros ebenum"
+    ],
+    "DSVG": [
+        "Diospyros virginiana"
+    ],
+    "DSXX": [
+        "Diospyros",
+        "Diospyros crassiflora"
+    ],
+    "DTBN": [
+        "Distemonanthus benthamianus"
+    ],
+    "DUXX": [
+        "Durio",
+        "Coelostegia",
+        "Neesia"
+    ],
+    "DXOD": [
+        "Dipteryx odorata"
+    ],
+    "DYCS": [
+        "Dyera costulata"
+    ],
+    "DZXX": [
+        "Otoba"
+    ],
+    "EDXX": [
+        "Endospermum"
+    ],
+    "EIUN": [
+        "Erisma uncinatum"
+    ],
+    "ENAN": [
+        "Entandrophragma angolense"
+    ],
+    "ENCN": [
+        "Entandrophragma candollei"
+    ],
+    "ENCY": [
+        "Entandrophragma cylindricum"
+    ],
+    "ENUT": [
+        "Entandrophragma utile"
+    ],
+    "EPXX": [
+        "Eperua"
+    ],
+    "EROB": [
+        "Sterculia oblonga"
+    ],
+    "EUCM": [
+        "Eucalyptus camaldulensis"
+    ],
+    "EUDG": [
+        "Eucalyptus deglupta"
+    ],
+    "EUDV": [
+        "Eucalyptus diversicolor"
+    ],
+    "EUGL": [
+        "Eucalyptus globulus"
+    ],
+    "EUMR": [
+        "Eucalyptus marginata"
+    ],
+    "EUSL": [
+        "Eucalyptus saligna",
+        "Eucalyptus grandis"
+    ],
+    "EUXX": [
+        "Eucalyptus delegatensis",
+        "Eucalyptus obliqua",
+        "Eucalyptus regnans"
+    ],
+    "EXPA": [
+        "Euxylophora paraensis"
+    ],
+    "EYXX": [
+        "Erythrophleum ivorense",
+        "Erythrophleum suaveolens"
+    ],
+    "FAGR": [
+        "Fagus grandifolia"
+    ],
+    "FAOR": [
+        "Fagus orientalis"
+    ],
+    "FASY": [
+        "Fagus sylvatica"
+    ],
+    "FICP": [
+        "Fitzroya cupressoides"
+    ],
+    "FXEX": [
+        "Fraxinus excelsior"
+    ],
+    "FXXX": [
+        "Fraxinus americana",
+        "Fraxinus nigra",
+        "Fraxinus pennsylvanica"
+    ],
+    "GAXX": [
+        "Chrysophyllum africanum"
+    ],
+    "GBDW": [
+        "Gilbertiodendron dewevrei"
+    ],
+    "GCXX": [
+        "Guaiacum coulteri",
+        "Guaiacum officinale",
+        "Guaiacum sanctum"
+    ],
+    "GMAR": [
+        "Gmelina arborea"
+    ],
+    "GOXX": [
+        "Gossweilerodendron balsamiferum",
+        "Gossweilerodendron joveri"
+    ],
+    "GPGL": [
+        "Goupia glabra"
+    ],
+    "GRTH": [
+        "Guarea thompsonii"
+    ],
+    "GRXX": [
+        "Leplaea cedrata",
+        "Leplaea laurentii"
+    ],
+    "GUAR": [
+        "Guibourtia arnoldiana"
+    ],
+    "GUCL": [
+        "Guibourtia coleosperma"
+    ],
+    "GUEH": [
+        "Guibourtia ehie"
+    ],
+    "GUXX": [
+        "Guibourtia demeusei",
+        "Guibourtia pellegriniana",
+        "Guibourtia tessmannii"
+    ],
+    "GYBN": [
+        "Gonystylus bancanus"
+    ],
+    "HAMO": [
+        "Haplormosia monophylla"
+    ],
+    "HEXM": [
+        "Heritiera"
+    ],
+    "HEXN": [
+        "Heritiera utilis",
+        "Heritiera densiflora"
+    ],
+    "HLCL": [
+        "Mitragyna ledermannii"
+    ],
+    "HMXX": [
+        "Hymenolobium"
+    ],
+    "HPXG": [
+        "Hopea"
+    ],
+    "HPXM": [
+        "Hopea"
+    ],
+    "HVBR": [
+        "Hevea brasiliensis"
+    ],
+    "HYCB": [
+        "Hymenaea courbaril"
+    ],
+    "ILAQ": [
+        "Ilex aquifolium"
+    ],
+    "INXX": [
+        "Intsia bijuga",
+        "Intsia palembanica"
+    ],
+    "JGNG": [
+        "Juglans nigra"
+    ],
+    "JGRG": [
+        "Juglans regia"
+    ],
+    "JUPR": [
+        "Juniperus procera"
+    ],
+    "JUVR": [
+        "Juniperus virginiana"
+    ],
+    "KHXX": [
+        "Khaya"
+    ],
+    "KOML": [
+        "Koompassia mallaccensis"
+    ],
+    "LADC": [
+        "Larix decidua"
+    ],
+    "LAER": [
+        "Larix × eurolepis"
+    ],
+    "LAGM": [
+        "Larix gmelinii"
+    ],
+    "LAKM": [
+        "Larix kaempferi"
+    ],
+    "LAOC": [
+        "Larix occidentalis"
+    ],
+    "LBAN": [
+        "Laburnum anagyroides"
+    ],
+    "LEDU": [
+        "Letestua durissima"
+    ],
+    "LITL": [
+        "Liriodendron tulipifera"
+    ],
+    "LOAL": [
+        "Lophira alata"
+    ],
+    "LQST": [
+        "Liquidambar styraciflua"
+    ],
+    "LVTR": [
+        "Lovoa trichilioides"
+    ],
+    "MAAL": [
+        "Mansonia altissima"
+    ],
+    "MBXX": [
+        "Microberlinia"
+    ],
+    "MCTT": [
+        "Maclura tinctoria"
+    ],
+    "MDXX": [
+        "Madhuca"
+    ],
+    "MHSC": [
+        "Machaerium scleroxylon"
+    ],
+    "MIXX": [
+        "Milicia excelsa",
+        "Milicia regia"
+    ],
+    "MLSY": [
+        "Malus sylvestris"
+    ],
+    "MNXX": [
+        "Manilkara bidentata",
+        "Manilkara huberi"
+    ],
+    "MOXX": [
+        "Monopetalanthus"
+    ],
+    "MPXX": [
+        "Micropholis"
+    ],
+    "MTLR": [
+        "Millettia laurentii"
+    ],
+    "MTST": [
+        "Millettia stuhlmannii"
+    ],
+    "MYXX": [
+        "Myroxylon"
+    ],
+    "MZXX": [
+        "Mezilaurus"
+    ],
+    "NADD": [
+        "Nauclea diderrichii"
+    ],
+    "NEPP": [
+        "Nesogordonia papaverifera",
+        "Nesogordonia kabingaensis"
+    ],
+    "NOMN": [
+        "Nothofagus menziesii"
+    ],
+    "NOPM": [
+        "Nothofagus pumilio"
+    ],
+    "NOPR": [
+        "Nothofagus alpina"
+    ],
+    "NYAQ": [
+        "Nyssa aquatica"
+    ],
+    "OCPR": [
+        "Ocotea porosa"
+    ],
+    "OCRB": [
+        "Sextonia rubra"
+    ],
+    "OHLG": [
+        "Ochroma lagopus"
+    ],
+    "OLER": [
+        "Olea europaea"
+    ],
+    "OMSC": [
+        "Maquira sclerophylla"
+    ],
+    "OTSU": [
+        "Octomeles sumatrana"
+    ],
+    "OXOX": [
+        "Prioria oxyphylla"
+    ],
+    "PAPR": [
+        "Paratecoma peroba"
+    ],
+    "PBBI": [
+        "Julbernardia pellegriniana"
+    ],
+    "PCAB": [
+        "Picea abies"
+    ],
+    "PCEN": [
+        "Picea engelmannii"
+    ],
+    "PCGL": [
+        "Picea glauca"
+    ],
+    "PCST": [
+        "Picea sitchensis"
+    ],
+    "PDXX": [
+        "Dacrycarpus imbricatus",
+        "Podocarpus neriifolius"
+    ],
+    "PEPL": [
+        "Pseudosindora palustris"
+    ],
+    "PGXX": [
+        "Peltogyne"
+    ],
+    "PHMG": [
+        "Parashorea densiflora",
+        "Parashorea lucida",
+        "Parashorea stellata"
+    ],
+    "PHWS": [
+        "Parashorea malaanonan",
+        "Parashorea tomentella"
+    ],
+    "PIAF": [
+        "Piptadeniastrum africanum"
+    ],
+    "PJXX": [
+        "Protium"
+    ],
+    "PKEL": [
+        "Pericopsis elata"
+    ],
+    "PLXH": [
+        "Platanus × hispanica"
+    ],
+    "PMPN": [
+        "Pometia pinnata"
+    ],
+    "PNBN": [
+        "Pinus banksiana"
+    ],
+    "PNCM": [
+        "Pinus cembra"
+    ],
+    "PNCN": [
+        "Pinus contorta"
+    ],
+    "PNCR": [
+        "Pinus caribaea"
+    ],
+    "PNEC": [
+        "Pinus echinata"
+    ],
+    "PNEL": [
+        "Pinus elliottii"
+    ],
+    "PNLM": [
+        "Pinus lambertiana"
+    ],
+    "PNMN": [
+        "Pinus monticola"
+    ],
+    "PNNL": [
+        "Pinus nigra"
+    ],
+    "PNNN": [
+        "Pinus nigra"
+    ],
+    "PNOO": [
+        "Pinus oocarpa"
+    ],
+    "PNPI": [
+        "Pinus pinea"
+    ],
+    "PNPL": [
+        "Pinus palustris"
+    ],
+    "PNPN": [
+        "Pinus pinaster"
+    ],
+    "PNPO": [
+        "Pinus ponderosa"
+    ],
+    "PNRD": [
+        "Pinus radiata"
+    ],
+    "PNRS": [
+        "Pinus resinosa"
+    ],
+    "PNSB": [
+        "Pinus sibirica"
+    ],
+    "PNST": [
+        "Pinus strobus"
+    ],
+    "PNSY": [
+        "Pinus sylvestris"
+    ],
+    "PNTD": [
+        "Pinus taeda"
+    ],
+    "POAL": [
+        "Populus alba"
+    ],
+    "POBL": [
+        "Populus balsamifera"
+    ],
+    "POCN": [
+        "Populus × canescens"
+    ],
+    "PODL": [
+        "Populus deltoides"
+    ],
+    "POER": [
+        "Populus × euramericana"
+    ],
+    "POGR": [
+        "Populus grandidentata"
+    ],
+    "PONG": [
+        "Populus nigra"
+    ],
+    "POTD": [
+        "Populus tremuloides"
+    ],
+    "POTL": [
+        "Populus tremula"
+    ],
+    "POTR": [
+        "Populus trichocarpa"
+    ],
+    "PPXX": [
+        "Palaquium"
+    ],
+    "PQXX": [
+        "Pterygota bequaertii",
+        "Pterygota macrocarpa"
+    ],
+    "PRAV": [
+        "Prunus avium"
+    ],
+    "PRSR": [
+        "Prunus serotina"
+    ],
+    "PSMN": [
+        "Pseudotsuga menziesii"
+    ],
+    "PTAN": [
+        "Pterocarpus angolensis"
+    ],
+    "PTXX": [
+        "Pterocarpus soyauxii",
+        "Pterocarpus osun"
+    ],
+    "PUMC": [
+        "Petersianthus macrocarpus"
+    ],
+    "PXAN": [
+        "Pycnanthus angolensis"
+    ],
+    "PYCM": [
+        "Pyrus communis"
+    ],
+    "PZXX": [
+        "Platymiscium"
+    ],
+    "QCCR": [
+        "Quercus cerris"
+    ],
+    "QCIL": [
+        "Quercus ilex"
+    ],
+    "QCXA": [
+        "Quercus alba"
+    ],
+    "QCXE": [
+        "Quercus petraea",
+        "Quercus robur"
+    ],
+    "QCXJ": [
+        "Quercus mongolica"
+    ],
+    "QCXR": [
+        "Quercus rubra"
+    ],
+    "QUXX": [
+        "Qualea"
+    ],
+    "RHXX": [
+        "Rhodognaphalon brevicuspe"
+    ],
+    "RIXX": [
+        "Ricinodendron heudelotii"
+    ],
+    "ROPS": [
+        "Robinia pseudoacacia"
+    ],
+    "SAXX": [
+        "Salix"
+    ],
+    "SCMC": [
+        "Scleronema micranthum"
+    ],
+    "SDXX": [
+        "Sindora"
+    ],
+    "SESM": [
+        "Sequoia sempervirens"
+    ],
+    "SHAL": [
+        "Shorea albida"
+    ],
+    "SHBL": [
+        "Shorea"
+    ],
+    "SHDR": [
+        "Shorea"
+    ],
+    "SHLR": [
+        "Shorea"
+    ],
+    "SHRB": [
+        "Shorea"
+    ],
+    "SHWM": [
+        "Shorea",
+        "Anthoshorea"
+    ],
+    "SHYM": [
+        "Shorea"
+    ],
+    "SLCO": [
+        "Scottellia",
+        "Scottellia klaineana"
+    ],
+    "SLXX": [
+        "Scottellia",
+        "Scottellia klaineana"
+    ],
+    "SMAM": [
+        "Simarouba amara"
+    ],
+    "SNAL": [
+        "Santalum album"
+    ],
+    "SOAR": [
+        "Sorbus aria"
+    ],
+    "SOAU": [
+        "Sorbus aucuparia"
+    ],
+    "SOTR": [
+        "Sorbus torminalis"
+    ],
+    "SPLT": [
+        "Sindoropsis letestui"
+    ],
+    "SQGG": [
+        "Sequoiadendron giganteum"
+    ],
+    "SSST": [
+        "Staudtia stipitata"
+    ],
+    "STRH": [
+        "Sterculia rhinopetala"
+    ],
+    "SWMC": [
+        "Swietenia macrophylla"
+    ],
+    "SZXX": [
+        "Bobgunnia fistuloides",
+        "Bobgunnia madagascariensis"
+    ],
+    "TADS": [
+        "Taxodium distichum"
+    ],
+    "TBXX": [
+        "Handroanthus",
+        "Tabebuia",
+        "Handroanthus serratifolius",
+        "Handroanthus impetiginosus"
+    ],
+    "TEGR": [
+        "Tectona grandis"
+    ],
+    "TGAF": [
+        "Tieghemella africana"
+    ],
+    "TGHC": [
+        "Tieghemella heckelii"
+    ],
+    "THOC": [
+        "Thuja occidentalis"
+    ],
+    "THPL": [
+        "Thuja plicata"
+    ],
+    "TIAM": [
+        "Tilia americana"
+    ],
+    "TIXX": [
+        "Tilia cordata",
+        "Tilia platyphyllos",
+        "Tilia × europaea"
+    ],
+    "TLOV": [
+        "Magnolia ovata"
+    ],
+    "TMIV": [
+        "Terminalia ivorensis"
+    ],
+    "TMSP": [
+        "Terminalia superba"
+    ],
+    "TMXX": [
+        "Terminalia alata",
+        "Terminalia coriacea",
+        "Terminalia crenulata"
+    ],
+    "TRSC": [
+        "Triplochiton scleroxylon"
+    ],
+    "TSCN": [
+        "Tsuga canadensis"
+    ],
+    "TSHT": [
+        "Tsuga heterophylla"
+    ],
+    "TTXX": [
+        "Tetraberlinia bifoliolata",
+        "Tetraberlinia tubmaniana"
+    ],
+    "TUAF": [
+        "Turraeanthus africana"
+    ],
+    "TXBC": [
+        "Taxus baccata"
+    ],
+    "TZGB": [
+        "Testulea gabonensis"
+    ],
+    "ULAM": [
+        "Ulmus americana"
+    ],
+    "ULGL": [
+        "Ulmus glabra"
+    ],
+    "ULMI": [
+        "Ulmus minor"
+    ],
+    "ULPR": [
+        "Ulmus procera"
+    ],
+    "ULRB": [
+        "Ulmus rubra"
+    ],
+    "ULTM": [
+        "Ulmus thomasii"
+    ],
+    "ULXH": [
+        "Ulmus × hollandica"
+    ],
+    "VAXX": [
+        "Vatica"
+    ],
+    "VIXX": [
+        "Virola surinamensis"
+    ],
+    "VOXX": [
+        "Vochysia"
+    ],
+    "XYXX": [
+        "Xylia xylocarpa"
+    ],
+    "ZAHT": [
+        "Zanthoxylum heitzii"
+    ]
+}
