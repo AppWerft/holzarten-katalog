@@ -784,10 +784,9 @@ class HOLZKATALOG_Settings
                                 type="checkbox"
                                 id="hk-map-allowzoom"
                                 name="hk_map_settings[allowzoom]"
-
                                 <?php checked(
                                     !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM])
-                                ); ?>>                                
+                                ); ?>>
                         </td>
                     </tr>
                     <tr>
@@ -801,19 +800,16 @@ class HOLZKATALOG_Settings
                                 type="checkbox"
                                 id="hk-map-allowpan"
                                 name="hk_map_settings[allowpan]"
-
                                 <?php checked(
                                     !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])
                                 ); ?>>
-                                
                         </td>
                     </tr>
-
                 </table>
-<p class="description">
-                            Wenn gesetzt, kann der Shopbesucher mit der Karte interagieren. 
-                            Das verbraucht mehr API-Zugriffe auf den Kachelanbieter – eine Sperre ist interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
-                            </p>
+                <p class="description">
+                    Wenn gesetzt, kann der Shopbesucher mit der Karte interagieren.
+                    Das verbraucht mehr API-Zugriffe auf den Kachelanbieter – eine Sperre ist interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
+                </p>
                 <div style="display: flex; align-items: center; gap: 10px;">
 
                     <button

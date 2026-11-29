@@ -91,10 +91,7 @@ final class HOLZKATALOG_OPTIONS
     public const ADMIN = 'admin';
     public const READONLY = 'readonly';
     public const ALLOW_PAN = 'allow_pan';
-    public const ALLOW_ZOOM = 'allow_zoom';
-    
-    
-    
+    public const ALLOW_ZOOM = 'allow_zoom';    
 }
 
 final class HOLZKATALOG_JS
