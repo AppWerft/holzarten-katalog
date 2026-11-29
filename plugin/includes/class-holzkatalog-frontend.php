@@ -159,24 +159,6 @@ class HOLZKATALOG_Frontend
         // Doppelte Einträge vermeiden
         $used_wood_slugs = array_unique($used_wood_slugs);
 
-        /*
-     * Nur Holzarten mit Produktzuordnung anzeigen,
-     * sofern die entsprechende Option aktiviert ist.
-     */
-        /* if ($nurprodukte) {
-            $items = array_filter(
-                $items,
-                function ($item) use ($used_wood_slugs) {
-                    $slug = sanitize_title($item['name_de'] ?? '');
-
-                    return in_array(
-                        $slug,
-                        $used_wood_slugs,
-                        true
-                    );
-                }
-            );
-        }*/
 
         // Sortierung
         usort(
