@@ -783,7 +783,7 @@ class HOLZKATALOG_Settings
                             <input
                                 type="checkbox"
                                 id="hk-map-allowzoom"
-                                name="hk_map_settings[allowzoom]"
+                                name="hk_map_settings[<?php HOLZKATALOG_OPTIONS::ALLOW_ZOOM ?>]"
                                 <?php checked(
                                     !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM])
                                 ); ?>>
@@ -799,7 +799,7 @@ class HOLZKATALOG_Settings
                             <input
                                 type="checkbox"
                                 id="hk-map-allowpan"
-                                name="hk_map_settings[allowpan]"
+                                name="hk_map_settings[<?php HOLZKATALOG_OPTIONS::ALLOW_PAN ?>]"
                                 <?php checked(
                                     !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])
                                 ); ?>>
