@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const element = elements[item.dataset.key];
 
                 if (element) {
-                    preview.appendChild(element);
+                    preview.parentElement.appendChild(element);
                 }
             });
         };
