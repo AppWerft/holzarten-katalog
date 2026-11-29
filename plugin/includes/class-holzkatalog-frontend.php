@@ -206,7 +206,7 @@ class HOLZKATALOG_Frontend
             '" style="--hk-columns:' . esc_attr($spalten) . ';">';
 
         foreach ($items as $item) {
-
+            error_log(print_r($item));
             $name_de    = $item['name_de'] ?? '';
             $name_latin = $item['name_latin'] ?? '';
 
