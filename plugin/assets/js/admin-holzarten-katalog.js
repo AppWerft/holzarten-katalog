@@ -1,12 +1,10 @@
+/* Holzkatalog */
 jQuery(document).ready(function ($) {
-
     $('.hk-status-toggle').on('change', function () {
-
         const checkbox = $(this);
         const id = checkbox.data('id');
         const active = checkbox.is(':checked');
         const label = checkbox.siblings('.hk-status-label');
-
         $.post(hkAdmin.ajaxUrl, {
             action: 'holzkatalog_toggle_status',
             nonce: hkAdmin.nonce,
@@ -36,11 +34,9 @@ jQuery(document).ready(function ($) {
                 checkbox.prop('checked', !active);
 
             });
-
     });
 
 });
-
 
 // Schalter für Filterung "aktiv"
 jQuery(document).ready(function ($) {
@@ -50,10 +46,8 @@ jQuery(document).ready(function ($) {
     if (!$activeFilter.length || !$table.length) {
         return;
     }
-
     function filterActiveRows() {
         const onlyActive = $activeFilter.is(':checked');
-
         $table.find('tbody tr').each(function () {
             const row = $(this);
             const statusCheckbox = row.find('.hk-status-toggle').first();
@@ -132,11 +126,8 @@ jQuery(document).ready(function ($) {
 
     // Bild aus der Zwischenablage übernehmen.
     $pasteArea.on('paste', function (event) {
-
         event.preventDefault();
-
         const clipboard = event.originalEvent.clipboardData;
-
         for (const item of clipboard.items) {
 
             if (!item.type.startsWith('image/')) {
@@ -203,8 +194,11 @@ jQuery(document).ready(function ($) {
 
 });
 
-// catalogdarstellung dynamisch anpassen:
 
+
+/*
+Adminseite für Holzarten im FE
+*/
 
 document.addEventListener('DOMContentLoaded', function () {
 
@@ -235,7 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const onlyProducts = nurprodukteField?.checked ?? false;
         const bilder = bilderField?.checked ?? false;
         const grid = preview.querySelector('.hk-wood-grid');
-
+        console.log('nur produkte: ',onlyProducts)
         if (!grid) {
             console.log('no grid');
             return;
