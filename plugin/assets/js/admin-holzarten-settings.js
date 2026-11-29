@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const description = document.getElementById('hk_beschreibung');
     const botanicalName = document.getElementById('hk_botname');
     const woodName = document.getElementById('hk_holzname');
+    const sortable = document.getElementById('hk-text-sortable');
+    const orderField = document.getElementById('hk-text-order');
 
     // Prüfen, ob alle benötigten Elemente vorhanden sind
     if (
@@ -29,14 +31,76 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
+    // Drag-and-drop für Textanzeigen
+    if (sortable && orderField) {
+
+        let draggedItem = null;
+
+        // Neue Reihenfolge ins Hidden-Feld schreiben
+        const updateTextOrder = () => {
+            orderField.value = [
+                ...sortable.querySelectorAll('.hk-sortable-item')
+            ].map(item => item.dataset.key).join(',');
+        };
+
+        // Ziehen beginnen
+        sortable.addEventListener('dragstart', event => {
+            const item = event.target.closest('.hk-sortable-item');
+
+            if (!item) return;
+
+            draggedItem = item;
+            item.classList.add('dragging');
+
+            event.dataTransfer.effectAllowed = 'move';
+            event.dataTransfer.setData('text/plain', item.dataset.key);
+        });
+
+        // Ziehen über einem anderen Element
+        sortable.addEventListener('dragover', event => {
+            event.preventDefault();
+
+            if (!draggedItem) return;
+
+            const target = event.target.closest('.hk-sortable-item');
+
+            if (!target || target === draggedItem) return;
+
+            const rect = target.getBoundingClientRect();
+            const after = event.clientY > rect.top + rect.height / 2;
+
+            sortable.insertBefore(
+                draggedItem,
+                after ? target.nextElementSibling : target
+            );
+        });
+
+        // Ablegen
+        sortable.addEventListener('drop', event => {
+            event.preventDefault();
+            updateTextOrder();
+        });
+
+        // Ziehen beendet
+        sortable.addEventListener('dragend', () => {
+            draggedItem?.classList.remove('dragging');
+            draggedItem = null;
+
+            updateTextOrder();
+        });
+    } Ì
+
+
+
+
     // Lupenfunktion
     const updateZoomCursor = () => {
-        console.log('updateZoomCursor',lupeCheckbox.checked)
+        console.log('updateZoomCursor', lupeCheckbox.checked)
         preview.parentElement.classList.toggle(
             'hk-image-zoom',
             lupeCheckbox.checked
         );
-        
+
     };
 
     // Bild- und Textvorschau
