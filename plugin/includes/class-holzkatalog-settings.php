@@ -270,7 +270,7 @@ class HOLZKATALOG_Settings
                             'id'    => 'hk-holzarten-description',
                         ],
                         'lat' => [
-                            'label' => 'Lateinischer Name',
+                            'label' => 'Botanischer Name',
                             'id'    => 'hk-holzarten-lat',
                         ],
                         'ger' => [
