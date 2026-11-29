@@ -250,6 +250,7 @@ document.addEventListener('DOMContentLoaded', function () {
         grid.querySelectorAll('.hk-wood-card').forEach(woodCard => {
             const isProduct = woodCard.dataset.nurprodukt === '1';
             woodCard.hidden = onlyProducts && !isProduct;
+            console.log(woodCard.hidden)
         });
 
         // Livesortierung
