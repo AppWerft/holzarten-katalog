@@ -38,33 +38,52 @@ jQuery(document).ready(function ($) {
 
 });
 
-// Schalter für Filterung "aktiv"
+// Filterung nach Aktiv-Status und Holzart
 jQuery(document).ready(function ($) {
+
     const $activeFilter = $('#hk-only-active');
+    const $search = $('#hk-search');
     const $table = $('#hk-catalog-table');
 
-    if (!$activeFilter.length || !$table.length) {
+    if (!$table.length) {
         return;
     }
-    function filterActiveRows() {
+
+    function filterRows() {
+
         const onlyActive = $activeFilter.is(':checked');
+        const search = ($search.val() || '')
+            .trim()
+            .toLocaleLowerCase('de');
+
         $table.find('tbody tr').each(function () {
-            const row = $(this);
-            const statusCheckbox = row.find('.hk-status-toggle').first();
 
-            if (!statusCheckbox.length) {
-                return;
-            }
+            const $row = $(this);
+            const statusCheckbox = $row.find('.hk-status-toggle').first();
 
-            row.toggle(
-                !onlyActive || statusCheckbox.is(':checked')
-            );
+            // Aktiv-Filter
+            const matchesActive =
+                !onlyActive ||
+                (statusCheckbox.length && statusCheckbox.is(':checked'));
+
+            // Textsuche: durchsucht den gesamten Zeileninhalt
+            const rowText = $row.text().toLocaleLowerCase('de');
+
+            const matchesSearch =
+                !search || rowText.includes(search);
+
+            $row.toggle(matchesActive && matchesSearch);
         });
     }
 
-    // Filter bei Änderung anwenden und speichern.
+    // Live-Suche
+    $search.on('input', filterRows);
+
+    // Aktiv-Filter ändern und Einstellung speichern
     $activeFilter.on('change', function () {
-        filterActiveRows();
+
+        filterRows();
+
         $.ajax({
             url: hkAdmin.ajaxUrl,
             type: 'POST',
@@ -75,8 +94,12 @@ jQuery(document).ready(function ($) {
             }
         });
     });
-    // Auch beim initialen Laden anwenden.
-    filterActiveRows();
+
+    // Statusänderung einer einzelnen Holzart
+    $table.on('change', '.hk-status-toggle', filterRows);
+
+    // Initiale Filterung
+    filterRows();
 });
 
 
