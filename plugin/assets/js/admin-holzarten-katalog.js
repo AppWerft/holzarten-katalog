@@ -276,6 +276,7 @@ document.addEventListener('DOMContentLoaded', function () {
         cards.forEach(woodCard => {
             grid.appendChild(woodCard);
         });
+        preview.classList.add('is-ready');
     }
 
     // Änderungen beobachten
