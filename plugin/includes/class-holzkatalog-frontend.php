@@ -281,7 +281,7 @@ class HOLZKATALOG_Frontend
         return $html;
     }
 
-    public function render_product_details()
+    public static function render_product_details()
     {
         if (!function_exists('wc_get_product')) {
             return;
