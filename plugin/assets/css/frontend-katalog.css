@@ -1,10 +1,15 @@
 .hk-wood-grid {
-    visibility:hidden;
+    
     display: grid !important;
     grid-template-columns: repeat(var(--hk-columns, 3), minmax(0, 1fr)) !important;
     gap: 20px;
 }   
-.hk-wood-grid.isready {
+
+#hk-katalog-preview {
+    visibility: hidden;
+}
+
+#hk-katalog-preview.is-ready {
     visibility: visible;
 }
 .hk-wood-image-round {
