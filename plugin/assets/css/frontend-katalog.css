@@ -1,9 +1,12 @@
 .hk-wood-grid {
+    visibility:hidden;
     display: grid !important;
     grid-template-columns: repeat(var(--hk-columns, 3), minmax(0, 1fr)) !important;
     gap: 20px;
 }   
-
+.hk-wood-grid.isready {
+    visibility: visible;
+}
 .hk-wood-image-round {
     border-radius: 50%;
     object-fit: cover;
