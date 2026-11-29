@@ -916,8 +916,8 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $provider,
             HOLZKATALOG_OPTIONS::APIKEY_KEY => $apikey_key,
             HOLZKATALOG_OPTIONS::APIKEY => $apikey,
-            HOLZKATALOG_OPTIONS::ALLOW_ZOOM => $input[HOLZKATALOG_OPTIONS::ALLOW_ZOOM] ?? 1,
-            HOLZKATALOG_OPTIONS::ALLOW_PAN => $input[HOLZKATALOG_OPTIONS::ALLOW_PAN] ?? 1
+            HOLZKATALOG_OPTIONS::ALLOW_ZOOM => !empty($input[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]) ? 1 : 0,
+            HOLZKATALOG_OPTIONS::ALLOW_PAN  => !empty($input[HOLZKATALOG_OPTIONS::ALLOW_PAN]) ? 1 : 0,
         ];
     }
 }
