@@ -96,11 +96,11 @@ class HOLZKATALOG_Settings
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN) {
             $js_file = HOLZKATALOG_PLUGIN_DIR
                 . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS;
-
             $css_file = HOLZKATALOG_PLUGIN_DIR
                 . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS;
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::SETTING,
+            
+                wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN_SETTINGS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS,
                 [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                 file_exists($js_file)
@@ -109,7 +109,7 @@ class HOLZKATALOG_Settings
                 true
             );
             wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_HOLZARTEN,
+                HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
                 [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                 file_exists($js_file)
