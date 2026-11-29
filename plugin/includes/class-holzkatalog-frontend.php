@@ -360,30 +360,10 @@ class HOLZKATALOG_Frontend
                 'class'   => 'hk-wood-german',
             ],
         ];
-
-        // Ausgabe
-        echo '<div class="hk-product-wood-info">';
-
-        foreach ($text_order as $key) {
-            if (
-                !isset($fields[$key]) ||
-                !$fields[$key]['enabled'] ||
-                $fields[$key]['content'] === ''
-            ) {
-                continue;
-            }
-
-            echo '<div class="' . esc_attr($fields[$key]['class']) . '">';
-
-            if ($key === 'description') {
-                echo wp_kses_post($fields[$key]['content']);
-            } else {
-                echo esc_html($fields[$key]['content']);
-            }
-
-            echo '</div>';
+    
+        $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/product-details.php';
+        if (file_exists($template)) {
+            include $template;
         }
-
-        echo '</div>';
     }
 }
