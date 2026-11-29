@@ -49,13 +49,13 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
-        printf(
-            '<script>console.log("Admin-Hook: %s");</script>',
-            esc_js($hook)
-        );
+
         $screen = get_current_screen();
 
-
+        printf(
+            '<script>console.log("Admin-Hook: %s", %s);</script>',
+            esc_js($hook),$screen
+        );
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
 
@@ -98,8 +98,8 @@ class HOLZKATALOG_Settings
                 . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS;
             $css_file = HOLZKATALOG_PLUGIN_DIR
                 . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS;
-            
-                wp_enqueue_script(
+
+            wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN_SETTINGS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS,
                 [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
