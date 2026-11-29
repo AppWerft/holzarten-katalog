@@ -308,7 +308,7 @@ class HOLZKATALOG_Settings
                             display: flex;
                             align-items: center;
                             gap: 12px;
-                            padding: 10px 15px;
+                            padding: 10px 1px;
                             margin-bottom: 6px;
                             max-width: 400px;
                         }
