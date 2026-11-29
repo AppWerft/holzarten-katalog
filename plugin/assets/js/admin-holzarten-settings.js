@@ -41,6 +41,11 @@ document.addEventListener('DOMContentLoaded', function () {
             orderField.value = [
                 ...sortable.querySelectorAll('.hk-sortable-item')
             ].map(item => item.dataset.key).join(',');
+            orderField.value = [...sortable.querySelectorAll('.hk-sortable-item')]
+                .map(item => item.dataset.key)
+                .join(',');
+
+            previewOrder();
         };
 
         // Ziehen beginnen
@@ -88,7 +93,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
             updateTextOrder();
         });
-    } Ì
+        const previewOrder = () => {
+            const elements = {
+                description: description,
+                ger: woodName,
+                lat: botanicalName
+            };
+
+            [...sortable.querySelectorAll('.hk-sortable-item')].forEach(item => {
+                const element = elements[item.dataset.key];
+
+                if (element) {
+                    preview.appendChild(element);
+                }
+            });
+        };
+    }
 
 
 

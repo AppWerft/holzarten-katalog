@@ -370,6 +370,7 @@ class HOLZKATALOG_Settings
                             <div id="hk_beschreibung">Beschreibung</div>
                             <div id="hk_holzname">Name des Holzes</div>
                             <div id="hk_botname"> Botanischer Name</div>
+                           
 
                         </div>
                     </div>
@@ -440,7 +441,7 @@ class HOLZKATALOG_Settings
             'lupe' => !empty($input[HOLZKATALOG_OPTIONS::LUPE]) ? 1 : 0,
             'description' => !empty($input[HOLZKATALOG_OPTIONS::DESCRIPTION]) ? 1 : 0,
             'lat' => !empty($input[HOLZKATALOG_OPTIONS::LAT]) ? 1 : 0,
-            'ger' => !empty($input[HOLZKATALOG_OPTIONS::GER]) ? 1 : 0,
+            'ger' => !empty($input[HOLZKATALOG_OPTIONS::GER]) ? 1 : 0,  
             'text_order' => array_values(array_intersect(
                 array_map(
                     'sanitize_key',
