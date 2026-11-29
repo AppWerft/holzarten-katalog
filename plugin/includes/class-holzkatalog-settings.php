@@ -787,11 +787,7 @@ class HOLZKATALOG_Settings
 
                                 <?php checked(
                                     !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM])
-                                ); ?>>
-                                <p class="description">
-                            Wenn gesetzt, kann der Shopbesucher mit der Karte interagieren. 
-                            Das verbraucht mehr API-Zugriffe auf den Kachelanbieter – eine Sperre ist interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
-                            </p>
+                                ); ?>>                                
                         </td>
                     </tr>
                     <tr>
@@ -809,15 +805,15 @@ class HOLZKATALOG_Settings
                                 <?php checked(
                                     !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])
                                 ); ?>>
-                                <p class="description">
-                            Wenn gesetzt, kann der Shopbesucher mit der Karte interagieren. 
-                            Das verbraucht mehr API-Zugriffe auf den Kachelanbieter – eine Sperre ist interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
-                            </p>
+                                
                         </td>
                     </tr>
 
                 </table>
-
+<p class="description">
+                            Wenn gesetzt, kann der Shopbesucher mit der Karte interagieren. 
+                            Das verbraucht mehr API-Zugriffe auf den Kachelanbieter – eine Sperre ist interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
+                            </p>
                 <div style="display: flex; align-items: center; gap: 10px;">
 
                     <button
