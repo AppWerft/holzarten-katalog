@@ -15,6 +15,11 @@ class HOLZKATALOG_Frontend
     {
         add_shortcode('hk_holzarten', [$this, 'render_wood_catalog']);
         add_action(HOLZKATALOG_HOOKS::WP_ADMIN_ENQUEUE_SCRIPTS, [$this, 'enqueue_frontend_assets']);
+        add_action(
+            'woocommerce_single_product_summary',
+            [$this, 'render_product_details'],
+            25
+        );
     }
 
     public function enqueue_frontend_assets()
@@ -26,7 +31,7 @@ class HOLZKATALOG_Frontend
             HOLZKATALOG_VERSION
         );
         $jsfile = HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
-        $jsurl= HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
+        $jsurl = HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
             $jsurl,
@@ -158,7 +163,7 @@ class HOLZKATALOG_Frontend
      * Nur Holzarten mit Produktzuordnung anzeigen,
      * sofern die entsprechende Option aktiviert ist.
      */
-       /* if ($nurprodukte) {
+        /* if ($nurprodukte) {
             $items = array_filter(
                 $items,
                 function ($item) use ($used_wood_slugs) {
@@ -274,5 +279,111 @@ class HOLZKATALOG_Frontend
         }
         $html .= '</div>';
         return $html;
+    }
+
+    public function render_product_details()
+    {
+        if (!function_exists('wc_get_product')) {
+            return;
+        }
+
+        $product = wc_get_product(get_the_ID());
+
+        if (!$product) {
+            return;
+        }
+
+        // Holzart des Produkts ermitteln
+        $terms = get_the_terms($product->get_id(), 'pa_holzart');
+
+        if (empty($terms) || is_wp_error($terms)) {
+            return;
+        }
+
+        // Aktive Katalogeinträge laden
+        $items = array_filter(
+            HOLZKATALOG_Catalog::get_all(),
+            function ($item) {
+                return !empty($item['active']);
+            }
+        );
+
+        // Passenden Katalogeintrag anhand des WooCommerce-Term-Slugs finden
+        $wood = null;
+
+        foreach ($terms as $term) {
+            foreach ($items as $item) {
+                if (
+                    sanitize_title($item['name_de'] ?? '') === $term->slug
+                ) {
+                    $wood = $item;
+                    break 2;
+                }
+            }
+        }
+
+        if (!$wood) {
+            return;
+        }
+
+        // Darstellungseinstellungen laden
+        $settings = wp_parse_args(
+            get_option(HOLZKATALOG_OPTIONS::HOLZARTEN_SETTINGS, []),
+            [
+                HOLZKATALOG_OPTIONS::DESCRIPTION => 0,
+                HOLZKATALOG_OPTIONS::LAT         => 1,
+                HOLZKATALOG_OPTIONS::GER         => 1,
+                'text_order'                     => ['description', 'lat', 'ger'],
+            ]
+        );
+
+        $text_order = $settings['text_order'];
+
+        if (is_string($text_order)) {
+            $text_order = explode(',', $text_order);
+        }
+
+        $fields = [
+            'description' => [
+                'enabled' => !empty($settings[HOLZKATALOG_OPTIONS::DESCRIPTION]),
+                'content' => $wood['description'] ?? '',
+                'class'   => 'hk-wood-description',
+            ],
+            'lat' => [
+                'enabled' => !empty($settings[HOLZKATALOG_OPTIONS::LAT]),
+                'content' => $wood['name_latin'] ?? '',
+                'class'   => 'hk-wood-latin',
+            ],
+            'ger' => [
+                'enabled' => !empty($settings[HOLZKATALOG_OPTIONS::GER]),
+                'content' => $wood['name_de'] ?? '',
+                'class'   => 'hk-wood-german',
+            ],
+        ];
+
+        // Ausgabe
+        echo '<div class="hk-product-wood-info">';
+
+        foreach ($text_order as $key) {
+            if (
+                !isset($fields[$key]) ||
+                !$fields[$key]['enabled'] ||
+                $fields[$key]['content'] === ''
+            ) {
+                continue;
+            }
+
+            echo '<div class="' . esc_attr($fields[$key]['class']) . '">';
+
+            if ($key === 'description') {
+                echo wp_kses_post($fields[$key]['content']);
+            } else {
+                echo esc_html($fields[$key]['content']);
+            }
+
+            echo '</div>';
+        }
+
+        echo '</div>';
     }
 }
