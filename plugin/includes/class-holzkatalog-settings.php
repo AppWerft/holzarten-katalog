@@ -59,7 +59,8 @@ class HOLZKATALOG_Settings
         error_log(var_export($screen, true));
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
-
+printf(
+            '<script>console.log("hook passt");</script>');
             $css_file = HOLZKATALOG_PLUGIN_DIR
                 . HOLZKATALOG_CSS::FRONTEND_KATALOG;
 
@@ -83,7 +84,6 @@ class HOLZKATALOG_Settings
                     ? filemtime($css_file)
                     : HOLZKATALOG_VERSION
             );
-
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HOLZKATLOG_ADMIN_JS,
