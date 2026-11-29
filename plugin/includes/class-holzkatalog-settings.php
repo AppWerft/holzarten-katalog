@@ -295,9 +295,7 @@ class HOLZKATALOG_Settings
                         array_diff(array_keys($text_fields), $text_order)
                     );
                     ?>
-                    <style>
-                       
-                    </style>
+
                     <fieldset class="hk-settings-subsection">
                         <legend>Textanzeigen – Reihenfolge per Drag-and-drop</legend>
 
@@ -397,6 +395,7 @@ class HOLZKATALOG_Settings
             'card' => !empty($input[HOLZKATALOG_OPTIONS::CARD]) ? 1 : 0,
             'nurprodukte' => !empty($input[HOLZKATALOG_OPTIONS::NURPRODUKTE]) ? 1 : 0,
             'spalten' => max(1, min(6, absint($input[HOLZKATALOG_OPTIONS::SPALTEN] ?? 3))),
+
         ];
     }
 
@@ -429,6 +428,8 @@ class HOLZKATALOG_Settings
 
     public static function sanitize_holzarten($input)
     {
+
+
         return [
             'size' => max(
                 10,
@@ -439,8 +440,14 @@ class HOLZKATALOG_Settings
             'lupe' => !empty($input[HOLZKATALOG_OPTIONS::LUPE]) ? 1 : 0,
             'description' => !empty($input[HOLZKATALOG_OPTIONS::DESCRIPTION]) ? 1 : 0,
             'lat' => !empty($input[HOLZKATALOG_OPTIONS::LAT]) ? 1 : 0,
-            'ger' => !empty($input[HOLZKATALOG_OPTIONS::GER]) ? 1 : 0
-
+            'ger' => !empty($input[HOLZKATALOG_OPTIONS::GER]) ? 1 : 0,
+            'text_order' => array_values(array_intersect(
+                array_map(
+                    'sanitize_key',
+                    explode(',', $input['text_order'] ?? '')
+                ),
+                ['description', 'lat', 'ger']
+            )),
         ];
     }
 
