@@ -303,6 +303,24 @@ class HOLZKATALOG_Settings
                         array_diff(array_keys($text_fields), $text_order)
                     );
                     ?>
+                    <style>
+                        .hk-sortable-item {
+                            display: flex;
+                            align-items: center;
+                            gap: 12px;
+                            padding: 10px 15px;
+                            margin-bottom: 6px;
+                            max-width: 600px;
+                        }
+                        .hk-sortable-item label {
+                            flex: 1;
+                            margin: 0;
+                        }
+                        .hk-sortable-item input[type="checkbox"] {
+                            margin: 0 0 0 auto;
+                            flex-shrink: 0;
+                        }
+                    </style>
                     <fieldset class="hk-settings-subsection">
                         <legend>Textanzeigen – Reihenfolge per Drag-and-drop</legend>
 
