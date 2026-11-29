@@ -310,7 +310,7 @@ class HOLZKATALOG_Settings
                             gap: 12px;
                             padding: 10px 15px;
                             margin-bottom: 6px;
-                            max-width: 600px;
+                            max-width: 400px;
                         }
                         .hk-sortable-item label {
                             flex: 1;
