@@ -66,7 +66,7 @@ class HOLZKATALOG_Settings
             $js_path = HOLZKATALOG_PLUGIN_DIR . $js_file;
             $js_url = HOLZKATALOG_PLUGIN_URL . $js_file;
             wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_HOLZARTEN,
+                HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
                 $js_url,
                 [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                 file_exists($js_path)
