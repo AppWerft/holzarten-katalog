@@ -864,18 +864,13 @@ class HOLZKATALOG_Settings
     public static function sanitize_map($input)
     {
         $input = is_array($input) ? $input : [];
-
         $providers = self::get_map_providers();
-
         $provider = sanitize_text_field(
             $input[HOLZKATALOG_OPTIONS::TILE_PROVIDER] ?? ''
         );
-
         if (!array_key_exists($provider, $providers)) {
             $provider = 'OpenStreetMap.Mapnik';
         }
-
-        // API-Key-Platzhalter
         $allowed_api_keys = [
             'key',
             'apikey',
@@ -883,11 +878,9 @@ class HOLZKATALOG_Settings
             'accessToken',
             'subscriptionKey',
         ];
-
         $apikey_key = sanitize_text_field(
             $input[HOLZKATALOG_OPTIONS::APIKEY_KEY] ?? ''
         );
-
         $apikey_key = in_array(
             $apikey_key,
             $allowed_api_keys,
@@ -923,6 +916,8 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $provider,
             HOLZKATALOG_OPTIONS::APIKEY_KEY => $apikey_key,
             HOLZKATALOG_OPTIONS::APIKEY => $apikey,
+            HOLZKATALOG_OPTIONS::ALLOW_ZOOM => $input(HOLZKATALOG_OPTIONS::ALLOW_ZOOM),
+            HOLZKATALOG_OPTIONS::ALLOW_PAN => $input(HOLZKATALOG_OPTIONS::ALLOW_PAN)
         ];
     }
 }
