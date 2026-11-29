@@ -53,9 +53,10 @@ class HOLZKATALOG_Settings
         $screen = get_current_screen();
 
         printf(
-            '<script>console.log("Admin-Hook: %s", %s);</script>',
-            esc_js($hook),$screen
+            '<script>console.log("Admin-Hook: %s");</script>',
+            esc_js($hook)
         );
+        error_log(var_export($screen, true));
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
 
