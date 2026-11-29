@@ -34,8 +34,9 @@ class HOLZKATALOG_WC_Origin
         add_action(
             HOLZKATALOG_HOOKS::WC_SINGLE_PRODUCT_SUMMARY,
             [$this, 'render_map'],
-            absint($settings[HOLZKATALOG_OPTIONS::PRIORITY])
+            absint($settings[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35)
         );
+        
         add_action(
             HOLZKATALOG_HOOKS::WC_ADMIN_PROCESS_PRODUCT_OBJECT, // Hook
             [$this, 'limit_wood_attribute'],
@@ -112,55 +113,55 @@ class HOLZKATALOG_WC_Origin
         }
     }
     /**
- * Read-only-Karte auf der Produktseite anzeigen.
- */
-public function render_map()
-{
-    global $product;
+     * Read-only-Karte auf der Produktseite anzeigen.
+     */
+    public function render_map()
+    {
+        global $product;
 
-    if (!($product instanceof WC_Product)) {
-        return;
-    }
+        if (!($product instanceof WC_Product)) {
+            return;
+        }
 
-    $product_id = $product->get_id();
+        $product_id = $product->get_id();
 
-    $lat = get_post_meta($product_id, '_hk_origin_lat', true);
-    $lng = get_post_meta($product_id, '_hk_origin_lng', true);
-    $zoom = get_post_meta($product_id, '_hk_origin_zoom', true);
+        $lat = get_post_meta($product_id, '_hk_origin_lat', true);
+        $lng = get_post_meta($product_id, '_hk_origin_lng', true);
+        $zoom = get_post_meta($product_id, '_hk_origin_zoom', true);
 
-    if ($lat === '' || $lng === '') {
-        return;
-    }
+        if ($lat === '' || $lng === '') {
+            return;
+        }
 
-    // Gemeinsame Karten-Assets laden
-    wp_enqueue_script(
-        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-        [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-        HOLZKATALOG_VERSION,
-        true
-    );
-
-    wp_enqueue_script(
-        HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ORIGIN_MAP,
-        [
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+        // Gemeinsame Karten-Assets laden
+        wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-            // PingLayer-Abhängigkeit ergänzen, falls benötigt
-        ],
-        HOLZKATALOG_VERSION,
-        true
-    );
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
+            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+            HOLZKATALOG_VERSION,
+            true
+        );
 
-    echo wp_kses_post(
-        $this->render_geomap(
-            (int) ($zoom ?: 6),
-            false,
-            $lat . ',' . $lng
-        )
-    );
-}
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ORIGIN_MAP,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+                // PingLayer-Abhängigkeit ergänzen, falls benötigt
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
+
+        echo wp_kses_post(
+            $this->render_geomap(
+                (int) ($zoom ?: 6),
+                false,
+                $lat . ',' . $lng
+            )
+        );
+    }
 
     public function enqueue_admin_scripts($hook)
     {
@@ -281,7 +282,7 @@ public function render_map()
         );
     }
 
-    public function render_geomap($zoom = 6, $admin = true,$lat='',$lng='')
+    public function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
     {
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
@@ -294,8 +295,8 @@ public function render_map()
                 HOLZKATALOG_OPTIONS::POSITION => 'left',
                 HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
                 HOLZKATALOG_OPTIONS::ALLOW_PAN => 1,
-                
-                
+
+
             ]
         );
         $options = [
@@ -311,7 +312,7 @@ public function render_map()
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
-        
+
         return '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
