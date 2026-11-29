@@ -49,14 +49,6 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
-
-        $screen = get_current_screen();
-
-        printf(
-            '<script>console.log("Admin-Hook: %s");</script>',
-            esc_js($hook)
-        );
-        error_log(var_export($screen, true));
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
             printf(
@@ -304,22 +296,7 @@ class HOLZKATALOG_Settings
                     );
                     ?>
                     <style>
-                        .hk-sortable-item {
-                            display: flex;
-                            align-items: center;
-                            gap: 12px;
-                            padding: 10px 1px;
-                            margin-bottom: 6px;
-                            max-width: 400px;
-                        }
-                        .hk-sortable-item label {
-                            flex: 1;
-                            margin: 0;
-                        }
-                        .hk-sortable-item input[type="checkbox"] {
-                            margin: 0 0 0 auto;
-                            flex-shrink: 0;
-                        }
+                       
                     </style>
                     <fieldset class="hk-settings-subsection">
                         <legend>Textanzeigen – Reihenfolge per Drag-and-drop</legend>

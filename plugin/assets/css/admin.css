@@ -17,6 +17,7 @@
 .hk-image-zoom:hover {
     z-index: 1000;
 }
+
 .hk-image-zoom:hover .hk-wood-image {
     position: relative;
     z-index: 1001;
@@ -225,14 +226,13 @@
     }
 }
 
-
 .hk-sortable-item {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 10px 15px;
+    padding: 10px 1px;
     margin-bottom: 6px;
-    max-width: 600px;
+    max-width: 400px;
 }
 
 .hk-sortable-item label {
