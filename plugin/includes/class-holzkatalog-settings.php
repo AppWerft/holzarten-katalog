@@ -205,7 +205,41 @@ class HOLZKATALOG_Settings
     }
 
     public static function render_holzarten()
-    {
+    {<?php
+$settings = get_option('hk_holzarten_settings', []);
+
+$text_fields = [
+    'description' => [
+        'label' => 'Beschreibungstext',
+        'id'    => 'hk-holzarten-description',
+    ],
+    'lat' => [
+        'label' => 'Lateinischer Name',
+        'id'    => 'hk-holzarten-lat',
+    ],
+    'ger' => [
+        'label' => 'Deutscher Name',
+        'id'    => 'hk-holzarten-ger',
+    ],
+];
+
+$text_order = $settings['text_order'] ?? ['description', 'lat', 'ger'];
+
+if (is_string($text_order)) {
+    $text_order = explode(',', $text_order);
+}
+
+$text_order = array_values(array_intersect(
+    $text_order,
+    array_keys($text_fields)
+));
+
+$text_order = array_merge(
+    $text_order,
+    array_diff(array_keys($text_fields), $text_order)
+);
+?>
+
 ?>
         <div class="wrap">
             <h1>Holzarteneinstellungen in Detailanzeige</h1>
@@ -271,7 +305,7 @@ class HOLZKATALOG_Settings
 
                     </fieldset>
                     <fieldset class="hk-settings-subsection">
-                        <legend>Textanzeigen, Reihenfolge kann mittels Dragdrop verändert werden</legend>
+                        <legend>Textanzeigen, Reihenfolge kann mittels Dragdrop verändert</legend>
 
                         <table class="form-table">
                             <tr>
