@@ -365,8 +365,7 @@ class HOLZKATALOG_Settings
                                 style="margin-top:10px;width: <?php echo esc_attr($size); ?>px;
                                 height: <?php echo esc_attr($size); ?>px;
                                 object-fit: cover;
-                                border-radius: <?php echo $round ? '50%' : '0'; ?>;
-    ">
+                                border-radius: <?php echo $round ? '50%' : '0'; ?>;">
                             <div id="hk_beschreibung">Beschreibung</div>
                             <div id="hk_holzname">Name des Holzes</div>
                             <div id="hk_botname"> Botanischer Name</div>

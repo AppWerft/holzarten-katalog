@@ -99,7 +99,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 ger: woodName,
                 lat: botanicalName
             };
-
             [...sortable.querySelectorAll('.hk-sortable-item')].forEach(item => {
                 const element = elements[item.dataset.key];
 
