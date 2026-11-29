@@ -263,7 +263,6 @@ class HOLZKATALOG_Settings
                     </fieldset>
                     <?php
                     $settings = get_option('hk_holzarten_settings', []);
-
                     $text_fields = [
                         'description' => [
                             'label' => 'Beschreibungstext',
@@ -278,47 +277,36 @@ class HOLZKATALOG_Settings
                             'id'    => 'hk-holzarten-ger',
                         ],
                     ];
-
                     $text_order = $settings['text_order'] ?? ['description', 'lat', 'ger'];
-
                     if (is_string($text_order)) {
                         $text_order = explode(',', $text_order);
                     }
-
                     $text_order = array_values(array_intersect(
                         $text_order,
                         array_keys($text_fields)
                     ));
-
                     $text_order = array_merge(
                         $text_order,
                         array_diff(array_keys($text_fields), $text_order)
                     );
                     ?>
-
                     <fieldset class="hk-settings-subsection">
                         <legend>Textanzeigen – Reihenfolge per Drag-and-drop</legend>
-
                         <input
                             type="hidden"
                             id="hk-text-order"
                             name="hk_holzarten_settings[text_order]"
                             value="<?php echo esc_attr(implode(',', $text_order)); ?>">
-
                         <ul id="hk-text-sortable" class="hk-text-sortable">
-
                             <?php foreach ($text_order as $key):
                                 $field = $text_fields[$key];
                             ?>
                                 <li class="hk-sortable-item" draggable="true"
                                     data-key="<?php echo esc_attr($key); ?>">
-
                                     <span class="dashicons dashicons-menu hk-drag-handle"></span>
-
                                     <label for="<?php echo esc_attr($field['id']); ?>">
                                         <?php echo esc_html($field['label']); ?>
                                     </label>
-
                                     <input
                                         type="checkbox"
                                         id="<?php echo esc_attr($field['id']); ?>"
@@ -369,7 +357,7 @@ class HOLZKATALOG_Settings
                             <div id="hk_beschreibung">Beschreibung</div>
                             <div id="hk_holzname">Name des Holzes</div>
                             <div id="hk_botname"> Botanischer Name</div>
-                           
+
 
                         </div>
                     </div>
@@ -440,7 +428,7 @@ class HOLZKATALOG_Settings
             'lupe' => !empty($input[HOLZKATALOG_OPTIONS::LUPE]) ? 1 : 0,
             'description' => !empty($input[HOLZKATALOG_OPTIONS::DESCRIPTION]) ? 1 : 0,
             'lat' => !empty($input[HOLZKATALOG_OPTIONS::LAT]) ? 1 : 0,
-            'ger' => !empty($input[HOLZKATALOG_OPTIONS::GER]) ? 1 : 0,  
+            'ger' => !empty($input[HOLZKATALOG_OPTIONS::GER]) ? 1 : 0,
             'text_order' => array_values(array_intersect(
                 array_map(
                     'sanitize_key',
