@@ -338,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 });
-
+alert('#')
 // Abspeichern erst wenn etwas Sinnvolles eingetragen wurde
 document.addEventListener('DOMContentLoaded', () => {
     const fields = document.querySelectorAll('.pickerfield');
