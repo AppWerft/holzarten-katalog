@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 
 <div class="wrap">
 
-            <h1 class="wp-heading-inline">
+            <h1>
                 Holzfundorte
             </h1>
 
