@@ -34,6 +34,7 @@ if (!defined('ABSPATH')) {
                     name="name_de"
                     class="regular-text"
                     required
+                     autocomplete="off"
                     value="<?php echo esc_attr(
                                 $item['name_de'] ?? ''
                             ); ?>">
@@ -70,6 +71,7 @@ if (!defined('ABSPATH')) {
                 <input type="text"
                     id="code"
                     name="code"
+                     autocomplete="off"
                     class="regular-text"
                     value="<?php echo esc_attr(
                                 $item['code'] ?? ''
