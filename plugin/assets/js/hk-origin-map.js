@@ -541,7 +541,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
     console.log('Änderungssensor')
     const fields = document.querySelectorAll('.pickerfield');
-    const saveButton = document.querySelector('#hk-save-fundort');
+    const saveButton = document.querySelector('#hk_save_fundort');
 
     if (!saveButton) return;
     console.log(fields)
