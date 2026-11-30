@@ -33,8 +33,9 @@ if (!defined('ABSPATH')) {
                     id="name_de"
                     name="name_de"
                     class="regular-text"
-                    style="width:15em"
+                    style="width:25em"
                     required
+                    placeholder="Holzname"
                     autocomplete="off"
                     value="<?php echo esc_attr(
                                 $item['name_de'] ?? ''
@@ -51,7 +52,8 @@ if (!defined('ABSPATH')) {
                     <input
                         type="text"
                         id="name_latin"
-                        style="width:15em"
+                        style="width:25em"
+                        placeholder="Botanischer Name"
                         name="name_latin"
                         value="<?php echo esc_attr($item['name_latin'] ?? ''); ?>"
                         autocomplete="off">
@@ -74,7 +76,7 @@ if (!defined('ABSPATH')) {
                     id="code"
                     name="code"
                     style="width:5em"
-
+placeholder="EN-13556"
                      autocomplete="off"
                     class="regular-text"
                     value="<?php echo esc_attr(
