@@ -71,7 +71,7 @@ if (!defined('ABSPATH')) {
                 <input type="text"
                     id="code"
                     name="code"
-                    width="5"
+                    style="width:5em"
 
                      autocomplete="off"
                     class="regular-text"
