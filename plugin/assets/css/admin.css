@@ -278,7 +278,7 @@
 #toplevel_page_holzarten-katalog
 .wp-submenu li:nth-child(2) a::before {
     font-family: dashicons;
-    color:'green';
+    color:'green';  
     content: "\f163";
     margin-right: 7px;
 }
@@ -287,6 +287,7 @@
 #toplevel_page_holzarten-katalog
 .wp-submenu li:nth-child(3) a::before {
     font-family: dashicons;
+    color:'red';
     content: "\f231";
     margin-right: 7px;
 }
