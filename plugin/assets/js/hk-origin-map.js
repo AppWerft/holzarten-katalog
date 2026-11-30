@@ -539,18 +539,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Abspeichern erst wenn etwas Sinnvolles eingetragen wurde
 document.addEventListener('DOMContentLoaded', () => {
+
     const fields = document.querySelectorAll('.pickerfield');
-    console.log(fields)
     const saveButton = document.querySelector('#hk-save-fundort');
+
+    if (!saveButton) return;
+
     function updateSaveButton() {
         const hasContent = Array.from(fields).some(field =>
             field.value.trim() !== ''
         );
+
         saveButton.disabled = !hasContent;
     }
+
     fields.forEach(field => {
         field.addEventListener('input', updateSaveButton);
         field.addEventListener('change', updateSaveButton);
     });
+
     updateSaveButton();
+
+    // Für Änderungen durch Leaflet oder andere JavaScript-Funktionen
+    window.updateSaveButton = updateSaveButton;
 });
