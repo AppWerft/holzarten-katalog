@@ -52,8 +52,6 @@ if (!defined('ABSPATH')) {
 
         <?php echo HOLZKATALOG_Settings::render_geomap(); ?>
 <p class="submit">
-            
-
             <button type="button"
                 id="hk-cancel-fundort"
                 class="button"
@@ -62,6 +60,7 @@ if (!defined('ABSPATH')) {
             </button>
             <button type="submit"
                 name="hk_save_fundort"
+                disabled
                 class="button button-primary">
                 Speichern
             </button>
