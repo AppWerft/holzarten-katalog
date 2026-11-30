@@ -113,9 +113,6 @@ class HOLZKATALOG_WooCommerce
             'order_by'     => 'menu_order',
             'has_archives' => false,
         ]);
-
-        
-
         delete_transient('wc_attribute_taxonomies');
     }
 
@@ -128,9 +125,7 @@ class HOLZKATALOG_WooCommerce
         if (empty($image_file)) {
             return;
         }
-
         $filename = basename($image_file);
-
         // Quelldatei im Holzarten-Verzeichnis.
         $source = trailingslashit(
             HOLZKATALOG_Storage::directory()
@@ -382,23 +377,17 @@ class HOLZKATALOG_WooCommerce
      */
     public function handle_sync()
     {
-
-
         if (!current_user_can('manage_options')) {
             wp_die('Keine Berechtigung.');
         }
-
         check_admin_referer(
             'hk_sync_woocommerce',
             'hk_sync_nonce'
         );
-
         $result = $this->sync_attributes();
-
         if (is_wp_error($result)) {
             wp_die(esc_html($result->get_error_message()));
         }
-
         $url = admin_url(
             'admin.php?page=holzarten-katalog'
         );
