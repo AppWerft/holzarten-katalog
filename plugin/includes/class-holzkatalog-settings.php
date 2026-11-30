@@ -208,6 +208,7 @@ class HOLZKATALOG_Settings
         }
     }
     public static function render_fundortliste(){
+        error_log('render_fundortliste');
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortliste.php';
         if (file_exists($template)) {
             include $template;
