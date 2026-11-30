@@ -60,7 +60,7 @@ class HOLZKATALOG_Settings
 
 
     public static function enqueue_scripts($hook)
-    {   print('<script>hook='.$hook.'</script>');
+    {  // print('<script>hook='.$hook.'</script>');
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
             printf(
