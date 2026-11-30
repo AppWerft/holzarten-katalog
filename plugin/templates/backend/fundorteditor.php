@@ -12,9 +12,9 @@ if (!defined('ABSPATH')) {
 </div>    
 
 
-<input name="hk_fundortname">
+<input placeholder="Name des Holzeinschlagplatzes" name="hk_fundortname">
 
-<textarea name="hk_fundortbeschreibung"></textarea>
+<textarea placeholder="Beschreibung des Holzeinschlagplatzes" name="hk_fundortbeschreibung"></textarea>
 
 
 <?php
