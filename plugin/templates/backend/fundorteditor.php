@@ -8,6 +8,10 @@ if (!defined('ABSPATH')) {
     <h1>Holzfundorte – Bearbeitung</h1>
 
     <form method="post" action="">
+        <input type="hidden" id="_hk_origin_lat">
+        <input type="hidden" id="_hk_origin_lng">
+        
+
         <table class="form-table" role="presentation">
             <tbody>
                 <tr>
