@@ -281,12 +281,10 @@ class HOLZKATALOG_Admins
 
         // EN-13556-Autocomplete vorbereiten
         $json_file = HOLZKATALOG_PLUGIN_DIR . 'data/en13556.json';
-
         $suggestions = $this->get_en13556_suggestions(
             $json_file,
             $item['id'] ?? ''
         );
-        print_r($suggestions);
         wp_localize_script(
             HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
             'hkEn13556',
