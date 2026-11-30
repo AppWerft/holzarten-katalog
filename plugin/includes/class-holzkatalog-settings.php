@@ -208,7 +208,7 @@ class HOLZKATALOG_Settings
         }
     }
 
-    private function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
+    public function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
     {
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
