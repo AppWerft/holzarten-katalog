@@ -100,7 +100,8 @@ class HOLZKATALOG_Admins
             'Import / Export',
             'manage_options',
             'holzarten-import-export',
-            [$this, 'import_export_page']
+            [$this, 'import_export_page'],
+            99
         );
     }
     /**
