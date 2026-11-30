@@ -273,3 +273,26 @@
     margin-top: 6px;
     padding-top: 6px;
 }
+/* Holzarten */
+#toplevel_page_holzarten-katalog
+.wp-submenu li:nth-child(2) a::before {
+    font-family: dashicons;
+    content: "\f163";
+    margin-right: 7px;
+}
+
+/* Holzfundorte */
+#toplevel_page_holzarten-katalog
+.wp-submenu li:nth-child(3) a::before {
+    font-family: dashicons;
+    content: "\f231";
+    margin-right: 7px;
+}
+
+/* Import / Export */
+#toplevel_page_holzarten-katalog
+.wp-submenu li:nth-child(4) a::before {
+    font-family: dashicons;
+    content: "\f316";
+    margin-right: 7px;
+}
