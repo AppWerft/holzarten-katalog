@@ -84,7 +84,7 @@ if (!defined('ABSPATH')) {
                 type="text"
                 id="code"
                 name="code"
-                style="width:5em"
+                style="width:7em"
                 placeholder="EN-13556"
                 autocomplete="off"
                 value="<?php echo esc_attr($item['code'] ?? ''); ?>">
