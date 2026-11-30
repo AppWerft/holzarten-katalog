@@ -342,9 +342,9 @@ document.addEventListener('DOMContentLoaded', () => {
 // Abspeichern erst wenn etwas Sinnvolles eingetragen wurde
 document.addEventListener('DOMContentLoaded', () => {
     const fields = document.querySelectorAll(
-        '#hk_fundortname, ' +
-        '#hk_fundortbeschreibung, ' +
-        '#_hk_origin_lat, ' +
+        '#hk_fundortname',
+        '#hk_fundortbeschreibung',
+        '#_hk_origin_lat',
         '#_hk_origin_lng'
     );
     console.log(fields)
