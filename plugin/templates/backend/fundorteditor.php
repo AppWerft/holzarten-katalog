@@ -19,5 +19,5 @@ if (!defined('ABSPATH')) {
 
 <?php
 
-echo render_geomap();
+echo HOLZKATALOG_Settings::render_geomap();
 
