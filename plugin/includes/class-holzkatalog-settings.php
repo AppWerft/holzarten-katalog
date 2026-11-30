@@ -211,9 +211,7 @@ class HOLZKATALOG_Settings
 
 
     {
-        if (!current_user_can('manage_options')) {
-            wp_die('Keine Berechtigung.');
-        }
+       
 ?>
         <div class="wrap">
 
