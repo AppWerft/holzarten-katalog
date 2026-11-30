@@ -2,7 +2,7 @@
     <tr>
         <td>
             <a href="<?php echo esc_url(
-                admin_url('admin.php?page=holzarten-katalog&new=1')
+                 admin_url('admin.php?page=hk_fundortliste&new=1')
             ); ?>" class="page-title-action">
                 Neue Holzart anlegen
             </a>
