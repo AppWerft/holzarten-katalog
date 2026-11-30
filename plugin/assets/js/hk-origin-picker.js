@@ -341,27 +341,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Abspeichern erst wenn etwas Sinnvolles eingetragen wurde
 document.addEventListener('DOMContentLoaded', () => {
-    const fields = document.querySelectorAll(
-        '#hk_fundortname',
-        '#hk_fundortbeschreibung',
-        '#_hk_origin_lat',
-        '#_hk_origin_lng'
-    );
+    const fields = document.querySelectorAll('.pickerfield');
     console.log(fields)
     const saveButton = document.querySelector('#hk-save-fundort');
-
     function updateSaveButton() {
         const hasContent = Array.from(fields).some(field =>
             field.value.trim() !== ''
         );
-
         saveButton.disabled = !hasContent;
     }
-
     fields.forEach(field => {
         field.addEventListener('input', updateSaveButton);
         field.addEventListener('change', updateSaveButton);
     });
-
     updateSaveButton();
 });

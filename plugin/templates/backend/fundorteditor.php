@@ -10,10 +10,10 @@ if (!defined('ABSPATH')) {
     <form method="post" action="">
          <?php wp_nonce_field('hk_save_fundort', 'hk_fundort_nonce'); ?>
         
-        <input type="hidden" id="_hk_origin_lat" name="hk_origin_lat">
-        <input type="hidden" id="_hk_origin_lng" name="hk_origin_lng">
-        <input type="hidden" id="_hk_origin_zoom" name="hk_origin_zoom">
-        
+        <input class="pickerfield" type="hidden" id="_hk_origin_lat" name="hk_origin_lat">
+        <input class="pickerfield" type="hidden" id="_hk_origin_lng" name="hk_origin_lng">
+        <input class="pickerfield" type="hidden" id="_hk_origin_zoom" name="hk_origin_zoom">
+
         <table class="form-table" role="presentation">
             <tbody>
                 <tr>
@@ -25,7 +25,7 @@ if (!defined('ABSPATH')) {
                             type="text"
                             id="hk_fundortname"
                             name="hk_fundortname"
-                            class="regular-text"
+                            class="regular-text pickerfield"
                             placeholder="Name des Holzeinschlagplatzes"
                         >
                     </td>
@@ -39,7 +39,7 @@ if (!defined('ABSPATH')) {
                         <textarea
                             id="hk_fundortbeschreibung"
                             name="hk_fundortbeschreibung"
-                            class="large-text"
+                            class="large-text pickerfield"
                             rows="5"
                             placeholder="Beschreibung des Holzeinschlagplatzes"
                         ></textarea>
