@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         zoomField = document.getElementById('_hk_origin_zoom');
     let clearButton = null;
     if (!mapContainer || !latField || !lngField) return;
-    const options = JSON.parse(mapContainer.dataset.options) 
+    const options = JSON.parse(mapContainer.dataset.options)
     pingColor = options.pingcolor || '#4285F4',
         tileProvider = options.tile_provider,
         zoom = parseInt(options.zoom, 10),
@@ -208,16 +208,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function setPosition(position) {
         clearPing();
+
         latField.value = position.lat.toFixed(6);
         lngField.value = position.lng.toFixed(6);
-        mapContainer.classList.remove('is-inactive');
-        clearButton.hidden = false;
+
         map.setView(
             [position.lat, position.lng],
             Math.max(map.getZoom(), 13),
             { animate: false }
         );
+
+        if (zoomField) {
+            zoomField.value = map.getZoom();
+        }
+        mapContainer.classList.remove('is-inactive');
+        clearButton.hidden = false;
         requestAnimationFrame(() => startPing(position));
+        updateSaveButton();
     }
 
     function clearPosition() {
@@ -340,7 +347,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '#_hk_origin_lat, ' +
         '#_hk_origin_lng'
     );
-
+    console.log(fields)
     const saveButton = document.querySelector('#hk-save-fundort');
 
     function updateSaveButton() {
