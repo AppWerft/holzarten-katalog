@@ -51,19 +51,17 @@ class HOLZKATALOG_Admins
             return;
         }
 
-        $plugin_dir = HOLZKATALOG_PLUGIN_DIR;
-        $plugin_url = HOLZKATALOG_PLUGIN_URL;
 
         $css_file = HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_CSS::ADMIN;
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::ADMIN,
-            $plugin_url . HOLZKATALOG_CSS::ADMIN,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN,
             [],
             file_exists($css_file) ? filemtime($css_file) : '1.0.0'
         );
 
-        $jsfile = $plugin_dir . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
-        $jsurl = $plugin_url . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
+        $jsfile = HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
+        $jsurl = HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
             $jsurl,
@@ -280,7 +278,25 @@ class HOLZKATALOG_Admins
         $is_edit = is_array($item);
         $image_file = $item['image_file'] ?? '';
         $image_url = HOLZKATALOG_Storage::image_url($image_file);
+
+        // EN-13556-Autocomplete vorbereiten
+        $json_file = HOLZKATALOG_PLUGIN_DIR . 'data/en13556.json';
+
+        $suggestions = $this->get_en13556_suggestions(
+            $json_file,
+            $item['id'] ?? ''
+        );
+        print_r($suggestions);
+        wp_localize_script(
+            HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
+            'hkEn13556',
+            [
+                'suggestions' => $suggestions,
+            ]
+        );
+
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/holzeditor.php';
+
         if (file_exists($template)) {
             include $template;
         }
