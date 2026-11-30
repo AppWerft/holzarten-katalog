@@ -45,7 +45,7 @@ class HOLZKATALOG_Settings
             'Fundortliste',
             'manage_options',
             'holzfundorte-liste',
-            [self::class, 'fundort_list_page']
+            [self::instance(), 'fundort_list_page']
         );
         // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
