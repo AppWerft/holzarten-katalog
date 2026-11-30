@@ -226,35 +226,44 @@
     }
 }
 
-
 .hk-autocomplete {
-        position: relative;
-    }
+    position: relative;
+    display: inline-block;
+}
 
-    .hk-autocomplete-results {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 10000;
-        background: #fff;
-        border: 1px solid #ccc;
-        box-shadow: 0 3px 8px rgba(0, 0, 0, .15);
-        max-height: 250px;
-        overflow-y: auto;
-    }
+.hk-autocomplete-results {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    min-width: 280px;
+    max-height: 250px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .15);
+    z-index: 10000;
+}
 
-    .hk-autocomplete-results.active {
-        display: block;
-    }
+.hk-autocomplete-results.active {
+    display: block;
+}
 
-    .hk-autocomplete-item {
-        padding: 7px 10px;
-        cursor: pointer;
-    }
+.hk-autocomplete-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 10px;
+    cursor: pointer;
+}
 
-    .hk-autocomplete-item:hover,
-    .hk-autocomplete-item.selected {
-        background: #f0f0f1;
-    }
+.hk-autocomplete-item:hover,
+.hk-autocomplete-item.selected {
+    background: #f0f0f1;
+}
+
+.hk-autocomplete-code {
+    color: #646970;
+    white-space: nowrap;
+}

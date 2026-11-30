@@ -1,41 +1,13 @@
 <?php
+// Aufgerufen von render_holzleditor
+// CSS: admin.css
+// JS:  admin-holzarten-katalog.js
 if (!defined('ABSPATH')) {
     exit;
 }
+
 ?>
-<style>
-    .hk-autocomplete {
-        position: relative;
-    }
 
-    .hk-autocomplete-results {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        z-index: 10000;
-        background: #fff;
-        border: 1px solid #ccc;
-        box-shadow: 0 3px 8px rgba(0, 0, 0, .15);
-        max-height: 250px;
-        overflow-y: auto;
-    }
-
-    .hk-autocomplete-results.active {
-        display: block;
-    }
-
-    .hk-autocomplete-item {
-        padding: 7px 10px;
-        cursor: pointer;
-    }
-
-    .hk-autocomplete-item:hover,
-    .hk-autocomplete-item.selected {
-        background: #f0f0f1;
-    }
-</style>
 <h2>
     <?php echo $is_edit
         ? 'Holzart bearbeiten'
@@ -102,21 +74,28 @@ if (!defined('ABSPATH')) {
         </tr>
 
         <tr>
-            <th>
-                <label for="code">EN-13556-Code</label>
-            </th>
-            <td>
-                <input type="text"
-                    id="code"
-                    name="code"
-                    style="width:5em"
-                    placeholder="EN-13556"
-                    autocomplete="off"
-                    class="regular-text"
-                    value="<?php echo esc_attr(
-                                $item['code'] ?? ''
-                            ); ?>">
-            </td>
+            <tr>
+    <th>
+        <label for="code">EN-13556-Code</label>
+    </th>
+    <td>
+        <div class="hk-autocomplete">
+            <input
+                type="text"
+                id="code"
+                name="code"
+                style="width:5em"
+                placeholder="EN-13556"
+                autocomplete="off"
+                value="<?php echo esc_attr($item['code'] ?? ''); ?>">
+
+            <div
+                class="hk-autocomplete-results"
+                id="hk-code-results">
+            </div>
+        </div>
+    </td>
+</tr>
         </tr>
 
         <tr>
