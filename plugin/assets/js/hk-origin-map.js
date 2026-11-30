@@ -1,19 +1,17 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-
+    console.log('hk-origin-map')
     const STANDARDPOSITION = [51.33, 12.42];
-
     if (typeof L === 'undefined') {
         console.error('Leaflet ist nicht geladen.');
         return;
     }
-
     // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
     document.querySelectorAll('.hk-origin-map, #hk-origin-map')
         .forEach(initOriginMap);
 
     function initOriginMap(mapContainer) {
-        alert('d');
+        
         const options = JSON.parse(mapContainer.dataset.options || '{}');
         const isAdmin = Number(options.admin) === 1;
         // --------------------------------------------------
