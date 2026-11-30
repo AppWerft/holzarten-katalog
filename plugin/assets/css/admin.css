@@ -268,7 +268,7 @@
     white-space: nowrap;
 }
 /* Trennlinie vor dem 4. Untermenüpunkt */
-#adminmenu .wp-has-submenu .wp-submenu li:nth-child(4) {
+#adminmenu .wp-has-submenu .wp-submenu li:nth-child(5) {
     border-top: 1px solid #646970;
     margin-top: 6px;
     padding-top: 6px;
