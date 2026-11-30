@@ -11,10 +11,11 @@ if (!defined('ABSPATH')) {
     </h1>
 </div>    
 
+
 <input name="hk_fundortname">
 
 <textarea name="hk_fundortbeschreibung"></textarea>
-<input>
+
 
 <?php
 
