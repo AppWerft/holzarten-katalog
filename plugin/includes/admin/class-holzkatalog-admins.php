@@ -357,7 +357,7 @@ class HOLZKATALOG_Admins
             </div>
 
         </div>
-    <?php
+<?php
     }
 
 
@@ -400,5 +400,56 @@ class HOLZKATALOG_Admins
         wp_send_json_success([
             'only_active' => $only_active,
         ]);
+    }
+
+
+    private function get_en13556_suggestions($json_file, $current_id = '')
+    {
+        if (!file_exists($json_file)) {
+            error_log('EN13556-Datei nicht gefunden: ' . $json_file);
+            return [];
+        }
+        $json = file_get_contents($json_file);
+        $source = json_decode($json, true);
+        if (!is_array($source)) {
+            error_log('EN13556-JSON ist ungültig.');
+            return [];
+        }
+        // Bereits vorhandene botanische Namen ermitteln.
+        $existing_names = [];
+        foreach (HOLZKATALOG_Catalog::get_all() as $item) {
+            // Den gerade bearbeiteten Datensatz nicht herausfiltern.
+            if (
+                $current_id !== ''
+                && (string) ($item['id'] ?? '') === (string) $current_id
+            ) {
+                continue;
+            }
+            $name = trim($item['name_latin'] ?? '');
+            if ($name !== '') {
+                $key = mb_strtolower($name);
+                $existing_names[$key] = true;
+            }
+        }
+        // JSON in einzelne Code-/Namenspaare auflösen.
+        $suggestions = [];
+        foreach ($source as $code => $names) {
+            foreach ((array) $names as $name) {
+                $name = trim($name);
+                if ($name === '') {
+                    continue;
+                }
+                $key = mb_strtolower($name);
+                // Bereits vorhandene Arten nicht erneut anbieten.
+                if (isset($existing_names[$key])) {
+                    continue;
+                }
+                $suggestions[] = [
+                    'code' => (string) $code,
+                    'name' => $name,
+                ];
+            }
+        }
+        return $suggestions;
     }
 }

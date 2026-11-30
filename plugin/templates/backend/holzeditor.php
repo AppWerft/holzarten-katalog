@@ -1,5 +1,5 @@
 <?php
-// Aufgerufen von render_holzleditor
+// Aufgerufen von HOLZKATALOG_Admins::render_holzeditor
 // CSS: admin.css
 // JS:  admin-holzarten-katalog.js
 if (!defined('ABSPATH')) {
