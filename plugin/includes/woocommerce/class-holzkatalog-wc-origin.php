@@ -164,75 +164,55 @@ class HOLZKATALOG_WC_Origin
     }
 
     public function enqueue_admin_scripts($hook)
-    {
-        if (!in_array($hook, ['post.php', 'post-new.php'], true)) {
-            return;
-        }
-
-        $screen = get_current_screen();
-
-        if (!$screen || $screen->post_type !== 'product') {
-            return;
-        }
-
-        // Allgemeines Admin-CSS
-        wp_enqueue_style(
-            HOLZKATALOG_STYLE_HANDLES::ADMIN,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::HK_ADMIN,
-            [],
-            HOLZKATALOG_VERSION
-        );
-
-        // Leaflet CSS
-        wp_enqueue_style(
-            HOLZKATALOG_STYLE_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
-            [],
-            '1.9.4'
-        );
-
-        // Leaflet JavaScript
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
-            [],
-            '1.9.4',
-            true
-        );
-
-        // Leaflet Providers
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-            HOLZKATALOG_VERSION,
-            true
-        );
-
-        // Origin Picker für die Produktherkunft
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PRODUKT_GEOSETTINGS,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
-
-        // Allgemeines Admin-JavaScript
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ADMIN,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::JQUERY,
-                HOLZKATALOG_SCRIPT_HANDLES::WC_ENHANCED_SELECT,
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
+{
+    if (
+        $hook !== HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE ||
+        (!isset($_GET['new']) && !isset($_GET['edit']))
+    ) {
+        return;
     }
+
+    wp_enqueue_style(
+        HOLZKATALOG_STYLE_HANDLES::ADMIN,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::HK_ADMIN,
+        [],
+        HOLZKATALOG_VERSION
+    );
+
+    wp_enqueue_style(
+        HOLZKATALOG_STYLE_HANDLES::LEAFLET,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
+        [],
+        '1.9.4'
+    );
+
+    wp_enqueue_script(
+        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
+        [],
+        '1.9.4',
+        true
+    );
+
+    wp_enqueue_script(
+        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
+        [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+        HOLZKATALOG_VERSION,
+        true
+    );
+
+    wp_enqueue_script(
+        HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PRODUKT_GEOSETTINGS,
+        [
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+        ],
+        HOLZKATALOG_VERSION,
+        true
+    );
+}
 
     public function enqueue_geosuche_assets($hook)
     {
