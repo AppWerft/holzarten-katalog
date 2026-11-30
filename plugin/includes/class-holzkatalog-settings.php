@@ -60,7 +60,8 @@ class HOLZKATALOG_Settings
 
 
     public static function enqueue_scripts($hook)
-    {  // print('<script>hook='.$hook.'</script>');
+    {
+        print('<script>hook=' . $hook . '</script>');
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
             printf(
@@ -98,6 +99,8 @@ class HOLZKATALOG_Settings
                     ? filemtime($css_file)
                     : HOLZKATALOG_VERSION
             );
+            error_log('Origin Picker enqueued: ' . HOLZKATALOG_JS::HK_ORIGIN_PICKER);
+            error_log('Hook: ' . $hook);
         }
 
         // Holzarteneinstellungen (Menü: Holzarten)
