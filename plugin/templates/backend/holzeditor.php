@@ -35,7 +35,7 @@ if (!defined('ABSPATH')) {
                     class="regular-text"
                     style="width:25em"
                     required
-                    placeholder="Holzname"
+                    placeholder="Name des Baumes"
                     autocomplete="off"
                     value="<?php echo esc_attr(
                                 $item['name_de'] ?? ''
