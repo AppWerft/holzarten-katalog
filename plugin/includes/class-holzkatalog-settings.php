@@ -209,15 +209,12 @@ class HOLZKATALOG_Settings
     }
     public static function render_fundortliste()
     {
-        echo '<pre>';
-        var_dump($_GET);
-        echo '</pre>';
+        
         if (isset($_GET['new']) || isset($_GET['edit'])) {
             $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundorteditor.php';
         } else {
             $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortliste.php';
         }
-        echo $template;
         if (file_exists($template)) {
             include $template;
         } else {
