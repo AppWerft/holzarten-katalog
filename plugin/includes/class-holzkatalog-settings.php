@@ -13,15 +13,15 @@ class HOLZKATALOG_Settings
     public static function add_menu()
     {
         // Einstellungen Holzfundorte
-       /* add_submenu_page(
+        add_submenu_page(
             'holzarten-katalog',             // Slug der übergeordneten Admin-Menüseite, unter der das Untermenü erscheint.
             'Holzfundorteanzeige',                   // Seitentitel: Wird im Browser bzw. als Titel der Admin-Seite verwendet.
             'Holzfundorteanzeige',                   // Menütext: Bezeichnung des Untermenüpunkts in der WordPress-Administration.
             'manage_options',                 // Erforderliche Berechtigung: Nur Benutzer mit dieser Fähigkeit dürfen die Seite aufrufen (standardmäßig Administratoren).
-            'hk_settings_fundorte',           // Eindeutiger Slug der Untermenüseite, über den WordPress sie intern identifiziert.
-            [self::class, 'render_fundorte'],  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
+            'hk_settings_fundortanzeige',           // Eindeutiger Slug der Untermenüseite, über den WordPress sie intern identifiziert.
+            [self::class, 'render_fundortanzeige'],  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
             13
-        );*/
+        );
         add_submenu_page(
             'holzarten-katalog',
             'Fundortliste',
@@ -211,41 +211,9 @@ class HOLZKATALOG_Settings
 
 
     {
-       
+
 ?>
-        <div class="wrap">
-
-            <h1 class="wp-heading-inline">
-                Holzfundorte
-            </h1>
-
-            <a href="<?php echo esc_url(
-                            admin_url('admin.php?page=hk_edit_fundort')
-                        ); ?>" class="page-title-action">
-                Neuen Fundort anlegen
-            </a>
-
-            <hr class="wp-header-end">
-
-            <table class="wp-list-table widefat fixed striped">
-                <thead>
-                    <tr>
-                        <th>Bezeichnung</th>
-                        <th>Beschreibung</th>
-                        <th>Koordinaten</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td colspan="3">
-                            Noch keine Fundorte vorhanden.
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
-        </div>
+        
     <?php
 
     }
@@ -536,7 +504,7 @@ class HOLZKATALOG_Settings
         }
     }
 
-    public static function render_fundorte()
+    public static function render_fundortanzeige()
     {
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
@@ -552,7 +520,7 @@ class HOLZKATALOG_Settings
         );
         $providers = self::get_map_providers();
         $selected  = $settings[HOLZKATALOG_OPTIONS::TILE_PROVIDER];
-        $template =  HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundorte.php';
+        $template =  HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortanzeige.php';
         if (file_exists($template)) {
             include $template;
         }
