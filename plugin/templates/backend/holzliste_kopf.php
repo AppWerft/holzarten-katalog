@@ -33,7 +33,7 @@
                 </label>
                 <input
                     type="search"
-                    placeholder="Baumartfilter …"
+                    placeholder="Baumartfilter …    "
                     id="hk-search"
                     value="">
             </p>

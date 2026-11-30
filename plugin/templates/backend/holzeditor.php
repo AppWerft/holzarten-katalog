@@ -2,7 +2,41 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-?><h2>
+?>
+<style>
+    .hk-autocomplete {
+        position: relative;
+    }
+
+    .hk-autocomplete-results {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 10000;
+        background: #fff;
+        border: 1px solid #ccc;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, .15);
+        max-height: 250px;
+        overflow-y: auto;
+    }
+
+    .hk-autocomplete-results.active {
+        display: block;
+    }
+
+    .hk-autocomplete-item {
+        padding: 7px 10px;
+        cursor: pointer;
+    }
+
+    .hk-autocomplete-item:hover,
+    .hk-autocomplete-item.selected {
+        background: #f0f0f1;
+    }
+</style>
+<h2>
     <?php echo $is_edit
         ? 'Holzart bearbeiten'
         : 'Neue Holzart anlegen'; ?>
@@ -63,7 +97,7 @@ if (!defined('ABSPATH')) {
                         id="hk-latin-results">
                     </div>
                 </div>
-                
+
             </td>
         </tr>
 
@@ -76,8 +110,8 @@ if (!defined('ABSPATH')) {
                     id="code"
                     name="code"
                     style="width:5em"
-placeholder="EN-13556"
-                     autocomplete="off"
+                    placeholder="EN-13556"
+                    autocomplete="off"
                     class="regular-text"
                     value="<?php echo esc_attr(
                                 $item['code'] ?? ''
