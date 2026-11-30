@@ -1,6 +1,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('hk-origin-map')
+    console.log('script=hk-origin-map')
     const STANDARDPOSITION = [51.33, 12.42];
     if (typeof L === 'undefined') {
         console.error('Leaflet ist nicht geladen.');
