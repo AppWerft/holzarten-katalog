@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .forEach(initOriginMap);
 
     function initOriginMap(mapContainer) {
+        alert('d');
         const options = JSON.parse(mapContainer.dataset.options || '{}');
         const isAdmin = Number(options.admin) === 1;
         // --------------------------------------------------
