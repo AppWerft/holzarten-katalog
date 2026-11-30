@@ -21,14 +21,14 @@ class HOLZKATALOG_Settings
             'hk_settings_fundorte',           // Eindeutiger Slug der Untermenüseite, über den WordPress sie intern identifiziert.
             [self::class, 'render_fundorte'],  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
             13
-            );
+        );
         add_submenu_page(
             'holzarten-katalog',
             'Fundortliste',
             'Fundortliste',
             'manage_options',
-            'holzfundorte-liste',
-            [self::class, 'fundort_list_page'],
+            'render_fundortliste',
+            [self::class, ''],
             2
         );
         // Einstellungen Holzarten
@@ -207,18 +207,49 @@ class HOLZKATALOG_Settings
             );
         }
     }
-    public static function fundort_list_page()
+    public static function render_fundortliste()
+
+
     {
         if (!current_user_can('manage_options')) {
             wp_die('Keine Berechtigung.');
         }
+?>
+        <div class="wrap">
 
-        echo '<div class="wrap">';
-        echo '<h1>Fundortliste</h1>';
+            <h1 class="wp-heading-inline">
+                Holzfundorte
+            </h1>
 
-        // Hier wird später die Fundortliste dargestellt.
+            <a href="<?php echo esc_url(
+                            admin_url('admin.php?page=hk_edit_fundort')
+                        ); ?>" class="page-title-action">
+                Neuen Fundort anlegen
+            </a>
 
-        echo '</div>';
+            <hr class="wp-header-end">
+
+            <table class="wp-list-table widefat fixed striped">
+                <thead>
+                    <tr>
+                        <th>Bezeichnung</th>
+                        <th>Beschreibung</th>
+                        <th>Koordinaten</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td colspan="3">
+                            Noch keine Fundorte vorhanden.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    <?php
+
     }
     public static function render_holzarten()
     { ?>
@@ -375,9 +406,9 @@ class HOLZKATALOG_Settings
                                 src="<?php echo esc_url(HOLZKATALOG_URL . 'assets/images/liveholz.webp'); ?>"
                                 alt="Vorschau Holzbild in Holzurnenanzeige"
                                 style="margin-top:10px;width: <?php echo esc_attr($size); ?>px;
-                                height: <?php echo esc_attr($size); ?>px;
-                                object-fit: cover;
-                                border-radius: <?php echo $round ? '50%' : '0'; ?>;">
+                                    height: <?php echo esc_attr($size); ?>px;
+                                    object-fit: cover;
+                                    border-radius: <?php echo $round ? '50%' : '0'; ?>;">
                             <div id="hk_beschreibung">Beschreibung</div>
                             <div id="hk_holzname">Name des Holzes</div>
                             <div id="hk_botname"> Botanischer Name</div>
