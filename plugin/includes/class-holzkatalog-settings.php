@@ -182,7 +182,7 @@ class HOLZKATALOG_Settings
             );
 
             $js_file = HOLZKATALOG_PLUGIN_DIR
-                . HOLZKATALOG_JS::ADMIN_GEOSETTINGS;
+                . HOLZKATALOG_JS::ORIGIN_MAP;
 
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,
@@ -221,8 +221,6 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_OPTIONS::POSITION => 'left',
                 HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
                 HOLZKATALOG_OPTIONS::ALLOW_PAN => 1,
-
-
             ]
         );
         $options = [
