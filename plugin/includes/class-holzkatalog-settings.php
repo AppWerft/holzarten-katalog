@@ -39,13 +39,13 @@ class HOLZKATALOG_Settings
             'hk_settings_katalog',
             [self::class, 'render_katalog']
         );
-        add_submenu_page(
+         add_submenu_page(
             'holzarten-katalog',
             'Fundortliste',
             'Fundortliste',
             'manage_options',
             'holzfundorte-liste',
-            [self::instance(), 'fundort_list_page']
+            [self::class, 'fundort_list_page']
         );
         // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
@@ -203,19 +203,19 @@ class HOLZKATALOG_Settings
             );
         }
     }
-public function fundort_list_page()
-{
-    if (!current_user_can('manage_options')) {
-        wp_die('Keine Berechtigung.');
+    public static function fundort_list_page()
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die('Keine Berechtigung.');
+        }
+
+        echo '<div class="wrap">';
+        echo '<h1>Fundortliste</h1>';
+
+        // Hier wird später die Fundortliste dargestellt.
+
+        echo '</div>';
     }
-
-    echo '<div class="wrap">';
-    echo '<h1>Fundortliste</h1>';
-
-    // Hier wird später die Fundortliste dargestellt.
-
-    echo '</div>';
-}
     public static function render_holzarten()
     { ?>
         <div class="wrap">
