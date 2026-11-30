@@ -207,21 +207,29 @@ class HOLZKATALOG_Settings
             );
         }
     }
-    public static function render_fundortliste(){
-        error_log('render_fundortliste');
-        $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortliste.php';
-        if (file_exists($template)) {
-            include $template;
+    public static function render_fundortliste()
+    {
+        echo '<pre>';
+        var_dump($_GET);
+        echo '</pre>';
+        if (isset($_GET['new']) || isset($_GET['edit'])) {
+            $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundorteditor.php';
+        } else {
+            $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortliste.php';
         }
 
+        if (file_exists($template)) {
+            include $template;
+        } else {
+            error_log('Template nicht gefunden: ' . $template);
+        }
     }
     public static function render_holzarten()
-    { $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/holzarten.php';
+    {
+        $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/holzarten.php';
         if (file_exists($template)) {
             include $template;
-        }
-        else error_log($template . ' nicht gefunden');
-
+        } else error_log($template . ' nicht gefunden');
     }
 
 
