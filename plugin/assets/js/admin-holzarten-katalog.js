@@ -314,4 +314,213 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
+/**
+ * Autocomplete für EN 13556
+ */
+jQuery(document).ready(function ($) {
+
+    // PHP-Daten übernehmen
+    const suggestions = window.hkEn13556?.suggestions || [];
+
+    if (!suggestions.length) {
+        return;
+    }
+
+    // Beide Eingabefelder konfigurieren
+    const fields = [
+        {
+            input: $('#name_latin'),
+            results: $('#hk-latin-results'),
+            searchKey: 'name'
+        },
+        {
+            input: $('#code'),
+            results: $('#hk-code-results'),
+            searchKey: 'code'
+        }
+    ];
+
+    fields.forEach(function (field) {
+
+        const $input = field.input;
+        const $results = field.results;
+
+        if (!$input.length || !$results.length) {
+            return;
+        }
+
+        let matches = [];
+        let activeIndex = -1;
+
+        /**
+         * Dropdown schließen
+         */
+        function closeResults() {
+            $results
+                .removeClass('active')
+                .empty();
+
+            matches = [];
+            activeIndex = -1;
+        }
+
+        /**
+         * Vorschlag übernehmen
+         */
+        function selectSuggestion(item) {
+            $input.val(item.name);
+
+            $('#name_latin').val(item.name);
+            $('#code').val(item.code);
+
+            // Eventuell vorhandene Listener informieren
+            $('#name_latin').trigger('change');
+            $('#code').trigger('change');
+
+            closeResults();
+        }
+
+        /**
+         * Aktiven Vorschlag markieren
+         */
+        function setActive(index) {
+            activeIndex = index;
+
+            const $items = $results.find('.hk-autocomplete-item');
+
+            $items.removeClass('selected');
+
+            if (activeIndex >= 0 && activeIndex < $items.length) {
+                const $active = $items.eq(activeIndex);
+
+                $active.addClass('selected');
+
+                $active[0].scrollIntoView({
+                    block: 'nearest'
+                });
+            }
+        }
+
+        /**
+         * Vorschläge anzeigen
+         */
+        function renderResults() {
+
+            const term = String($input.val())
+                .trim()
+                .toLocaleLowerCase();
+
+            closeResults();
+
+            if (!term) {
+                return;
+            }
+
+            // Passende Einträge suchen
+            matches = suggestions
+                .filter(function (item) {
+                    const value = String(item[field.searchKey] || '')
+                        .toLocaleLowerCase();
+
+                    return value.includes(term);
+                })
+                .slice(0, 20);
+
+            if (!matches.length) {
+                return;
+            }
+
+            // Dropdown aufbauen
+            matches.forEach(function (item, index) {
+
+                const $row = $('<div>', {
+                    class: 'hk-autocomplete-item',
+                    role: 'option'
+                });
+
+                $('<span>', {
+                    class: 'hk-autocomplete-name'
+                })
+                    .text(item.name)
+                    .appendTo($row);
+
+                $('<span>', {
+                    class: 'hk-autocomplete-code'
+                })
+                    .text(item.code)
+                    .appendTo($row);
+
+                // mousedown verhindert, dass das Eingabefeld
+                // vor der Auswahl den Fokus verliert.
+                $row.on('mousedown', function (event) {
+                    event.preventDefault();
+                    selectSuggestion(item);
+                });
+
+                $row.data('index', index);
+
+                $results.append($row);
+            });
+
+            $results.addClass('active');
+        }
+
+        // Bei jeder Eingabe neu suchen
+        $input.on('input', renderResults);
+
+        // Tastatursteuerung
+        $input.on('keydown', function (event) {
+
+            if (!$results.hasClass('active')) {
+                return;
+            }
+
+            switch (event.key) {
+
+                case 'ArrowDown':
+                    event.preventDefault();
+
+                    setActive(
+                        Math.min(activeIndex + 1, matches.length - 1)
+                    );
+                    break;
+
+                case 'ArrowUp':
+                    event.preventDefault();
+
+                    setActive(
+                        Math.max(activeIndex - 1, 0)
+                    );
+                    break;
+
+                case 'Enter':
+                    if (matches.length) {
+                        event.preventDefault();
+
+                        selectSuggestion(
+                            matches[activeIndex >= 0 ? activeIndex : 0]
+                        );
+                    }
+                    break;
+
+                case 'Escape':
+                    closeResults();
+                    break;
+            }
+        });
+
+        // Dropdown schließen, wenn außerhalb geklickt wird
+        $(document).on('mousedown', function (event) {
+            if (
+                !$(event.target).closest($input.closest('.hk-autocomplete')).length
+            ) {
+                closeResults();
+            }
+        });
+
+    });
+});
+
+
+
 
