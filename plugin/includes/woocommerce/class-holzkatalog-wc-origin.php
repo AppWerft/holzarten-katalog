@@ -165,6 +165,8 @@ class HOLZKATALOG_WC_Origin
 
     public function enqueue_admin_scripts($hook)
 {
+
+error_log('Admin Hook: ' . $hook);
     if (
         $hook !== HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE ||
         (!isset($_GET['new']) && !isset($_GET['edit']))
