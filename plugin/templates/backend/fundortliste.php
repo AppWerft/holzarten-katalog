@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
             <h1>
                 Holzfundorte
             </h1>
-
+            <br>
             <a href="<?php echo esc_url(
                             admin_url('admin.php?page=hk_edit_fundort')
                         ); ?>" class="page-title-action">
@@ -17,7 +17,7 @@ if (!defined('ABSPATH')) {
             </a>
 
             <hr class="wp-header-end">
-
+<br>
             <table class="wp-list-table widefat fixed striped">
                 <thead>
                     <tr>
