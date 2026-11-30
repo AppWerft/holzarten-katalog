@@ -11,13 +11,13 @@ if (!defined('ABSPATH')) {
             </h1>
             <br>
             <a href="<?php echo esc_url(
-                            admin_url('admin.php?page=hk_edit_fundort')
-                        ); ?>" class="page-title-action">
+                        admin_url('admin.php?hk_settings_fundorte&new=1')
+                ); ?>" class="page-title-action">
                 Neuen Fundort anlegen
             </a>
 
             <hr class="wp-header-end">
-<br>
+<br>    
             <table class="wp-list-table widefat fixed striped">
                 <thead>
                     <tr>
