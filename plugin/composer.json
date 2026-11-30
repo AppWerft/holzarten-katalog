@@ -1,6 +1,0 @@
-{
-    "require-dev": {
-        "phpstan/phpstan": "^2.3",
-        "szepeviktor/phpstan-wordpress": "^2.0"
-    }
-}
