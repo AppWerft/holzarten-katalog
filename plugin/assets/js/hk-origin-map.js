@@ -539,7 +539,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Abspeichern erst wenn etwas Sinnvolles eingetragen wurde
 document.addEventListener('DOMContentLoaded', () => {
-
+    console.log('Änderungssensor')
     const fields = document.querySelectorAll('.pickerfield');
     const saveButton = document.querySelector('#hk-save-fundort');
 
