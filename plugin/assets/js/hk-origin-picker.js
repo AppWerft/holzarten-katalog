@@ -1,5 +1,5 @@
 
-/*
+
 document.addEventListener('DOMContentLoaded', () => {
     console.log('hk-origin-picker.js')
     const STANDARDPOSITION = [51.33, 12.42],
@@ -356,4 +356,4 @@ document.addEventListener('DOMContentLoaded', () => {
         field.addEventListener('change', updateSaveButton);
     });
     updateSaveButton();
-});*/
+});
