@@ -13,7 +13,7 @@ class HOLZKATALOG_Settings
     public static function add_menu()
     {
         // Einstellungen Holzfundorte
-        add_submenu_page(
+       /* add_submenu_page(
             'holzarten-katalog',             // Slug der übergeordneten Admin-Menüseite, unter der das Untermenü erscheint.
             'Holzfundorteanzeige',                   // Seitentitel: Wird im Browser bzw. als Titel der Admin-Seite verwendet.
             'Holzfundorteanzeige',                   // Menütext: Bezeichnung des Untermenüpunkts in der WordPress-Administration.
@@ -21,7 +21,7 @@ class HOLZKATALOG_Settings
             'hk_settings_fundorte',           // Eindeutiger Slug der Untermenüseite, über den WordPress sie intern identifiziert.
             [self::class, 'render_fundorte'],  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
             13
-        );
+        );*/
         add_submenu_page(
             'holzarten-katalog',
             'Fundortliste',
