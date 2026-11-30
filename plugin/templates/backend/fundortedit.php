@@ -8,4 +8,4 @@ if (!defined('ABSPATH')) {
     <h1>
         Holzfundorte – Edit
     </h1>
-           
+</div>           
