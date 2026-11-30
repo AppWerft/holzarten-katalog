@@ -30,25 +30,29 @@ if (!defined('ABSPATH')) {
 
     <table class="form-table">
 
-        <tr>
+
+<tr>
             <th>
-                <label for="name_de">Deutscher Name</label>
+                <label for="code">EN-13556-Code</label>
             </th>
             <td>
-                <input type="text"
-                    id="name_de"
-                    name="name_de"
-                    class="regular-text"
-                    style="width:25em"
-                    required
-                    placeholder="Name des Baumes"
-                    autocomplete="off"
-                    value="<?php echo esc_attr(
-                                $item['name_de'] ?? ''
-                            ); ?>">
+                <div class="hk-autocomplete">
+                    <input
+                        type="text"
+                        id="code"
+                        name="code"
+                        style="width:7em"
+                        placeholder="EN-13556"
+                        autocomplete="off"
+                        value="<?php echo esc_attr($item['code'] ?? ''); ?>">
+
+                    <div
+                        class="hk-autocomplete-results"
+                        id="hk-code-results">
+                    </div>
+                </div>
             </td>
         </tr>
-
         <tr>
             <th>
                 <label for="name_latin">Botanischer Name</label>
@@ -74,28 +78,25 @@ if (!defined('ABSPATH')) {
         </tr>
 
         <tr>
-            <tr>
-    <th>
-        <label for="code">EN-13556-Code</label>
-    </th>
-    <td>
-        <div class="hk-autocomplete">
-            <input
-                type="text"
-                id="code"
-                name="code"
-                style="width:7em"
-                placeholder="EN-13556"
-                autocomplete="off"
-                value="<?php echo esc_attr($item['code'] ?? ''); ?>">
-
-            <div
-                class="hk-autocomplete-results"
-                id="hk-code-results">
-            </div>
-        </div>
-    </td>
-</tr>
+        
+        <tr>
+            <th>
+                <label for="name_de">Deutscher Name</label>
+            </th>
+            <td>
+                <input type="text"
+                    id="name_de"
+                    name="name_de"
+                    class="regular-text"
+                    style="width:25em"
+                    required
+                    placeholder="Name des Baumes"
+                    autocomplete="off"
+                    value="<?php echo esc_attr(
+                                $item['name_de'] ?? ''
+                            ); ?>">
+            </td>
+        </tr>
         </tr>
 
         <tr>
