@@ -61,6 +61,7 @@ if (!defined('ABSPATH')) {
             </button>
             <button type="submit"
                 name="hk_save_fundort"
+                id="hk_save_fundort"
                 disabled
                 class="button button-primary">
                 Speichern
