@@ -27,8 +27,8 @@ class HOLZKATALOG_Settings
             'Fundortliste',
             'Fundortliste',
             'manage_options',
-            'render_fundortliste',
-            [self::class, ''],
+            'hk_settings_fundorte',
+            [self::class, 'render_fundortliste'],
             2
         );
         // Einstellungen Holzarten
