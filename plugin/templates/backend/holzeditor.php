@@ -71,7 +71,8 @@ if (!defined('ABSPATH')) {
                 <input type="text"
                     id="code"
                     name="code"
-                    size="5"
+                    width="5"
+
                      autocomplete="off"
                     class="regular-text"
                     value="<?php echo esc_attr(
