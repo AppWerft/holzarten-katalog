@@ -217,7 +217,7 @@ class HOLZKATALOG_Settings
         } else {
             $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortliste.php';
         }
-
+        echo $template;
         if (file_exists($template)) {
             include $template;
         } else {
