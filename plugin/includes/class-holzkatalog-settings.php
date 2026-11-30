@@ -19,9 +19,18 @@ class HOLZKATALOG_Settings
             'Holzfundorteanzeige',                   // Menütext: Bezeichnung des Untermenüpunkts in der WordPress-Administration.
             'manage_options',                 // Erforderliche Berechtigung: Nur Benutzer mit dieser Fähigkeit dürfen die Seite aufrufen (standardmäßig Administratoren).
             'hk_settings_fundorte',           // Eindeutiger Slug der Untermenüseite, über den WordPress sie intern identifiziert.
-            [self::class, 'render_fundorte']  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
+            [self::class, 'render_fundorte'],  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
+            1
+            );
+        add_submenu_page(
+            'holzarten-katalog',
+            'Fundortliste',
+            'Fundortliste',
+            'manage_options',
+            'holzfundorte-liste',
+            [self::class, 'fundort_list_page'],
+            2
         );
-
         // Einstellungen Holzarten
         add_submenu_page(
             'holzarten-katalog',
@@ -29,7 +38,8 @@ class HOLZKATALOG_Settings
             'Holzartenanzeige',
             'manage_options',
             'hk_settings_holzarten',
-            [self::class, 'render_holzarten']
+            [self::class, 'render_holzarten'],
+            10
         );
         add_submenu_page(
             'holzarten-katalog',
@@ -37,16 +47,10 @@ class HOLZKATALOG_Settings
             'Holzlistendarstellung',
             'manage_options',
             'hk_settings_katalog',
-            [self::class, 'render_katalog']
+            [self::class, 'render_katalog'],
+            11
         );
-         add_submenu_page(
-            'holzarten-katalog',
-            'Fundortliste',
-            'Fundortliste',
-            'manage_options',
-            'holzfundorte-liste',
-            [self::class, 'fundort_list_page']
-        );
+
         // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
         if (isset($submenu['holzarten-katalog'][0])) {
