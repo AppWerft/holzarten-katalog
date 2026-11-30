@@ -100,7 +100,7 @@ if ! git diff --cached --quiet; then
     if [[ "$RELEASE" == true ]]; then
         COMMIT_MESSAGE="Release $TAG"
     else
-        COMMIT_MESSAGE="Sortierung in Holzanzeige"
+        COMMIT_MESSAGE="Autocomolete für code"
     fi
 
     git commit -m "$COMMIT_MESSAGE"
