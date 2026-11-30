@@ -61,12 +61,11 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
-        print('<script>hook=' . $hook . '</script>');
+        error_log($hook);
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
-            printf(
-                '<script>console.log("hook passt");</script>'
-            );
+            error_log(HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG);
+           
             $css_file = HOLZKATALOG_PLUGIN_DIR
                 . HOLZKATALOG_CSS::FRONTEND_KATALOG;
 
@@ -99,7 +98,7 @@ class HOLZKATALOG_Settings
                     ? filemtime($css_file)
                     : HOLZKATALOG_VERSION
             );
-            error_log('Origin Picker enqueued: ' . HOLZKATALOG_JS::HK_ORIGIN_PICKER);
+            error_log('Origin Picker enqueued: ' . HOLZKATALOG_JS::ORIGIN_MAP);
             error_log('Hook: ' . $hook);
         }
 
