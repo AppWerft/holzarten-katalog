@@ -1,4 +1,5 @@
 
+/*
 document.addEventListener('DOMContentLoaded', () => {
     console.log('script=hk-origin-map')
     const STANDARDPOSITION = [51.33, 12.42];
@@ -552,4 +553,4 @@ document.addEventListener('DOMContentLoaded', () => {
         field.addEventListener('change', updateSaveButton);
     });
     updateSaveButton();
-});
+});*/
