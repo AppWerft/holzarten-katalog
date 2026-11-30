@@ -8,8 +8,9 @@ if (!defined('ABSPATH')) {
     <h1>Holzfundorte – Bearbeitung</h1>
 
     <form method="post" action="">
-        <input type="hidden" id="_hk_origin_lat">
-        <input type="hidden" id="_hk_origin_lng">
+         <?php wp_nonce_field('hk_save_fundort', 'hk_fundort_nonce'); ?>
+        <input type="hidden" id="_hk_origin_lat" name="hk_origin_lat">
+        <input type="hidden" id="_hk_origin_lng" name="hk_origin_lng">
         
 
         <table class="form-table" role="presentation">
@@ -50,6 +51,19 @@ if (!defined('ABSPATH')) {
         </table>
 
         <?php echo HOLZKATALOG_Settings::render_geomap(); ?>
+<p class="submit">
+            <button type="submit"
+                name="hk_save_fundort"
+                class="button button-primary">
+                Speichern
+            </button>
 
+            <button type="button"
+                id="hk-cancel-fundort"
+                class="button"
+                onclick="document.location.reload();">
+                Abbrechen
+            </button>
+        </p>
     </form>
 </div>
