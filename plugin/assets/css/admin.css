@@ -273,10 +273,12 @@
     margin-top: 6px;
     padding-top: 6px;
 }
+
 /* Holzarten */
 #toplevel_page_holzarten-katalog
 .wp-submenu li:nth-child(2) a::before {
     font-family: dashicons;
+    color:'green';
     content: "\f163";
     margin-right: 7px;
 }
