@@ -33,6 +33,7 @@ if (!defined('ABSPATH')) {
                     id="name_de"
                     name="name_de"
                     class="regular-text"
+                    style="width:15em"
                     required
                     autocomplete="off"
                     value="<?php echo esc_attr(
@@ -50,6 +51,7 @@ if (!defined('ABSPATH')) {
                     <input
                         type="text"
                         id="name_latin"
+                        style="width:15em"
                         name="name_latin"
                         value="<?php echo esc_attr($item['name_latin'] ?? ''); ?>"
                         autocomplete="off">
