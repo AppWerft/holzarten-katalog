@@ -544,7 +544,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const saveButton = document.querySelector('#hk-save-fundort');
 
     if (!saveButton) return;
-
+    console.log(fields)
     function updateSaveButton() {
         console.log('updateSaveButton()');
         const hasContent = Array.from(fields).some(field =>
