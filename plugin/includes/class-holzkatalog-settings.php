@@ -219,6 +219,7 @@ class HOLZKATALOG_Settings
         if (file_exists($template)) {
             include $template;
         }
+        else error_log($template . ' nicht gefunden');
 
     }
 
