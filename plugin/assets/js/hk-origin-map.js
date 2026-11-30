@@ -546,6 +546,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!saveButton) return;
 
     function updateSaveButton() {
+        console.log('updateSaveButton()');
         const hasContent = Array.from(fields).some(field =>
             field.value.trim() !== ''
         );
