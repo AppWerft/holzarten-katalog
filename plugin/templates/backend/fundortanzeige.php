@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
     </p>
     <form method="post" action="options.php">
         <?php settings_fields('hk_settings_group'); ?>
-        <fieldset>
+        <fieldset class="hk-settings-subsection">
             <legend>Karteneinstellungen</legend>
             <table class="form-table">
                 <tr>
