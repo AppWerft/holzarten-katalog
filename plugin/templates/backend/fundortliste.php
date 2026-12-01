@@ -69,9 +69,9 @@ if (!defined('ABSPATH')) {
                         </td>
                         <td>
                             <?php
-                            echo esc_html(
-                                ($item['zoom'])
-                            );
+                            if (!empty($item['zoom'])) {
+                                echo esc_html($item['zoom']);
+                            }
                             ?>
                         </td>
                     </tr>
