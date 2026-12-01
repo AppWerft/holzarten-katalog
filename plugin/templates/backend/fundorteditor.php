@@ -8,31 +8,17 @@ if (!defined('ABSPATH')) {
     <h1>Holzfundorte – Bearbeitung</h1>
     <form method="post" action="">
         <?php wp_nonce_field('hk_save_fundort', 'hk_fundort_nonce'); ?>
-        <input type="hidden" id="_hk_origin_lat" name="hk_origin_lat"
+        <input class="pickerfield" type="hidden" id="_hk_origin_lat" name="hk_origin_lat"
             value="<?php echo esc_attr($item['lat'] ?? ''); ?>">
-        <input type="hidden" id="_hk_origin_lng" name="hk_origin_lng"
+        <input class="pickerfield" type="hidden" id="_hk_origin_lng" name="hk_origin_lng"
             value="<?php echo esc_attr($item['lng'] ?? ''); ?>">
-        <input type="hidden" id="_hk_origin_zoom" name="hk_origin_zoom"
+        <input class="pickerfield" type="hidden" id="_hk_origin_zoom" name="hk_origin_zoom"
             value="<?php echo esc_attr($item['zoom'] ?? 13); ?>">
         <input
             type="hidden"
             name="hk_fundort_id"
             value="<?php echo esc_attr($item['id'] ?? ''); ?>">
-        <input
-            class="pickerfield"
-            type="hidden"
-            id="_hk_origin_lat"
-            name="hk_origin_lat">
-        <input
-            class="pickerfield"
-            type="hidden"
-            id="_hk_origin_lng"
-            name="hk_origin_lng">
-        <input
-            class="pickerfield"
-            type="hidden"
-            id="_hk_origin_zoom"
-            name="hk_origin_zoom">
+        
         <input
             type="hidden"
             name="hk_action"
