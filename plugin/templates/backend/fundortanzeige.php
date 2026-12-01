@@ -231,6 +231,7 @@ if (!defined('ABSPATH')) {
                 </tr>
             </table>
         </fieldset>
+
         <fieldset class="hk-settings-section">
             <legend>Sichtbarkeit Karte, Fundorttext, Holzarttext auf der Produktdetailseite</legend>
             <table class="form-table">
@@ -248,8 +249,7 @@ if (!defined('ABSPATH')) {
                             value="1"
                             <?php checked(
                                 !empty($settings['anzeigekarte'])
-                            ); ?>
-                            >
+                            ); ?>>
                     </td>
                 </tr>
                 <tr>
@@ -266,8 +266,7 @@ if (!defined('ABSPATH')) {
                             value="1"
                             <?php checked(
                                 !empty($settings['anzeigefundort'])
-                            ); ?>
-                            >
+                            ); ?>>
                     </td>
                 </tr>
                 <tr>
@@ -284,19 +283,18 @@ if (!defined('ABSPATH')) {
                             value="1"
                             <?php checked(
                                 !empty($settings['anzeigeholztext'])
-                            );?>
-                            >
-                      
+                            ); ?>>
+
                     </td>
                 </tr>
             </table>
-
-
         </fieldset>
+
         <p class="description">
             Wenn gesetzt, kann der Shopbesucher mit der Karte interagieren.
             Das verbraucht mehr API-Zugriffe auf den Kachelanbieter – eine Sperre ist interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
         </p>
+
         <div style="display: flex; align-items: center; gap: 10px;">
 
             <button
@@ -314,22 +312,22 @@ if (!defined('ABSPATH')) {
     </form>
 
     <fieldset class="vorschau" id="settings-preview-fieldset">
-    <legend>Vorschau</legend>
+        <legend>Vorschau</legend>
 
-    <div id="preview-fundort-text">
-        Platzhalter für Fundortbeschreibungstext aus Fundortliste
-    </div>
-
-    <div id="hk-anzeigekarte">
-        <div id="settings-preview-wrapper">
-            <div id="settings-preview-map"></div>
+        <div id="preview-fundort-text">
+            Platzhalter für Fundortbeschreibungstext aus Fundortliste. Der Text kann sicher auch mehrzeilig sein.
         </div>
-    </div>
 
-    <div id="hk-anzeigeholztext">
-        Platzhalter für Holzartbeschreibungstext aus Holztabelle
-    </div>
-</fieldset>
+        <div id="preview-fundort-map">
+            <div id="settings-preview-wrapper">
+                <div id="settings-preview-map"></div>
+            </div>
+        </div>
+
+        <div id="preview-holz-text">
+            Platzhalter für Holzartbeschreibungstext aus Holztabelle
+        </div>
+    </fieldset>
     <h2>Verwendung auf öffentlicher Shop-Seite (Frontend)</h2>
     Die Karte wird automatisch in den Beschreibungsblock des Produkte eingefügt, wobei die Position den Bezug zum Fundort hergestellt wird.
     Ist kein Fundort angegeben, entfällt die Karte.
