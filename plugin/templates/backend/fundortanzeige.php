@@ -233,7 +233,7 @@ if (!defined('ABSPATH')) {
         </fieldset>
         <fieldset class="hk-settings-section">
             <legend>Sichtbarkeit Karte, Fundorttext, Holzarttext</legend>
-            <table>
+            <table class="form-table">
                 <tr>
                     <th scope="row">
                         <label for="hk-map-anzeigefundort">
@@ -245,14 +245,29 @@ if (!defined('ABSPATH')) {
                             type="checkbox"
                             id="hk-map-anzeigefundort"
                             name="hk_map_settings[anzeigefundort]"
-                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]); ?>"
-                           >
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]); ?>">
                         <p class="description">
                             ANzeige des Fundorttextes auf der Shopseite
                         </p>
                     </td>
                 </tr>
-
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-anzeigeholztext">
+                            Anzeige des Textes aus Holztabelle
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="checkbox"
+                            id="hk-map-anzeigeholztext"
+                            name="hk_map_settings[anzeigeholztext]"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]); ?>">
+                        <p class="description">
+                            Anzeige des Textes zum Holz auf der Shopseite
+                        </p>
+                    </td>
+                </tr>
             </table>
 
 
