@@ -137,7 +137,7 @@ class HOLZKATALOG_Settings
         }
 
         // Holzfundorteinstellungen
-        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE) {
+        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE) {
             error_log('Holzfundorteinstellungen');
             // Leaflet CSS
             wp_enqueue_style(
