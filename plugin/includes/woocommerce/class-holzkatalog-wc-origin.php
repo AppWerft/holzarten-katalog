@@ -115,6 +115,9 @@ class HOLZKATALOG_WC_Origin
     /**
      * Read-only-Karte auf der Produktseite anzeigen.
      */
+    /**
+     * Fundortkarte auf der öffentlichen Produktseite anzeigen.
+     */
     public function render_map()
     {
         global $product;
@@ -123,17 +126,35 @@ class HOLZKATALOG_WC_Origin
             return;
         }
 
-        $product_id = $product->get_id();
+        // Zugeordneten Fundort ermitteln.
+        $fundort_id = $product->get_meta('_hk_fundort_id');
 
-        $lat = get_post_meta($product_id, '_hk_origin_lat', true);
-        $lng = get_post_meta($product_id, '_hk_origin_lng', true);
-        $zoom = get_post_meta($product_id, '_hk_origin_zoom', true);
-
-        if ($lat === '' || $lng === '') {
+        // Kein Fundort zugeordnet: keine Karte anzeigen.
+        if (!$fundort_id) {
             return;
         }
 
-        // Gemeinsame Karten-Assets laden
+        $fundort = HOLZKATALOG_Fundorte::get($fundort_id);
+
+        if (!is_array($fundort)) {
+            return;
+        }
+
+        $lat  = $fundort['lat'] ?? '';
+        $lng  = $fundort['lng'] ?? '';
+        $zoom = absint($fundort['zoom'] ?? 6);
+
+        // Ohne gültige Koordinaten keine Karte anzeigen.
+        if (
+            $lat === '' ||
+            $lng === '' ||
+            !is_numeric($lat) ||
+            !is_numeric($lng)
+        ) {
+            return;
+        }
+
+        // Benötigte Leaflet-Skripte laden.
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
@@ -148,17 +169,18 @@ class HOLZKATALOG_WC_Origin
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-                // PingLayer-Abhängigkeit ergänzen, falls benötigt
             ],
             HOLZKATALOG_VERSION,
             true
         );
 
+        // Karte mit den Koordinaten des Fundorts ausgeben.
         echo wp_kses_post(
             $this->render_geomap(
-                (int) ($zoom ?: 6),
+                $zoom ?: 6,
                 false,
-                $lat . ',' . $lng
+                $lat,
+                $lng
             )
         );
     }
