@@ -365,10 +365,11 @@ class HOLZKATALOG_Frontend
                 'class'   => 'hk-wood-german',
             ],
         ];
-
+        echo'11111';
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/product-details.php';
         if (file_exists($template)) {
             include $template;
         }
+        echo'22222';
     }
 }
