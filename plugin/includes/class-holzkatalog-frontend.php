@@ -255,7 +255,7 @@ class HOLZKATALOG_Frontend
             }
             error_log(print_r($settings,true));
             // Beschreibung des Holzes
-            if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) && $description && !empty($item['description'])) {
+            if ($description && !empty($item['description'])) {
                 $html .= '<div class="hk-wood-description">'
                     . wp_kses_post($item['description'])
                     . '</div>';
