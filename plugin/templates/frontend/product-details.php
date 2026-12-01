@@ -15,7 +15,8 @@ if (!defined('ABSPATH')) {
 
    
 );
-    print_r($settings);
+    print_r($katalog_settings);
+    print_r($holz_settings);
     foreach ($text_order as $key) : ?>
        
         <?php   
