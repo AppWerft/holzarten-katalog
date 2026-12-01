@@ -6,7 +6,6 @@ if (!defined('ABSPATH')) {
 
     <?php 
     $i=0;
-    print_r($katalog_settings);
     
     foreach ($text_order as $key) : ?>
        
