@@ -98,7 +98,7 @@ git add -A
 
 if ! git diff --cached --quiet; then
     if [[ "$RELEASE" == true ]]; then
-        COMMIT_MESSAGE="Release $TAG – Save Buttom geht, speichert noch nicht"
+        COMMIT_MESSAGE="Release $TAG – Fundorte OK, Latlng fehlt noch"
     else
         COMMIT_MESSAGE="Menü sortiert"
     fi
