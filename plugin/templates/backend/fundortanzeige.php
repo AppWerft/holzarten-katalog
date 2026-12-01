@@ -316,7 +316,7 @@ if (!defined('ABSPATH')) {
     <fieldset class="vorschau" id="settings-preview-fieldset">
     <legend>Vorschau</legend>
 
-    <div id="hk-anzeigefundort">
+    <div id="preview-fundort-text">
         Platzhalter für Fundortbeschreibungstext aus Fundortliste
     </div>
 
