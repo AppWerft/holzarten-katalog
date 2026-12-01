@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
             type="hidden"
             name="hk_fundort_id"
             value="<?php echo esc_attr($item['id'] ?? ''); ?>">
-        
+
         <input
             type="hidden"
             name="hk_action"
@@ -68,12 +68,10 @@ if (!defined('ABSPATH')) {
         );
         ?>
         <p class="submit">
-            <button type="button"
-                id="hk-cancel-fundort"
-                class="button"
-                onclick="document.location.reload();">
+            <a class="button"
+                href="<?php echo esc_url(admin_url('admin.php?page=hk_settings_fundorte')); ?>">
                 Abbrechen
-            </button>
+            </a>
             <button type="submit"
                 name="hk_save_fundort"
                 id="hk_save_fundort"
