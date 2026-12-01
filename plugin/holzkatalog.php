@@ -50,6 +50,8 @@ $holzkatalog_update_checker->getVcsApi()->enableReleaseAssets(
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-constants.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-storage.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-catalog.php';
+require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-fundorte.php';
+
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-woocommerce.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-settings.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-frontend.php';
