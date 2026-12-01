@@ -327,7 +327,7 @@ class HOLZKATALOG_WC_Origin
         $fundorte = HOLZKATALOG_Fundorte::get_all();
 
         $options = [
-            '' => '— Fundort auswählen —',
+            '' => '— keine Fundortangabe —',
         ];
 
         foreach ($fundorte as $fundort) {
