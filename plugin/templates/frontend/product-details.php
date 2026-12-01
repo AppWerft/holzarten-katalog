@@ -23,7 +23,7 @@ if (!defined('ABSPATH')) {
 
         <div class="<?php echo esc_attr($fields[$key]['class']); ?>">
             <?php
-            echo $i++;
+            echo 'I='+$i; $i+=1;
             if ($key === 'description') {
                 echo wp_kses_post($fields[$key]['content']);
             } else {
