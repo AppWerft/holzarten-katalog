@@ -98,7 +98,7 @@ git add -A
 
 if ! git diff --cached --quiet; then
     if [[ "$RELEASE" == true ]]; then
-        COMMIT_MESSAGE="Release $TAG – Fundorte OK, Speichern klappt"
+        COMMIT_MESSAGE="Release $TAG – Fundorte OK, Speichern klappt,Abbruch geht zur Liste"
     else
         COMMIT_MESSAGE="Menü sortiert"
     fi
