@@ -6,14 +6,14 @@ if (!defined('ABSPATH')) {
 <div class="wrap">
     <h1>Holzfundortkarten – Darstellungseinstellungen</h1>
     <p>
-        Den Produkten kann eine Geoposition zugeordnet werden. Die Zuordnung erfolgt über den Fundort.
+        Den Produkten kann ein Fundort zugeordnet werden der wiederum ein geoposition haben kann.
         In diesem Formular kann die Darstellung für alle Produkte
         konfiguriert werden.
     </p>
     <form method="post" action="options.php">
         <?php settings_fields('hk_settings_group'); ?>
         <fieldset class="hk-settings-section">
-            <legend>Karteneinstellungen</legend>
+            <legend>Karteneinstellungen auf der öffentlichen Produktdetailseite</legend>
             <table class="form-table">
                 <tr>
                     <th scope="row">
