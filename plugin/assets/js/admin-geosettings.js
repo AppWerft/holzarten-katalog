@@ -14,16 +14,14 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Formularschalter
     const showFundortInput = document.getElementById('hk-anzeigefundort');
-    const showHolztextInput = document.getElementById('hk-anzeigeholztext');
     const showMapInput = document.getElementById('hk-anzeigekarte');
-    
+    const showHolztextInput = document.getElementById('hk-anzeigeholztext');
+   
     // Vorschau-Elemente
     const previewFundortText = document.getElementById('preview-fundort-text');
     const previewFundortMap = document.getElementById('preview-fundort-map');
     const previewHolzText = document.getElementById('preview-holz-text');
-    console.log('#################')
-    console.log('previewFundortText', previewFundortText)
-    console.log('showFundortInput', showFundortInput)
+    
     if (!previewMap || !previewWrapper || !heightInput || !widthInput) {
         return;
     }
@@ -33,7 +31,8 @@ document.addEventListener('DOMContentLoaded', function () {
     let tileLayer = null;
 
     previewWrapper.style.display = 'flex';
-
+    previewWrapper.style.gap = '10px';
+    
 
     // --------------------------------------------------
     // Vorschaugröße und Position
