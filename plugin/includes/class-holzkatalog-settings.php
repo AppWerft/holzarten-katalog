@@ -289,14 +289,16 @@ class HOLZKATALOG_Settings
 
     public static function save_fundort()
     {
+
+        if (!isset($_POST['hk_save_fundort'])) {
+            error_log('hk_save_fundort nicht gesetzt');
+            return;
+        }
         error_log('Fundort POST: ' . print_r([
             'lat'  => $_POST['hk_origin_lat'] ?? 'FEHLT',
             'lng'  => $_POST['hk_origin_lng'] ?? 'FEHLT',
             'zoom' => $_POST['hk_origin_zoom'] ?? 'FEHLT',
         ], true));
-        if (!isset($_POST['hk_save_fundort'])) {
-            return;
-        }
 
         if (!current_user_can('manage_options')) {
             wp_die('Keine Berechtigung.');
