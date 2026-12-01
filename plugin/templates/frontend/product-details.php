@@ -5,11 +5,18 @@ if (!defined('ABSPATH')) {
 ?>
 
     <?php 
-    
+    $settings = wp_parse_args(
+    $settings ?? [],
+    [
+        HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
+    ]
+   
+);
+ print_r($settings);
     foreach ($text_order as $key) : ?>
        
         <?php   
-         print_r($text_order);
+        
         if (
             !isset($fields[$key]) ||
             !$fields[$key]['enabled'] ||
