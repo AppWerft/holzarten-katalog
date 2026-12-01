@@ -245,7 +245,12 @@ if (!defined('ABSPATH')) {
                             type="checkbox"
                             id="hk-map-anzeigefundort"
                             name="hk_map_settings[anzeigefundort]"
-                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]); ?>">
+                            value="1"
+                            <?php checked(
+                                !empty($settings['anzeigefundort'])
+                            ); ?>>
+                            >
+                            
                         
                     </td>
                 </tr>
@@ -260,7 +265,11 @@ if (!defined('ABSPATH')) {
                             type="checkbox"
                             id="hk-map-anzeigeholztext"
                             name="hk_map_settings[anzeigeholztext]"
-                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]); ?>">
+                            value="1"
+                            <?php checked(
+                                !empty($settings['anzeigeholztext'])
+                            ); ?>>
+                            >
                       
                     </td>
                 </tr>
