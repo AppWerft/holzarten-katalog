@@ -4,6 +4,7 @@ class HOLZKATALOG_Settings
 {
     public static function init()
     {
+        error_log('HOLZKATALOG_Settings::init() aufgerufen');
         add_action('admin_menu', [self::class, 'add_menu']);
         add_action('admin_init', [self::class, 'register_settings']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_scripts']);
@@ -254,7 +255,7 @@ class HOLZKATALOG_Settings
     ';
     }
 
-    
+
 
     /**Rendert Liste oder Editor der Fundorte */
     public static function render_fundortliste()
@@ -288,6 +289,11 @@ class HOLZKATALOG_Settings
 
     public static function save_fundort()
     {
+        error_log('Fundort POST: ' . print_r([
+            'lat'  => $_POST['hk_origin_lat'] ?? 'FEHLT',
+            'lng'  => $_POST['hk_origin_lng'] ?? 'FEHLT',
+            'zoom' => $_POST['hk_origin_zoom'] ?? 'FEHLT',
+        ], true));
         if (!isset($_POST['hk_save_fundort'])) {
             return;
         }
