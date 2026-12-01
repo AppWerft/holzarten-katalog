@@ -98,7 +98,8 @@ git add -A
 
 if ! git diff --cached --quiet; then
     if [[ "$RELEASE" == true ]]; then
-        COMMIT_MESSAGE="Release $TAG – Fundorte OK, alle Karten OK?"
+        COMMIT_MESSAGE="Release $TAG"
+    else
         COMMIT_MESSAGE="Menü sortiert"
     fi
 

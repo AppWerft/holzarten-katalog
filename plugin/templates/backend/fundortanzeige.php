@@ -6,228 +6,234 @@ if (!defined('ABSPATH')) {
 <div class="wrap">
     <h1>Holzfundortkarten – Darstellungseinstellungen</h1>
     <p>
-        Den Produkten kann eine Geoposition zugeordnet werden.
+        Den Produkten kann eine Geoposition zugeordnet werden. Die Zuordnung erfolgt über den Fundort.
         In diesem Formular kann die Darstellung für alle Produkte
         konfiguriert werden.
     </p>
     <form method="post" action="options.php">
         <?php settings_fields('hk_settings_group'); ?>
-        <table class="form-table">
-            <tr>
-                <th scope="row">
-                    <label for="hk-tile-provider">
-                        Kartenanbieter
-                    </label>
-                </th>
-                <td>
-                    <select
-                        name="hk_map_settings[tile_provider]"
-                        id="hk-tile-provider">
-                        <?php foreach ($providers as $key => $label) : ?>
+        <fieldset>
+            <legend>Karteneinstellungen</legend>
+            <table class="form-table">
+                <tr>
+                    <th scope="row">
+                        <label for="hk-tile-provider">
+                            Kartenanbieter
+                        </label>
+                    </th>
+                    <td>
+                        <select
+                            name="hk_map_settings[tile_provider]"
+                            id="hk-tile-provider">
+                            <?php foreach ($providers as $key => $label) : ?>
+                                <option
+                                    value="<?php echo esc_attr($key); ?>"
+                                    <?php selected($selected, $key); ?>>
+                                    <?php echo esc_html($label); ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="description">
+                            Beachte die jeweiligen Lizenz- und Nutzungsbedingungen
+                            des Kartenanbieters.
+                        </p>
+                    </td>
+                </tr>
+                <tr id="hk-map-apikey-wrapper" style="display:none">
+                    <th scope="row">Eingabe Schlüssel</th>
+                    <td>
+                        <input
+                            type="hidden"
+                            name="hk_map_settings[apikey_key]"
+                            id="hk-map-apikey-key-form"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::APIKEY_KEY] ?? ''); ?>">
+                        <input
+                            type="text"
+                            readonly
+                            disabled
+                            size="6"
+                            id="hk-map-apikey-key"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::APIKEY_KEY] ?? ''); ?>">&nbsp;=&nbsp;
+                        <input
+                            size="20"
+                            type="text"
+                            id="hk-map-apikey-value"
+                            name="hk_map_settings[apikey]"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::APIKEY] ?? ''); ?>">
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-height">
+                            Kartenhöhe
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="range"
+                            id="hk-map-height"
+                            name="hk_map_settings[height]"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::HEIGHT]); ?>"
+                            min="80"
+                            max="400"
+                            step="10">
+                        <span class="description">
+                            Pixel (80–400)
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-width">
+                            Kartenbreite
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="range"
+                            id="hk-map-width"
+                            name="hk_map_settings[width]"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::WIDTH]); ?>"
+                            min="20"
+                            max="100"
+                            step="5">
+                        <span class="description">
+                            Prozent (20–100 %)
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-radius">
+                            Eckenradius
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="range"
+                            id="hk-map-radius"
+                            name="hk_map_settings[radius]"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::RADIUS]); ?>"
+                            min="0"
+                            max="50"
+                            step="1">
+                        <span class="description">
+                            Pixel (0–50)
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-position">
+                            Ausrichtung
+                        </label>
+                    </th>
+                    <td>
+                        <select
+                            id="hk-map-position"
+                            name="hk_map_settings[position]"
+                            style="width: 12em;">
                             <option
-                                value="<?php echo esc_attr($key); ?>"
-                                <?php selected($selected, $key); ?>>
-                                <?php echo esc_html($label); ?>
+                                value="left"
+                                <?php selected($settings[HOLZKATALOG_OPTIONS::POSITION], 'left'); ?>>
+                                Links
                             </option>
-                        <?php endforeach; ?>
-                    </select>
-                    <p class="description">
-                        Beachte die jeweiligen Lizenz- und Nutzungsbedingungen
-                        des Kartenanbieters.
-                    </p>
-                </td>
-            </tr>
-            <tr id="hk-map-apikey-wrapper" style="display:none">
-                <th scope="row">Eingabe Schlüssel</th>
-                <td>
-                    <input
-                        type="hidden"
-                        name="hk_map_settings[apikey_key]"
-                        id="hk-map-apikey-key-form"
-                        value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::APIKEY_KEY] ?? ''); ?>">
-                    <input
-                        type="text"
-                        readonly
-                        disabled
-                        size="6"
-                        id="hk-map-apikey-key"
-                        value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::APIKEY_KEY] ?? ''); ?>">&nbsp;=&nbsp;
-                    <input
-                        size="20"
-                        type="text"
-                        id="hk-map-apikey-value"
-                        name="hk_map_settings[apikey]"
-                        value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::APIKEY] ?? ''); ?>">
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">
-                    <label for="hk-map-height">
-                        Kartenhöhe
-                    </label>
-                </th>
-                <td>
-                    <input
-                        type="range"
-                        id="hk-map-height"
-                        name="hk_map_settings[height]"
-                        value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::HEIGHT]); ?>"
-                        min="80"
-                        max="400"
-                        step="10">
-                    <span class="description">
-                        Pixel (80–400)
-                    </span>
-                </td>
-            </tr>
 
-            <tr>
-                <th scope="row">
-                    <label for="hk-map-width">
-                        Kartenbreite
-                    </label>
-                </th>
-                <td>
-                    <input
-                        type="range"
-                        id="hk-map-width"
-                        name="hk_map_settings[width]"
-                        value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::WIDTH]); ?>"
-                        min="20"
-                        max="100"
-                        step="5">
-                    <span class="description">
-                        Prozent (20–100 %)
-                    </span>
-                </td>
-            </tr>
+                            <option
+                                value="center"
+                                <?php selected($settings[HOLZKATALOG_OPTIONS::POSITION], 'center'); ?>>
+                                Mittig
+                            </option>
 
-            <tr>
-                <th scope="row">
-                    <label for="hk-map-radius">
-                        Eckenradius
-                    </label>
-                </th>
-                <td>
-                    <input
-                        type="range"
-                        id="hk-map-radius"
-                        name="hk_map_settings[radius]"
-                        value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::RADIUS]); ?>"
-                        min="0"
-                        max="50"
-                        step="1">
-                    <span class="description">
-                        Pixel (0–50)
-                    </span>
-                </td>
-            </tr>
+                            <option
+                                value="right"
+                                <?php selected($settings[HOLZKATALOG_OPTIONS::POSITION], 'right'); ?>>
+                                Rechts
+                            </option>
+                        </select>
+                    </td>
+                </tr>
 
-            <tr>
-                <th scope="row">
-                    <label for="hk-map-position">
-                        Ausrichtung
-                    </label>
-                </th>
-                <td>
-                    <select
-                        id="hk-map-position"
-                        name="hk_map_settings[position]"
-                        style="width: 12em;">
-                        <option
-                            value="left"
-                            <?php selected($settings[HOLZKATALOG_OPTIONS::POSITION], 'left'); ?>>
-                            Links
-                        </option>
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-priority">
+                            Position in WooCommerce
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="number"
+                            id="hk-map-priority"
+                            name="hk_map_settings[priority]"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PRIORITY]); ?>"
+                            min="1"
+                            max="100">
+                        <p class="description">
+                            Hook-Priorität: Ein kleinerer Wert bedeutet eine
+                            frühere Ausgabe. Standard: 35.
+                        </p>
+                    </td>
+                </tr>
 
-                        <option
-                            value="center"
-                            <?php selected($settings[HOLZKATALOG_OPTIONS::POSITION], 'center'); ?>>
-                            Mittig
-                        </option>
-
-                        <option
-                            value="right"
-                            <?php selected($settings[HOLZKATALOG_OPTIONS::POSITION], 'right'); ?>>
-                            Rechts
-                        </option>
-                    </select>
-                </td>
-            </tr>
-
-            <tr>
-                <th scope="row">
-                    <label for="hk-map-priority">
-                        Position in WooCommerce
-                    </label>
-                </th>
-                <td>
-                    <input
-                        type="number"
-                        id="hk-map-priority"
-                        name="hk_map_settings[priority]"
-                        value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PRIORITY]); ?>"
-                        min="1"
-                        max="100">
-                    <p class="description">
-                        Hook-Priorität: Ein kleinerer Wert bedeutet eine
-                        frühere Ausgabe. Standard: 35.
-                    </p>
-                </td>
-            </tr>
-
-            <tr>
-                <th scope="row">
-                    <label for="hk-map-pingcolor">
-                        Farbe des Geostandortes
-                    </label>
-                </th>
-                <td>
-                    <input
-                        type="color"
-                        id="hk-map-pingcolor"
-                        name="hk_map_settings[pingcolor]"
-                        value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGCOLOR]); ?>">
-                    <p class="description">
-                        Farbe des Markierungseffekts auf der Karte.
-                    </p>
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">
-                    <label for="hk-map-allowzoom">
-                        Karte ist zoombar
-                    </label>
-                </th>
-                <td>
-                    <input
-                        type="checkbox"
-                        id="hk-map-allowzoom"
-                        name="hk_map_settings[<?php echo HOLZKATALOG_OPTIONS::ALLOW_ZOOM ?>]"
-                        value="1"
-                        <?php checked(
-                            !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM])
-                        ); ?>>
-                </td>
-            </tr>
-            <tr>
-                <th scope="row">
-                    <label for="hk-map-allowzoom">
-                        Karte ist verschieblich
-                    </label>
-                </th>
-                <td>
-                    <input
-                        type="checkbox"
-                        id="hk-map-allowpan"
-                        name="hk_map_settings[<?php echo HOLZKATALOG_OPTIONS::ALLOW_PAN ?>]"
-                        value="1"
-                        <?php checked(
-                            !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])
-                        ); ?>>
-                </td>
-            </tr>
-        </table>
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-pingcolor">
+                            Farbe des Geostandortes
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="color"
+                            id="hk-map-pingcolor"
+                            name="hk_map_settings[pingcolor]"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGCOLOR]); ?>">
+                        <p class="description">
+                            Farbe des Markierungseffekts auf der Karte.
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-allowzoom">
+                            Karte ist zoombar
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="checkbox"
+                            id="hk-map-allowzoom"
+                            name="hk_map_settings[<?php echo HOLZKATALOG_OPTIONS::ALLOW_ZOOM ?>]"
+                            value="1"
+                            <?php checked(
+                                !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM])
+                            ); ?>>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-allowzoom">
+                            Karte ist verschieblich
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="checkbox"
+                            id="hk-map-allowpan"
+                            name="hk_map_settings[<?php echo HOLZKATALOG_OPTIONS::ALLOW_PAN ?>]"
+                            value="1"
+                            <?php checked(
+                                !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])
+                            ); ?>>
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+        <fieldset>
+            <legend>Sichtbarkeit Karte, Fundorttext, Holzarttext</legend>
+        </fieldset>
         <p class="description">
             Wenn gesetzt, kann der Shopbesucher mit der Karte interagieren.
             Das verbraucht mehr API-Zugriffe auf den Kachelanbieter – eine Sperre ist interessant, wenn ein limnitierter Kartenanbieter genutzt wird.
@@ -255,6 +261,6 @@ if (!defined('ABSPATH')) {
         </div>
     </fieldset>
     <h2>Verwendung auf öffentlicher Seite (Frontend)</h2>
-    Die Karte wird automatisch in den Beschreibungsblock des Produkte eingefügt, wobei die Position durch den Positionsparamter festgelegt ist.
-    Die Geo-Position des Produktes wird im Menüpunkt woocommerce/Produkte/Edit festgelegt. Ist keine Position angegeben, entfällt die Karte.
+    Die Karte wird automatisch in den Beschreibungsblock des Produkte eingefügt, wobei die Position den Bezug zum Fundort hergestellt wird.
+    Ist kein Fundort angegeben, entfällt die Karte.
 </div>
