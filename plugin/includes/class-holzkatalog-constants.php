@@ -82,6 +82,9 @@ final class HOLZKATALOG_OPTIONS
     public const RADIUS = 'radius';
     public const ZOOM = 'zoom';
     public const LUPE = 'lupe';
+    public const ANZEIGEFUNDORT = 'anzeigefundort';
+    public const ANZEIGEHOLZTEXT = 'anzeigeholztext';
+    
     public const DESCRIPTION = 'description';
     public const LAT = 'lat';
     public const GER = 'ger';
