@@ -63,7 +63,7 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
-        error_log($hook);
+        error_log('Hook in HOLZKATALOG_Settings::enqueue_scripts'. $hook);
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
             error_log(HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG);
@@ -190,7 +190,7 @@ class HOLZKATALOG_Settings
 
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ORIGIN_MAP,
                 [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET, HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS],
                 file_exists($js_file)
                     ? filemtime($js_file)
