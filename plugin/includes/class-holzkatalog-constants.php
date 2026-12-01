@@ -18,7 +18,7 @@ final class HOLZKATALOG_HOOKS
     public const WC_AJAX_SAVE_ONLYACTIVE = 'wp_ajax_hk_save_only_active';
     public const WC_SINGLE_PRODUCT_SUMMARY = 'woocommerce_single_product_summary';
     public const WP_ADMIN_MENU  = 'admin_menu';
-    public const HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE = 'holzartenkatalog_page_hk_settings_fundorte';
+    public const HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE = 'holzartenkatalog_page_hk_settings_fundortanzeige';
     public const WP_ADMIN_ENQUEUE_SCRIPTS = 'admin_enqueue_scripts';
     public const HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG = 'holzartenkatalog_page_hk_settings_katalog';
 }
