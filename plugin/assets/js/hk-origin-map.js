@@ -143,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
 alert('canEdit')
             function updateMapFields() {
                 const center = map.getCenter();
-                console.log(center,zoom);
+                console.log(center,map.getZoom());
                 latField.value = center.lat.toFixed(6);
                 lngField.value = center.lng.toFixed(6);
                 zoomField.value = map.getZoom();
