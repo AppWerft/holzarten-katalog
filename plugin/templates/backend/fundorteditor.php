@@ -58,8 +58,9 @@ if (!defined('ABSPATH')) {
                             id="hk_fundortbeschreibung"
                             name="hk_fundortbeschreibung"
                             class="large-text pickerfield"
+                            placeholder="Beschreibung des Holzeinschlagplatzes"
                             rows="5"><?php echo esc_textarea($item['description'] ?? ''); ?>
-                            placeholder="Beschreibung des Holzeinschlagplatzes">
+                            >
                         </textarea>
                         <p class="description">
                             Beschreibung und nähere Angaben zum Fundort.
