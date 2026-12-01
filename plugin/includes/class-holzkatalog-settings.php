@@ -190,7 +190,7 @@ class HOLZKATALOG_Settings
 
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ORIGIN_MAP,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
                 [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET, HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS],
                 file_exists($js_file)
                     ? filemtime($js_file)
@@ -294,12 +294,7 @@ class HOLZKATALOG_Settings
         ) {
             return;
         }
-        error_log('Fundort POST: ' . print_r([
-            'lat'  => $_POST['hk_origin_lat'] ?? 'FEHLT',
-            'lng'  => $_POST['hk_origin_lng'] ?? 'FEHLT',
-            'zoom' => $_POST['hk_origin_zoom'] ?? 'FEHLT',
-        ], true));
-
+    
         if (!current_user_can('manage_options')) {
             wp_die('Keine Berechtigung.');
         }
@@ -338,6 +333,7 @@ class HOLZKATALOG_Settings
         );
         exit;
     }
+
     public static function render_holzarten()
     {
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/holzarten.php';
@@ -345,7 +341,6 @@ class HOLZKATALOG_Settings
             include $template;
         } else error_log($template . ' nicht gefunden');
     }
-
 
     public static function sanitize_katalog($input)
     {
