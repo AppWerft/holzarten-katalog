@@ -11,6 +11,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const providerSelect = document.getElementById('hk-tile-provider');
     const pingcolorInput = document.getElementById('hk-map-pingcolor');
+    // Vorschau-Elemente
+    const previewFundortText = document.getElementById('preview-fundort-text');
+    const previewFundortMap = document.getElementById('preview-fundort-map');
+    const previewHolzText = document.getElementById('preview-holz-text');
+
+    // Formularschalter
+    const showFundortInput = document.getElementById('hk-anzeigefundort');
+    const showHolztextInput = document.getElementById('hk-anzeigeholztext');
+    const showMapInput = document.getElementById('hk-anzeigekarte');
 
     if (!previewMap || !previewWrapper || !heightInput || !widthInput) {
         return;
@@ -58,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function () {
         doubleClickZoom: false,
         touchZoom: false,
         boxZoom: false,
-        keyboard: false 
+        keyboard: false
     }).setView(STANDARDPOSITION, 12);
 
     // --------------------------------------------------
@@ -143,6 +152,45 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
+
+    // --------------------------------------------------
+    // Inhalt der Vorschau ein-/ausblenden
+    // --------------------------------------------------
+
+    const updateContentPreview = () => {
+
+        if (previewFundortText && showFundortInput) {
+            previewFundortText.style.display =
+                showFundortInput.checked ? '' : 'none';
+        }
+
+        if (previewFundortMap && showMapInput) {
+            previewFundortMap.style.display =
+                showMapInput.checked ? '' : 'none';
+        }
+
+        if (previewHolzText && showHolztextInput) {
+            previewHolzText.style.display =
+                showHolztextInput.checked ? '' : 'none';
+        }
+
+        // Leaflet muss nach dem Einblenden seine Größe neu berechnen.
+        requestAnimationFrame(() => {
+            map.invalidateSize();
+        });
+    };
+
+    // Auf Änderungen reagieren
+    [
+        showFundortInput,
+        showHolztextInput,
+        showMapInput
+    ].forEach(input => {
+        input?.addEventListener('change', updateContentPreview);
+    });
+
+    // Anfangszustand übernehmen
+    updateContentPreview();
     // --------------------------------------------------
     // Vorschau aktualisieren
     // --------------------------------------------------
