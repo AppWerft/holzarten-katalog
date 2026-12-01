@@ -316,17 +316,17 @@ if (!defined('ABSPATH')) {
     <fieldset class="vorschau" id="settings-preview-fieldset">
     <legend>Vorschau</legend>
 
-    <div id="preview-fundort-text">
+    <div id="hk-anzeigefundort">
         Platzhalter für Fundortbeschreibungstext aus Fundortliste
     </div>
 
-    <div id="preview-fundort-map">
+    <div id="hk-anzeigekarte">
         <div id="settings-preview-wrapper">
             <div id="settings-preview-map"></div>
         </div>
     </div>
 
-    <div id="preview-holz-text">
+    <div id="hk-anzeigeholztext">
         Platzhalter für Holzartbeschreibungstext aus Holztabelle
     </div>
 </fieldset>
