@@ -102,6 +102,7 @@ class HOLZKATALOG_Storage
         $files = [
             'overrides.json' => ['items' => []],
             'images.json'    => ['items' => []],
+            'fundorte.json'  => ['items' => []]
         ];
 
         foreach ($files as $filename => $default) {
