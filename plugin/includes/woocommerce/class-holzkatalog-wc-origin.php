@@ -315,26 +315,20 @@ class HOLZKATALOG_WC_Origin
     public function render_fields()
     {
         global $post;
-
         $product_id = $post ? $post->ID : get_the_ID();
-
         $selected_id = get_post_meta(
             $product_id,
             '_hk_fundort_id',
             true
         );
-
         $fundorte = HOLZKATALOG_Fundorte::get_all();
-
         $options = [
             '' => '— keine Fundortangabe —',
         ];
-
         foreach ($fundorte as $fundort) {
             if (empty($fundort['id'])) {
                 continue;
             }
-
             $options[$fundort['id']] = $fundort['name'] ?? $fundort['id'];
         }
 
