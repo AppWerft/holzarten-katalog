@@ -24,6 +24,7 @@ if (!defined('ABSPATH')) {
                 <th>Bezeichnung</th>
                 <th>Beschreibung</th>
                 <th>Koordinaten</th>
+                <th>Zoomlevel</th>
             </tr>
         </thead>
 
@@ -63,6 +64,13 @@ if (!defined('ABSPATH')) {
                             echo esc_html(
                                 ($item['lat'] ?? '') . ', '
                                     . ($item['lng'] ?? '')
+                            );
+                            ?>
+                        </td>
+                        <td>
+                            <?php
+                            echo esc_html(
+                                ($item['zoom'])
                             );
                             ?>
                         </td>
