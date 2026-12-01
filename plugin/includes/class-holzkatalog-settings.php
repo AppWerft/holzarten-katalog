@@ -223,7 +223,7 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_OPTIONS::POSITION => 'left',
                 HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
                 HOLZKATALOG_OPTIONS::ALLOW_PAN => 1,
-                HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => 'left',
+                HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEKARTE => 1,
                 
