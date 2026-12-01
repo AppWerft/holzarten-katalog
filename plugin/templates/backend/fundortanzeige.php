@@ -236,14 +236,14 @@ if (!defined('ABSPATH')) {
             <table class="form-table">
                 <tr>
                     <th scope="row">
-                        <label for="hk-map-anzeigekarte">
+                        <label for="hk-anzeigefundort">
                             Anzeige der Karte
                         </label>
                     </th>
                     <td>
                         <input
                             type="checkbox"
-                            id="hk-map-anzeigekarte"
+                            id="hk-anzeigefundort"
                             name="hk_map_settings[anzeigekarte]"
                             value="1"
                             <?php checked(
@@ -254,14 +254,14 @@ if (!defined('ABSPATH')) {
                 </tr>
                 <tr>
                     <th scope="row">
-                        <label for="hk-map-anzeigefundort">
+                        <label for="hk-anzeigekarte">
                             Anzeige des Fundorttextes
                         </label>
                     </th>
                     <td>
                         <input
                             type="checkbox"
-                            id="hk-map-anzeigefundort"
+                            id="hk-anzeigekarte"
                             name="hk_map_settings[anzeigefundort]"
                             value="1"
                             <?php checked(
@@ -272,14 +272,14 @@ if (!defined('ABSPATH')) {
                 </tr>
                 <tr>
                     <th scope="row">
-                        <label for="hk-map-anzeigeholztext">
+                        <label for="hk-anzeigeholztext">
                             Anzeige des Textes aus Holztabelle
                         </label>
                     </th>
                     <td>
                         <input
                             type="checkbox"
-                            id="hk-map-anzeigeholztext"
+                            id="hk-anzeigeholztext"
                             name="hk_map_settings[anzeigeholztext]"
                             value="1"
                             <?php checked(
