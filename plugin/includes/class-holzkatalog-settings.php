@@ -4,7 +4,6 @@ class HOLZKATALOG_Settings
 {
     public static function init()
     {
-        error_log('HOLZKATALOG_Settings::init() aufgerufen');
         add_action('admin_menu', [self::class, 'add_menu']);
         add_action('admin_init', [self::class, 'register_settings']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_scripts']);
@@ -66,8 +65,7 @@ class HOLZKATALOG_Settings
         error_log('Hook in HOLZKATALOG_Settings::enqueue_scripts'. $hook);
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
-            error_log(HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG);
-
+          
             $css_file = HOLZKATALOG_PLUGIN_DIR
                 . HOLZKATALOG_CSS::FRONTEND_KATALOG;
 
@@ -100,8 +98,7 @@ class HOLZKATALOG_Settings
                     ? filemtime($css_file)
                     : HOLZKATALOG_VERSION
             );
-            error_log('Origin Picker enqueued: ' . HOLZKATALOG_JS::ORIGIN_MAP);
-            error_log('Hook: ' . $hook);
+           
         }
 
         // Holzarteneinstellungen (Menü: Holzarten)
