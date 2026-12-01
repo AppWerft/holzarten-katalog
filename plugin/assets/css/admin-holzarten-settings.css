@@ -43,9 +43,9 @@
     font-size: 14px;
     font-weight: 500;
     padding: 0 8px;
-    background-color: #eee;
+    background-color: #555;
     border-radius: 3px;
-    color: darkblue !important;
+    color: blue !important;
 }
 
 .hk-settings-subsection {
