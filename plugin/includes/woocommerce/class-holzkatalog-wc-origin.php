@@ -183,6 +183,14 @@ class HOLZKATALOG_WC_Origin
                 $lng
             )
         );
+        // Beschreibung des Fundortes unter der Karte anzeigen.
+        $description = $fundort['description'] ?? '';
+
+        if ($description !== '') {
+            echo '<div class="hk-fundort-description">';
+            echo wpautop(wp_kses_post($description));
+            echo '</div>';
+        }
     }
 
     public function enqueue_admin_scripts($hook)
