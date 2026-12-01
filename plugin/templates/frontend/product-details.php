@@ -5,14 +5,17 @@ if (!defined('ABSPATH')) {
 ?>
 
     <?php 
-    $settings = wp_parse_args(
-    $settings ?? [],
+   $settings = wp_parse_args(
+    get_option('hk_katalog_settings', []),
     [
+        HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT  => 1,
         HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
+        HOLZKATALOG_OPTIONS::ANZEIGEKARTE    => 1,
     ]
+
    
 );
- print_r($settings);
+
     foreach ($text_order as $key) : ?>
        
         <?php   
