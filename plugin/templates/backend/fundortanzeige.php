@@ -248,7 +248,7 @@ if (!defined('ABSPATH')) {
                             value="1"
                             <?php checked(
                                 !empty($settings['anzeigefundort'])
-                            ); ?>>
+                            ); ?>
                             >
                             
                         
@@ -268,7 +268,7 @@ if (!defined('ABSPATH')) {
                             value="1"
                             <?php checked(
                                 !empty($settings['anzeigeholztext'])
-                            ); ?>>
+                            ); ?>
                             >
                       
                     </td>
