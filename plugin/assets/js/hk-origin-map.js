@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .forEach(initOriginMap);
 
     function initOriginMap(mapContainer) {
-        
+
         const options = JSON.parse(mapContainer.dataset.options || '{}');
         const isAdmin = Number(options.admin) === 1;
         // --------------------------------------------------
@@ -109,8 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
             mapWrapper.style.display = 'flex';
             mapWrapper.style.justifyContent =
                 position === 'right' ? 'flex-end' :
-                position === 'center' ? 'center' :
-                'flex-start';
+                    position === 'center' ? 'center' :
+                        'flex-start';
         }
 
         // --------------------------------------------------
@@ -137,10 +137,24 @@ document.addEventListener('DOMContentLoaded', () => {
         L.tileLayer.provider(tileProvider).addTo(map);
 
         // Zoomänderung nur im Admin speichern
-        if (zoomField) {
-            map.on('zoomend', () => {
+        // Kartenposition und Zoom im Admin speichern
+        if (canEdit) {
+
+            function updateMapFields() {
+                const center = map.getCenter();
+
+                latField.value = center.lat.toFixed(6);
+                lngField.value = center.lng.toFixed(6);
                 zoomField.value = map.getZoom();
-            });
+
+                // Speichern-Button aktualisieren
+                if (typeof window.updateSaveButton === 'function') {
+                    window.updateSaveButton();
+                }
+            }
+
+            map.on('moveend', updateMapFields);
+            map.on('zoomend', updateMapFields);
         }
 
         // --------------------------------------------------
@@ -224,40 +238,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function startPing(position) {
 
-    if (!pingLayer) return;
+            if (!pingLayer) return;
 
-    clearPing();
+            clearPing();
 
-    pingLayer.addTo(map);
-    addPing(position);
+            pingLayer.addTo(map);
+            addPing(position);
 
-    pingTimer = setInterval(() => {
+            pingTimer = setInterval(() => {
 
-        let currentPosition = position;
+                let currentPosition = position;
 
-        // Im Backend aktuelle Eingabefelder berücksichtigen
-        if (canEdit) {
+                // Im Backend aktuelle Eingabefelder berücksichtigen
+                if (canEdit) {
 
-            const currentLat = parseFloat(latField.value);
-            const currentLng = parseFloat(lngField.value);
+                    const currentLat = parseFloat(latField.value);
+                    const currentLng = parseFloat(lngField.value);
 
-            if (
-                !Number.isFinite(currentLat) ||
-                !Number.isFinite(currentLng)
-            ) {
-                return;
-            }
+                    if (
+                        !Number.isFinite(currentLat) ||
+                        !Number.isFinite(currentLng)
+                    ) {
+                        return;
+                    }
 
-            currentPosition = {
-                lat: currentLat,
-                lng: currentLng
-            };
+                    currentPosition = {
+                        lat: currentLat,
+                        lng: currentLng
+                    };
+                }
+
+                addPing(currentPosition);
+
+            }, 2500);
         }
-
-        addPing(currentPosition);
-
-    }, 2500);
-}
 
         // Vorhandene Position anzeigen
         if (hasPosition) {

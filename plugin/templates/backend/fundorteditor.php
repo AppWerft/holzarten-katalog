@@ -33,11 +33,11 @@ if (!defined('ABSPATH')) {
             type="hidden"
             id="_hk_origin_zoom"
             name="hk_origin_zoom">
-        <input 
-            type="hidden" 
-            name="hk_action" 
+        <input
+            type="hidden"
+            name="hk_action"
             value="hk_save_fundort">
-            
+
         <table class="form-table" role="presentation">
             <tbody>
                 <tr>
@@ -73,7 +73,14 @@ if (!defined('ABSPATH')) {
             </tbody>
         </table>
 
-        <?php echo HOLZKATALOG_Settings::render_geomap(); ?>
+        <?php
+        echo HOLZKATALOG_Settings::render_geomap(
+            (int) ($item['zoom'] ?? 13),
+            true,
+            $item['lat'] ?? '',
+            $item['lng'] ?? ''
+        );
+        ?>
         <p class="submit">
             <button type="button"
                 id="hk-cancel-fundort"
