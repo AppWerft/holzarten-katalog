@@ -253,7 +253,9 @@ class HOLZKATALOG_Frontend
                     . esc_html($name_latin)
                     . '</span>';
             }
-             print_r($settings);
+            echo '<pre>';
+            print_r($settings);
+             echo '</pre>';
             // Beschreibung des Holzes
             if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) && $description && !empty($item['description'])) {
                 $html .= '<div class="hk-wood-description">'
