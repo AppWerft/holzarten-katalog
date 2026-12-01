@@ -98,7 +98,7 @@ git add -A
 
 if ! git diff --cached --quiet; then
     if [[ "$RELEASE" == true ]]; then
-        COMMIT_MESSAGE="Release $TAG"
+        COMMIT_MESSAGE="Release $TAG fdundortschalter OK im BE"
     else
         COMMIT_MESSAGE="Menü sortiert"
     fi
