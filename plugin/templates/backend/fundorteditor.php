@@ -37,6 +37,7 @@ if (!defined('ABSPATH')) {
             type="hidden" 
             name="hk_action" 
             value="save_fundort">
+
         <table class="form-table" role="presentation">
             <tbody>
                 <tr>
@@ -81,7 +82,6 @@ if (!defined('ABSPATH')) {
                 Abbrechen
             </button>
             <button type="submit"
-                name="hk_save_fundort"
                 id="hk_save_fundort"
                 disabled
                 class="button button-primary">
