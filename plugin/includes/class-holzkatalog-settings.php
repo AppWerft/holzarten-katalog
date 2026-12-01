@@ -289,9 +289,9 @@ class HOLZKATALOG_Settings
 
     public static function save_fundort()
     {
-
-        if (!isset($_POST['hk_save_fundort'])) {
-            error_log('hk_save_fundort nicht gesetzt');
+        if (
+            ($_POST['hk_action'] ?? '') !== 'hk_save_fundort'
+        ) {
             return;
         }
         error_log('Fundort POST: ' . print_r([

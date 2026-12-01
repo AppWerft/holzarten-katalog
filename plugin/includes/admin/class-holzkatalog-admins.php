@@ -104,6 +104,32 @@ class HOLZKATALOG_Admins
             99
         );
     }
+
+    /**
+     * Fundortverwaltung anzeigen.
+     */
+    public function fundorte_page()
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die('Keine Berechtigung.');
+        }
+
+        $edit_id = isset($_GET['edit'])
+            ? sanitize_text_field(wp_unslash($_GET['edit']))
+            : '';
+
+        $item = $edit_id
+            ? HOLZKATALOG_Fundorte::get($edit_id)
+            : null;
+
+        $items = HOLZKATALOG_Fundorte::get_all();
+
+        if ($item || isset($_GET['new'])) {
+            include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundorteditor.php';
+        } else {
+            include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortliste.php';
+        }
+    }
     /**
      * Import- und Exportseite anzeigen.
      */
