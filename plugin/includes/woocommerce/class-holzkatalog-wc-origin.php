@@ -233,10 +233,12 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
-
+        // JS für Verwaltung der Fundorte, also mit Ortssuche
+        // rendert in 
+        error_log(' JS für Verwaltung der Fundorte, also mit Ortssuche');
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PRODUKT_GEOSETTINGS,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,

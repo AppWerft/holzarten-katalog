@@ -1,7 +1,7 @@
 
 
 document.addEventListener('DOMContentLoaded', () => {
-   alert('');
+   
     const STANDARDPOSITION = [51.33, 12.42];
     if (typeof L === 'undefined') {
        
