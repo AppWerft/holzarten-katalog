@@ -36,7 +36,7 @@ class HOLZKATALOG_WC_Origin
             [$this, 'render_map'],
             absint($settings[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35)
         );
-        
+
         add_action(
             HOLZKATALOG_HOOKS::WC_ADMIN_PROCESS_PRODUCT_OBJECT, // Hook
             [$this, 'limit_wood_attribute'],
@@ -164,57 +164,57 @@ class HOLZKATALOG_WC_Origin
     }
 
     public function enqueue_admin_scripts($hook)
-{
+    {
 
-error_log('Admin Hook: ' . $hook);
-    if (
-        $hook !== HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE ||
-        (!isset($_GET['new']) && !isset($_GET['edit']))
-    ) {
-        return;
-    }
+        error_log('Admin Hook: ' . $hook);
+        if (
+            $hook !== HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE ||
+            (!isset($_GET['new']) && !isset($_GET['edit']))
+        ) {
+            return;
+        }
 
-    wp_enqueue_style(
-        HOLZKATALOG_STYLE_HANDLES::ADMIN,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::HK_ADMIN,
-        [],
-        HOLZKATALOG_VERSION
-    );
+        wp_enqueue_style(
+            HOLZKATALOG_STYLE_HANDLES::ADMIN,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::HK_ADMIN,
+            [],
+            HOLZKATALOG_VERSION
+        );
 
-    wp_enqueue_style(
-        HOLZKATALOG_STYLE_HANDLES::LEAFLET,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
-        [],
-        '1.9.4'
-    );
+        wp_enqueue_style(
+            HOLZKATALOG_STYLE_HANDLES::LEAFLET,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
+            [],
+            '1.9.4'
+        );
 
-    wp_enqueue_script(
-        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
-        [],
-        '1.9.4',
-        true
-    );
-
-    wp_enqueue_script(
-        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-        [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-        HOLZKATALOG_VERSION,
-        true
-    );
-
-    wp_enqueue_script(
-        HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PRODUKT_GEOSETTINGS,
-        [
+        wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
+            [],
+            '1.9.4',
+            true
+        );
+
+        wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-        ],
-        HOLZKATALOG_VERSION,
-        true
-    );
-}
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
+            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+            HOLZKATALOG_VERSION,
+            true
+        );
+
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PRODUKT_GEOSETTINGS,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
+    }
 
     public function enqueue_geosuche_assets($hook)
     {
@@ -309,55 +309,45 @@ error_log('Admin Hook: ' . $hook);
     /**
      * Herkunftskoordinaten im Produkteditor anzeigen.
      */
+    /**
+     * Fundort im Produkteditor auswählen.
+     */
     public function render_fields()
     {
-        echo '<div class="options_group">';
-        $product_id = get_the_ID();
-        $lat  = get_post_meta($product_id, '_hk_origin_lat', true);
-        $lng  = get_post_meta($product_id, '_hk_origin_lng', true);
-        $zoom = get_post_meta($product_id, '_hk_origin_zoom', true);
-        if ($zoom === '') {
-            $zoom = 6;
+        global $post;
+
+        $product_id = $post ? $post->ID : get_the_ID();
+
+        $selected_id = get_post_meta(
+            $product_id,
+            '_hk_fundort_id',
+            true
+        );
+
+        $fundorte = HOLZKATALOG_Fundorte::get_all();
+
+        $options = [
+            '' => '— Fundort auswählen —',
+        ];
+
+        foreach ($fundorte as $fundort) {
+            if (empty($fundort['id'])) {
+                continue;
+            }
+
+            $options[$fundort['id']] = $fundort['name'] ?? $fundort['id'];
         }
 
-        $zoom = (int) $zoom;
+        echo '<div class="options_group">';
 
-        woocommerce_wp_hidden_input([
-            'id'    => '_hk_origin_lat',
-            'value' => $lat,
+        woocommerce_wp_select([
+            'id'          => '_hk_fundort_id',
+            'label'       => 'Holzfundort',
+            'description' => 'Wähle den Herkunftsort des Holzes aus.',
+            'desc_tip'    => true,
+            'options'     => $options,
+            'value'       => $selected_id,
         ]);
-
-        woocommerce_wp_hidden_input([
-            'id'    => '_hk_origin_lng',
-            'value' => $lng,
-        ]);
-
-        woocommerce_wp_hidden_input([
-            'id'    => '_hk_origin_zoom',
-            'value' => $zoom
-        ]);
-
-        echo '</div>';
-
-        echo wp_kses_post($this->render_geomap($zoom, true));
-
-        echo '<div style="margin-bottom:20px; display:flex; align-items:center; gap:10px;">';
-
-        echo '<button
-                    onclick="window.location.reload()"
-                    type="button"
-                    class="button"
-                    id="hk-settings-cancel">
-                    Abbrechen
-                </button>';
-
-        submit_button(
-            __('Aktualisieren', 'holzarten-katalog'),
-            'primary',
-            'save',
-            false,
-            ['id' => 'hk-save-product-bottom']
-        );
 
         echo '</div>';
     }
@@ -365,16 +355,11 @@ error_log('Admin Hook: ' . $hook);
     /**
      * Herkunftskoordinaten speichern.
      */
+    /**
+     * Ausgewählten Fundort speichern.
+     */
     public function save_fields($product)
     {
-        $coordinates = [
-            '_hk_origin_lat' => ['min' => -90, 'max' => 90],
-            '_hk_origin_lng' => ['min' => -180, 'max' => 180],
-            '_hk_origin_zoom' => ['min' => 3, 'max' => 16],
-
-        ];
-
-        // Nonce-Prüfung.
         if (
             !isset($_POST['woocommerce_meta_nonce']) ||
             !check_admin_referer(
@@ -384,28 +369,31 @@ error_log('Admin Hook: ' . $hook);
         ) {
             return;
         }
-        if (isset($_POST['_hk_origin_zoom'])) {
-            $zoom = filter_var(
-                wp_unslash($_POST['_hk_origin_zoom']),
-                FILTER_VALIDATE_INT
-            );
-            if ($zoom !== false && $zoom >= 0 && $zoom <= 19) {
-                $product->update_meta_data('_hk_origin_zoom', $zoom);
+
+        $fundort_id = isset($_POST['_hk_fundort_id'])
+            ? sanitize_text_field(
+                wp_unslash($_POST['_hk_fundort_id'])
+            )
+            : '';
+
+        if ($fundort_id !== '') {
+            $fundort = HOLZKATALOG_Fundorte::get($fundort_id);
+
+            if (is_array($fundort)) {
+                $product->update_meta_data(
+                    '_hk_fundort_id',
+                    $fundort_id
+                );
+            } else {
+                $product->delete_meta_data('_hk_fundort_id');
             }
+        } else {
+            $product->delete_meta_data('_hk_fundort_id');
         }
-        foreach ($coordinates as $key => $range) {
-            if (!isset($_POST[$key])) {
-                continue;
-            }
-            $value = sanitize_text_field(wp_unslash($_POST[$key]));
-            if ($value === '' || !is_numeric($value)) {
-                $product->delete_meta_data($key);
-                continue;
-            }
-            $value = (float) $value;
-            if ($value >= $range['min'] && $value <= $range['max']) {
-                $product->update_meta_data($key, $value);
-            }
-        }
+
+        // Alte produktbezogene Koordinaten entfernen.
+        $product->delete_meta_data('_hk_origin_lat');
+        $product->delete_meta_data('_hk_origin_lng');
+        $product->delete_meta_data('_hk_origin_zoom');
     }
 }
