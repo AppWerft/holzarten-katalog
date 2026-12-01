@@ -8,6 +8,7 @@ class HOLZKATALOG_Settings
         add_action('admin_init', [self::class, 'register_settings']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_scripts']);
         add_action('wp_ajax_hk_preview_katalog', [self::class, 'ajax_preview_katalog']);
+        add_action('admin_init', [self::class, 'save_fundort']);
     }
 
     public static function add_menu()
@@ -65,7 +66,7 @@ class HOLZKATALOG_Settings
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
             error_log(HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG);
-           
+
             $css_file = HOLZKATALOG_PLUGIN_DIR
                 . HOLZKATALOG_CSS::FRONTEND_KATALOG;
 
@@ -252,42 +253,82 @@ class HOLZKATALOG_Settings
         </div>
     ';
     }
-public static function save_fundort()
-{
-    if (!isset($_POST['hk_save_fundort'])) {
-        return;
-    }
 
-    if (
-        !isset($_POST['hk_fundort_nonce']) ||
-        !wp_verify_nonce(
-            $_POST['hk_fundort_nonce'],
-            'hk_save_fundort'
-        )
-    ) {
-        wp_die('Ungültige Sicherheitsprüfung.');
-    }
+    
 
-    // Hier deine bisherigen Speicheroperationen ...
-
-    wp_safe_redirect(
-        admin_url('admin.php?page=hk_settings_fundorte')
-    );
-    exit;
-}
     /**Rendert Liste oder Editor der Fundorte */
     public static function render_fundortliste()
     {
-        if (isset($_GET['new']) || isset($_GET['edit'])) {
-            $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundorteditor.php';
-        } else {
-            $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortliste.php';
+        if (!current_user_can('manage_options')) {
+            wp_die('Keine Berechtigung.');
         }
+
+        $edit_id = isset($_GET['edit'])
+            ? sanitize_text_field(wp_unslash($_GET['edit']))
+            : '';
+
+        $item = $edit_id
+            ? HOLZKATALOG_Fundorte::get($edit_id)
+            : null;
+
+        $items = HOLZKATALOG_Fundorte::get_all();
+
+        if ($item || isset($_GET['new'])) {
+            $template = HOLZKATALOG_PLUGIN_DIR
+                . 'templates/backend/fundorteditor.php';
+        } else {
+            $template = HOLZKATALOG_PLUGIN_DIR
+                . 'templates/backend/fundortliste.php';
+        }
+
         if (file_exists($template)) {
             include $template;
-        } else {
-            error_log('Template nicht gefunden: ' . $template);
         }
+    }
+
+    public static function save_fundort()
+    {
+        if (!isset($_POST['hk_save_fundort'])) {
+            return;
+        }
+
+        if (!current_user_can('manage_options')) {
+            wp_die('Keine Berechtigung.');
+        }
+
+        check_admin_referer('hk_save_fundort', 'hk_fundort_nonce');
+
+        $item = [
+            'id'          => isset($_POST['hk_fundort_id'])
+                ? sanitize_text_field(wp_unslash($_POST['hk_fundort_id']))
+                : '',
+            'name'        => isset($_POST['hk_fundortname'])
+                ? sanitize_text_field(wp_unslash($_POST['hk_fundortname']))
+                : '',
+            'description' => isset($_POST['hk_fundortbeschreibung'])
+                ? sanitize_textarea_field(wp_unslash($_POST['hk_fundortbeschreibung']))
+                : '',
+            'lat'         => isset($_POST['hk_origin_lat'])
+                ? wp_unslash($_POST['hk_origin_lat'])
+                : '',
+            'lng'         => isset($_POST['hk_origin_lng'])
+                ? wp_unslash($_POST['hk_origin_lng'])
+                : '',
+            'zoom'        => isset($_POST['hk_origin_zoom'])
+                ? wp_unslash($_POST['hk_origin_zoom'])
+                : 13,
+        ];
+
+        $id = HOLZKATALOG_Fundorte::save($item);
+
+        if (!$id) {
+            wp_die('Der Fundort konnte nicht gespeichert werden.');
+        }
+
+        wp_safe_redirect(
+            admin_url('admin.php?page=hk_settings_fundorte&saved=1')
+        );
+        exit;
     }
     public static function render_holzarten()
     {
