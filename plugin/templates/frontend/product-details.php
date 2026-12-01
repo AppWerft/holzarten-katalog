@@ -4,7 +4,6 @@ if (!defined('ABSPATH')) {
 }
 ?>
 
-<div class="hk-product-wood-info">
     <?php 
     
     foreach ($text_order as $key) : ?>
@@ -30,4 +29,3 @@ if (!defined('ABSPATH')) {
         </div>
 
     <?php endforeach; ?>
-</div>
