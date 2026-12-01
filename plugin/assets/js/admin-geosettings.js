@@ -11,16 +11,17 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const providerSelect = document.getElementById('hk-tile-provider');
     const pingcolorInput = document.getElementById('hk-map-pingcolor');
+
     // Vorschau-Elemente
     const previewFundortText = document.getElementById('preview-fundort-text');
     const previewFundortMap = document.getElementById('preview-fundort-map');
     const previewHolzText = document.getElementById('preview-holz-text');
-    console.log('reviewFundortText',previewFundortText)
+    console.log('reviewFundortText', previewFundortText)
     // Formularschalter
     const showFundortInput = document.getElementById('hk-anzeigefundort');
     const showHolztextInput = document.getElementById('hk-anzeigeholztext');
     const showMapInput = document.getElementById('hk-anzeigekarte');
-
+    console.log('showFundortInput', showFundortInput)
     if (!previewMap || !previewWrapper || !heightInput || !widthInput) {
         return;
     }
