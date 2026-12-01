@@ -223,8 +223,6 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_OPTIONS::POSITION => 'left',
                 HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
                 HOLZKATALOG_OPTIONS::ALLOW_PAN => 1,
-
-
             ]
         );
         $options = [
@@ -553,6 +551,9 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::APIKEY => $apikey,
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM => !empty($input[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]) ? 1 : 0,
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => !empty($input[HOLZKATALOG_OPTIONS::ALLOW_PAN]) ? 1 : 0,
+            HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => !empty($input[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) ? 1 : 0,
+            HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT  => !empty($input[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) ? 1 : 0,
+            
         ];
     }
 }
