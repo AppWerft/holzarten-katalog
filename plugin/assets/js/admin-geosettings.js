@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const previewFundortText = document.getElementById('preview-fundort-text');
     const previewFundortMap = document.getElementById('preview-fundort-map');
     const previewHolzText = document.getElementById('preview-holz-text');
-
+    console.log('reviewFundortText',previewFundortText)
     // Formularschalter
     const showFundortInput = document.getElementById('hk-anzeigefundort');
     const showHolztextInput = document.getElementById('hk-anzeigeholztext');
