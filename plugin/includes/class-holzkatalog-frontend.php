@@ -91,6 +91,9 @@ class HOLZKATALOG_Frontend
                 HOLZKATALOG_OPTIONS::SPALTEN  => 3,
                 HOLZKATALOG_OPTIONS::CARD  => 0,
                 HOLZKATALOG_OPTIONS::NURPRODUKTE => 0,
+                HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT  => 1,
+                HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
+                HOLZKATALOG_OPTIONS::ANZEIGEKARTE    => 1,
             ]
         );
 
@@ -252,7 +255,7 @@ class HOLZKATALOG_Frontend
             }
 
             // Beschreibung
-            if ($description && !empty($item['description'])) {
+            if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) && $description && !empty($item['description'])) {
                 $html .= '<div class="hk-wood-description">'
                     . wp_kses_post($item['description'])
                     . '</div>';
@@ -342,7 +345,7 @@ class HOLZKATALOG_Frontend
                 'class'   => 'hk-wood-german',
             ],
         ];
-    
+
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/product-details.php';
         if (file_exists($template)) {
             include $template;

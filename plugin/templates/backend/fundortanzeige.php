@@ -315,9 +315,11 @@ if (!defined('ABSPATH')) {
 
     <fieldset class="vorschau" id="settings-preview-fieldset">
         <legend>Vorschau</legend>
+        <div>Platzhalter für Fundortbeschreibungstext</div>
         <div id="settings-preview-wrapper">
             <div id="settings-preview-map"></div>
         </div>
+        <div>Platzhalter für Holzartbescheibungstext</div>
     </fieldset>
     <h2>Verwendung auf öffentlicher Shop-Seite (Frontend)</h2>
     Die Karte wird automatisch in den Beschreibungsblock des Produkte eingefügt, wobei die Position den Bezug zum Fundort hergestellt wird.
