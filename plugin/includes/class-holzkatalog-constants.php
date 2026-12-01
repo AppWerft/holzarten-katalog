@@ -84,7 +84,7 @@ final class HOLZKATALOG_OPTIONS
     public const LUPE = 'lupe';
     public const ANZEIGEFUNDORT = 'anzeigefundort';
     public const ANZEIGEHOLZTEXT = 'anzeigeholztext';
-    
+    public const ANZEIGEKARTE = 'anzeigekarte';
     public const DESCRIPTION = 'description';
     public const LAT = 'lat';
     public const GER = 'ger';

@@ -236,6 +236,24 @@ if (!defined('ABSPATH')) {
             <table class="form-table">
                 <tr>
                     <th scope="row">
+                        <label for="hk-map-anzeigekarte">
+                            Anzeige der Karte
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="checkbox"
+                            id="hk-map-anzeigekarte"
+                            name="hk_map_settings[anzeigekarte]"
+                            value="1"
+                            <?php checked(
+                                !empty($settings['anzeigekarte'])
+                            ); ?>
+                            >
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
                         <label for="hk-map-anzeigefundort">
                             Anzeige des Fundorttextes
                         </label>
@@ -301,7 +319,7 @@ if (!defined('ABSPATH')) {
             <div id="settings-preview-map"></div>
         </div>
     </fieldset>
-    <h2>Verwendung auf öffentlicher Seite (Frontend)</h2>
+    <h2>Verwendung auf öffentlicher Shop-Seite (Frontend)</h2>
     Die Karte wird automatisch in den Beschreibungsblock des Produkte eingefügt, wobei die Position den Bezug zum Fundort hergestellt wird.
     Ist kein Fundort angegeben, entfällt die Karte.
 </div>
