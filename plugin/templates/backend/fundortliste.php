@@ -28,11 +28,49 @@ if (!defined('ABSPATH')) {
         </thead>
 
         <tbody>
-            <tr>
-                <td colspan="3">
-                    Noch keine Fundorte vorhanden.
-                </td>
-            </tr>
+            <?php if (empty($items)) : ?>
+
+                <tr>
+                    <td colspan="3">
+                        Noch keine Fundorte vorhanden.
+                    </td>
+                </tr>
+
+            <?php else : ?>
+
+                <?php foreach ($items as $item) : ?>
+
+                    <tr>
+                        <td>
+                            <strong>
+                                <a href="<?php echo esc_url(
+                                                admin_url(
+                                                    'admin.php?page=hk_settings_fundorte&edit='
+                                                        . rawurlencode($item['id'])
+                                                )
+                                            ); ?>">
+                                    <?php echo esc_html($item['name'] ?? ''); ?>
+                                </a>
+                            </strong>
+                        </td>
+
+                        <td>
+                            <?php echo esc_html($item['description'] ?? ''); ?>
+                        </td>
+
+                        <td>
+                            <?php
+                            echo esc_html(
+                                ($item['lat'] ?? '') . ', '
+                                    . ($item['lng'] ?? '')
+                            );
+                            ?>
+                        </td>
+                    </tr>
+
+                <?php endforeach; ?>
+
+            <?php endif; ?>
         </tbody>
     </table>
 

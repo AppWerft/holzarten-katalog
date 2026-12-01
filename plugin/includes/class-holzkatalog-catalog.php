@@ -228,7 +228,6 @@ class HOLZKATALOG_Catalog
                 'Die Holzart konnte nicht gelöscht werden.'
             );
         }
-
         return true;
     }
     /**
