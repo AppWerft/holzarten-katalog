@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
 }
 ?>
 
-<div class="wrap">
+
 
     <h1>
         Holzfundorte
@@ -36,4 +36,3 @@ if (!defined('ABSPATH')) {
         </tbody>
     </table>
 
-</div>

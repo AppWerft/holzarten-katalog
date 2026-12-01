@@ -252,6 +252,30 @@ class HOLZKATALOG_Settings
         </div>
     ';
     }
+public static function save_fundort()
+{
+    if (!isset($_POST['hk_save_fundort'])) {
+        return;
+    }
+
+    if (
+        !isset($_POST['hk_fundort_nonce']) ||
+        !wp_verify_nonce(
+            $_POST['hk_fundort_nonce'],
+            'hk_save_fundort'
+        )
+    ) {
+        wp_die('Ungültige Sicherheitsprüfung.');
+    }
+
+    // Hier deine bisherigen Speicheroperationen ...
+
+    wp_safe_redirect(
+        admin_url('admin.php?page=hk_settings_fundorte')
+    );
+    exit;
+}
+    /**Rendert Liste oder Editor der Fundorte */
     public static function render_fundortliste()
     {
         if (isset($_GET['new']) || isset($_GET['edit'])) {
