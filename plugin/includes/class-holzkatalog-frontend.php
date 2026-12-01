@@ -269,7 +269,7 @@ class HOLZKATALOG_Frontend
 
 
     public static function render_product_details()
-    {
+    {   echo'render_product_details';
         if (!function_exists('wc_get_product')) {
             return;
         }
@@ -365,11 +365,11 @@ class HOLZKATALOG_Frontend
                 'class'   => 'hk-wood-german',
             ],
         ];
-        echo'11111';
+        
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/product-details.php';
         if (file_exists($template)) {
             include $template;
         }
-        echo'22222';
+       
     }
 }
