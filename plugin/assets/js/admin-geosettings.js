@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
     let tileLayer = null;
 
     previewWrapper.style.display = 'flex';
-    previewWrapper.style.gap = '10px';
+    previewWrapper.style.margin = '10px 0';
     
 
     // --------------------------------------------------
