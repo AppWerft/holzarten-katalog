@@ -7,8 +7,9 @@ if (!defined('ABSPATH')) {
     <?php 
     
     foreach ($text_order as $key) : ?>
-        print_r($text_order);
+       
         <?php   
+         print_r($text_order);
         if (
             !isset($fields[$key]) ||
             !$fields[$key]['enabled'] ||
