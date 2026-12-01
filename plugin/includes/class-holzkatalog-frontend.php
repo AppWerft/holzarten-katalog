@@ -253,7 +253,7 @@ class HOLZKATALOG_Frontend
                     . esc_html($name_latin)
                     . '</span>';
             }
-            error_log(print_r($settings,true));
+            error_log(print_r($settings, true));
             // Beschreibung des Holzes
             if ($description && !empty($item['description'])) {
                 $html .= '<div class="hk-wood-description">'
@@ -312,17 +312,30 @@ class HOLZKATALOG_Frontend
         }
 
         // Darstellungseinstellungen laden
-        $settings = wp_parse_args(
+        // Katalog-Einstellungen
+        $katalog_settings = wp_parse_args(
+            get_option(HOLZKATALOG_OPTIONS::KATALOG_SETTINGS, []),
+            [
+                HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT  => 1,
+                HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
+                HOLZKATALOG_OPTIONS::ANZEIGEKARTE    => 1,
+            ]
+        );
+
+        // Einstellungen für die Darstellung der Holzarten
+        $holz_settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::HOLZARTEN_SETTINGS, []),
             [
                 HOLZKATALOG_OPTIONS::DESCRIPTION => 0,
                 HOLZKATALOG_OPTIONS::LAT         => 1,
                 HOLZKATALOG_OPTIONS::GER         => 1,
-                'text_order'                     => ['description', 'lat', 'ger'],
+                'text_order' => ['description', 'lat', 'ger'],
             ]
         );
 
-        $text_order = $settings['text_order'];
+        $text_order = $holz_settings['text_order'];
+
+       
 
         if (is_string($text_order)) {
             $text_order = explode(',', $text_order);
