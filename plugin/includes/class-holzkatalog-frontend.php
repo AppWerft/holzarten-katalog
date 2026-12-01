@@ -269,7 +269,7 @@ class HOLZKATALOG_Frontend
 
 
     public static function render_product_details()
-    {   echo'render_product_details';
+    {   
         if (!function_exists('wc_get_product')) {
             return;
         }

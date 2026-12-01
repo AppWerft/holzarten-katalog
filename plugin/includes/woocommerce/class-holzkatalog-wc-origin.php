@@ -33,7 +33,7 @@ class HOLZKATALOG_WC_Origin
         // Frontend: Read-only-Karte
         add_action(
             HOLZKATALOG_HOOKS::WC_SINGLE_PRODUCT_SUMMARY,
-            [$this, 'render_map'],
+            [$this, 'render_productdetails'],
             absint($settings[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35)
         );
 
@@ -118,7 +118,7 @@ class HOLZKATALOG_WC_Origin
     /**
      * Fundortkarte auf der öffentlichen Produktseite anzeigen.
      */
-    public function render_map()
+    public function render_productdetails()
     {
         global $product;
 
