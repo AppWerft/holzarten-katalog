@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 ?>
 
     <?php 
-   
+    $i=0;
     print_r($katalog_settings);
     
     foreach ($text_order as $key) : ?>
@@ -23,6 +23,7 @@ if (!defined('ABSPATH')) {
 
         <div class="<?php echo esc_attr($fields[$key]['class']); ?>">
             <?php
+            echo $i++;
             if ($key === 'description') {
                 echo wp_kses_post($fields[$key]['content']);
             } else {
