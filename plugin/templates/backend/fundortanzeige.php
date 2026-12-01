@@ -231,7 +231,7 @@ if (!defined('ABSPATH')) {
                 </tr>
             </table>
         </fieldset>
-        <fieldset>
+        <fieldset class="hk-settings-section">
             <legend>Sichtbarkeit Karte, Fundorttext, Holzarttext</legend>
         </fieldset>
         <p class="description">
