@@ -33,6 +33,10 @@ if (!defined('ABSPATH')) {
             type="hidden"
             id="_hk_origin_zoom"
             name="hk_origin_zoom">
+        <input 
+            type="hidden" 
+            name="hk_action" 
+            value="save_fundort">
         <table class="form-table" role="presentation">
             <tbody>
                 <tr>
