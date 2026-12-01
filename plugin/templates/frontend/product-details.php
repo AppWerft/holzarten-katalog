@@ -3,11 +3,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 ?>
-    
+
     <?php 
    
     print_r($katalog_settings);
-    print_r($holz_settings);
+    
     foreach ($text_order as $key) : ?>
        
         <?php   
