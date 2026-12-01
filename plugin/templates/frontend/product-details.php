@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
 
    
 );
-
+    print_r($settings);
     foreach ($text_order as $key) : ?>
        
         <?php   
