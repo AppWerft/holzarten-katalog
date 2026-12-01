@@ -235,37 +235,40 @@ if (!defined('ABSPATH')) {
         <fieldset class="hk-settings-section">
             <legend>Sichtbarkeit Karte, Fundorttext, Holzarttext auf der Produktdetailseite</legend>
             <table class="form-table">
+                
+                
+               
                 <tr>
                     <th scope="row">
                         <label for="hk-anzeigefundort">
-                            Anzeige der Karte
-                        </label>
-                    </th>
-                    <td>
-                        <input
-                            type="checkbox"
-                            id="hk-anzeigefundort"
-                            name="hk_map_settings[anzeigekarte]"
-                            value="1"
-                            <?php checked(
-                                !empty($settings['anzeigekarte'])
-                            ); ?>>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <label for="hk-anzeigekarte">
                             Anzeige des Fundorttextes
                         </label>
                     </th>
                     <td>
                         <input
                             type="checkbox"
-                            id="hk-anzeigekarte"
+                            id="hk-anzeigefundort"
                             name="hk_map_settings[anzeigefundort]"
                             value="1"
                             <?php checked(
                                 !empty($settings['anzeigefundort'])
+                            ); ?>>
+                    </td>
+                </tr>
+                 <tr>
+                    <th scope="row">
+                        <label for="hk-anzeigekarte">
+                            Anzeige der Karte
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="checkbox"
+                            id="hk-anzeigekarte"
+                            name="hk_map_settings[anzeigekarte]"
+                            value="1"
+                            <?php checked(
+                                !empty($settings['anzeigekarte'])
                             ); ?>>
                     </td>
                 </tr>
