@@ -246,9 +246,7 @@ if (!defined('ABSPATH')) {
                             id="hk-map-anzeigefundort"
                             name="hk_map_settings[anzeigefundort]"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]); ?>">
-                        <p class="description">
-                            ANzeige des Fundorttextes auf der Shopseite
-                        </p>
+                        
                     </td>
                 </tr>
                 <tr>
@@ -263,9 +261,7 @@ if (!defined('ABSPATH')) {
                             id="hk-map-anzeigeholztext"
                             name="hk_map_settings[anzeigeholztext]"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]); ?>">
-                        <p class="description">
-                            Anzeige des Textes zum Holz auf der Shopseite
-                        </p>
+                      
                     </td>
                 </tr>
             </table>
