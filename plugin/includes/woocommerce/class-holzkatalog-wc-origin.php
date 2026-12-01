@@ -126,10 +126,27 @@ class HOLZKATALOG_WC_Origin
             return;
         }
 
+        // Darstellungseinstellungen laden.
+        $settings = wp_parse_args(
+            get_option('hk_katalog_settings', []),
+            [
+                HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => 1,
+                HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
+                HOLZKATALOG_OPTIONS::ANZEIGEKARTE    => 1,
+            ]
+        );
+
+        // Ist weder Fundort noch Karte gewünscht, nichts ausgeben.
+        if (
+            empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) &&
+            empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEKARTE])
+        ) {
+            return;
+        }
+
         // Zugeordneten Fundort ermitteln.
         $fundort_id = $product->get_meta('_hk_fundort_id');
 
-        // Kein Fundort zugeordnet: keine Karte anzeigen.
         if (!$fundort_id) {
             return;
         }
@@ -140,11 +157,26 @@ class HOLZKATALOG_WC_Origin
             return;
         }
 
+        // Fundortbeschreibung anzeigen.
+        if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT])) {
+            $description = $fundort['description'] ?? '';
+
+            if ($description !== '') {
+                echo '<div class="hk-fundort-description">';
+                echo wpautop(wp_kses_post($description));
+                echo '</div>';
+            }
+        }
+
+        // Karte nur bei aktivierter Einstellung und gültigen Koordinaten.
+        if (empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEKARTE])) {
+            return;
+        }
+
         $lat  = $fundort['lat'] ?? '';
         $lng  = $fundort['lng'] ?? '';
         $zoom = absint($fundort['zoom'] ?? 6);
 
-        // Ohne gültige Koordinaten keine Karte anzeigen.
         if (
             $lat === '' ||
             $lng === '' ||
@@ -154,7 +186,6 @@ class HOLZKATALOG_WC_Origin
             return;
         }
 
-        // Benötigte Leaflet-Skripte laden.
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
@@ -174,7 +205,6 @@ class HOLZKATALOG_WC_Origin
             true
         );
 
-        // Karte mit den Koordinaten des Fundorts ausgeben.
         echo wp_kses_post(
             $this->render_geomap(
                 $zoom ?: 6,
@@ -183,16 +213,7 @@ class HOLZKATALOG_WC_Origin
                 $lng
             )
         );
-        // Beschreibung des Fundortes unter der Karte anzeigen.
-        $description = $fundort['description'] ?? '';
-
-        if ($description !== '') {
-            echo '<div class="hk-fundort-description">';
-            echo wpautop(wp_kses_post($description));
-            echo '</div>';
-        }
     }
-
     public function enqueue_admin_scripts($hook)
     {
 
