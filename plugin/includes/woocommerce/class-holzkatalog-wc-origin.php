@@ -206,7 +206,20 @@ class HOLZKATALOG_WC_Origin
             print_r($product->get_meta_data());
 
             echo '</pre>';
-            $holzart_id = $product->get_attribute('pa_holzart');
+            $terms = wp_get_post_terms(
+                $product->get_id(),
+                'pa_holzart'
+            );
+
+            if (!is_wp_error($terms) && !empty($terms)) {
+                $term_id = $terms[0]->term_id;
+                $term_name = $terms[0]->name;
+                $term_slug = $terms[0]->slug;
+
+                echo '<pre>';
+                print_r($terms[0]);
+                echo '</pre>';
+            }
 
             if ($holzart_id !== '') {
                 $holzart = HOLZKATALOG_Catalog::get($holzart_id);
