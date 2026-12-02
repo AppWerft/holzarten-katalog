@@ -132,6 +132,11 @@ class HOLZKATALOG_WC_Origin
             print_r($settings);
             echo '</pre>';
         }
+        echo '<pre>';
+        echo 'MAP_SETTINGS: ' . HOLZKATALOG_OPTIONS::MAP_SETTINGS . "\n";
+        echo 'HOLZARTEN_SETTINGS: ' . HOLZKATALOG_OPTIONS::HOLZARTEN_SETTINGS . "\n";
+        echo 'KATALOG_SETTINGS: ' . HOLZKATALOG_OPTIONS::KATALOG_SETTINGS . "\n";
+        echo '</pre>';
         $fundortsettings = wp_parse_args(
             get_option('hk_settings_group', []),
             []
