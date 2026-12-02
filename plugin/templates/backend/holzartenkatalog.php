@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
             <h1>Holzartenkatalog – Darstellung</h1>
             <p>Einstellungen für die öffentliche Holzartenübersicht. Für die Darstellung der Hölzer gelten die Einstellungen aus HOLZARTEN</p>
             <form id="hk-katalog-settings-form" method="post" action="options.php">
-                <?php settings_fields('hk_katalog_settings_group'); ?>
+                <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::KATALOG); ?>
                 <table class="form-table">
                     <tr>
                         <th scope="row">Sortierung</th>
