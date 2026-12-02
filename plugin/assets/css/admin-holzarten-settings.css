@@ -80,6 +80,7 @@
     padding: 10px 1px;
     margin-bottom: 6px;
     max-width: 200px;
+    border:1px dotted silver;
 }
 
 .hk-sortable-item label {
