@@ -102,27 +102,34 @@ if (!defined('ABSPATH')) {
                     id="hk-text-order"
                     name="hk_holzarten_settings[text_order]"
                     value="<?php echo esc_attr(implode(',', $text_order)); ?>">
-                <ul id="hk-text-sortable" class="hk-text-sortable">
-                    <?php foreach ($text_order as $key):
-                        $field = $text_fields[$key];
-                    ?>
-                        <li class="hk-sortable-item" draggable="true"
-                            data-key="<?php echo esc_attr($key); ?>">
-                            <span class="dashicons dashicons-menu hk-drag-handle"></span>
-                            <label for="<?php echo esc_attr($field['id']); ?>">
-                                <?php echo esc_html($field['label']); ?>
-                            </label>
-                            <input
-                                type="checkbox"
-                                id="<?php echo esc_attr($field['id']); ?>"
-                                name="hk_holzarten_settings[<?php echo esc_attr($key); ?>]"
-                                value="1"
-                                <?php checked($settings[$key] ?? 0, 1); ?>>
+                <table class="form-table">
+                    <tr>
+                        <th></th>
+                        <td>
+                            <ul id="hk-text-sortable" class="hk-text-sortable">
+                                <?php foreach ($text_order as $key):
+                                    $field = $text_fields[$key];
+                                ?>
+                                    <li class="hk-sortable-item" draggable="true"
+                                        data-key="<?php echo esc_attr($key); ?>">
+                                        <span class="dashicons dashicons-menu hk-drag-handle"></span>
+                                        <label for="<?php echo esc_attr($field['id']); ?>">
+                                            <?php echo esc_html($field['label']); ?>
+                                        </label>
+                                        <input
+                                            type="checkbox"
+                                            id="<?php echo esc_attr($field['id']); ?>"
+                                            name="hk_holzarten_settings[<?php echo esc_attr($key); ?>]"
+                                            value="1"
+                                            <?php checked($settings[$key] ?? 0, 1); ?>>
 
-                        </li>
-                    <?php endforeach; ?>
+                                    </li>
+                                <?php endforeach; ?>
 
-                </ul>
+                            </ul>
+                        </td>
+                    </tr>
+                </table>
             </fieldset>
 
         </fieldset>
