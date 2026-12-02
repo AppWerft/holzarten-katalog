@@ -246,48 +246,52 @@ if (!defined('ABSPATH')) {
                         ];
                         ?>
 
+                        <?php
+                        $detail_items = [
+                            'fundortbeschreibung' => [
+                                'id'   => 'hk-anzeigefundort',
+                                'name' => 'anzeigefundort',
+                                'label' => 'Fundortbeschreibung',
+                                'checked' => !empty($settings['anzeigefundort']),
+                            ],
+                            'karte' => [
+                                'id'   => 'hk-anzeigekarte',
+                                'name' => 'anzeigekarte',
+                                'label' => 'Fundortkarte',
+                                'checked' => !empty($settings['anzeigekarte']),
+                            ],
+                            'holzbeschreibung' => [
+                                'id'   => 'hk-anzeigeholztext',
+                                'name' => 'anzeigeholztext',
+                                'label' => 'Holzbeschreibung',
+                                'checked' => !empty($settings['anzeigeholztext']),
+                            ],
+                        ];
+                        ?>
+
                         <ul id="hk-detail-order" class="hk-sortable-list">
 
-                            <li data-key="fundortbeschreibung" draggable="true">
-                                <span class="dashicons dashicons-menu"></span>
-                                <label>
-                                    <input
-                                        id="hk-anzeigefundort"
-                                        type="checkbox"
+                            <?php foreach ($detail_order as $key):
+                                if (!isset($detail_items[$key])) {
+                                    continue;
+                                }
 
-                                        name="hk_map_settings[anzeigefundort]"
-                                        value="1"
-                                        <?php checked(!empty($settings['anzeigefundort'])); ?>>
-                                    Fundortbeschreibung
-                                </label>
-                            </li>
+                                $item = $detail_items[$key];
+                            ?>
+                                <li data-key="<?php echo esc_attr($key); ?>" draggable="true">
+                                    <span class="dashicons dashicons-menu"></span>
 
-                            <li data-key="karte" draggable="true">
-                                <span class="dashicons dashicons-menu"></span>
-                                <label>
-                                    <input
-                                        type="checkbox"
-                                        id="hk-anzeigekarte"
-
-                                        name="hk_map_settings[anzeigekarte]"
-                                        value="1"
-                                        <?php checked(!empty($settings['anzeigekarte'])); ?>>
-                                    Fundortkarte
-                                </label>
-                            </li>
-
-                            <li data-key="holzbeschreibung" draggable="true">
-                                <span class="dashicons dashicons-menu"></span>
-                                <label>
-                                    <input
-                                        type="checkbox"
-                                        id="hk-anzeigeholztext"
-                                        name="hk_map_settings[anzeigeholztext]"
-                                        value="1"
-                                        <?php checked(!empty($settings['anzeigeholztext'])); ?>>
-                                    Holzbeschreibung
-                                </label>
-                            </li>
+                                    <label>
+                                        <input
+                                            type="checkbox"
+                                            id="<?php echo esc_attr($item['id']); ?>"
+                                            name="hk_map_settings[<?php echo esc_attr($item['name']); ?>]"
+                                            value="1"
+                                            <?php checked($item['checked']); ?>>
+                                        <?php echo esc_html($item['label']); ?>
+                                    </label>
+                                </li>
+                            <?php endforeach; ?>
 
                         </ul>
 
