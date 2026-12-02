@@ -261,7 +261,7 @@ if (!defined('ABSPATH')) {
                     <td>
                         <input
                             type="checkbox"
-                            id="hk-anzeigekarte"
+                            
                             name="hk_map_settings[anzeigekarte]"
                             value="1"
                             <?php checked(
@@ -323,6 +323,7 @@ if (!defined('ABSPATH')) {
                                 <span class="dashicons dashicons-menu"></span>
                                 <label>
                                     <input
+                                    id="hk-anzeigekarte"
                                         type="checkbox"
                                         name="hk_map_settings[anzeigekarte]"
                                         value="1"
