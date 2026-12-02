@@ -200,12 +200,19 @@ class HOLZKATALOG_WC_Origin
         // --------------------------------------------------
 
         if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT])) {
-            echo '<pre>';
 
-            print_r($product->get_attributes());
-            print_r($product->get_meta_data());
+            $terms = get_the_terms(
+                $product->get_id(),
+                HOLZKATALOG_ATTRIBUTES::PA_HOLZART
+            );
 
-            echo '</pre>';
+            $holzbeschreibung = '';
+
+            if (!empty($terms) && !is_wp_error($terms)) {
+                $holzbeschreibung = $terms[0]->description;
+            }
+
+            echo wp_kses_post($holzbeschreibung);
             $terms = wp_get_post_terms(
                 $product->get_id(),
                 HOLZKATALOG_ATTRIBUTES::PA_HOLZART
