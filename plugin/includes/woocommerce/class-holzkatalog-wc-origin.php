@@ -136,7 +136,6 @@ class HOLZKATALOG_WC_Origin
             if (!is_array($fundort)) {
                 return;
             }
-            print_r($fundort);
             
             // Fundortbeschreibung anzeigen.
             if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT])) {
@@ -164,7 +163,7 @@ class HOLZKATALOG_WC_Origin
                 !is_numeric($lat) ||
                 !is_numeric($lng)
             ) {
-                return;
+            //    return;
             }
 
             wp_enqueue_script(
