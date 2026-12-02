@@ -120,6 +120,7 @@ class HOLZKATALOG_WC_Origin
     {
         global $product;
         if (!($product instanceof WC_Product)) {
+            print('kein Produkt');
             return;
         }
 
