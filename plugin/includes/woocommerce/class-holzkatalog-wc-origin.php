@@ -122,23 +122,15 @@ class HOLZKATALOG_WC_Origin
     {
         global $product;
 
-        $optiongroups = [
-            HOLZKATALOG_SETTINGSGROUP::KATALOG,
-            HOLZKATALOG_SETTINGSGROUP::FUNDORTE,
-            HOLZKATALOG_SETTINGSGROUP::HOLZARTEN
-        ];
     
-        $mapsettings = get_option(
+        $settings = get_option(
             HOLZKATALOG_OPTIONS::MAP_SETTINGS,
             []
         );
         echo '<pre>';
-        print_r($mapsettings);
+        print_r($settings);
         echo '</pre>';
-        $fundortsettings = wp_parse_args(
-            get_option(HOLZKATALOG_SETTINGSGROUP::FUNDORTE, []),
-            []
-        );
+        
 
         // Ist weder Fundort noch Karte gewünscht, nichts ausgeben.
         if (
