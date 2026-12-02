@@ -127,21 +127,13 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_SETTINGSGROUP::FUNDORTE,
             HOLZKATALOG_SETTINGSGROUP::HOLZARTEN
         ];
-        foreach ($optiongroups as $og) {
-            $settings = wp_parse_args(
-                get_option($og, []),
-                []
-            );
-            echo '<pre>';
-            print_r($settings);
-            echo '</pre>';
-        }
-        $fundortsettings = get_option(
+    
+        $mapsettings = get_option(
             HOLZKATALOG_OPTIONS::MAP_SETTINGS,
             []
         );
         echo '<pre>';
-        print_r($fundortsettings);
+        print_r($mapsettings);
         echo '</pre>';
         $fundortsettings = wp_parse_args(
             get_option(HOLZKATALOG_SETTINGSGROUP::FUNDORTE, []),
