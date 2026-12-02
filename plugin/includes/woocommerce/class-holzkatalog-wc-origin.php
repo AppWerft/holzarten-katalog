@@ -127,16 +127,14 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_OPTIONS::MAP_SETTINGS,
             []
         );
-        print_r($settings);
-
+//        print_r($settings);
         $fundort_id = $product->get_meta('_hk_fundort_id');
-
         if ($fundort_id) {
             $fundort = HOLZKATALOG_Fundorte::get($fundort_id);
             if (!is_array($fundort)) {
                 return;
             }
-            
+
             // Fundortbeschreibung anzeigen.
             if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT])) {
                 $description = $fundort['description'] ?? '';
@@ -152,47 +150,41 @@ class HOLZKATALOG_WC_Origin
             if (empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEKARTE])) {
                 return;
             }
-
             $lat  = $fundort['lat'] ?? '';
             $lng  = $fundort['lng'] ?? '';
             $zoom = absint($fundort['zoom'] ?? 6);
-
             if (
-                $lat === '' ||
-                $lng === '' ||
-                !is_numeric($lat) ||
-                !is_numeric($lng)
+                $lat != '' &&
+                $lng != '' &&
+                is_numeric($lat) ||
+                is_numeric($lng)
             ) {
-            //    return;
-            }
-
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-                [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-                HOLZKATALOG_VERSION,
-                true
-            );
-
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
-                [
-                    HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-                ],
-                HOLZKATALOG_VERSION,
-                true
-            );
-
-            echo wp_kses_post(
-                $this->render_geomap(
-                    $zoom ?: 6,
-                    false,
-                    $lat,
-                    $lng
-                )
-            );
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
+                    [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
+                wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
+                    [
+                        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+                    ],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
+                echo wp_kses_post(
+                    $this->render_geomap(
+                        $zoom ?: 6,
+                        false,
+                        $lat,
+                        $lng
+                    )
+                );
+            }
         } else echo "kein Fundort";
         print "// Holzanzeige?";
         if ($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) {
@@ -204,7 +196,6 @@ class HOLZKATALOG_WC_Origin
                 print_r($holzart);
                 if (is_array($holzart)) {
                     $description = $holzart['description'] ?? '';
-
                     if ($description !== '') {
                         echo '<div style="border:2px dotted blue" class="hk-holzart-description">';
                         echo wpautop(wp_kses_post($description));
