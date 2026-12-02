@@ -132,13 +132,11 @@ class HOLZKATALOG_WC_Origin
         $fundort_id = $product->get_meta('_hk_fundort_id');
 
         if ($fundort_id) {
-
             $fundort = HOLZKATALOG_Fundorte::get($fundort_id);
-
+            print_r($fundort);
             if (!is_array($fundort)) {
                 return;
             }
-
             // Fundortbeschreibung anzeigen.
             if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT])) {
                 $description = $fundort['description'] ?? '';
@@ -196,9 +194,9 @@ class HOLZKATALOG_WC_Origin
                 )
             );
         } else echo "kein Fundort";
-        print "111";
+        print "// Holzanzeige?";
         if ($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) {
-            print "222";
+            print "// Holzanzeige!";
             $holzart_id = $product->get_attribute('pa_holzart');
             print('holzartId=' . $holzart_id);
             if ($holzart_id !== '') {
