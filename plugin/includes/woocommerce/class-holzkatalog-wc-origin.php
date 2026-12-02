@@ -129,13 +129,15 @@ class HOLZKATALOG_WC_Origin
         );
        
         // Ist weder Fundort noch Karte gewünscht, nichts ausgeben.
-        if (
+        /*if (
             empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) &&
-            empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEKARTE])
+            empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEKARTE]) &&
+            empty($settings[HOLZKATALOG_OPTIONS::HOLZARTEN_SETTINGSANZEIGEKARTE]) &&
+            
         ) {
             print('nix ausgeben');
             return;
-        }
+        }*/
 
         // Zugeordneten Fundort ermitteln.
         $fundort_id = $product->get_meta('_hk_fundort_id');
