@@ -126,8 +126,7 @@ class HOLZKATALOG_WC_Origin
         $settings = get_option(
             HOLZKATALOG_OPTIONS::MAP_SETTINGS,
             []
-        );
-       
+        );print_r($settings);
         // Ist weder Fundort noch Karte gewünscht, nichts ausgeben.
         /*if (
             empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) &&
@@ -208,7 +207,12 @@ class HOLZKATALOG_WC_Origin
                 $lng
             )
         );
+        if ($settings){}
+        // hier fehlt die optionale Ausagbe des Texts aus dem Holzkatalog, 
+        // also die Holzbeschreibung
     }
+
+
     public function enqueue_admin_scripts($hook)
     {
 
