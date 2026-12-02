@@ -231,64 +231,6 @@ if (!defined('ABSPATH')) {
                 </tr>
             </table>
         </fieldset>
-
-        <fieldset class="hk-settings-section">
-            <legend>Sichtbarkeit Karte, Fundorttext, Holzarttext auf der Produktdetailseite</legend>
-            <table class="form-table">
-                <tr>
-                    <th scope="row">
-                        <label for="hk-anzeigefundort">
-                            Anzeige des Fundorttextes
-                        </label>
-                    </th>
-                    <td>
-                        <input
-                            type="checkbox"
-                            id="hk-anzeigefundort"
-                            name="hk_map_settings[anzeigefundort]"
-                            value="1"
-                            <?php checked(
-                                !empty($settings['anzeigefundort'])
-                            ); ?>>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <label for="hk-anzeigekarte">
-                            Anzeige der Karte
-                        </label>
-                    </th>
-                    <td>
-                        <input
-                            type="checkbox"
-                            
-                            name="hk_map_settings[anzeigekarte]"
-                            value="1"
-                            <?php checked(
-                                !empty($settings['anzeigekarte'])
-                            ); ?>>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row">
-                        <label for="hk-anzeigeholztext">
-                            Anzeige des Textes aus Holztabelle
-                        </label>
-                    </th>
-                    <td>
-                        <input
-                            type="checkbox"
-                            id="hk-anzeigeholztext"
-                            name="hk_map_settings[anzeigeholztext]"
-                            value="1"
-                            <?php checked(
-                                !empty($settings['anzeigeholztext'])
-                            ); ?>>
-
-                    </td>
-                </tr>
-            </table>
-        </fieldset>
         <fieldset class="hk-settings-section">
             <legend>Sichtbarkeit und Reihenfolge auf der Produktdetailseite</legend>
 
@@ -311,6 +253,7 @@ if (!defined('ABSPATH')) {
                                 <span class="dashicons dashicons-menu"></span>
                                 <label>
                                     <input
+                                        id="hk-anzeigefundort"
                                         type="checkbox"
                                         name="hk_map_settings[anzeigefundort]"
                                         value="1"
@@ -323,7 +266,7 @@ if (!defined('ABSPATH')) {
                                 <span class="dashicons dashicons-menu"></span>
                                 <label>
                                     <input
-                                    id="hk-anzeigekarte"
+                                        id="hk-anzeigekarte"
                                         type="checkbox"
                                         name="hk_map_settings[anzeigekarte]"
                                         value="1"
@@ -337,6 +280,7 @@ if (!defined('ABSPATH')) {
                                 <label>
                                     <input
                                         type="checkbox"
+                                        id="hk-anzeigeholztext"
                                         name="hk_map_settings[anzeigeholztext]"
                                         value="1"
                                         <?php checked(!empty($settings['anzeigeholztext'])); ?>>
