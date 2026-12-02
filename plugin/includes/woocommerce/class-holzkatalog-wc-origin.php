@@ -112,21 +112,22 @@ class HOLZKATALOG_WC_Origin
             }
         }
     }
-    /**
-     * Read-only-Karte auf der Produktseite anzeigen.
-     */
+
     /**
      * Fundortkarte auf der öffentlichen Produktseite anzeigen.
      */
     public function render_productdetails()
     {
         global $product;
+        if (!($product instanceof WC_Product)) {
+            return;
+        }
 
-    
         $settings = get_option(
             HOLZKATALOG_OPTIONS::MAP_SETTINGS,
             []
-        );print_r($settings);
+        );
+        print_r($settings);
         // Ist weder Fundort noch Karte gewünscht, nichts ausgeben.
         /*if (
             empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) &&
@@ -207,9 +208,24 @@ class HOLZKATALOG_WC_Origin
                 $lng
             )
         );
-        if ($settings){}
-        // hier fehlt die optionale Ausagbe des Texts aus dem Holzkatalog, 
-        // also die Holzbeschreibung
+        if ($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) {
+
+            $holzart_id = $product->get_attribute('pa_holzart');
+
+            if ($holzart_id !== '') {
+                $holzart = HOLZKATALOG_Catalog::get($holzart_id);
+
+                if (is_array($holzart)) {
+                    $description = $holzart['description'] ?? '';
+
+                    if ($description !== '') {
+                        echo '<div class="hk-holzart-description">';
+                        echo wpautop(wp_kses_post($description));
+                        echo '</div>';
+                    }
+                }
+            }
+        }
     }
 
 
