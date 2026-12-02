@@ -233,6 +233,63 @@ if (!defined('ABSPATH')) {
         </fieldset>
 
         <fieldset class="hk-settings-section">
+            <legend>Sichtbarkeit Karte, Fundorttext, Holzarttext auf der Produktdetailseite</legend>
+            <table class="form-table">
+                <tr>
+                    <th scope="row">
+                        <label for="hk-anzeigefundort">
+                            Anzeige des Fundorttextes
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="checkbox"
+                            id="hk-anzeigefundort"
+                            name="hk_map_settings[anzeigefundort]"
+                            value="1"
+                            <?php checked(
+                                !empty($settings['anzeigefundort'])
+                            ); ?>>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="hk-anzeigekarte">
+                            Anzeige der Karte
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="checkbox"
+                            id="hk-anzeigekarte"
+                            name="hk_map_settings[anzeigekarte]"
+                            value="1"
+                            <?php checked(
+                                !empty($settings['anzeigekarte'])
+                            ); ?>>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="hk-anzeigeholztext">
+                            Anzeige des Textes aus Holztabelle
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="checkbox"
+                            id="hk-anzeigeholztext"
+                            name="hk_map_settings[anzeigeholztext]"
+                            value="1"
+                            <?php checked(
+                                !empty($settings['anzeigeholztext'])
+                            ); ?>>
+
+                    </td>
+                </tr>
+            </table>
+        </fieldset>
+        <fieldset class="hk-settings-section">
             <legend>Sichtbarkeit und Reihenfolge auf der Produktdetailseite</legend>
 
             <table class="form-table">
