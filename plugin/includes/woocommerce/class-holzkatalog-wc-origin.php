@@ -194,48 +194,39 @@ class HOLZKATALOG_WC_Origin
                 }
             }
         }
-
         // --------------------------------------------------
         // Holzartbeschreibung – unabhängig vom Fundort
         // --------------------------------------------------
-
         if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT])) {
 
-            $terms = get_the_terms(
-                $product->get_id(),
-                HOLZKATALOG_ATTRIBUTES::PA_HOLZART
-            );
-
-            $holzbeschreibung = '';
-
-            if (!empty($terms) && !is_wp_error($terms)) {
-                $holzbeschreibung = $terms[0]->description;
-            }
-
-            echo wp_kses_post($holzbeschreibung);
-            $terms = wp_get_post_terms(
-                $product->get_id(),
-                HOLZKATALOG_ATTRIBUTES::PA_HOLZART
-            );
-
-            if ($holzart_id !== '') {
-                $holzart = HOLZKATALOG_Catalog::get($holzart_id);
-
-                if (is_array($holzart)) {
-                    $description = $holzart['description'] ?? '';
-
-                    if ($description !== '') {
-                        echo '<div class="hk-holzart-description">';
-                        echo wpautop(wp_kses_post($description));
-                        echo '</div>';
-                    }
-                }
-                print('<pre>$holzart kein array</pre>');
-            }
-            print('<pre>keine holzart_id</pre>');
-        } else print('keine Holzbeschreibung');
+            $this->render_holzbeschreibung($settings);
+        }
     }
+    public function render_holzbeschreibung($settings)
+    {
+        global $product;
 
+        if (!$product) {
+            return;
+        }
+
+        $terms = get_the_terms(
+            $product->get_id(),
+            HOLZKATALOG_ATTRIBUTES::PA_HOLZART
+        );
+
+        if (empty($terms) || is_wp_error($terms)) {
+            return;
+        }
+
+        $description = $terms[0]->description ?? '';
+
+        if ($description !== '') {
+            echo '<div class="hk-holzart-description">';
+            echo wpautop(wp_kses_post($description));
+            echo '</div>';
+        }
+    }
 
     public function enqueue_admin_scripts($hook)
     {
