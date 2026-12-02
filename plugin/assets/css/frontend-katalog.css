@@ -73,7 +73,7 @@
     padding: 10px 12px;
     margin-bottom: 5px;
     background: #fff;
-    border: 1px solid #ccd0d4;
+    border: 6px solid #ccd0d4;
     cursor: default;
 }
 
@@ -84,5 +84,5 @@
 
 .hk-sortable-list .hk-dragging {
     opacity: 0.4;
-    border: 10px dashed #2271b1;
+    border: 1px dashed #2271b1;
 }
