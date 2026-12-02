@@ -203,33 +203,50 @@ class HOLZKATALOG_WC_Origin
     /**
      * Holzartbeschreibung auf der Produktseite anzeigen.
      */
-    public function render_holzbeschreibung($settings)
-    {
-        global $product;
+   /**
+ * Holzartbeschreibung aus dem JSON-Katalog anzeigen.
+ */
+public function render_holzbeschreibung($settings)
+{
+    global $product;
 
-        if (!($product instanceof WC_Product)) {
-            error_log('$product ist kein WC_Product');
+    if (!($product instanceof WC_Product)) {
+        return;
+    }
+
+    $terms = get_the_terms(
+        $product->get_id(),
+        HOLZKATALOG_ATTRIBUTES::PA_HOLZART
+    );
+
+    if (empty($terms) || is_wp_error($terms)) {
+        return;
+    }
+
+    $holzart_name = $terms[0]->name;
+
+    // Holzart im JSON-Katalog anhand des deutschen Namens suchen.
+    $holzarten = HOLZKATALOG_Catalog::get_all();
+
+    foreach ($holzarten as $holzart) {
+
+        if (
+            trim($holzart['name_de'] ?? '') === trim($holzart_name)
+        ) {
+            $description = $holzart['description'] ?? '';
+
+            if ($description !== '') {
+                echo '<div class="hk-holzart-description">';
+                echo wpautop(wp_kses_post($description));
+                echo '</div>';
+            }
+
             return;
-        }
-
-        $terms = get_the_terms(
-            $product->get_id(),
-            HOLZKATALOG_ATTRIBUTES::PA_HOLZART
-        );
-        print_r($terms);
-        if (empty($terms) || is_wp_error($terms)) {
-            return;
-        }
-
-        // Beschreibung des ersten Holzart-Begriffs
-        $description = $terms[0]->description ?? '';
-
-        if ($description !== '') {
-            echo '<div class="hk-holzart-description">';
-            echo wpautop(wp_kses_post($description));
-            echo '</div>';
         }
     }
+
+    error_log('Holzart nicht im JSON-Katalog gefunden: ' . $holzart_name);
+}
 
     public function enqueue_admin_scripts($hook)
     {
