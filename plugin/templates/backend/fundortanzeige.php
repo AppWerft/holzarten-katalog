@@ -248,13 +248,13 @@ if (!defined('ABSPATH')) {
 
                         <ul id="hk-detail-order" class="hk-sortable-list">
 
-                            <li data-id="fundortbeschreibung">
+                            <li data-id="fundortbeschreibung"  draggable="true">
                                 <span class="dashicons dashicons-menu"></span>
                                 <label>
                                     <input
                                         id="hk-anzeigefundort"
                                         type="checkbox"
-                                        draggable="true"
+                                       
                                         name="hk_map_settings[anzeigefundort]"
                                         value="1"
                                         <?php checked(!empty($settings['anzeigefundort'])); ?>>
@@ -262,12 +262,12 @@ if (!defined('ABSPATH')) {
                                 </label>
                             </li>
 
-                            <li data-id="karte">
+                            <li data-id="karte"  draggable="true">
                                 <span class="dashicons dashicons-menu"></span>
                                 <label>
                                     <input
                                         id="hk-anzeigekarte"
-                                        type="checkbox"
+                                       
                                         draggable="true"
                                         name="hk_map_settings[anzeigekarte]"
                                         value="1"
@@ -276,12 +276,12 @@ if (!defined('ABSPATH')) {
                                 </label>
                             </li>
 
-                            <li data-id="holzbeschreibung">
+                            <li data-id="holzbeschreibung"  draggable="true">
                                 <span class="dashicons dashicons-menu"></span>
                                 <label>
                                     <input
                                         type="checkbox"
-                                        draggable="true"
+                                       
                                         id="hk-anzeigeholztext"
                                         name="hk_map_settings[anzeigeholztext]"
                                         value="1"
