@@ -195,7 +195,7 @@ class HOLZKATALOG_WC_Origin
                     $lng
                 )
             );
-        }
+        } else echo "kein Fundort";
         echo "111";
         if ($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) {
             echo "222";    
