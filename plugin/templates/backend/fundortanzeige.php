@@ -233,60 +233,71 @@ if (!defined('ABSPATH')) {
         </fieldset>
 
         <fieldset class="hk-settings-section">
-            <legend>Sichtbarkeit Karte, Fundorttext, Holzarttext auf der Produktdetailseite</legend>
+            <legend>Sichtbarkeit und Reihenfolge auf der Produktdetailseite</legend>
+
             <table class="form-table">
-                
-                
-               
                 <tr>
-                    <th scope="row">
-                        <label for="hk-anzeigefundort">
-                            Anzeige des Fundorttextes
-                        </label>
-                    </th>
+                    <th scope="row">Anzuzeigende Elemente</th>
                     <td>
+
+                        <?php
+                        $detail_order = $settings['detail_order'] ?? [
+                            'fundortbeschreibung',
+                            'karte',
+                            'holzbeschreibung'
+                        ];
+                        ?>
+
+                        <ul id="hk-detail-order" class="hk-sortable-list">
+
+                            <li data-id="fundortbeschreibung">
+                                <span class="dashicons dashicons-menu"></span>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="hk_map_settings[anzeigefundort]"
+                                        value="1"
+                                        <?php checked(!empty($settings['anzeigefundort'])); ?>>
+                                    Fundortbeschreibung
+                                </label>
+                            </li>
+
+                            <li data-id="karte">
+                                <span class="dashicons dashicons-menu"></span>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="hk_map_settings[anzeigekarte]"
+                                        value="1"
+                                        <?php checked(!empty($settings['anzeigekarte'])); ?>>
+                                    Fundortkarte
+                                </label>
+                            </li>
+
+                            <li data-id="holzbeschreibung">
+                                <span class="dashicons dashicons-menu"></span>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="hk_map_settings[anzeigeholztext]"
+                                        value="1"
+                                        <?php checked(!empty($settings['anzeigeholztext'])); ?>>
+                                    Holzbeschreibung
+                                </label>
+                            </li>
+
+                        </ul>
+
                         <input
-                            type="checkbox"
-                            id="hk-anzeigefundort"
-                            name="hk_map_settings[anzeigefundort]"
-                            value="1"
-                            <?php checked(
-                                !empty($settings['anzeigefundort'])
-                            ); ?>>
-                    </td>
-                </tr>
-                 <tr>
-                    <th scope="row">
-                        <label for="hk-anzeigekarte">
-                            Anzeige der Karte
-                        </label>
-                    </th>
-                    <td>
-                        <input
-                            type="checkbox"
-                            id="hk-anzeigekarte"
-                            name="hk_map_settings[anzeigekarte]"
-                            value="1"
-                            <?php checked(
-                                !empty($settings['anzeigekarte'])
-                            ); ?>>
-                    </td>
-                </tr>   
-                <tr>
-                    <th scope="row">
-                        <label for="hk-anzeigeholztext">
-                            Anzeige des Textes aus Holztabelle
-                        </label>
-                    </th>
-                    <td>
-                        <input
-                            type="checkbox"
-                            id="hk-anzeigeholztext"
-                            name="hk_map_settings[anzeigeholztext]"
-                            value="1"
-                            <?php checked(
-                                !empty($settings['anzeigeholztext'])
-                            ); ?>>
+                            type="hidden"
+                            id="hk-detail-order-input"
+                            name="hk_map_settings[detail_order]"
+                            value="<?php echo esc_attr(implode(',', $detail_order)); ?>">
+
+                        <p class="description">
+                            Reihenfolge durch Ziehen der Elemente verändern.
+                            Die Checkboxen steuern die Sichtbarkeit.
+                        </p>
 
                     </td>
                 </tr>
