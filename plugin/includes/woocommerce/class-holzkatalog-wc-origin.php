@@ -123,9 +123,10 @@ class HOLZKATALOG_WC_Origin
         global $product;
 
         $optiongroups = [
-            HOLZKATALOG_SETTINGSGROUP::KATALOG, 
-            HOLZKATALOG_SETTINGSGROUP::FUNDORTE, 
-            HOLZKATALOG_SETTINGSGROUP::HOLZARTEN];
+            HOLZKATALOG_SETTINGSGROUP::KATALOG,
+            HOLZKATALOG_SETTINGSGROUP::FUNDORTE,
+            HOLZKATALOG_SETTINGSGROUP::HOLZARTEN
+        ];
         foreach ($optiongroups as $og) {
             $settings = wp_parse_args(
                 get_option($og, []),
@@ -135,10 +136,12 @@ class HOLZKATALOG_WC_Origin
             print_r($settings);
             echo '</pre>';
         }
+        $fundortsettings = get_option(
+            HOLZKATALOG_OPTIONS::MAP_SETTINGS,
+            []
+        );
         echo '<pre>';
-        echo 'MAP_SETTINGS: ' . HOLZKATALOG_OPTIONS::MAP_SETTINGS . "\n";
-        echo 'HOLZARTEN_SETTINGS: ' . HOLZKATALOG_OPTIONS::HOLZARTEN_SETTINGS . "\n";
-        echo 'KATALOG_SETTINGS: ' . HOLZKATALOG_OPTIONS::KATALOG_SETTINGS . "\n";
+        print_r($fundortsettings);
         echo '</pre>';
         $fundortsettings = wp_parse_args(
             get_option(HOLZKATALOG_SETTINGSGROUP::FUNDORTE, []),
