@@ -63,6 +63,12 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const WC_ENHANCED_SELECT = 'wc-enhanced-select';
 }
 
+final class HOLZKATALOG_SETTINGSGROUP {
+    public const FUNDORTE = 'hk_settings_group';
+    public const HOLZARTEN = 'hk_holzarten_settings_group';
+    public const KATALOG = 'hk_katalog_settings_group';
+
+}
 final class HOLZKATALOG_OPTIONS
 {
     public const HOLZARTEN_SETTINGS = 'hk_holzarten_settings';

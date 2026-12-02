@@ -414,7 +414,7 @@ class HOLZKATALOG_Settings
     public static function register_settings()
     {
         register_setting(
-            'hk_settings_group',
+            HOLZKATALOG_SETTINGSGROUP::FUNDORTE,
             HOLZKATALOG_OPTIONS::MAP_SETTINGS,
             [
                 'sanitize_callback' => [self::class, 'sanitize_map']
@@ -422,7 +422,7 @@ class HOLZKATALOG_Settings
         );
 
         register_setting(
-            'hk_holzarten_settings_group',
+            HOLZKATALOG_SETTINGSGROUP::HOLZARTEN,
             HOLZKATALOG_OPTIONS::HOLZARTEN_SETTINGS,
             [
                 'sanitize_callback' => [self::class, 'sanitize_holzarten']
@@ -430,7 +430,7 @@ class HOLZKATALOG_Settings
         );
         
         register_setting(
-            'hk_katalog_settings_group',
+            HOLZKATALOG_SETTINGSGROUP::KATALOG,
             HOLZKATALOG_OPTIONS::KATALOG_SETTINGS,
             [
                 'sanitize_callback' => [self::class, 'sanitize_katalog']

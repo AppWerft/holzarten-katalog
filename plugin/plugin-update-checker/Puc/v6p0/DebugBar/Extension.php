@@ -73,9 +73,7 @@ if ( !class_exists(Extension::class, false) ):
 			$this->preAjaxRequest();
 			$update = $this->updateChecker->checkForUpdates();
 			if ( $update !== null ) {
-				echo "An update is available:";
-				//phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_print_r -- For debugging output.
-				echo '<pre>', esc_html(print_r($update, true)), '</pre>';
+				echo "An update is available:";			
 			} else {
 				echo 'No updates found.';
 			}

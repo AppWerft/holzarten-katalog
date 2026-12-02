@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
     In der Detailanzeige des Produkte kann optional die Holzart angezeigt werden.
     Folgende Einstellungen gelten für dieses Detail.
     <form method="post" action="options.php">
-        <?php settings_fields('hk_holzarten_settings_group'); ?>
+        <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::HOLZARTEN); ?>
         <fieldset class="hk-settings-section">
             <legend>Anzeige Holzinformationen</legend>
 

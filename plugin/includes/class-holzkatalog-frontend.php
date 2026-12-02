@@ -315,7 +315,6 @@ class HOLZKATALOG_Frontend
 
         $raw_settings = get_option(HOLZKATALOG_OPTIONS::KATALOG_SETTINGS, []);
 
-        error_log('KATALOG_SETTINGS RAW: ' . print_r($raw_settings, true));
         // Darstellungseinstellungen laden
         // Katalog-Einstellungen
         $katalog_settings = wp_parse_args(

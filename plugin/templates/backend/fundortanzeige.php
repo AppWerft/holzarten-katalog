@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
         konfiguriert werden.
     </p>
     <form method="post" action="options.php">
-        <?php settings_fields('hk_settings_group'); ?>
+        <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::FUNDORTE); ?>
         <fieldset class="hk-settings-section">
             <legend>Karteneinstellungen auf der öffentlichen Produktdetailseite</legend>
             <table class="form-table">
@@ -271,7 +271,7 @@ if (!defined('ABSPATH')) {
                                 !empty($settings['anzeigekarte'])
                             ); ?>>
                     </td>
-                </tr>
+                </tr>   
                 <tr>
                     <th scope="row">
                         <label for="hk-anzeigeholztext">
