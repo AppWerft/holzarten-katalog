@@ -133,6 +133,7 @@ class HOLZKATALOG_WC_Origin
             empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) &&
             empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEKARTE])
         ) {
+            print('nix ausgeben');
             return;
         }
 
