@@ -254,6 +254,7 @@ if (!defined('ABSPATH')) {
                                     <input
                                         id="hk-anzeigefundort"
                                         type="checkbox"
+                                        draggable="true"
                                         name="hk_map_settings[anzeigefundort]"
                                         value="1"
                                         <?php checked(!empty($settings['anzeigefundort'])); ?>>
@@ -267,6 +268,7 @@ if (!defined('ABSPATH')) {
                                     <input
                                         id="hk-anzeigekarte"
                                         type="checkbox"
+                                        draggable="true"
                                         name="hk_map_settings[anzeigekarte]"
                                         value="1"
                                         <?php checked(!empty($settings['anzeigekarte'])); ?>>
@@ -279,6 +281,7 @@ if (!defined('ABSPATH')) {
                                 <label>
                                     <input
                                         type="checkbox"
+                                        draggable="true"
                                         id="hk-anzeigeholztext"
                                         name="hk_map_settings[anzeigeholztext]"
                                         value="1"
