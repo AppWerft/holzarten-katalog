@@ -197,53 +197,19 @@ class HOLZKATALOG_WC_Origin
         // --------------------------------------------------
         // Holzartbeschreibung – unabhängig vom Fundort
         // --------------------------------------------------
-        if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT])) {
-
-            $this->render_holzbeschreibung($settings);
-        }
+        if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT])) $this->render_holzbeschreibung($settings);
     }
+
+    /**
+     * Holzartbeschreibung auf der Produktseite anzeigen.
+     */
     public function render_holzbeschreibung($settings)
     {
         global $product;
 
-        if (!$product) {
+        if (!($product instanceof WC_Product)) {
             return;
         }
-public function render_holzbeschreibung($settings)
-{
-    global $product;
-
-    if (!$product) {
-        return;
-    }
-
-    $terms = get_the_terms(
-        $product->get_id(),
-        HOLZKATALOG_ATTRIBUTES::PA_HOLZART
-    );
-
-    if (empty($terms) || is_wp_error($terms)) {
-        return;
-    }
-
-    // ID der Holzart
-    $holzart_id = $terms[0]->term_id;
-
-    // Eigenen Holzkatalog abfragen
-    $holzart = HOLZKATALOG_Catalog::get($holzart_id);
-
-    if (!is_array($holzart)) {
-        error_log('Holzart nicht als Array gefunden: ' . $holzart_id);
-        return;
-    }
-
-    $description = $holzart['description'] ?? '';
-
-    if ($description !== '') {
-        echo '<div class="hk-holzart-description">';
-        echo wpautop(wp_kses_post($description));
-        echo '</div>';
-    }
 
         $terms = get_the_terms(
             $product->get_id(),
@@ -254,6 +220,7 @@ public function render_holzbeschreibung($settings)
             return;
         }
 
+        // Beschreibung des ersten Holzart-Begriffs
         $description = $terms[0]->description ?? '';
 
         if ($description !== '') {
