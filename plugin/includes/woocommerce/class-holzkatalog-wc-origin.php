@@ -136,7 +136,7 @@ class HOLZKATALOG_WC_Origin
             ]
         );
         echo '<pre>';
-        var_dump($settings);
+        print_r($settings);
         echo '</pre>';
         // Ist weder Fundort noch Karte gewünscht, nichts ausgeben.
         if (
