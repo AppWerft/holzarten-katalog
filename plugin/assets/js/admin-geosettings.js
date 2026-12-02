@@ -271,7 +271,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const detailOrderInput = document.getElementById('hk-detail-order-input');
 
     if (detailSortable && detailOrderInput) {
-
+        // Aktuelle Reihenfolge beim Laden übernehmen
+        updateDetailOrder();
         let draggedItem = null;
 
         detailSortable.querySelectorAll('li').forEach(item => {
