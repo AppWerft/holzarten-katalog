@@ -133,10 +133,11 @@ class HOLZKATALOG_WC_Origin
 
         if ($fundort_id) {
             $fundort = HOLZKATALOG_Fundorte::get($fundort_id);
-            print_r($fundort);
             if (!is_array($fundort)) {
                 return;
             }
+            print_r($fundort);
+            
             // Fundortbeschreibung anzeigen.
             if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT])) {
                 $description = $fundort['description'] ?? '';
