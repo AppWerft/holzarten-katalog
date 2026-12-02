@@ -428,6 +428,7 @@ class HOLZKATALOG_Settings
                 'sanitize_callback' => [self::class, 'sanitize_holzarten']
             ]
         );
+        
         register_setting(
             'hk_katalog_settings_group',
             HOLZKATALOG_OPTIONS::KATALOG_SETTINGS,

@@ -118,26 +118,35 @@ class HOLZKATALOG_WC_Origin
     /**
      * Fundortkarte auf der öffentlichen Produktseite anzeigen.
      */
-    public function render_productdetails()
-    {
-        global $product;
+        public function render_productdetails()
+        {
+            global $product;
 
-        if (!($product instanceof WC_Product)) {
-            return;
-        }
+            if (!($product instanceof WC_Product)) {
+                return;
+            }
 
-        // Darstellungseinstellungen laden.
-        $settings = wp_parse_args(
-            get_option('hk_katalog_settings', []),
-            [
-                HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => 1,
-                HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
-                HOLZKATALOG_OPTIONS::ANZEIGEKARTE    => 1,
-            ]
-        );
-        echo '<pre>';
-        print_r($settings);
-        echo '</pre>';
+            // Darstellungseinstellungen laden.
+            $katalogsettings = wp_parse_args(
+                get_option('hk_katalog_settings', []),
+                [
+                   
+                ]
+            );
+            // Darstellungseinstellungen laden.
+            $fundortsettings = wp_parse_args(
+                get_option('hk_settings_group', []),
+                [
+                    HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => 1,
+                    HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
+                    HOLZKATALOG_OPTIONS::ANZEIGEKARTE    => 1,
+                ]
+            );
+            echo '<pre>';
+            print_r($katalogsettings);
+            print_r($fundortsettings);
+            
+            echo '</pre>';
         // Ist weder Fundort noch Karte gewünscht, nichts ausgeben.
         if (
             empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) &&
