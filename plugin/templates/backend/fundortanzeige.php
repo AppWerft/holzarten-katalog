@@ -248,7 +248,7 @@ if (!defined('ABSPATH')) {
 
                         <ul id="hk-detail-order" class="hk-sortable-list">
 
-                            <li data-id="fundortbeschreibung" draggable="true">
+                            <li data-key="fundortbeschreibung" draggable="true">
                                 <span class="dashicons dashicons-menu"></span>
                                 <label>
                                     <input
@@ -262,7 +262,7 @@ if (!defined('ABSPATH')) {
                                 </label>
                             </li>
 
-                            <li data-id="karte" draggable="true">
+                            <li data-key="karte" draggable="true">
                                 <span class="dashicons dashicons-menu"></span>
                                 <label>
                                     <input
@@ -276,7 +276,7 @@ if (!defined('ABSPATH')) {
                                 </label>
                             </li>
 
-                            <li data-id="holzbeschreibung" draggable="true">
+                            <li data-key="holzbeschreibung" draggable="true">
                                 <span class="dashicons dashicons-menu"></span>
                                 <label>
                                     <input
