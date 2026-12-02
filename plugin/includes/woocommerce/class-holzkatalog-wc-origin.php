@@ -130,16 +130,13 @@ class HOLZKATALOG_WC_Origin
             $katalogsettings = wp_parse_args(
                 get_option('hk_katalog_settings', []),
                 [
-                   
+
                 ]
             );
             // Darstellungseinstellungen laden.
             $fundortsettings = wp_parse_args(
                 get_option('hk_settings_group', []),
                 [
-                    HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => 1,
-                    HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
-                    HOLZKATALOG_OPTIONS::ANZEIGEKARTE    => 1,
                 ]
             );
             echo '<pre>';
