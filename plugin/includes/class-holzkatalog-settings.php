@@ -79,9 +79,9 @@ class HOLZKATALOG_Settings
 
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
-                HOLZKATALOG_PLUGIN_URL .HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG ,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
                 [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-                 HOLZKATALOG_VERSION,
+                HOLZKATALOG_VERSION,
                 true
             );
             wp_enqueue_script(
@@ -525,7 +525,27 @@ class HOLZKATALOG_Settings
         if (!$apikey_key) {
             $apikey = '';
         }
+        // Reihenfolge der Produktdetails
+        $allowed_order = [
+            'fundortbeschreibung',
+            'karte',
+            'holzbeschreibung',
+        ];
 
+        $detail_order = array_values(array_unique(array_filter(
+            array_map(
+                'sanitize_key',
+                explode(',', $input['detail_order'] ?? '')
+            ),
+            fn($key) => in_array($key, $allowed_order, true)
+        )));
+
+        // Fehlende Einträge ergänzen
+        foreach ($allowed_order as $key) {
+            if (!in_array($key, $detail_order, true)) {
+                $detail_order[] = $key;
+            }
+        }
         return [
             HOLZKATALOG_OPTIONS::HEIGHT => max(100, min(800, absint($input[HOLZKATALOG_OPTIONS::HEIGHT] ?? 200))),
             HOLZKATALOG_OPTIONS::WIDTH => max(20, min(100, absint($input[HOLZKATALOG_OPTIONS::WIDTH] ?? 100))),
