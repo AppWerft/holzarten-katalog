@@ -98,7 +98,7 @@ git add -A
 
 if ! git diff --cached --quiet; then
     if [[ "$RELEASE" == true ]]; then
-        COMMIT_MESSAGE="Release $TAG FE OK, Holztext OK"
+        COMMIT_MESSAGE="Release $TAG: Fundortsortierung vorbereitet"
     else
         COMMIT_MESSAGE="Menü sortiert"
     fi
