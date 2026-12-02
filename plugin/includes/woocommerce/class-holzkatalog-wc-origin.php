@@ -218,16 +218,6 @@ class HOLZKATALOG_WC_Origin
                 HOLZKATALOG_ATTRIBUTES::PA_HOLZART
             );
 
-            if (!is_wp_error($terms) && !empty($terms)) {
-                $term_id = $terms[0]->term_id;
-                $term_name = $terms[0]->name;
-                $term_slug = $terms[0]->slug;
-
-                echo '<pre>';
-                print_r($terms[0]);
-                echo '</pre>';
-            }
-
             if ($holzart_id !== '') {
                 $holzart = HOLZKATALOG_Catalog::get($holzart_id);
 
