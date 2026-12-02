@@ -216,8 +216,8 @@ class HOLZKATALOG_WC_Origin
                 }
             }
         }
-    }
-}
+    } else print('keine Holzbeschreibung');
+}   
 
 
     public function enqueue_admin_scripts($hook)
