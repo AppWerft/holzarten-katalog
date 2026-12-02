@@ -16,12 +16,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const showFundortInput = document.getElementById('hk-anzeigefundort');
     const showMapInput = document.getElementById('hk-anzeigekarte');
     const showHolztextInput = document.getElementById('hk-anzeigeholztext');
-   
+
     // Vorschau-Elemente
     const previewFundortText = document.getElementById('preview-fundort-text');
     const previewFundortMap = document.getElementById('preview-fundort-map');
     const previewHolzText = document.getElementById('preview-holz-text');
-    
+
     if (!previewMap || !previewWrapper || !heightInput || !widthInput) {
         return;
     }
@@ -32,14 +32,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     previewWrapper.style.display = 'flex';
     previewWrapper.style.margin = '10px 0';
-    
+
 
     // --------------------------------------------------
     // Vorschaugröße und Position
     // --------------------------------------------------
 
     const updatePreviewSize = () => {
-
         const width = parseInt(widthInput.value, 10) || 100;
         const height = parseInt(heightInput.value, 10) || 200;
         const radius = parseInt(radiusInput?.value, 10) || 0;
@@ -267,5 +266,59 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     setTimeout(() => map.invalidateSize(), 100);
+
+    const detailSortable = document.getElementById('hk-detail-order');
+    const detailOrderInput = document.getElementById('hk-detail-order-input');
+
+    if (detailSortable && detailOrderInput) {
+
+        let draggedItem = null;
+
+        detailSortable.querySelectorAll('li').forEach(item => {
+
+            item.addEventListener('dragstart', function (e) {
+                draggedItem = this;
+                this.classList.add('hk-dragging');
+
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', this.dataset.key);
+            });
+
+            item.addEventListener('dragend', function () {
+                this.classList.remove('hk-dragging');
+
+                detailSortable.querySelectorAll('li').forEach(el => {
+                    el.classList.remove('hk-drag-over');
+                });
+
+                updateDetailOrder();
+            });
+
+            item.addEventListener('dragover', function (e) {
+                e.preventDefault();
+
+                if (!draggedItem || draggedItem === this) {
+                    return;
+                }
+
+                const rect = this.getBoundingClientRect();
+                const after = e.clientY > rect.top + rect.height / 2;
+
+                detailSortable.insertBefore(
+                    draggedItem,
+                    after ? this.nextSibling : this
+                );
+            });
+        });
+
+        function updateDetailOrder() {
+            const order = Array.from(
+                detailSortable.querySelectorAll('li')
+            ).map(item => item.dataset.key);
+
+            detailOrderInput.value = order.join(',');
+        }
+    }
+
 
 });
