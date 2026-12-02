@@ -122,8 +122,10 @@ class HOLZKATALOG_WC_Origin
     {
         global $product;
 
-        $optiongroups = ['hk_katalog_settings', HOLZKATALOG_SETTINGSGROUP::FUNDORTE, 
-        HOLZKATALOG_SETTINGSGROUP::HOLZARTEN];
+        $optiongroups = [
+            HOLZKATALOG_SETTINGSGROUP::KATALOG, 
+            HOLZKATALOG_SETTINGSGROUP::FUNDORTE, 
+            HOLZKATALOG_SETTINGSGROUP::HOLZARTEN];
         foreach ($optiongroups as $og) {
             $settings = wp_parse_args(
                 get_option($og, []),
