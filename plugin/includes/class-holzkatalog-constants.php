@@ -69,6 +69,9 @@ final class HOLZKATALOG_SETTINGSGROUP {
     public const KATALOG = 'hk_katalog_settings_group';
 
 }
+final class HOLZKATALOG_ATTRIBUTES {
+    public const PA_HOLZART = 'pa_holzart';
+}
 final class HOLZKATALOG_OPTIONS
 {
     public const HOLZARTEN_SETTINGS = 'hk_holzarten_settings';

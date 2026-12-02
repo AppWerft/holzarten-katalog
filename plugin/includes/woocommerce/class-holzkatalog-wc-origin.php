@@ -51,17 +51,17 @@ class HOLZKATALOG_WC_Origin
     public function limit_wood_attribute($product)
     {
         $attributes = $product->get_attributes();
-        if (!isset($attributes['pa_holzart'])) {
+        if (!isset($attributes[HOLZKATALOG_ATTRIBUTES::PA_HOLZART])) {
             return;
         }
-        $attribute = $attributes['pa_holzart'];
+        $attribute = $attributes[HOLZKATALOG_ATTRIBUTES::PA_HOLZART];
         if (!$attribute->is_taxonomy()) {
             return;
         }
         $options = $attribute->get_options();
         if (count($options) > 1) {
             $attribute->set_options(array_slice($options, 0, 1));
-            $attributes['pa_holzart'] = $attribute;
+            $attributes[HOLZKATALOG_ATTRIBUTES::PA_HOLZART] = $attribute;
             $product->set_attributes($attributes);
         }
     }
@@ -208,7 +208,7 @@ class HOLZKATALOG_WC_Origin
             echo '</pre>';
             $terms = wp_get_post_terms(
                 $product->get_id(),
-                'pa_holzart'
+                HOLZKATALOG_ATTRIBUTES::PA_HOLZART
             );
 
             if (!is_wp_error($terms) && !empty($terms)) {

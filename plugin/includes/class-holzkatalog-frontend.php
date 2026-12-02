@@ -148,7 +148,7 @@ class HOLZKATALOG_Frontend
         $used_wood_slugs = [];
 
         $terms = get_terms([
-            'taxonomy'   => 'pa_holzart',
+            'taxonomy'   => HOLZKATALOG_ATTRIBUTES::PA_HOLZART,
             'hide_empty' => true,
             'fields'     => 'all',
         ]);
@@ -281,7 +281,7 @@ class HOLZKATALOG_Frontend
         }
 
         // Holzart des Produkts ermitteln
-        $terms = get_the_terms($product->get_id(), 'pa_holzart');
+        $terms = get_the_terms($product->get_id(), HOLZKATALOG_ATTRIBUTES::PA_HOLZART);
 
         if (empty($terms) || is_wp_error($terms)) {
             return;
