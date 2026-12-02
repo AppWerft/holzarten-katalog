@@ -119,7 +119,7 @@ class HOLZKATALOG_WC_Origin
      * Fundortkarte auf der öffentlichen Produktseite anzeigen.
      */
     public function render_productdetails()
-    {   return;
+    {   
         global $product;
 
         if (!($product instanceof WC_Product)) {
@@ -135,7 +135,7 @@ class HOLZKATALOG_WC_Origin
                 HOLZKATALOG_OPTIONS::ANZEIGEKARTE    => 1,
             ]
         );
-
+        print_r($settings);
         // Ist weder Fundort noch Karte gewünscht, nichts ausgeben.
         if (
             empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) &&
