@@ -196,8 +196,9 @@ class HOLZKATALOG_WC_Origin
                 )
             );
         }
+        echo "111";
         if ($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) {
-
+            echo "222";    
             $holzart_id = $product->get_attribute('pa_holzart');
             print('holzartId='.$holzart_id);
             if ($holzart_id !== '') {
