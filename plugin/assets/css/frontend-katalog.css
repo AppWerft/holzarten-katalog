@@ -60,3 +60,29 @@
 .hk-product-wood-info {
     margin-top: 10px
 }
+
+.hk-sortable-list {
+    max-width: 420px;
+    margin: 0;
+}
+
+.hk-sortable-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 5px;
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    cursor: default;
+}
+
+.hk-sortable-list .hk-drag-handle {
+    cursor: grab;
+    color: #777;
+}
+
+.hk-sortable-list .hk-dragging {
+    opacity: 0.4;
+    border: 1px dashed #2271b1;
+}
