@@ -225,7 +225,7 @@ class HOLZKATALOG_WC_Origin
                     }
                 }
             }
-        }
+        } else print('keine Holzartanzeige');
     }
 
 
