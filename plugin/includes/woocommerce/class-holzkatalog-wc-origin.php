@@ -208,6 +208,7 @@ class HOLZKATALOG_WC_Origin
         global $product;
 
         if (!($product instanceof WC_Product)) {
+            error_log('$product ist kein WC_Product');
             return;
         }
 
@@ -215,7 +216,7 @@ class HOLZKATALOG_WC_Origin
             $product->get_id(),
             HOLZKATALOG_ATTRIBUTES::PA_HOLZART
         );
-
+        print_r($terms);
         if (empty($terms) || is_wp_error($terms)) {
             return;
         }
