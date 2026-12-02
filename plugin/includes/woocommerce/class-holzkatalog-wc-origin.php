@@ -211,10 +211,10 @@ class HOLZKATALOG_WC_Origin
         if ($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) {
 
             $holzart_id = $product->get_attribute('pa_holzart');
-
+            print($holzart_id);
             if ($holzart_id !== '') {
                 $holzart = HOLZKATALOG_Catalog::get($holzart_id);
-
+                print_r($holzart);
                 if (is_array($holzart)) {
                     $description = $holzart['description'] ?? '';
 
