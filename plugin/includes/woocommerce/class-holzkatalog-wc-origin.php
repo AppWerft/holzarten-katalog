@@ -214,8 +214,8 @@ class HOLZKATALOG_WC_Origin
                     echo wpautop(wp_kses_post($description));
                     echo '</div>';
                 }
-            } print('$holzart kein array');
-        } print('keine holzart_id');
+            } print('<pre>$holzart kein array</pre>');
+        } print('<pre>keine holzart_id</pre>');
     } else print('keine Holzbeschreibung');
 }   
 
