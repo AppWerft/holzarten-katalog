@@ -208,7 +208,7 @@ class HOLZKATALOG_WC_Origin
                     $description = $holzart['description'] ?? '';
 
                     if ($description !== '') {
-                        echo '<div class="hk-holzart-description">';
+                        echo '<div style="border:2px dotted blue" class="hk-holzart-description">';
                         echo wpautop(wp_kses_post($description));
                         echo '</div>';
                     }
