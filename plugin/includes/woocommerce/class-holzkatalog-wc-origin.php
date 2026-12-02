@@ -127,11 +127,7 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_OPTIONS::MAP_SETTINGS,
             []
         );
-        echo '<pre>';
-        print_r($settings);
-        echo '</pre>';
-        
-
+       
         // Ist weder Fundort noch Karte gewünscht, nichts ausgeben.
         if (
             empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) &&
