@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
        
         return;
     }
+    console.log(typeof L.pingLayer);
     // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
     document.querySelectorAll('.hk-origin-map, #hk-origin-map')
         .forEach(initOriginMap);
@@ -300,9 +301,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 options: {
                     position: 'topright'
                 },
-
                 onAdd: () => {
-
                     const container = L.DomUtil.create(
                         'div',
                         'hk-origin-search-control'

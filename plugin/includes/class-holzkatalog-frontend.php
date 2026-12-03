@@ -338,9 +338,6 @@ class HOLZKATALOG_Frontend
         );
 
         $text_order = $holz_settings['text_order'];
-
-
-
         if (is_string($text_order)) {
             $text_order = explode(',', $text_order);
         }
