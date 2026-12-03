@@ -3,30 +3,43 @@ document.addEventListener('DOMContentLoaded', () => {
     const imageSettings = [
         {
             checkbox: 'hk_related_origin_img',
-            wrapper: 'hk_related_origin_imgsize_wrapper'
+            wrapper: 'hk_related_origin_imgsize_wrapper',
+            range: 'hk_related_origin_imgsize',
+            output: 'hk_related_origin_imgsize_value'
         },
         {
             checkbox: 'hk_related_wood_img',
-            wrapper: 'hk_related_wood_imgsize_wrapper'
+            wrapper: 'hk_related_wood_imgsize_wrapper',
+            range: 'hk_related_wood_imgsize',
+            output: 'hk_related_wood_imgsize_value'
         }
     ];
 
-    imageSettings.forEach(({ checkbox, wrapper }) => {
+    imageSettings.forEach(({ checkbox, wrapper, range, output }) => {
 
         const checkboxElement = document.getElementById(checkbox);
         const wrapperElement = document.getElementById(wrapper);
+        const rangeElement = document.getElementById(range);
+        const outputElement = document.getElementById(output);
 
         if (!checkboxElement || !wrapperElement) return;
-        console.log('OK')
+
         const toggle = () => {
             wrapperElement.hidden = !checkboxElement.checked;
         };
 
-        // Initialzustand
         toggle();
-
-        // Änderung
         checkboxElement.addEventListener('change', toggle);
+
+        // Sliderwert live anzeigen
+        if (rangeElement && outputElement) {
+            const updateValue = () => {
+                outputElement.textContent = rangeElement.value + ' px';
+            };
+
+            rangeElement.addEventListener('input', updateValue);
+            updateValue();
+        }
     });
 
 });
