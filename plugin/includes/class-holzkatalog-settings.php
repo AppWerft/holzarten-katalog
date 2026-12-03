@@ -464,23 +464,8 @@ class HOLZKATALOG_Settings
 
                 <?php
                 settings_fields('hk_related_group');
-                ?>
-
-                <h2>Weitere Produkte aus gleichem Holz</h2>
-
-                <?php
-                include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-wood.php';
-                ?>
-
-                <hr>
-
-                <h2>Weitere Produkte vom gleichen Fundort</h2>
-
-                <?php
-                include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-origin.php';
-                ?>
-
-                <?php submit_button(); ?>
+                include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-products.php';
+                submit_button(); ?>
 
             </form>
         </div>
