@@ -252,7 +252,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const onlyProducts = nurprodukteField?.checked ?? false;
         const bilder = bilderField?.checked ?? false;
         const grid = preview.querySelector('.hk-wood-grid');
-        console.log('nur produkte: ',onlyProducts)
+        
         if (!grid) {
             console.log('no grid');
             return;
@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', function () {
         grid.querySelectorAll('.hk-wood-card').forEach(woodCard => {
             const isProduct = woodCard.dataset.nurprodukt === '1';
             woodCard.hidden = onlyProducts && !isProduct;
-            console.log(woodCard.hidden)
+           
         });
 
         // Livesortierung

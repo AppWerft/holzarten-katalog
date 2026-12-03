@@ -294,14 +294,12 @@ class HOLZKATALOG_WC_Origin
                 return;
             }
         }
-
-        error_log('Holzart nicht im JSON-Katalog gefunden: ' . $holzart_name);
     }
 
     public function enqueue_admin_scripts($hook)
     {
 
-        error_log('Admin Hook: ' . $hook);
+       
         if (
             $hook !== HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE ||
             (!isset($_GET['new']) && !isset($_GET['edit']))
@@ -359,7 +357,7 @@ class HOLZKATALOG_WC_Origin
         );
         // JS für Verwaltung der Fundorte, also mit Ortssuche
         // rendert in 
-        error_log(' JS für Verwaltung der Fundorte, also mit Ortssuche');
+       
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
@@ -374,7 +372,7 @@ class HOLZKATALOG_WC_Origin
 
     public function enqueue_geosuche_assets($hook)
     {
-        error_log('enqueue_geosuche_assets');
+       
         if (!in_array($hook, ['post.php', 'post-new.php'], true)) {
             return;
         }
