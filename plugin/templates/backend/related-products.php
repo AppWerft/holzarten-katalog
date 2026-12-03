@@ -12,20 +12,21 @@ if (!defined('ABSPATH')) {
     <table class="form-table">
         <tr>
             <th scope="row">Produktname</th>
-            <td><ul>
-                <li><input
-                    type="checkbox"
-                    id="hk-related-origin-enabled"
-                    name="hk_related_settings[same_origin][enabled]"
-                    <?php checked($settings['same_origin']['enabled'] ?? 0, 1); ?>
-                    value="1"> Name des Produktes</li>
-                <li><input
-                    type="checkbox"
-                    id="hk-related-origin-enabled"
-                    name="hk_related_settings[same_origin][enabled]"
-                    <?php checked($settings['same_origin']['enabled'] ?? 0, 1); ?>
-                    value="1"> Produktbild</li>
-
+            <td>
+                <ul>
+                    <li><input
+                            type="checkbox"
+                            id="hk-related-origin-enabled"
+                            name="hk_related_settings[same_origin][enabled]"
+                            <?php checked($settings['same_origin']['enabled'] ?? 0, 1); ?>
+                            value="1"> Name des Produktes</li>
+                    <li><input
+                            type="checkbox"
+                            id="hk-related-origin-enabled"
+                            name="hk_related_settings[same_origin][enabled]"
+                            <?php checked($settings['same_origin']['enabled'] ?? 0, 1); ?>
+                            value="1"> Produktbild</li>
+                </ul>
 
             </td>
         </tr>
@@ -39,13 +40,20 @@ if (!defined('ABSPATH')) {
         <tr>
             <th scope="row">Produktname</th>
             <td>
-                <input
-                    type="checkbox"
-                    id="hk-related-wood-enabled"
-                    name="hk_related_settings[same_wood][enabled]"
-                    <?php checked($settings['same_wood']['enabled'] ?? 0, 1); ?>
-                    value="1">
-
+                <ul>
+                    <li><input
+                            type="checkbox"
+                            id="hk-related-origin-enabled"
+                            name="hk_related_settings[same_origin][enabled]"
+                            <?php checked($settings['same_origin']['enabled'] ?? 0, 1); ?>
+                            value="1"> Name des Produktes</li>
+                    <li><input
+                            type="checkbox"
+                            id="hk-related-origin-enabled"
+                            name="hk_related_settings[same_origin][enabled]"
+                            <?php checked($settings['same_origin']['enabled'] ?? 0, 1); ?>
+                            value="1"> Produktbild</li>
+                </ul>
             </td>
         </tr>
     </table>
