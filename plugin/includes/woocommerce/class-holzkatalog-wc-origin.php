@@ -331,6 +331,25 @@ class HOLZKATALOG_WC_Origin
             true
         );
 
+        // D3V4
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::D3,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::D3V5,
+            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+            HOLZKATALOG_VERSION,
+            true
+        );
+        // PingLayer
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PINGLAYER,
+            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,HOLZKATALOG_SCRIPT_HANDLES::D3],
+            HOLZKATALOG_VERSION,
+            true
+        );
+
+
+
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
