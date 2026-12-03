@@ -301,14 +301,15 @@ if (!defined('ABSPATH')) {
                             name="hk_map_settings[detail_order]"
                             value="<?php echo esc_attr(implode(',', $detail_order)); ?>">
 
-                        <p class="description">
-                            Reihenfolge durch Ziehen der Elemente verändern.
-                            Die Checkboxen steuern die Sichtbarkeit.
-                        </p>
+                        
 
                     </td>
                 </tr>
             </table>
+            <p class="description">
+                            Reihenfolge durch Ziehen der Elemente verändern.
+                            Die Checkboxen steuern die Sichtbarkeit.
+                        </p>
         </fieldset>
 
         <p class="description">
