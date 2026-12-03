@@ -469,7 +469,7 @@ class HOLZKATALOG_Settings
                 <?php
                 settings_fields('hk_related_group');
                 include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-products.php';
-                submit_button(); ?>
+                ?>
 
             </form>
         </div>

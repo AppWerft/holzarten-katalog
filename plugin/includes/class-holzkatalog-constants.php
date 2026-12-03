@@ -20,7 +20,7 @@ final class HOLZKATALOG_HOOKS
     public const WP_ADMIN_MENU  = 'admin_menu';
     public const HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE = 'holzartenkatalog_page_hk_settings_fundorte';
     public const HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE = 'holzartenkatalog_page_hk_settings_fundortanzeige';
-     public const HOLZARTENKATALOG_RELATED = 'holzartenkatalog_page_hk_related';
+    public const HOLZARTENKATALOG_RELATED = 'holzartenkatalog_page_hk_related';
     public const WP_ADMIN_ENQUEUE_SCRIPTS = 'admin_enqueue_scripts';
     public const HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG = 'holzartenkatalog_page_hk_settings_katalog';
 }
@@ -63,15 +63,15 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const WC_ENHANCED_SELECT = 'wc-enhanced-select';
 }
 
-final class HOLZKATALOG_SETTINGSGROUP {
+final class HOLZKATALOG_SETTINGSGROUP
+{
     public const FUNDORTE = 'hk_settings_group';
     public const HOLZARTEN = 'hk_holzarten_settings_group';
     public const KATALOG = 'hk_katalog_settings_group';
     public const RELATED_SETTINGS = 'hk_related_settings';
-    
-
 }
-final class HOLZKATALOG_ATTRIBUTES {
+final class HOLZKATALOG_ATTRIBUTES
+{
     public const PA_HOLZART = 'pa_holzart';
 }
 final class HOLZKATALOG_OPTIONS
@@ -107,8 +107,8 @@ final class HOLZKATALOG_OPTIONS
     public const ADMIN = 'admin';
     public const READONLY = 'readonly';
     public const ALLOW_PAN = 'allow_pan';
-    public const ALLOW_ZOOM = 'allow_zoom';   
-    public const DETAIL_ORDER  = 'detail_order'; 
+    public const ALLOW_ZOOM = 'allow_zoom';
+    public const DETAIL_ORDER  = 'detail_order';
     public const RELATED_SETTINGS = 'hk_related_settings';
 }
 
