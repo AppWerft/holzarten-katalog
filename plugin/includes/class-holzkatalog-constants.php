@@ -67,6 +67,8 @@ final class HOLZKATALOG_SETTINGSGROUP {
     public const FUNDORTE = 'hk_settings_group';
     public const HOLZARTEN = 'hk_holzarten_settings_group';
     public const KATALOG = 'hk_katalog_settings_group';
+    public const RELATED_SETTINGS = 'hk_related_settings';
+    
 
 }
 final class HOLZKATALOG_ATTRIBUTES {

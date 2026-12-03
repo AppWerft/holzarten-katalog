@@ -51,7 +51,14 @@ class HOLZKATALOG_Settings
             [self::class, 'render_katalog'],
             11
         );
-
+        add_submenu_page(
+            'holzarten-katalog',
+            'Ähnliche Urnen',
+            'Ähnliche Urnen',
+            'manage_options',
+            'hk_related',
+            [self::class, 'render_related']
+        );
         // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
         if (isset($submenu['holzarten-katalog'][0])) {
