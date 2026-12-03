@@ -72,12 +72,17 @@ class HOLZKATALOG_Settings
         error_log($hook);
 
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED) {
-
+            wp_enqueue_style(
+                HOLZKATALOG_STYLE_HANDLES::SETTING,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
+                [],
+                HOLZKATALOG_VERSION
+            );
         }
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
 
-           
+
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
@@ -131,9 +136,7 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_STYLE_HANDLES::SETTING,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
                 [],
-                file_exists($css_file)
-                    ? filemtime($css_file)
-                    : HOLZKATALOG_VERSION
+                HOLZKATALOG_VERSION
             );
         }
 
