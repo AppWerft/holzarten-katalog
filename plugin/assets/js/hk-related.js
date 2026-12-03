@@ -17,8 +17,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const wrapperElement = document.getElementById(wrapper);
 
         if (!checkboxElement || !wrapperElement) return;
-
+        console.log('OK')
         const toggle = () => {
+            console.log('toggle')
             wrapperElement.hidden = !checkboxElement.checked;
         };
 
