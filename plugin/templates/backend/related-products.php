@@ -145,27 +145,19 @@ if (!defined('ABSPATH')) {
             </td>
         </tr>
         <tr>
-            <th scope="row">Anzeige</th>
+            <th scope="row">Anzeige als Material Card</th>
             <td>
                 <ul>
                     <li>
                         <input
                             type="checkbox"
-                            id="hk_related_wood_name"
-                            name="hk_related_settings[wood][name]"
+                            id="hk_related_common_card"
+                            name="hk_related_settings[common][card]"
                             value="1"
-                            <?php checked($settings['wood']['name'] ?? 0, 1); ?>>
-                        <label for="hk_related_wood_name">Name des Produktes</label>
+                            <?php checked($settings['common']['card'] ?? 0, 1); ?>>
+                        
                     </li>
-                    <li>
-                        <input
-                            type="checkbox"
-                            id="hk_related_wood_img"
-                            name="hk_related_settings[wood][image]"
-                            value="1"
-                            <?php checked($settings['wood']['image'] ?? 0, 1); ?>>
-                        <label for="hk_related_wood_img">Produktbild</label>
-                    </li>
+                    
                 </ul>
             </td>
         </tr>
