@@ -54,6 +54,13 @@ if (!defined('ABSPATH')) {
                             <?php checked($settings['same_origin']['enabled'] ?? 0, 1); ?>
                             value="1"> Produktbild</li>
                 </ul>
+                <input
+                            type="range"
+                            min="32"
+                            max="320"
+                            id="hk-related-origin-enabled"
+                            name="hk_related_settings[same_origin][enabled]"    
+                            value="100">
             </td>
         </tr>
     </table>

@@ -462,10 +462,8 @@ class HOLZKATALOG_Settings
 
 ?>
         <div class="wrap">
-            <h1>Ähnliche Produkte</h1>
-
+            <h1>Ähnliche Produkte (gleiches Holz oder Fundort)</h1>
             <form method="post" action="options.php">
-
                 <?php
                 settings_fields('hk_related_group');
                 include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-products.php';
