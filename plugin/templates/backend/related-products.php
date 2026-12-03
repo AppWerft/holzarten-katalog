@@ -11,6 +11,17 @@ if (!defined('ABSPATH')) {
 
     <table class="form-table">
         <tr>
+            <th scope="row">Überschrift</th>
+            <td>
+                
+                        <input size="52"
+                            type="text"
+                            placeholder="Überschrift über „Produkte gleichen Fundortes“"
+                            id="hk_related_headline_origin_headline"
+                            name="hk_related_settings[origin][headline]">
+            </td>
+        </tr>
+        <tr>
             <th scope="row">Anzeige</th>
             <td>
                 <ul>
