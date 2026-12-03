@@ -1,6 +1,6 @@
 
 document.addEventListener('DOMContentLoaded', function () {
-    console.log('admin-geosettings.js')
+   
     const STANDARDPOSITION = [51.3406751, 12.4256434];
     const previewMap = document.getElementById('settings-preview-map');
     const previewWrapper = document.getElementById('settings-preview-wrapper');
@@ -161,19 +161,19 @@ document.addEventListener('DOMContentLoaded', function () {
     const updateContentPreview = () => {
 
         if (previewFundortText && showFundortInput) {
-            console.log('showFundortInput');
+           
             previewFundortText.style.display =
                 showFundortInput.checked ? '' : 'none';
         }
 
         if (previewFundortMap && showMapInput) {
-            console.log('showMapInput')
+            
             previewFundortMap.style.display =
                 showMapInput.checked ? '' : 'none';
         }
 
         if (previewHolzText && showHolztextInput) {
-            console.log('howHolztextInput')
+            
             previewHolzText.style.display =
                 showHolztextInput.checked ? '' : 'none';
         }

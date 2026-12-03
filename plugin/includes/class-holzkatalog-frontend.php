@@ -196,7 +196,7 @@ class HOLZKATALOG_Frontend
             '" style="--hk-columns:' . esc_attr($spalten) . ';">';
 
         foreach ($items as $item) {
-            //error_log(print_r($item));
+          
             $name_de    = $item['name_de'] ?? '';
             $name_latin = $item['name_latin'] ?? '';
 
@@ -253,7 +253,7 @@ class HOLZKATALOG_Frontend
                     . esc_html($name_latin)
                     . '</span>';
             }
-            error_log(print_r($settings, true));
+           
             // Beschreibung des Holzes
             if ($description && !empty($item['description'])) {
                 $html .= '<div class="hk-wood-description">'

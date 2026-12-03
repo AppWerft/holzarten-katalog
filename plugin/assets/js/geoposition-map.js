@@ -3,7 +3,7 @@ jQuery('.geopositions_map').each(function () {
     const $mapContainer = jQuery(this);    
     const getTileprovider = () => {
         const tileProvider = $mapContainer.data('tile-provider');
-        console.log('tileProvider='+tileProvider)
+      
         return L.tileLayer.provider(tileProvider)
     }
     

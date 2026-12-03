@@ -7,8 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
        
         return;
     }
-    console.log(typeof L);
-    console.log(typeof L.pingLayer);
+   
     // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
     document.querySelectorAll('.hk-origin-map, #hk-origin-map')
         .forEach(initOriginMap);
@@ -150,7 +149,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (typeof window.updateSaveButton === 'function') {
                     window.updateSaveButton();
                 }
-                console.log(latField)
+                
             }
 
             map.on('moveend', updateMapFields);
@@ -551,14 +550,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Abspeichern erst wenn etwas Sinnvolles eingetragen wurde
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('Änderungssensor')
+   
     const fields = document.querySelectorAll('.pickerfield');
     const saveButton = document.querySelector('#hk_save_fundort');
 
     if (!saveButton) return;
-    console.log(fields)
+   
     function updateSaveButton() {
-        console.log('updateSaveButton()');
+       
         const hasContent = Array.from(fields).some(field =>
             field.value.trim() !== ''
         );

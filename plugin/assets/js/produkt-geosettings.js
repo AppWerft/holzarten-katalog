@@ -1,14 +1,14 @@
 
 document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.geopositions_map').forEach(mapContainer => {
-        console.log('querySelectorAll')
+       
         const [lat, lng] = mapContainer.dataset.geo
             .split(',')
             .map(Number);
 
         const zoom = parseInt(mapContainer.dataset.zoom, 10) || 6;
         const tileProvider = mapContainer.dataset.tileProvider;
-        console.log(tileProvider)
+       
         if (
             !Number.isFinite(lat) ||
             !Number.isFinite(lng)
@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
             zoom
         );
 
-        console.log('BE-tileProvider=', tileProvider)
+       
         L.tileLayer.provider(tileProvider).addTo(map);
 
         // --------------------------------------------------
