@@ -147,18 +147,14 @@ if (!defined('ABSPATH')) {
         <tr>
             <th scope="row">Anzeige als Material Card</th>
             <td>
-                <ul>
-                    <li>
-                        <input
-                            type="checkbox"
-                            id="hk_related_common_card"
-                            name="hk_related_settings[common][card]"
-                            value="1"
-                            <?php checked($settings['common']['card'] ?? 0, 1); ?>>
-                        
-                    </li>
-                    
-                </ul>
+
+                <input
+                    type="checkbox"
+                    id="hk_related_common_card"
+                    name="hk_related_settings[common][card]"
+                    value="1"
+                    <?php checked($settings['common']['card'] ?? 0, 1); ?>>
+
             </td>
         </tr>
         <tr id="hk_related_wood_imgsize_wrapper" hidden>
