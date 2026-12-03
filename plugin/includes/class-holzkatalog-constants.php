@@ -109,6 +109,7 @@ final class HOLZKATALOG_OPTIONS
     public const ALLOW_PAN = 'allow_pan';
     public const ALLOW_ZOOM = 'allow_zoom';   
     public const DETAIL_ORDER  = 'detail_order'; 
+    public const RELATED_SETTINGS = 'hk_related_settings';
 }
 
 final class HOLZKATALOG_JS
