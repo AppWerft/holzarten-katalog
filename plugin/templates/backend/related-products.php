@@ -27,7 +27,18 @@ if (!defined('ABSPATH')) {
                             <?php checked($settings['same_origin']['enabled'] ?? 0, 1); ?>
                             value="1"> Produktbild</li>
                 </ul>
-
+            </td>
+        </tr>
+        <tr>
+            <th>Größe des Produktbildes</th>
+            <td>
+                <input
+                    type="range"
+                    min="32"
+                    max="320"
+                    id="hk-related-origin-enabled"
+                    name="hk_related_settings[same_origin][enabled]"
+                    value="100">
             </td>
         </tr>
     </table>
@@ -35,7 +46,6 @@ if (!defined('ABSPATH')) {
 </fieldset>
 <fieldset class="hk-settings-section">
     <legend>Produkte gleichen Holzes</legend>
-
     <table class="form-table">
         <tr>
             <th scope="row">Produkt</th>
