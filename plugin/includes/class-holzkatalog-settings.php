@@ -69,7 +69,7 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
-        error_log('Hook in HOLZKATALOG_Settings::enqueue_scripts' . $hook);
+       
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
 
@@ -138,7 +138,7 @@ class HOLZKATALOG_Settings
 
         // Holzfundorteinstellungen
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE) {
-            error_log('Holzfundorteinstellungen');
+           
             // Leaflet CSS
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::LEAFLET,
@@ -185,7 +185,7 @@ class HOLZKATALOG_Settings
 
             $js_file = HOLZKATALOG_PLUGIN_DIR
                 . HOLZKATALOG_JS::ADMIN_GEOSETTINGS;
-            error_log($js_file);
+           
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
