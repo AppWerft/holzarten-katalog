@@ -43,14 +43,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Spaltenzahl live anzeigen
-    const commonRange = document.getElementById('hk_related_common_cols');
-    const commonOutput = document.getElementById('hk_related_common_cols_value');
-
-    if (commonRange && commonOutput) {
-        const updateCols = () => commonOutput.textContent = commonRange.value;
-        commonRange.addEventListener('input', updateCols);
-        updateCols();
-    }
+   
 
 });
