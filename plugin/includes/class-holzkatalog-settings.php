@@ -435,6 +435,55 @@ class HOLZKATALOG_Settings
                 'sanitize_callback' => [self::class, 'sanitize_katalog']
             ]
         );
+        register_setting(
+            'hk_related_group',
+            HOLZKATALOG_OPTIONS::RELATED_SETTINGS,
+            [
+                'sanitize_callback' => [self::class, 'sanitize_related'],
+            ]
+        );
+    }
+
+    public static function render_related()
+    {
+        if (!current_user_can('manage_options')) {
+            return;
+        }
+
+        $settings = get_option(
+            HOLZKATALOG_OPTIONS::RELATED_SETTINGS,
+            []
+        );
+
+?>
+        <div class="wrap">
+            <h1>Ähnliche Urnen</h1>
+
+            <form method="post" action="options.php">
+
+                <?php
+                settings_fields('hk_related_group');
+                ?>
+
+                <h2>Weitere Urnen aus gleichem Holz</h2>
+
+                <?php
+                include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-wood.php';
+                ?>
+
+                <hr>
+
+                <h2>Weitere Urnen aus gleichem Fundort</h2>
+
+                <?php
+                include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-origin.php';
+                ?>
+
+                <?php submit_button(); ?>
+
+            </form>
+        </div>
+<?php
     }
 
     public static function render_katalog()
