@@ -1,4 +1,4 @@
 <?php
 
 ?>
-<fieldset><legend>Urnen gkeichen Holzes</legend></fieldset>
+<fieldset><legend>Produkte gleichen Holzes</legend></fieldset>
