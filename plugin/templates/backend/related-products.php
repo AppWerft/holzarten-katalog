@@ -126,7 +126,7 @@ if (!defined('ABSPATH')) {
 </fieldset>
 
 <fieldset class="hk-settings-section">
-    <legend>Darstellung der Trefferliste</legend>
+    <legend>Darstellung der Trefferlisten (Fundorte und Hölzer)</legend>
 
     <table class="form-table">
         <tr>
