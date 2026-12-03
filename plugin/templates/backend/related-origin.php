@@ -4,7 +4,7 @@
 
 <table class="form-table">
                     <tr>
-                        <th scope="row">Anzeige?</th>
+                        <th scope="row">Anzeige von Produkten gleicher Herkunft</th>
                         <td>
                             <input
                                 type="checkbox"
@@ -17,6 +17,6 @@
                                 
                         </td>
                     </tr>
-
+</table>
 
 </fieldset>
