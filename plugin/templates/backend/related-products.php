@@ -58,6 +58,16 @@ if (!defined('ABSPATH')) {
 
     <table class="form-table">
         <tr>
+            <th scope="row">Überschrift</th>
+            <td>
+                
+                        <input
+                            type="text"
+                            id="hk_related_headline_wood_headline"
+                            name="hk_related_settings[wood][headline]">
+            </td>
+        </tr>
+        <tr>
             <th scope="row">Anzeige</th>
             <td>
                 <ul>
