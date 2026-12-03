@@ -132,19 +132,21 @@ if (!defined('ABSPATH')) {
         <tr>
             <th scope="row">Spalten</th>
             <td>
-                <input size="32"
-                    type="range"
-                    min=1
-                    max=6
-                    step=1
-                    value="<?php echo esc_attr($settings['common']['cols'] ?? 3); ?>"
-                    id="hk_related_headline_common_cols"
+                <select
+                    id="hk_related_common_cols"
                     name="hk_related_settings[common][cols]">
-                <output
-                    id="hk_related_common_cols_value"
-                    for="hk_related_common_cols">
-                    <?php echo esc_html($settings['common']['cols'] ?? 3); ?>
-                </output>
+                    <?php
+                    $cols = $settings['common']['cols'] ?? 3;
+
+                    for ($i = 1; $i <= 6; $i++) {
+                        printf(
+                            '<option value="%1$d" %2$s>%1$d</option>',
+                            $i,
+                            selected($cols, $i, false)
+                        );
+                    }
+                    ?>
+                </select>
             </td>
         </tr>
         <tr>
@@ -160,7 +162,7 @@ if (!defined('ABSPATH')) {
 
             </td>
         </tr>
-        
+
     </table>
 </fieldset>
 
