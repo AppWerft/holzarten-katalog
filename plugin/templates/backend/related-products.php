@@ -8,7 +8,6 @@ if (!defined('ABSPATH')) {
 
 <fieldset class="hk-settings-section">
     <legend>Produkte gleicher Herkunft</legend>
-
     <table class="form-table">
         <tr>
             <th scope="row">Überschrift</th>
@@ -69,7 +68,6 @@ if (!defined('ABSPATH')) {
 
 <fieldset class="hk-settings-section">
     <legend>Produkte gleichen Holzes</legend>
-
     <table class="form-table">
         <tr>
             <th scope="row">Überschrift</th>
@@ -142,6 +140,11 @@ if (!defined('ABSPATH')) {
                     value="<?php echo esc_attr($settings['common']['cols'] ?? 3); ?>"
                     id="hk_related_headline_common_cols"
                     name="hk_related_settings[common][cols]">
+                <output
+                    id="hk_related_common_cols_value"
+                    for="hk_related_common_cols">
+                    <?php echo esc_html($settings['common']['cols'] ?? 3); ?>
+                </output>
             </td>
         </tr>
         <tr>
@@ -157,23 +160,7 @@ if (!defined('ABSPATH')) {
 
             </td>
         </tr>
-        <tr id="hk_related_wood_imgsize_wrapper" hidden>
-            <th scope="row">Größe des Produktbildes</th>
-            <td>
-                <input
-                    type="range"
-                    min="32"
-                    max="320"
-                    id="hk_related_wood_imgsize"
-                    name="hk_related_settings[wood][image_size]"
-                    value="<?php echo esc_attr($settings['wood']['image_size'] ?? 100); ?>">
-                <output
-                    id="hk_related_wood_imgsize_value"
-                    for="hk_related_wood_imgsize">
-                    <?php echo esc_html($settings['wood']['image_size'] ?? 100); ?> px
-                </output>
-            </td>
-        </tr>
+        
     </table>
 </fieldset>
 
