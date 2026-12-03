@@ -473,7 +473,7 @@ class HOLZKATALOG_Settings
 
                 <hr>
 
-                <h2>Weitere Urnen aus gleichem Fundort</h2>
+                <h2>Weitere Urnen vom gleichen Fundort</h2>
 
                 <?php
                 include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-origin.php';
