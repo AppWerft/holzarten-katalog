@@ -59,3 +59,16 @@ if (!defined('ABSPATH')) {
     </table>
 
 </fieldset>
+<p class="submit">
+            <a class="button"
+                href="<?php echo esc_url(admin_url('admin.php?page=hk_settings_fundorte')); ?>">
+                Abbrechen
+            </a>
+            <button type="submit"
+                name="hk_save_fundort"
+                id="hk_save_fundort"
+                disabled
+                class="button button-primary">
+                Speichern
+            </button>
+        </p>

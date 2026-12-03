@@ -29,9 +29,7 @@ if (!defined('ABSPATH')) {
     <?php wp_nonce_field('holzkatalog_save_item'); ?>
 
     <table class="form-table">
-
-
-<tr>
+        <tr>
             <th>
                 <label for="code">EN-13556-Code</label>
             </th>
@@ -78,7 +76,7 @@ if (!defined('ABSPATH')) {
         </tr>
 
         <tr>
-        
+
         <tr>
             <th>
                 <label for="name_de">Deutscher Name</label>
