@@ -20,7 +20,7 @@ final class HOLZKATALOG_HOOKS
     public const WP_ADMIN_MENU  = 'admin_menu';
     public const HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE = 'holzartenkatalog_page_hk_settings_fundorte';
     public const HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE = 'holzartenkatalog_page_hk_settings_fundortanzeige';
-   
+     public const HOLZARTENKATALOG_RELATED = 'holzartenkatalog_page_hk_related';
     public const WP_ADMIN_ENQUEUE_SCRIPTS = 'admin_enqueue_scripts';
     public const HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG = 'holzartenkatalog_page_hk_settings_katalog';
 }
