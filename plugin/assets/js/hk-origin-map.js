@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
        
         return;
     }
+     console.log(typeof L);
     console.log(typeof L.pingLayer);
     // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
     document.querySelectorAll('.hk-origin-map, #hk-origin-map')
