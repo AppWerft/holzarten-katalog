@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     ];
 
+    // Bildoptionen
     imageSettings.forEach(({ checkbox, wrapper, range, output }) => {
 
         const checkboxElement = document.getElementById(checkbox);
@@ -31,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
         toggle();
         checkboxElement.addEventListener('change', toggle);
 
-        // Sliderwert live anzeigen
+        // Bildgröße live anzeigen
         if (rangeElement && outputElement) {
             const updateValue = () => {
                 outputElement.textContent = rangeElement.value + ' px';
@@ -40,17 +41,16 @@ document.addEventListener('DOMContentLoaded', () => {
             rangeElement.addEventListener('input', updateValue);
             updateValue();
         }
-        const commonRange = document.getElementById('hk_related_common_cols');
-        const commonOutput = document.getElementById('hk_related_common_cols_value');
-
-        if (commonRange && commonOutput) {
-            const updateCols = () => {
-                commonOutput.textContent = commonRange.value;
-            };
-
-            commonRange.addEventListener('input', updateCols);
-            updateCols();
-        }
     });
+
+    // Spaltenzahl live anzeigen
+    const commonRange = document.getElementById('hk_related_common_cols');
+    const commonOutput = document.getElementById('hk_related_common_cols_value');
+
+    if (commonRange && commonOutput) {
+        const updateCols = () => commonOutput.textContent = commonRange.value;
+        commonRange.addEventListener('input', updateCols);
+        updateCols();
+    }
 
 });
