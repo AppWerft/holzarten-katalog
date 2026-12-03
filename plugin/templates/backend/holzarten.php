@@ -104,7 +104,7 @@ if (!defined('ABSPATH')) {
                     value="<?php echo esc_attr(implode(',', $text_order)); ?>">
                 <table class="form-table">
                     <tr>
-                        <th>Fundorttext, Holztext und Karte</th>
+                        <th>Namen und Texte</th>
                         <td>
                             <ul id="hk-text-sortable" class="hk-text-sortable">
                                 <?php foreach ($text_order as $key):
