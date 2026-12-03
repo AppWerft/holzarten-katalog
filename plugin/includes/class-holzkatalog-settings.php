@@ -457,28 +457,31 @@ class HOLZKATALOG_Settings
     }
 
     public static function sanitize_related($input)
-    {
-        $output = [];
+{
+    $output = [];
 
-        foreach (['origin', 'wood'] as $type) {
+    foreach (['origin', 'wood'] as $type) {
 
-            $section = $input[$type] ?? [];
+        $section = $input[$type] ?? [];
 
-            $output[$type] = [
-                'name'       => isset($section['name']) ? 1 : 0,
-                'image'      => isset($section['image']) ? 1 : 0,
-                'image_size' => absint($section['image_size'] ?? 100),
-            ];
+        $output[$type] = [
+            'headline'   => sanitize_text_field(
+                $section['headline'] ?? ''
+            ),
+            'name'       => isset($section['name']) ? 1 : 0,
+            'image'      => isset($section['image']) ? 1 : 0,
+            'image_size' => absint($section['image_size'] ?? 100),
+        ];
 
-            // Bildgröße begrenzen
-            $output[$type]['image_size'] = min(
-                320,
-                max(32, $output[$type]['image_size'])
-            );
-        }
-
-        return $output;
+        // Bildgröße begrenzen
+        $output[$type]['image_size'] = min(
+            320,
+            max(32, $output[$type]['image_size'])
+        );
     }
+
+    return $output;
+}
 
     public static function render_related()
     {

@@ -18,6 +18,7 @@ if (!defined('ABSPATH')) {
                             type="text"
                             placeholder="Überschrift über „Produkte gleichen Fundortes“"
                             id="hk_related_headline_origin_headline"
+                            value="<?php echo esc_attr($settings['origin']['headline'] ?? 'Weitere Urnen aus diesem Fundort'); ?>"
                             name="hk_related_settings[origin][headline]">
             </td>
         </tr>
@@ -71,9 +72,9 @@ if (!defined('ABSPATH')) {
         <tr>
             <th scope="row">Überschrift</th>
             <td>
-                
                         <input size="52"
                             type="text"
+                            value="<?php echo esc_attr($settings['wood']['headline'] ?? 'Weitere Urnen aus diesem Holz'); ?>"
                             placeholder="Überschrift über „Produkte gleichen Holzes“"
                             id="hk_related_headline_wood_headline"
                             name="hk_related_settings[wood][headline]">
