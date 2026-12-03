@@ -1,6 +1,12 @@
 <?php
+// Aufgerufen von HOLZKATALOG_Admins::render_related
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 ?>
-<fieldset>
+<fieldset class="hk-settings-section">
     <legend>Produkte gleicher Herkunft</legend>
 
     <table class="form-table">
@@ -20,7 +26,7 @@
     </table>
 
 </fieldset>
-<fieldset>
+<fieldset class="hk-settings-section">
     <legend>Produkte gleichen Holzes</legend>
 
     <table class="form-table">
