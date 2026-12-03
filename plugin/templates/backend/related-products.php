@@ -126,6 +126,70 @@ if (!defined('ABSPATH')) {
         </tr>
     </table>
 </fieldset>
+
+<fieldset class="hk-settings-section">
+    <legend>Darstellung der Trefferliste</legend>
+
+    <table class="form-table">
+        <tr>
+            <th scope="row">Spalten</th>
+            <td>
+                <input size="32"
+                    type="range"
+                    min=1
+                    max=6
+                    step=1
+                    value="<?php echo esc_attr($settings['common']['cols'] ?? 3); ?>"
+                    id="hk_related_headline_common_cols"
+                    name="hk_related_settings[common][cols]">
+            </td>
+        </tr>
+        <tr>
+            <th scope="row">Anzeige</th>
+            <td>
+                <ul>
+                    <li>
+                        <input
+                            type="checkbox"
+                            id="hk_related_wood_name"
+                            name="hk_related_settings[wood][name]"
+                            value="1"
+                            <?php checked($settings['wood']['name'] ?? 0, 1); ?>>
+                        <label for="hk_related_wood_name">Name des Produktes</label>
+                    </li>
+                    <li>
+                        <input
+                            type="checkbox"
+                            id="hk_related_wood_img"
+                            name="hk_related_settings[wood][image]"
+                            value="1"
+                            <?php checked($settings['wood']['image'] ?? 0, 1); ?>>
+                        <label for="hk_related_wood_img">Produktbild</label>
+                    </li>
+                </ul>
+            </td>
+        </tr>
+        <tr id="hk_related_wood_imgsize_wrapper" hidden>
+            <th scope="row">Größe des Produktbildes</th>
+            <td>
+                <input
+                    type="range"
+                    min="32"
+                    max="320"
+                    id="hk_related_wood_imgsize"
+                    name="hk_related_settings[wood][image_size]"
+                    value="<?php echo esc_attr($settings['wood']['image_size'] ?? 100); ?>">
+                <output
+                    id="hk_related_wood_imgsize_value"
+                    for="hk_related_wood_imgsize">
+                    <?php echo esc_html($settings['wood']['image_size'] ?? 100); ?> px
+                </output>
+            </td>
+        </tr>
+    </table>
+</fieldset>
+
+
 <p class="submit">
     <a class="button"
         href="<?php echo esc_url(admin_url('admin.php?page=hk_settings_fundorte')); ?>">
