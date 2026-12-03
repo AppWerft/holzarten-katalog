@@ -53,8 +53,8 @@ class HOLZKATALOG_Settings
         );
         add_submenu_page(
             'holzarten-katalog',
-            'Ähnliche Urnen',
-            'Ähnliche Urnen',
+            'Ähnliche Produkte',
+            'Ähnliche Produkte',
             'manage_options',
             'hk_related',
             [self::class, 'render_related']
@@ -458,7 +458,7 @@ class HOLZKATALOG_Settings
 
 ?>
         <div class="wrap">
-            <h1>Ähnliche Urnen</h1>
+            <h1>Ähnliche Produkte</h1>
 
             <form method="post" action="options.php">
 
@@ -466,7 +466,7 @@ class HOLZKATALOG_Settings
                 settings_fields('hk_related_group');
                 ?>
 
-                <h2>Weitere Urnen aus gleichem Holz</h2>
+                <h2>Weitere Produkte aus gleichem Holz</h2>
 
                 <?php
                 include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-wood.php';
@@ -474,7 +474,7 @@ class HOLZKATALOG_Settings
 
                 <hr>
 
-                <h2>Weitere Urnen vom gleichen Fundort</h2>
+                <h2>Weitere Produkte vom gleichen Fundort</h2>
 
                 <?php
                 include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-origin.php';
