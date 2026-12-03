@@ -1,29 +1,32 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    function toggleImageSize(type) {
-        const checkbox = document.getElementById(`hk_related_${type}_img`);
-        const slider = document.getElementById(`hk_related_${type}_imgsize`);
+    const imageSettings = [
+        {
+            checkbox: 'hk_related_origin_img',
+            wrapper: 'hk_related_origin_imgsize_wrapper'
+        },
+        {
+            checkbox: 'hk_related_wood_img',
+            wrapper: 'hk_related_wood_imgsize_wrapper'
+        }
+    ];
 
-        if (!checkbox || !slider) return;
+    imageSettings.forEach(({ checkbox, wrapper }) => {
 
-        const row = slider.closest('tr');
+        const checkboxElement = document.getElementById(checkbox);
+        const wrapperElement = document.getElementById(wrapper);
 
-        row.hidden = !checkbox.checked;
-    }
+        if (!checkboxElement || !wrapperElement) return;
 
-    ['origin', 'wood'].forEach(type => {
+        const toggle = () => {
+            wrapperElement.hidden = !checkboxElement.checked;
+        };
 
-        const checkbox = document.getElementById(`hk_related_${type}_img`);
+        // Initialzustand
+        toggle();
 
-        if (!checkbox) return;
-
-        // Initialer Zustand
-        toggleImageSize(type);
-
-        // Änderung der Checkbox
-        checkbox.addEventListener('change', () => {
-            toggleImageSize(type);
-        });
+        // Änderung
+        checkboxElement.addEventListener('change', toggle);
     });
 
 });
