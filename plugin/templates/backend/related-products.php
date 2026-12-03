@@ -61,8 +61,9 @@ if (!defined('ABSPATH')) {
             <th scope="row">Überschrift</th>
             <td>
                 
-                        <input
+                        <input width="52"
                             type="text"
+                            placeholder="Überschrift über Produkte gleichen Holzes"
                             id="hk_related_headline_wood_headline"
                             name="hk_related_settings[wood][headline]">
             </td>
