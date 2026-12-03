@@ -37,7 +37,7 @@ if (!defined('ABSPATH')) {
                 </ul>
             </td>
         </tr>
-        <tr id="hk_related_origin_imgsize_wrapper" style="visibility:none">
+        <tr id="hk_related_origin_imgsize_wrapper" hidden>
             <th scope="row">Größe des Produktbildes</th>
             <td>
                 <input
@@ -84,7 +84,7 @@ if (!defined('ABSPATH')) {
                 </ul>
             </td>
         </tr>
-        <tr id="hk_related_wood_imgsize_wrapper">
+        <tr id="hk_related_wood_imgsize_wrapper" hidden>
             <th scope="row">Größe des Produktbildes</th>
             <td>
                 <input
