@@ -223,24 +223,33 @@ class HOLZKATALOG_Related_Products
             <div class="hk-related-grid hk-cols-<?php echo $cols; ?>">
 
                 <?php foreach ($products as $related_product) : ?>
-                    <article
-                        class="hk-related-item <?php echo esc_attr($card_class); ?>"
-                        style="--hk-radius: <?php echo $radius; ?>px;">
-                        <?php if (!empty($settings['image'])) : ?>
-                            <div class="hk-related-image">
-                                <?php
-                                echo $related_product->get_image(
-                                    [$imageSize, $imageSize]
-                                );
-                                ?>
-                            </div>
-                        <?php endif; ?>
+    <article
+        class="hk-related-item <?php echo esc_attr($card_class); ?>"
+        style="
+            --hk-radius: <?php echo esc_attr($radius); ?>px;
+            --hk-image-size: <?php echo esc_attr($imageSize); ?>px;
+        ">
 
-                        <?php if (!empty($settings['name'])) : ?>
-                            <h3><?php echo esc_html($related_product->get_name()); ?></h3>
-                        <?php endif; ?>
-                    </article>
-                <?php endforeach; ?>
+        <a href="<?php echo esc_url($related_product->get_permalink()); ?>"
+           class="hk-related-link">
+
+            <?php if ($image) : ?>
+                <div class="hk-related-image">
+                    <?php
+                    echo $related_product->get_image(
+                        [$imageSize, $imageSize]
+                    );
+                    ?>
+                </div>
+            <?php endif; ?>
+
+            <?php if ($name) : ?>
+                <h3><?php echo esc_html($related_product->get_name()); ?></h3>
+            <?php endif; ?>
+
+        </a>
+    </article>
+<?php endforeach; ?>
 
             </div>
         </section>
