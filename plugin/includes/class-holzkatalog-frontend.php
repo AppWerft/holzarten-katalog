@@ -364,6 +364,11 @@ class HOLZKATALOG_Frontend
         if (file_exists($template)) {
             include $template;
         }
+        $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/related-products
+        .php';
+        if (file_exists($template)) {
+            include $template;
+        }
        
     }
 }
