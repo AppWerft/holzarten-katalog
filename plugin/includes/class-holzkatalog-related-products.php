@@ -60,17 +60,29 @@ class HOLZKATALOG_Related_Products
 
         // Produkte gleichen Fundortes ausgeben
         $this->render_related_origin($product_id, $origin_id);
+        $commonsettings = null;
     }
 
     private function render_related_wood($product_id, $wood)
     {
         print_r($wood);
-        echo '$product_id='.$product_id.'<br>';
+        echo '$product_id=' . $product_id . '<br>';
     }
 
     private function render_related_origin($product_id, $origin_id)
     {
-        echo '$origin_id='.$origin_id;
-    // Hier folgt die Produktsuche und Ausgabe
+        $related_settings = wp_parse_args(
+            get_option(HOLZKATALOG_OPTIONS::RELATED_SETTINGS, []),
+            [
+                'show_name'        => 1,
+                'show_description' => 1,
+                'show_map'         => 1,
+                'map_height'       => 250,
+                'map_width'        => 90,
+            ]
+        );
+        print($related_settings);
+        echo '$origin_id=' . $origin_id;
+        // Hier folgt die Produktsuche und Ausgabe
     }
 }

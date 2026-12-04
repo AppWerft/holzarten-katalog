@@ -20,6 +20,11 @@ class HOLZKATALOG_Frontend
             [$this, 'render_product_details'],
             25
         );
+        add_action(
+            'woocommerce_after_single_product_summary',
+            [HOLZKATALOG_Related_Products::instance(), 'render'],
+            15
+        );
     }
 
     public function enqueue_frontend_assets()
@@ -196,7 +201,7 @@ class HOLZKATALOG_Frontend
             '" style="--hk-columns:' . esc_attr($spalten) . ';">';
 
         foreach ($items as $item) {
-          
+
             $name_de    = $item['name_de'] ?? '';
             $name_latin = $item['name_latin'] ?? '';
 
@@ -253,7 +258,7 @@ class HOLZKATALOG_Frontend
                     . esc_html($name_latin)
                     . '</span>';
             }
-           
+
             // Beschreibung des Holzes
             if ($description && !empty($item['description'])) {
                 $html .= '<div class="hk-wood-description">'
@@ -269,7 +274,7 @@ class HOLZKATALOG_Frontend
 
 
     public static function render_product_details()
-    {   
+    {
         if (!function_exists('wc_get_product')) {
             return;
         }
@@ -312,9 +317,6 @@ class HOLZKATALOG_Frontend
         if (!$wood) {
             return;
         }
-
-        $raw_settings = get_option(HOLZKATALOG_OPTIONS::KATALOG_SETTINGS, []);
-
         // Darstellungseinstellungen laden
         // Katalog-Einstellungen
         $katalog_settings = wp_parse_args(
@@ -359,16 +361,11 @@ class HOLZKATALOG_Frontend
                 'class'   => 'hk-wood-german',
             ],
         ];
-        
+
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/product-details.php';
         if (file_exists($template)) {
             include $template;
         }
-        $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/related-products
-        .php';
-        if (file_exists($template)) {
-            include $template;
-        }
-       
+   
     }
 }
