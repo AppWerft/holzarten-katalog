@@ -147,6 +147,8 @@ class HOLZKATALOG_Related_Products
 
     private static function get_products_by_wood($product_id)
     {
+        error_log('Produkt-ID: ' . $product_id);
+        error_log('Holzart-ID: ' . $holzart_id);
         $holzart_id = absint(
             get_post_meta($product_id, '_hk_holzart_id', true)
         );
