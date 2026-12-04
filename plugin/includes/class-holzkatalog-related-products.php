@@ -78,8 +78,9 @@ class HOLZKATALOG_Related_Products
             ]
         );
         // Produkte gleicher Herkunft
-        
+
         $products = self::get_products_by_origin($product_id);
+
         print_r($products);
         $section_settings = array_merge(
             $settings['common'],
@@ -91,7 +92,7 @@ class HOLZKATALOG_Related_Products
 
         // Produkte gleicher Holzart
         $products = self::get_products_by_wood($product_id);
-
+        print_r($products);
         $section_settings = array_merge(
             $settings['common'],
             $settings['wood']
