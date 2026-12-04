@@ -55,9 +55,9 @@ class HOLZKATALOG_Related_Products
             '_hk_fundort_id',
             true
         );
-        error_log('Produkt-ID: ' . $product_id);
-        error_log('Holzart-Term-IDs: ' . print_r($wood, true));
-        error_log('Fundort-ID: ' . print_r($origin_id, true));
+     //   error_log('Produkt-ID: ' . $product_id);
+     //   error_log('Holzart-Term-IDs: ' . print_r($wood, true));
+     //   error_log('Fundort-ID: ' . print_r($origin_id, true));
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::RELATED_SETTINGS, []),
             [
