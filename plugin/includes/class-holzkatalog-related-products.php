@@ -77,47 +77,28 @@ class HOLZKATALOG_Related_Products
             ]
         );
         // Produkte gleicher Herkunft
-        $products = self::get_products_by_origin($product_id);
-        $section_settings = array_merge(
+
+        self::render_collection(self::get_products_by_origin($product_id), array_merge(
             $settings['common'],
             $settings['origin']
-        );
-        self::render_collection($products, $section_settings);
-/*
+        ));
+
 
         // Produkte gleicher Holzart
-        $products = self::get_products_by_wood($product_id);
-        $section_settings = array_merge(
+        self::render_collection(self::get_products_by_wood($product_id), array_merge(
             $settings['common'],
             $settings['wood']
-        );
-        self::render_collection($products, $section_settings);*/
+        ));
     }
-    /*
-    Array ( 
-        [origin] => Array ( 
-            [headline] => Weitere Urnen aus diesem Fundort 
-            [name] => 1 
-            [image] => 1 
-            [image_size] => 189 ) 
-        [wood] => Array ( 
-            [headline] => Weitere Urnen aus diesem Holz 
-            [name] => 1 
-            [image] => 1 
-            [image_size] => 189 ) 
-        [common] => Array ( 
-            [cols] => 6 
-            [card] => 0 ) )
-    */
+
     private static function render_collection($products, $settings)
-    {   if (empty($products)) {
+    {
+        echo '<br>-----------------<br>';
+        if (empty($products)) {
             error_log('no products in render_collection');
             return;
         }
-        echo '<br>-----------------<br>';
         print_r($settings);
-
-        
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/related-products.php';
         if (file_exists($template)) {
             include $template;
