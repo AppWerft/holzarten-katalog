@@ -110,7 +110,7 @@ class HOLZKATALOG_Related_Products
             [card] => 0 ) )
     */
     private static function render_collection($products, $settings)
-    {   echo '<br>-----------------<br>'
+    {   echo '<br>-----------------<br>';
         print_r($settings);
 
         if (empty($products)) {
