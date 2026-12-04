@@ -75,7 +75,7 @@ class HOLZKATALOG_Related_Products
                 ],
             ]
         );
-        print($related_settings);
+        print('<pre>' .print_r($related_settings).'</pre>');
         echo '$origin_id=' . $origin_id;
         // Produkte gleicher Holzart ausgeben
         $this->render_related_wood($product_id, $wood);
