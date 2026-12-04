@@ -24,8 +24,8 @@ class HOLZKATALOG_Related_Products
 
     private function __construct()
     {
+        echo 'HOLZKATALOG_Related_Products::__construct';
         $this->settings = get_option('hk_related_settings', []);
-
         add_action(
             'woocommerce_after_single_product_summary',
             [$this, 'render'],
