@@ -93,7 +93,7 @@ class HOLZKATALOG_Related_Products
 
     private static function render_collection($products, $settings)
     {
-        echo '<br>-----------------<br>';
+        echo '<br>------render_collection-------<br>';
         if (empty($products)) {
             error_log('no products in render_collection');
             return;
