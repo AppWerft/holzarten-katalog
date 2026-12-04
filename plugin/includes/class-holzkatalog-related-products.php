@@ -54,7 +54,7 @@ class HOLZKATALOG_Related_Products
             '_hk_fundort_id',
             true
         );
-        $related_settings = wp_parse_args(
+        $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::RELATED_SETTINGS, []),
             [
                 'origin' => [
@@ -75,25 +75,51 @@ class HOLZKATALOG_Related_Products
                 ],
             ]
         );
-        print('<pre>' .print_r($related_settings).'</pre>');
-        echo '$origin_id=' . $origin_id;
-        // Produkte gleicher Holzart ausgeben
-        $this->render_related_wood($product_id, $wood);
+        // Produkte gleicher Herkunft
+        $products = self::get_products_by_origin($product_id);
 
-        // Produkte gleichen Fundortes ausgeben
-        $this->render_related_origin($product_id, $origin_id);
-        $commonsettings = null;
+        $section_settings = array_merge(
+            $settings['common'],
+            $settings['origin']
+        );
+
+        self::render_collection($products, $section_settings);
+
+
+        // Produkte gleicher Holzart
+        $products = self::get_products_by_wood($product_id);
+
+        $section_settings = array_merge(
+            $settings['common'],
+            $settings['wood']
+        );
+
+        self::render_collection($products, $section_settings);
     }
-
-    private function render_related_wood($product_id, $wood)
+    /*
+    Array ( 
+        [origin] => Array ( 
+            [headline] => Weitere Urnen aus diesem Fundort 
+            [name] => 1 
+            [image] => 1 
+            [image_size] => 189 ) 
+        [wood] => Array ( 
+            [headline] => Weitere Urnen aus diesem Holz 
+            [name] => 1 
+            [image] => 1 
+            [image_size] => 189 ) 
+        [common] => Array ( 
+            [cols] => 6 
+            [card] => 0 ) )
+    */
+    private static function render_collection($products, $settings)
     {
-        print_r($wood);
-        echo '$product_id=' . $product_id . '<br>';
-    }
-
-    private function render_related_origin($product_id, $origin_id)
-    {
-
-        // Hier folgt die Produktsuche und Ausgabe
+        if (empty($products)) {
+            return;
+        }
+        $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/related-products.php';
+        if (file_exists($template)) {
+            include $template;
+        }
     }
 }
