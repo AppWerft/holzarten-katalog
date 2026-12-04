@@ -122,4 +122,68 @@ class HOLZKATALOG_Related_Products
             include $template;
         }
     }
+    private static function get_products_by_origin($product_id)
+    {
+        $origin_id = get_post_meta(
+            $product_id,
+            '_hk_fundort_id',
+            true
+        );
+
+        if (!$origin_id) {
+            return [];
+        }
+
+        $query = new WP_Query([
+            'post_type'      => 'product',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'post__not_in'   => [$product_id],
+            'fields'         => 'ids',
+            'meta_query'     => [
+                [
+                    'key'     => '_hk_fundort_id',
+                    'value'   => $origin_id,
+                    'compare' => '=',
+                ],
+            ],
+        ]);
+
+        return array_filter(
+            array_map('wc_get_product', $query->posts)
+        );
+    }
+    
+    private static function get_products_by_wood($product_id)
+    {
+        $taxonomy = HOLZKATALOG_ATTRIBUTES::PA_HOLZART;
+
+        $terms = get_the_terms($product_id, $taxonomy);
+
+        if (empty($terms) || is_wp_error($terms)) {
+            return [];
+        }
+
+        $term_ids = wp_list_pluck($terms, 'term_id');
+
+        $query = new WP_Query([
+            'post_type'      => 'product',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'post__not_in'   => [$product_id],
+            'fields'         => 'ids',
+            'tax_query'      => [
+                [
+                    'taxonomy' => $taxonomy,
+                    'field'    => 'term_id',
+                    'terms'    => $term_ids,
+                    'operator' => 'IN',
+                ],
+            ],
+        ]);
+
+        return array_filter(
+            array_map('wc_get_product', $query->posts)
+        );
+    }
 }
