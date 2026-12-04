@@ -10,9 +10,6 @@ if (!defined('ABSPATH')) {
 class HOLZKATALOG_Related_Products
 {
     private static $instance = null;
-
-    private $settings = [];
-
     public static function instance()
     {
         if (self::$instance === null) {
@@ -34,14 +31,11 @@ class HOLZKATALOG_Related_Products
     public function render()
     {
         global $product;
-
         if (!$product instanceof WC_Product) {
             error_log('$product ist kein WC_Product');
             return;
         }
-
         $product_id = $product->get_id();
-
         // Bestimmung der Holzart
         $wood = wp_get_post_terms(
             $product_id,
@@ -153,13 +147,11 @@ class HOLZKATALOG_Related_Products
 
     private static function get_products_by_wood($product_id)
     {
-        $holzart_id = get_post_meta(
-            $product_id,
-            '_hk_holzart_id',
-            true
+        $holzart_id = absint(
+            get_post_meta($product_id, '_hk_holzart_id', true)
         );
 
-        if (!$holzart_id) {
+        if ($holzart_id === 0) {
             return [];
         }
 
@@ -178,6 +170,7 @@ class HOLZKATALOG_Related_Products
                 ],
             ],
         ]);
+
         return array_filter(
             array_map('wc_get_product', $query->posts)
         );
