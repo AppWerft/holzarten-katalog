@@ -29,7 +29,7 @@ class HOLZKATALOG_Related_Products
         add_action(
             'woocommerce_after_single_product_summary',
             [$this, 'render'],
-            15
+            11
         );
     }
 
