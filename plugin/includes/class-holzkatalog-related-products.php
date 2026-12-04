@@ -107,6 +107,12 @@ class HOLZKATALOG_Related_Products
 
     private static function get_products_by_origin($product_id)
     {
+
+        error_log('Produkt-ID: ' . $product_id);
+
+        $origin_id = get_post_meta($product_id, '_hk_fundort_id', true);
+
+        error_log('Fundort-ID: ' . print_r($origin_id, true));
         $origin_id = get_post_meta(
             $product_id,
             '_hk_fundort_id',
@@ -169,55 +175,55 @@ class HOLZKATALOG_Related_Products
     }
 
     /**
- * Rendert eine Produktsektion.
- *
- * @param WC_Product[] $products
- * @param array{
- *     headline?: string,
- *     cols?: int,
- *     image?: int,
- *     image_size?: int,
- *     name?: int
- * } $settings
- */
-private static function render_section(array $products, array $settings): void
-{
-    if (empty($products)) {
-        return;
+     * Rendert eine Produktsektion.
+     *
+     * @param WC_Product[] $products
+     * @param array{
+     *     headline?: string,
+     *     cols?: int,
+     *     image?: int,
+     *     image_size?: int,
+     *     name?: int
+     * } $settings
+     */
+    private static function render_section(array $products, array $settings): void
+    {
+        if (empty($products)) {
+            return;
+        }
+
+        $headline  = $settings['headline'] ?? '';
+        $cols      = (int) ($settings['cols'] ?? 3);
+        $image     = !empty($settings['image']);
+        $imageSize = (int) ($settings['image_size'] ?? 100);
+        $name      = !empty($settings['name']);
+?>
+
+        <section class="hk-related-products">
+
+            <?php if ($headline) : ?>
+                <h2><?php echo esc_html($headline); ?></h2>
+            <?php endif; ?>
+
+            <div class="hk-related-grid hk-cols-<?php echo $cols; ?>">
+
+                <?php foreach ($products as $related_product) : ?>
+                    <article class="hk-related-item">
+
+                        <?php if ($image) : ?>
+                            <?php echo $related_product->get_image([$imageSize, $imageSize]); ?>
+                        <?php endif; ?>
+
+                        <?php if ($name) : ?>
+                            <h3><?php echo esc_html($related_product->get_name()); ?></h3>
+                        <?php endif; ?>
+
+                    </article>
+                <?php endforeach; ?>
+
+            </div>
+        </section>
+
+<?php
     }
-
-    $headline  = $settings['headline'] ?? '';
-    $cols      = (int) ($settings['cols'] ?? 3);
-    $image     = !empty($settings['image']);
-    $imageSize = (int) ($settings['image_size'] ?? 100);
-    $name      = !empty($settings['name']);
-    ?>
-
-    <section class="hk-related-products">
-
-        <?php if ($headline) : ?>
-            <h2><?php echo esc_html($headline); ?></h2>
-        <?php endif; ?>
-
-        <div class="hk-related-grid hk-cols-<?php echo $cols; ?>">
-
-            <?php foreach ($products as $related_product) : ?>
-                <article class="hk-related-item">
-
-                    <?php if ($image) : ?>
-                        <?php echo $related_product->get_image([$imageSize, $imageSize]); ?>
-                    <?php endif; ?>
-
-                    <?php if ($name) : ?>
-                        <h3><?php echo esc_html($related_product->get_name()); ?></h3>
-                    <?php endif; ?>
-
-                </article>
-            <?php endforeach; ?>
-
-        </div>
-    </section>
-
-    <?php
-}
 }
