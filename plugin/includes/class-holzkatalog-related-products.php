@@ -83,7 +83,7 @@ class HOLZKATALOG_Related_Products
             $settings['origin']
         );
         self::render_collection($products, $section_settings);
-
+/*
 
         // Produkte gleicher Holzart
         $products = self::get_products_by_wood($product_id);
@@ -91,7 +91,7 @@ class HOLZKATALOG_Related_Products
             $settings['common'],
             $settings['wood']
         );
-        self::render_collection($products, $section_settings);
+        self::render_collection($products, $section_settings);*/
     }
     /*
     Array ( 
