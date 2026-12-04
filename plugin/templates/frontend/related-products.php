@@ -3,7 +3,7 @@
     <section class="hk-related-products">
 
         <?php if (!empty($settings['headline'])) : ?>
-            <h2>_<?php echo esc_html($settings['headline']); ?></h2>
+            <h2><?php echo esc_html($settings['headline']); ?></h2>
         <?php endif; ?>
 
         <div class="hk-related-grid hk-cols-<?php echo (int) $settings['cols']; ?>">
@@ -14,6 +14,7 @@
 
                     <?php if (!empty($settings['image'])) : ?>
                         <?php
+                        echo $settings['image_size'];
                         echo $related_product->get_image(
                             [$settings['image_size'], $settings['image_size']]
                         );
@@ -27,9 +28,7 @@
                     <?php endif; ?>
 
                 </article>
-
             <?php endforeach; ?>
-
         </div>
     </section>
 
