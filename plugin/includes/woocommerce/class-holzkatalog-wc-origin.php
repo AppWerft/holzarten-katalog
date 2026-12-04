@@ -299,7 +299,7 @@ class HOLZKATALOG_WC_Origin
     public function enqueue_admin_scripts($hook)
     {
 
-       
+
         if (
             $hook !== HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE ||
             (!isset($_GET['new']) && !isset($_GET['edit']))
@@ -341,7 +341,7 @@ class HOLZKATALOG_WC_Origin
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PINGLAYER,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,HOLZKATALOG_SCRIPT_HANDLES::D3],
+            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET, HOLZKATALOG_SCRIPT_HANDLES::D3],
             HOLZKATALOG_VERSION,
             true
         );
@@ -357,7 +357,7 @@ class HOLZKATALOG_WC_Origin
         );
         // JS für Verwaltung der Fundorte, also mit Ortssuche
         // rendert in 
-       
+
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
@@ -372,7 +372,7 @@ class HOLZKATALOG_WC_Origin
 
     public function enqueue_geosuche_assets($hook)
     {
-       
+
         if (!in_array($hook, ['post.php', 'post-new.php'], true)) {
             return;
         }
@@ -523,6 +523,9 @@ class HOLZKATALOG_WC_Origin
                 wp_unslash($_POST['_hk_fundort_id'])
             )
             : '';
+        $holzart_id = isset($_POST['_hk_holzart_id'])
+            ? absint($_POST['_hk_holzart_id'])
+            : 0;
 
         if ($fundort_id !== '') {
             $fundort = HOLZKATALOG_Fundorte::get($fundort_id);
@@ -538,7 +541,18 @@ class HOLZKATALOG_WC_Origin
         } else {
             $product->delete_meta_data('_hk_fundort_id');
         }
+        $holzart = $holzart_id
+            ? get_term($holzart_id, 'pa_holzart')
+            : null;
 
+        if ($holzart && !is_wp_error($holzart)) {
+            $product->update_meta_data(
+                '_hk_holzart_id',
+                $holzart_id
+            );
+        } else {
+            $product->delete_meta_data('_hk_holzart_id');
+        }
         // Alte produktbezogene Koordinaten entfernen.
         $product->delete_meta_data('_hk_origin_lat');
         $product->delete_meta_data('_hk_origin_lng');

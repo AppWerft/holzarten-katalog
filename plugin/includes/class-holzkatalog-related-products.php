@@ -94,9 +94,7 @@ class HOLZKATALOG_Related_Products
 
     private static function render_collection($products, $settings)
     {
-        echo '<pre>';
-        print_r($settings);
-        echo '</pre>';
+        
 
         if (empty($products)) {
             error_log('no products in render_collection');
@@ -129,8 +127,7 @@ class HOLZKATALOG_Related_Products
             )
         );
 
-        error_log('Weitere Produkte mit diesem Fundort: ' . $count);
-        error_log('Fundort-ID: ' . print_r($origin_id, true));
+
         $origin_id = get_post_meta(
             $product_id,
             '_hk_fundort_id',
@@ -162,15 +159,15 @@ class HOLZKATALOG_Related_Products
 
     private static function get_products_by_wood($product_id)
     {
-        $taxonomy = HOLZKATALOG_ATTRIBUTES::PA_HOLZART;
+        $holzart_id = get_post_meta(
+            $product_id,
+            '_hk_holzart_id',
+            true
+        );
 
-        $terms = get_the_terms($product_id, $taxonomy);
-
-        if (empty($terms) || is_wp_error($terms)) {
+        if (!$holzart_id) {
             return [];
         }
-
-        $term_ids = wp_list_pluck($terms, 'term_id');
 
         $query = new WP_Query([
             'post_type'      => 'product',
@@ -178,15 +175,16 @@ class HOLZKATALOG_Related_Products
             'posts_per_page' => -1,
             'post__not_in'   => [$product_id],
             'fields'         => 'ids',
-            'tax_query'      => [
+            'meta_query'     => [
                 [
-                    'taxonomy' => $taxonomy,
-                    'field'    => 'term_id',
-                    'terms'    => $term_ids,
-                    'operator' => 'IN',
+                    'key'     => '_hk_holzart_id',
+                    'value'   => $holzart_id,
+                    'compare' => '=',
+                    'type'    => 'NUMERIC',
                 ],
             ],
         ]);
+
         return array_filter(
             array_map('wc_get_product', $query->posts)
         );
