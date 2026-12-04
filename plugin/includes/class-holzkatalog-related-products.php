@@ -111,7 +111,25 @@ class HOLZKATALOG_Related_Products
         error_log('Produkt-ID: ' . $product_id);
 
         $origin_id = get_post_meta($product_id, '_hk_fundort_id', true);
+        global $wpdb;
 
+        $count = $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT COUNT(*)
+         FROM {$wpdb->postmeta} pm
+         INNER JOIN {$wpdb->posts} p ON p.ID = pm.post_id
+         WHERE pm.meta_key = %s
+         AND pm.meta_value = %s
+         AND p.post_type = 'product'
+         AND p.post_status = 'publish'
+         AND p.ID != %d",
+                '_hk_fundort_id',
+                $origin_id,
+                $product_id
+            )
+        );
+
+        error_log('Weitere Produkte mit diesem Fundort: ' . $count);
         error_log('Fundort-ID: ' . print_r($origin_id, true));
         $origin_id = get_post_meta(
             $product_id,
