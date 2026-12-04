@@ -36,6 +36,7 @@ class HOLZKATALOG_Related_Products
         global $product;
 
         if (!$product instanceof WC_Product) {
+            error_log('$product ist kein WC_Product');
             return;
         }
 
@@ -54,6 +55,7 @@ class HOLZKATALOG_Related_Products
             '_hk_fundort_id',
             true
         );
+
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::RELATED_SETTINGS, []),
             [
@@ -76,8 +78,9 @@ class HOLZKATALOG_Related_Products
             ]
         );
         // Produkte gleicher Herkunft
+        
         $products = self::get_products_by_origin($product_id);
-
+        print_r($products);
         $section_settings = array_merge(
             $settings['common'],
             $settings['origin']
@@ -153,7 +156,7 @@ class HOLZKATALOG_Related_Products
             array_map('wc_get_product', $query->posts)
         );
     }
-    
+
     private static function get_products_by_wood($product_id)
     {
         $taxonomy = HOLZKATALOG_ATTRIBUTES::PA_HOLZART;
