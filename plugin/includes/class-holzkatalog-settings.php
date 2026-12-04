@@ -448,7 +448,7 @@ class HOLZKATALOG_Settings
             ]
         );
         register_setting(
-            'hk_related_group',
+            HOLZKATALOG_SETTINGSGROUP::RELATED,
             HOLZKATALOG_OPTIONS::RELATED_SETTINGS,
             [
                 'sanitize_callback' => [self::class, 'sanitize_related'],
@@ -479,6 +479,8 @@ class HOLZKATALOG_Settings
         $output['common'] = [
             'cols' => min(6, max(1, absint($input['common']['cols'] ?? 3))),
             'card' => isset($input['common']['card']) ? 1 : 0,
+            'rund' => isset($input['common']['rund']) ? 1 : 0,
+            
         ];
         return $output;
     }
