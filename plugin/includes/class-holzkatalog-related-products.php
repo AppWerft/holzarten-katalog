@@ -98,15 +98,7 @@ class HOLZKATALOG_Related_Products
         ));
     }
 
-    private static function render_collection($products, $settings)
-    {
-
-        if (empty($products)) {
-            error_log('no products in render_collection');
-            return;
-        }
-        self::render_section($products, $settings);
-    }
+    
 
     private static function get_products_by_origin($product_id)
     {
@@ -205,7 +197,7 @@ class HOLZKATALOG_Related_Products
      *     name?: int
      * } $settings
      */
-    private static function render_section(array $products, array $settings): void
+    private static function render_collection(array $products, array $settings): void
     {
         if (empty($products)) {
             return;
