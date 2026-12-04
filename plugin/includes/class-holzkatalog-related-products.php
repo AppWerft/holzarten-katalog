@@ -18,13 +18,11 @@ class HOLZKATALOG_Related_Products
         if (self::$instance === null) {
             self::$instance = new self();
         }
-
         return self::$instance;
     }
 
     private function __construct()
     {
-        error_log('HOLZKATALOG_Related_Products::__construct<>');
         $this->settings = get_option('hk_related_settings', []);
         add_action(
             'woocommerce_after_single_product_summary',
@@ -42,9 +40,6 @@ class HOLZKATALOG_Related_Products
         }
 
         $product_id = $product->get_id();
-
-        // Bestimmung der Produkt-ID
-        // $product_id
 
         // Bestimmung der Holzart
         $wood = wp_get_post_terms(
@@ -69,6 +64,7 @@ class HOLZKATALOG_Related_Products
 
     private function render_related_wood($product_id, $wood)
     {
+        print_r($wood);
         echo '$product_id='.$product_id.'<br>';
     }
 
