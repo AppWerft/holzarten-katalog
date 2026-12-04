@@ -9,6 +9,8 @@ if (!defined('ABSPATH')) {
  */
 class HOLZKATALOG_Related_Products
 {
+
+
     private static $instance = null;
     public static function instance()
     {
@@ -26,9 +28,21 @@ class HOLZKATALOG_Related_Products
             [$this, 'render'],
             15
         );
+        add_action(
+            'wp_enqueue_scripts',
+            [$this, 'enqueue_styles']
+        );
     }
-
-    public function render()
+    public function enqueue_styles(): void
+    {
+        wp_enqueue_style(
+            HOLZKATALOG_STYLE_HANDLES::FRONTEND,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_HOLZARTEN,
+            [],
+            HOLZKATALOG_VERSION
+        );
+    }
+    public function render(): void
     {
         global $product;
         if (!$product instanceof WC_Product) {
@@ -67,6 +81,7 @@ class HOLZKATALOG_Related_Products
                 'common' => [
                     'cols' => 3,
                     'card' => 0,
+                    'rund' => 1
                 ],
             ]
         );
@@ -201,6 +216,8 @@ class HOLZKATALOG_Related_Products
         $image     = !empty($settings['image']);
         $imageSize = (int) ($settings['image_size'] ?? 100);
         $name      = !empty($settings['name']);
+        $card = !empty($settings['card']);
+        $rund = !empty($settings['rund']);
 ?>
 
         <section class="hk-related-products">
