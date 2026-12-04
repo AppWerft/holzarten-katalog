@@ -94,7 +94,9 @@ class HOLZKATALOG_Related_Products
 
     private static function render_collection($products, $settings)
     {
-        
+        echo '<pre>';
+        print_r($settings);
+        echo '</pre>';
 
         if (empty($products)) {
             error_log('no products in render_collection');
@@ -184,7 +186,6 @@ class HOLZKATALOG_Related_Products
                 ],
             ],
         ]);
-
         return array_filter(
             array_map('wc_get_product', $query->posts)
         );
