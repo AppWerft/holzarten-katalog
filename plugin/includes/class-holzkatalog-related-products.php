@@ -76,16 +76,13 @@ class HOLZKATALOG_Related_Products
                 ],
             ]
         );
-        // Produkte gleicher Herkunft
-        echo "// Produkte gleicher Herkunft";
+        // Produkte gleicher Herkunft    
         self::render_collection(self::get_products_by_origin($product_id), array_merge(
             $settings['common'],
             $settings['origin']
         ));
 
-
-        // Produkte gleicher Holzart
-        echo "// Produkte gleicher Holzart";
+        // Produkte gleicher Holzart       
         self::render_collection(self::get_products_by_wood($product_id), array_merge(
             $settings['common'],
             $settings['wood']
@@ -94,9 +91,6 @@ class HOLZKATALOG_Related_Products
 
     private static function render_collection($products, $settings)
     {
-        echo '<pre>';
-        print_r($settings);
-        echo '</pre>';
 
         if (empty($products)) {
             error_log('no products in render_collection');
@@ -107,8 +101,6 @@ class HOLZKATALOG_Related_Products
 
     private static function get_products_by_origin($product_id)
     {
-
-        error_log('Produkt-ID: ' . $product_id);
 
         $origin_id = get_post_meta($product_id, '_hk_fundort_id', true);
         global $wpdb;
