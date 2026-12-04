@@ -91,6 +91,7 @@ class HOLZKATALOG_Related_Products
             $settings['common'],
             $settings['wood']
         );
+        print_r($section_settings);
         self::render_collection($products, $section_settings);
        
     }
@@ -121,7 +122,7 @@ class HOLZKATALOG_Related_Products
             include $template;
         }
     }
-    
+
     private static function get_products_by_origin($product_id)
     {
         $origin_id = get_post_meta(

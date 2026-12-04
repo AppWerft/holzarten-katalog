@@ -16,7 +16,7 @@
 
                     <?php if (!empty($settings['image'])) : ?>
                         <?php
-                        echo $settings['image_size'];       
+                             
                         echo $related_product->get_image(
                             [$settings['image_size'], $settings['image_size']]
                         );
