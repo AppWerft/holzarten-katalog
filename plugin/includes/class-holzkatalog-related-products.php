@@ -94,12 +94,15 @@ class HOLZKATALOG_Related_Products
 
     private static function render_collection($products, $settings)
     {
-        echo '<br>------render_collection-------<br>';
+        echo '<pre>';
+        print_r($settings);
+        echo '</pre>';
+
         if (empty($products)) {
             error_log('no products in render_collection');
             return;
         }
-        print_r($settings);
+
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/related-products.php';
         if (file_exists($template)) {
             include $template;
