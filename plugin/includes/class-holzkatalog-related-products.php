@@ -77,33 +77,21 @@ class HOLZKATALOG_Related_Products
             ]
         );
         // Produkte gleicher Herkunft
-
         $products = self::get_products_by_origin($product_id);
-
-       
         $section_settings = array_merge(
             $settings['common'],
             $settings['origin']
         );
-
         self::render_collection($products, $section_settings);
 
 
         // Produkte gleicher Holzart
         $products = self::get_products_by_wood($product_id);
-       
         $section_settings = array_merge(
             $settings['common'],
             $settings['wood']
         );
-
         self::render_collection($products, $section_settings);
-        $all_products = get_posts([
-            'post_type'      => 'product',
-            'post_status'    => 'publish',
-            'numberposts'    => -1,
-        ]);
-
        
     }
     /*
@@ -125,6 +113,7 @@ class HOLZKATALOG_Related_Products
     private static function render_collection($products, $settings)
     {
         if (empty($products)) {
+            error_log('no products in render_collection');
             return;
         }
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/related-products.php';
@@ -132,6 +121,7 @@ class HOLZKATALOG_Related_Products
             include $template;
         }
     }
+    
     private static function get_products_by_origin($product_id)
     {
         $origin_id = get_post_meta(

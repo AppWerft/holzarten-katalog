@@ -1,7 +1,7 @@
 <?php if (!empty($products)) : ?>
 
     <section class="hk-related-products">
-
+        print_r($settings);
         <?php if (!empty($settings['headline'])) : ?>
             <h2><?php echo esc_html($settings['headline']); ?></h2>
         <?php endif; ?>
@@ -14,7 +14,7 @@
 
                     <?php if (!empty($settings['image'])) : ?>
                         <?php
-                        echo $settings['image_size'];
+                        echo $settings['image_size'];       
                         echo $related_product->get_image(
                             [$settings['image_size'], $settings['image_size']]
                         );
