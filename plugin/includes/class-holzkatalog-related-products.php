@@ -154,7 +154,8 @@ class HOLZKATALOG_Related_Products
                 ],
             ],
         ]);
-
+        error_log('Origin Query: ' . print_r($query->request, true));
+        error_log('Origin Treffer: ' . print_r($query->posts, true));
         return array_filter(
             array_map('wc_get_product', $query->posts)
         );
