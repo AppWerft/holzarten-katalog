@@ -206,7 +206,7 @@ class HOLZKATALOG_Related_Products
         $headline  = $settings['headline'] ?? '';
         $cols      = (int) ($settings['cols'] ?? 3);
         $image     = !empty($settings['image']);
-        $imageSize = (int) ($settings['image_size'] ?? 100);
+        $imageSize = (int) ($settings['image_size'] ?? 64);
         $name      = !empty($settings['name']);
         $card_class = !empty($settings['card'])
             ? 'hk-material-card'
