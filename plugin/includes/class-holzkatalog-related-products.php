@@ -101,6 +101,21 @@ class HOLZKATALOG_Related_Products
         );
 
         self::render_collection($products, $section_settings);
+        $all_products = get_posts([
+            'post_type'      => 'product',
+            'post_status'    => 'publish',
+            'numberposts'    => -1,
+        ]);
+
+        foreach ($all_products as $item) {
+            error_log(
+                'Produkt ' . $item->ID . ': ' .
+                    print_r(
+                        get_post_meta($item->ID, '_hk_fundort_id', true),
+                        true
+                    )
+            );
+        }
     }
     /*
     Array ( 
@@ -188,7 +203,8 @@ class HOLZKATALOG_Related_Products
                 ],
             ],
         ]);
-
+        error_log('Wood Query: ' . $query->request);
+        error_log('Wood Treffer: ' . print_r($query->posts, true));
         return array_filter(
             array_map('wc_get_product', $query->posts)
         );
