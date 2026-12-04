@@ -105,7 +105,11 @@ HOLZKATALOG_Settings::init();
 
 define('HOLZKATALOG_URL', plugin_dir_url(__FILE__));
 
-
+remove_action(
+    'woocommerce_after_single_product_summary',
+    'woocommerce_output_related_products',
+    20
+);
 add_action('woocommerce_loaded', function () {
     HOLZKATALOG_Related_Products::instance();
     HOLZKATALOG_WooCommerce::instance();
