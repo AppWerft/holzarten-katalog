@@ -110,13 +110,14 @@ class HOLZKATALOG_Related_Products
             [card] => 0 ) )
     */
     private static function render_collection($products, $settings)
-    {   echo '<br>-----------------<br>';
-        print_r($settings);
-
-        if (empty($products)) {
+    {   if (empty($products)) {
             error_log('no products in render_collection');
             return;
         }
+        echo '<br>-----------------<br>';
+        print_r($settings);
+
+        
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/related-products.php';
         if (file_exists($template)) {
             include $template;
