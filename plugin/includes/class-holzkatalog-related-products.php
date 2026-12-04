@@ -55,9 +55,6 @@ class HOLZKATALOG_Related_Products
             '_hk_fundort_id',
             true
         );
-     //   error_log('Produkt-ID: ' . $product_id);
-     //   error_log('Holzart-Term-IDs: ' . print_r($wood, true));
-     //   error_log('Fundort-ID: ' . print_r($origin_id, true));
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::RELATED_SETTINGS, []),
             [
@@ -169,8 +166,6 @@ class HOLZKATALOG_Related_Products
                 ],
             ],
         ]);
-       // error_log('Origin Query: ' . print_r($query->request, true));
-       // error_log('Origin Treffer: ' . print_r($query->posts, true));
         return array_filter(
             array_map('wc_get_product', $query->posts)
         );
@@ -203,8 +198,6 @@ class HOLZKATALOG_Related_Products
                 ],
             ],
         ]);
-      //  error_log('Wood Query: ' . $query->request);
-      //  error_log('Wood Treffer: ' . print_r($query->posts, true));
         return array_filter(
             array_map('wc_get_product', $query->posts)
         );
