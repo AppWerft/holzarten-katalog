@@ -150,6 +150,19 @@ if (!defined('ABSPATH')) {
             </td>
         </tr>
         <tr>
+            <th scope="row">Bild als Kreis</th>
+            <td>
+
+                <input
+                    type="checkbox"
+                    id="hk_related_common_rund"
+                    name="hk_related_settings[common][rund]"
+                    value="1"
+                    <?php checked($settings['common']['rund'] ?? 0, 1); ?>>
+
+            </td>
+        </tr>
+        <tr>
             <th scope="row">Anzeige als Material Card</th>
             <td>
 
