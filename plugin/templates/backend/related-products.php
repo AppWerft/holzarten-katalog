@@ -161,7 +161,7 @@ if (!defined('ABSPATH')) {
                     id="hk_related_common_radius"
                     name="hk_related_settings[common][radius]"
                     value=<?php $settings['common']['radius'] ?? 0; ?>>
-
+                <span>0…10</span>    
             </td>
         </tr>
         <tr>
