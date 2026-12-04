@@ -80,7 +80,7 @@ class HOLZKATALOG_Related_Products
 
         $products = self::get_products_by_origin($product_id);
 
-        print_r($products);
+       
         $section_settings = array_merge(
             $settings['common'],
             $settings['origin']
@@ -91,7 +91,7 @@ class HOLZKATALOG_Related_Products
 
         // Produkte gleicher Holzart
         $products = self::get_products_by_wood($product_id);
-        print_r($products);
+       
         $section_settings = array_merge(
             $settings['common'],
             $settings['wood']
@@ -104,15 +104,7 @@ class HOLZKATALOG_Related_Products
             'numberposts'    => -1,
         ]);
 
-        foreach ($all_products as $item) {
-            error_log(
-                'Produkt ' . $item->ID . ': ' .
-                    print_r(
-                        get_post_meta($item->ID, '_hk_fundort_id', true),
-                        true
-                    )
-            );
-        }
+       
     }
     /*
     Array ( 
