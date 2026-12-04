@@ -150,18 +150,18 @@ if (!defined('ABSPATH')) {
             </td>
         </tr>
         <tr>
-            <th scope="row">Eckenradius</th>
+            <th scope="row">Eckenradius der Produktbilder</th>
             <td>
 
                 <input
                     type="range"
-                    min=0
-                    max=10
-                    step=1
+                    min="0"
+                    max="10"
+                    step="1"
                     id="hk_related_common_radius"
                     name="hk_related_settings[common][radius]"
-                    value=<?php $settings['common']['radius'] ?? 0; ?>>
-                <span>0…10</span>    
+                    value="<?php echo esc_attr($settings['common']['radius'] ?? 0); ?>">
+                <span><?php echo esc_html($settings['common']['radius'] ?? 0); ?> px</span>
             </td>
         </tr>
         <tr>
