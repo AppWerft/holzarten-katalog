@@ -52,6 +52,17 @@ class HOLZKATALOG_WooCommerce
             [$this, 'maybe_sync_pending'],
             20
         );
+        // Holzart-Auswahl im Produkteditor
+        add_action(
+            'woocommerce_product_options_general_product_data',
+            [$this, 'add_holzart_field']
+        );
+
+        // Holzart-Zuordnung speichern
+        add_action(
+            'woocommerce_admin_process_product_object',
+            [$this, 'save_holzart_field']
+        );
     }
     /**
      * Synchronisierung für den nächsten Admin-Aufruf vormerken.
@@ -464,5 +475,67 @@ class HOLZKATALOG_WooCommerce
         }
 
         return $variation_data;
+    }
+    /**
+     * Holzart-Auswahl im WooCommerce-Produkteditor.
+     */
+    public function add_holzart_field(): void
+    {
+        global $post;
+
+        $terms = get_terms([
+            'taxonomy'   => 'pa_holzart',
+            'hide_empty' => false,
+            'orderby'    => 'name',
+            'order'      => 'ASC',
+        ]);
+
+        if (is_wp_error($terms)) {
+            return;
+        }
+
+        $options = [
+            '' => 'Holzart auswählen',
+        ];
+
+        foreach ($terms as $term) {
+            $options[$term->term_id] = $term->name;
+        }
+
+        woocommerce_wp_select([
+            'id'          => '_hk_holzart_id',
+            'label'       => 'Holzart',
+            'description' => 'Holzart dieser Urne auswählen.',
+            'desc_tip'    => true,
+            'options'     => $options,
+            'value'       => get_post_meta(
+                $post->ID,
+                '_hk_holzart_id',
+                true
+            ),
+        ]);
+    }
+    /**
+     * Holzart-Zuordnung speichern.
+     */
+    public function save_holzart_field(WC_Product $product): void
+    {
+        $holzart_id = isset($_POST['_hk_holzart_id'])
+            ? absint(wp_unslash($_POST['_hk_holzart_id']))
+            : 0;
+
+        if ($holzart_id) {
+            $term = get_term($holzart_id, 'pa_holzart');
+
+            if ($term && !is_wp_error($term)) {
+                $product->update_meta_data(
+                    '_hk_holzart_id',
+                    $holzart_id
+                );
+                return;
+            }
+        }
+
+        $product->delete_meta_data('_hk_holzart_id');
     }
 }
