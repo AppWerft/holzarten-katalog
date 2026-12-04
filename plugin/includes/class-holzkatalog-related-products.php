@@ -91,7 +91,6 @@ class HOLZKATALOG_Related_Products
             $settings['common'],
             $settings['wood']
         );
-        print_r($section_settings);
         self::render_collection($products, $section_settings);
        
     }
@@ -112,7 +111,8 @@ class HOLZKATALOG_Related_Products
             [card] => 0 ) )
     */
     private static function render_collection($products, $settings)
-    {
+    {    print_r($section_settings);
+       
         if (empty($products)) {
             error_log('no products in render_collection');
             return;
