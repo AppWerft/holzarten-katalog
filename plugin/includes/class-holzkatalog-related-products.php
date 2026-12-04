@@ -220,7 +220,7 @@ class HOLZKATALOG_Related_Products
         $rund = !empty($settings['rund']);
 ?>
 
-        <section class="hk-related-products">
+        <section class="hk-related-products" style="display:none">
 
             <?php if ($headline) : ?>
                 <h2><?php echo esc_html($headline); ?></h2>
