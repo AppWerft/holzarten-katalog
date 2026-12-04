@@ -479,7 +479,7 @@ class HOLZKATALOG_Settings
         $output['common'] = [
             'cols' => min(6, max(1, absint($input['common']['cols'] ?? 3))),
             'card' => isset($input['common']['card']) ? 1 : 0,
-            'rund' => isset($input['common']['rund']) ? 1 : 0,
+            'radius' => absint($section[['common']['radius']] ?? 0),
             
         ];
         return $output;
