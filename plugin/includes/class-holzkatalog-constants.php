@@ -71,6 +71,7 @@ final class HOLZKATALOG_SETTINGSGROUP
     public const HOLZARTEN = 'hk_holzarten_settings_group';
     public const KATALOG = 'hk_katalog_settings_group';
     public const RELATED_SETTINGS = 'hk_related_settings';
+    public const RELATED = 'hk_related_group';
 }
 final class HOLZKATALOG_ATTRIBUTES
 {

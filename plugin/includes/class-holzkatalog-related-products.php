@@ -74,11 +74,22 @@ class HOLZKATALOG_Related_Products
         $related_settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::RELATED_SETTINGS, []),
             [
-                'show_name'        => 1,
-                'show_description' => 1,
-                'show_map'         => 1,
-                'map_height'       => 250,
-                'map_width'        => 90,
+                'origin' => [
+                    'headline'   => 'Weitere Produkte aus diesem Fundort',
+                    'name'       => 1,
+                    'image'      => 1,
+                    'image_size' => 100,
+                ],
+                'wood' => [
+                    'headline'   => 'Weitere Produkte aus dieser Holzart',
+                    'name'       => 1,
+                    'image'      => 1,
+                    'image_size' => 100,
+                ],
+                'common' => [
+                    'cols' => 3,
+                    'card' => 0,
+                ],
             ]
         );
         print($related_settings);
