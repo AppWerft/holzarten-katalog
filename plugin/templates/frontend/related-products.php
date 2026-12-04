@@ -3,7 +3,7 @@
     <section class="hk-related-products">
         
         <?php 
-        print_r($settings);
+       
         if (!empty($settings['headline'])) : ?>
             <h2><?php echo esc_html($settings['headline']); ?></h2>
         <?php endif; ?>
