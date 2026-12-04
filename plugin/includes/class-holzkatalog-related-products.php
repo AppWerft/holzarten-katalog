@@ -98,7 +98,7 @@ class HOLZKATALOG_Related_Products
         ));
     }
 
-    
+
 
     private static function get_products_by_origin($product_id)
     {
@@ -208,8 +208,10 @@ class HOLZKATALOG_Related_Products
         $image     = !empty($settings['image']);
         $imageSize = (int) ($settings['image_size'] ?? 100);
         $name      = !empty($settings['name']);
-        $card = !empty($settings['card']);
-        $rund = !empty($settings['rund']);
+        $card_class = !empty($settings['card'])
+            ? 'hk-material-card'
+            : 'hk-standard';
+        $radius = (int) ($settings['radius'] ?? 0);
 ?>
 
         <section class="hk-related-products">
@@ -221,16 +223,22 @@ class HOLZKATALOG_Related_Products
             <div class="hk-related-grid hk-cols-<?php echo $cols; ?>">
 
                 <?php foreach ($products as $related_product) : ?>
-                    <article class="hk-related-item">
-
-                        <?php if ($image) : ?>
-                            <?php echo $related_product->get_image([$imageSize, $imageSize]); ?>
+                    <article
+                        class="hk-related-item <?php echo esc_attr($card_class); ?>"
+                        style="--hk-radius: <?php echo $radius; ?>px;">
+                        <?php if (!empty($settings['image'])) : ?>
+                            <div class="hk-related-image">
+                                <?php
+                                echo $related_product->get_image(
+                                    [$imageSize, $imageSize]
+                                );
+                                ?>
+                            </div>
                         <?php endif; ?>
 
-                        <?php if ($name) : ?>
+                        <?php if (!empty($settings['name'])) : ?>
                             <h3><?php echo esc_html($related_product->get_name()); ?></h3>
                         <?php endif; ?>
-
                     </article>
                 <?php endforeach; ?>
 
