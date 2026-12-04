@@ -69,12 +69,12 @@ class HOLZKATALOG_Related_Products
 
     private function render_related_wood($product_id, $wood)
     {
-        echo '$product_id'.$product_id;
+        echo '$product_id='.$product_id.'<br>';
     }
 
     private function render_related_origin($product_id, $origin_id)
     {
-        echo '$origin_id'.$origin_id   ;
+        echo '$origin_id='.$origin_id;
     // Hier folgt die Produktsuche und Ausgabe
     }
 }
