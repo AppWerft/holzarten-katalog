@@ -169,8 +169,8 @@ class HOLZKATALOG_Related_Products
                 ],
             ],
         ]);
-        error_log('Origin Query: ' . print_r($query->request, true));
-        error_log('Origin Treffer: ' . print_r($query->posts, true));
+       // error_log('Origin Query: ' . print_r($query->request, true));
+       // error_log('Origin Treffer: ' . print_r($query->posts, true));
         return array_filter(
             array_map('wc_get_product', $query->posts)
         );
@@ -203,8 +203,8 @@ class HOLZKATALOG_Related_Products
                 ],
             ],
         ]);
-        error_log('Wood Query: ' . $query->request);
-        error_log('Wood Treffer: ' . print_r($query->posts, true));
+      //  error_log('Wood Query: ' . $query->request);
+      //  error_log('Wood Treffer: ' . print_r($query->posts, true));
         return array_filter(
             array_map('wc_get_product', $query->posts)
         );
