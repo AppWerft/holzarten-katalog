@@ -34,6 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.hk-provider-url').forEach(element => {
              element.style.display = value === 'self'? 'table-row': 'none';
         });
+        document.querySelectorAll('.hk-provider-self').forEach(element => {
+             element.style.display = value != 'self'? 'table-row': 'none';
+        });
         updatePreview();
     }
 
