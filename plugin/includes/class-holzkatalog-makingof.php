@@ -228,8 +228,8 @@ class HOLZKATALOG_MakingOf
             }
         }
         error_log('#########');
-        error_log(print_r($items),true);
-      //  error_log(print_r($options),true);
+        error_log(print_r($items,true));
+        error_log(print_r($options,true));
 
         global $post;
         $product = wc_get_product($post->ID ?? 0);
