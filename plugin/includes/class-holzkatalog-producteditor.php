@@ -24,7 +24,7 @@ class HOLZKATALOG_Product_Editor
         add_action(
             'admin_menu',
             [$this, 'register_admin_menu'],
-            1
+            20
         );
     }
 
