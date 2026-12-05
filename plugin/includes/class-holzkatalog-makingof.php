@@ -26,31 +26,33 @@ class HOLZKATALOG_MakingOf
             'manage_options',
             'hk_settings_making_of',
             [$this, 'render']
-           
+
         );
     }
     public function render()
-{
-    $edit_id = isset($_GET['edit'])
-        ? sanitize_text_field(wp_unslash($_GET['edit']))
-        : '';
+    {
+        $edit_id = sanitize_text_field(
+            wp_unslash($_GET['edit'] ?? '')
+        );
 
-    if ($edit_id !== '') {
-        $item = self::get($edit_id);
+        $is_new = ($_GET['action'] ?? '') === 'new';
 
-        if (!$item) {
-            wp_die('Das Making-of-Video wurde nicht gefunden.');
+        if ($edit_id !== '' || $is_new) {
+
+            $item = $edit_id !== '' ? self::get($edit_id) : [];
+
+            if ($edit_id !== '' && !$item) {
+                wp_die('Das Making-of-Video wurde nicht gefunden.');
+            }
+
+            include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-editor.php';
+        } else {
+
+            $items = self::get_all();
+
+            include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-liste.php';
         }
-
-        include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-editor.php';
-
-    } else {
-
-        $items = self::get_all();
-
-        include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-liste.php';
     }
-}
     private static function get_file(): string
     {
         $upload_dir = wp_upload_dir();
