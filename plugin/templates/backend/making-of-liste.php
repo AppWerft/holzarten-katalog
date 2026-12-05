@@ -111,25 +111,21 @@
                             <a href="<?php echo esc_url(
                                             wp_nonce_url(
                                                 admin_url(
-                                                    'admin-post.php?action=hk_delete_item&id='
-                                                        . rawurlencode($item['id'])
+                                                    'admin-post.php?action=hk_delete_making_of&id=' .
+                                                        rawurlencode($item['id'])
                                                 ),
-                                                'holzkatalog_delete_item_' . $item['id']
+                                                'hk_delete_making_of_' . $item['id']
                                             )
                                         ); ?>"
-                                onclick="return confirm('Diese Holzart wirklich löschen?');">
-
+                                onclick="return confirm('Dieses Video wirklich löschen?');">
                                 <img
                                     style="width:28px;"
                                     src="<?php echo esc_url(
                                                 HOLZKATALOG_URL . 'assets/images/delete.svg'
                                             ); ?>"
                                     alt="Löschen">
-
                             </a>
-
                         </td>
-                        
                     </tr>
                 <?php endforeach; ?>
 
