@@ -114,45 +114,43 @@ class HOLZKATALOG_Admins
     }
 
     public static function render_product_editor_settings(): void
-    {
-        $settings = get_option('hk_product_editor_settings', []);
+{
+    $settings = get_option('hk_product_editor_settings', []);
 
-        $sections = [
-            'general'       => 'Allgemein',
-            'inventory'     => 'Lagerbestand',
-            'shipping'      => 'Versand',
-            'linked_product' => 'Verknüpfte Produkte',
-            'attributes'    => 'Attribute',
-            'advanced'      => 'Erweitert',
-        ];
+    $sections = [
+        'general'        => 'Allgemein',
+        'inventory'      => 'Lagerbestand',
+        'shipping'       => 'Versand',
+        'linked_product' => 'Verknüpfte Produkte',
+        'attributes'     => 'Attribute',
+        'advanced'       => 'Erweitert',
+    ];
+    ?>
+    <div class="wrap">
+        <h1>WooCommerce-Produkteditor</h1>
 
-?>
-        <div class="wrap">
-            <h1>WooCommerce-Produkteditor</h1>
+        <form method="post" action="options.php">
+            <?php settings_fields('hk_product_editor_group'); ?>
 
-            <form method="post" action="options.php">
-                <?php
-                settings_fields('hk_product_editor_group');
-                ?>
+            <?php foreach ($sections as $key => $label) : ?>
+                <p>
+                    <label>
+                        <input
+                            type="checkbox"
+                            name="hk_product_editor_settings[<?php echo esc_attr($key); ?>]"
+                            value="1"
+                            <?php checked(!empty($settings[$key])); ?>
+                        >
+                        <?php echo esc_html($label); ?>
+                    </label>
+                </p>
+            <?php endforeach; ?>
 
-                <?php foreach ($sections as $key => $label) : ?>
-                    <p>
-                        <label>
-                            <input
-                                type="checkbox"
-                                name="hk_product_editor_settings[<?php echo esc_attr($key); ?>]"
-                                value="1"
-                                <?php checked(!empty($settings[$key])); ?>>
-                            <?php echo esc_html($label); ?>
-                        </label>
-                    </p>
-                <?php endforeach; ?>
-
-                <?php submit_button(); ?>
-            </form>
-        </div>
+            <?php submit_button(); ?>
+        </form>
+    </div>
     <?php
-    }
+}
 
 
     /**
