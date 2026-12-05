@@ -72,6 +72,67 @@ class HOLZKATALOG_MakingOf
             include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-liste.php';
         }
     }
+    public static function get_embed_url(string $provider, string $url): string
+    {
+        $parts = wp_parse_url($url);
+
+        if (!$parts || empty($parts['host'])) {
+            return '';
+        }
+
+        $host = strtolower($parts['host']);
+
+        // YouTube
+        if ($provider === 'youtube') {
+            $id = '';
+
+            if ($host === 'youtu.be') {
+                $id = trim($parts['path'] ?? '', '/');
+            } elseif (in_array($host, [
+                'youtube.com',
+                'www.youtube.com',
+                'm.youtube.com',
+                'youtube-nocookie.com',
+            ], true)) {
+                parse_str($parts['query'] ?? '', $query);
+                $id = $query['v'] ?? '';
+
+                if (!$id && !empty($parts['path'])) {
+                    preg_match(
+                        '~/(?:embed|shorts|live|v)/([^/]+)~',
+                        $parts['path'],
+                        $match
+                    );
+                    $id = $match[1] ?? '';
+                }
+            }
+
+            return preg_match('/^[a-zA-Z0-9_-]{11}$/', $id)
+                ? 'https://www.youtube-nocookie.com/embed/' . $id
+                : '';
+        }
+
+        // Odysee
+        if ($provider === 'odysee') {
+            if (!in_array($host, ['odysee.com', 'www.odysee.com'], true)) {
+                return '';
+            }
+
+            $path = trim(rawurldecode($parts['path'] ?? ''), '/');
+
+            if (!$path) {
+                return '';
+            }
+
+            if (str_starts_with($path, '$/embed/')) {
+                return 'https://odysee.com/' . $path;
+            }
+
+            return 'https://odysee.com/$/embed/' . $path;
+        }
+
+        return '';
+    }
     private static function get_file(): string
     {
         $upload_dir = wp_upload_dir();
