@@ -4,9 +4,14 @@ if (!defined('ABSPATH')) {
 }
 ?>
 <div class="wrap">
-    <h1>Holzarteneinstellungen in Detailanzeige</h1>
-   <p> In der Detailanzeige des Produkte kann optional die Holzart angezeigt werden.
-    Folgende Einstellungen gelten für dieses Detail.</p>
+    <?php
+    render_admin_header(
+            'Holzarteneinstellungen in Detailanzeige',
+            'In der Detailanzeige des Produkte kann optional die Holzart angezeigt werden.
+    Folgende Einstellungen gelten für dieses Detail.'
+        );
+   ?>
+   
     <form method="post" action="options.php">
         <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::HOLZARTEN); ?>
         <fieldset class="hk-settings-section">
