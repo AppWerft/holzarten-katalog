@@ -3,6 +3,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 ?>
+
 <div class="wrap">
     <h1>Holzfundortkarten – Darstellungseinstellungen</h1>
     <p>

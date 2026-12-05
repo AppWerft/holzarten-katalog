@@ -126,3 +126,29 @@ add_action('woocommerce_loaded', function () {
     HOLZKATALOG_MakingOf::instance();
 
 }, 20);
+
+function render_admin_header($title='Titel', $description = 'Beschreibung')
+{
+    ?>
+    <div class="hk-admin-header">
+
+        <div class="hk-admin-logo">
+            <img
+                src="<?php echo esc_url(
+                    HOLZKATALOG_URL . 'assets/images/wood.png'
+                ); ?>"
+                alt="Holzverwaltung"
+            >
+        </div>
+
+        <div class="hk-admin-heading">
+            <h1><?php echo esc_html($title); ?></h1>
+
+            <?php if ($description) : ?>
+                <p><?php echo esc_html($description); ?></p>
+            <?php endif; ?>
+        </div>
+
+    </div>
+    <?php
+}

@@ -5,7 +5,9 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
-    <h1>Holzfundorte – Bearbeitung</h1>
+    <?php
+    render_admin_header('Holzfundorte – Bearbeitung','')
+    ?>
     <form method="post" action="">
         <?php wp_nonce_field('hk_save_fundort', 'hk_fundort_nonce'); ?>
         <input class="pickerfield" type="hidden" id="_hk_origin_lat" name="hk_origin_lat"
