@@ -34,10 +34,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.querySelectorAll('.hk-provider-self').forEach(element => {
-            element.style.display = value === 'self' ? 'table-row' : 'none';
+            console.log(element)
+            element.style.display = value === 'self' 
+                ? 'table-row' 
+                : 'none';
         });
 
         document.querySelectorAll('.hk-provider-url').forEach(element => {
+            console.log(element)
             element.style.display = ['youtube', 'odysee'].includes(value)
                 ? 'table-row'
                 : 'none';
