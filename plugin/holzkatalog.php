@@ -51,6 +51,7 @@ require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-fundorte.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-constants.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-storage.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-catalog.php';
+require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-producteditor.php';
 
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-woocommerce.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-settings.php';
@@ -67,7 +68,6 @@ require_once HOLZKATALOG_PLUGIN_DIR . 'includes/admin/class-holzkatalog-actions.
 // Zentrale Plugin-Klasse zuletzt
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-plugin.php';
 
-require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-producteditor.php';
 
 
 // --------------------------------------------------
