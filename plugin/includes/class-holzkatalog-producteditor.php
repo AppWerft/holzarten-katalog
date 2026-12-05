@@ -128,7 +128,7 @@ class HOLZKATALOG_Product_Editor
         ];
 ?>
         <div class="wrap">
-<?php
+            <?php
             render_admin_header(
                 'WooCommerce-Produkteditor',
                 'Hier kannst Du den WooCommerce-Produkteditor auf die notwendigen Blöcke beschränken. 
@@ -137,26 +137,26 @@ class HOLZKATALOG_Product_Editor
             );
             ?>
 
-        
-           
+
+
             <form method="post" action="options.php">
                 <fieldset>
-                        <legend>Tabs</legend>
-                <?php 
-                settings_fields('hk_product_editor_group'); 
-                foreach ($sections as $key => $label) : ?>
-                    
-                        <div>
+                    <legend>Tabs</legend>
+                    <?php
+                    settings_fields('hk_product_editor_group');
+                    foreach ($sections as $key => $label) : ?>
+
+                        <div style="margin:5px 0">
                             <input
                                 type="checkbox"
                                 name="hk_product_editor_settings[<?php echo esc_attr($key); ?>]"
                                 value="1"
                                 <?php checked(!empty($settings[$key])); ?>>
                             <?php echo esc_html($label); ?>
-                </div>
-               
-                <?php endforeach; ?>
- </fieldset>
+                        </div>
+
+                    <?php endforeach; ?>
+                </fieldset>
                 <?php submit_button(); ?>
             </form>
         </div>
