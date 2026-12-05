@@ -220,18 +220,15 @@ class HOLZKATALOG_MakingOf
     {
         $options = [
             '' => '– Kein Video ausgewählt –',
-        ];
-
+        ];  
         foreach (self::get_all() as $item) {
             if (!empty($item['id'])) {
                 $options[$item['id']] = $item['title'] ?? 'Unbenanntes Video';
             }
         }
-
+        error_log(print_r($options));
         global $post;
-
         $product = wc_get_product($post->ID ?? 0);
-
         woocommerce_wp_select([
             'id'          => '_hk_making_of_id',
             'label'       => 'Making-of-Video',
@@ -241,6 +238,7 @@ class HOLZKATALOG_MakingOf
             'value'       => $product ? $product->get_meta('_hk_making_of_id') : '',
         ]);
     }
+
     public static function save_making_of_field($product)
     {
         $id = sanitize_text_field(
