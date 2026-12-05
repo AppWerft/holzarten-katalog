@@ -91,6 +91,10 @@ class HOLZKATALOG_Product_Editor
             'linked_product' => 'Verknüpfte Produkte',
             'attributes'     => 'Attribute',
             'advanced'       => 'Erweitert',
+            'product_brands'    => 'Product brands',
+            'reviews'           => 'Reviews',
+            'product_categories' => 'Product categories',
+            'product_tags'      => 'Product tags',
         ];
 ?>
         <div class="wrap">
