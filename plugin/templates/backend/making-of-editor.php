@@ -1,4 +1,3 @@
-
 <?php
 $item = wp_parse_args($item ?? [], [
     'id'          => '',
@@ -16,14 +15,14 @@ $item = wp_parse_args($item ?? [], [
     </h1>
 
     <form method="post"
-          action=""
-          enctype="multipart/form-data">
+        action=""
+        enctype="multipart/form-data">
 
         <?php wp_nonce_field('hk_save_making_of', 'hk_making_of_nonce'); ?>
 
         <input type="hidden" name="hk_action" value="hk_save_making_of">
         <input type="hidden" name="hk_making_of_id"
-               value="<?php echo esc_attr($item['id']); ?>">
+            value="<?php echo esc_attr($item['id']); ?>">
 
         <table class="form-table">
 
@@ -33,11 +32,11 @@ $item = wp_parse_args($item ?? [], [
                 </th>
                 <td>
                     <input type="text"
-                           id="hk_making_of_title"
-                           name="hk_making_of_title"
-                           class="regular-text"
-                           required
-                           value="<?php echo esc_attr($item['title']); ?>">
+                        id="hk_making_of_title"
+                        name="hk_making_of_title"
+                        class="regular-text"
+                        required
+                        value="<?php echo esc_attr($item['title']); ?>">
                 </td>
             </tr>
 
@@ -47,9 +46,9 @@ $item = wp_parse_args($item ?? [], [
                 </th>
                 <td>
                     <textarea id="hk_making_of_description"
-                              name="hk_making_of_description"
-                              class="large-text"
-                              rows="5"><?php echo esc_textarea($item['description']); ?></textarea>
+                        name="hk_making_of_description"
+                        class="large-text"
+                        rows="5"><?php echo esc_textarea($item['description']); ?></textarea>
                 </td>
             </tr>
 
@@ -59,7 +58,7 @@ $item = wp_parse_args($item ?? [], [
                 </th>
                 <td>
                     <select id="hk_making_of_provider"
-                            name="hk_making_of_provider">
+                        name="hk_making_of_provider">
 
                         <option value="self" <?php selected($item['provider'], 'self'); ?>>
                             Selbst gehostete Videodatei
@@ -76,23 +75,47 @@ $item = wp_parse_args($item ?? [], [
                     </select>
                 </td>
             </tr>
+            <tr>
+                <th scope="row">
+                    <label for="hk_making_of_thumbnail">Vorschaubild</label>
+                </th>
+                <td>
+                    <input type="file"
+                        id="hk_making_of_thumbnail"
+                        name="hk_making_of_thumbnail"
+                        accept="image/jpeg,image/png,image/webp">
 
+                    <?php if (!empty($item['thumbnail'])) : ?>
+                        <p>
+                            <img
+                                src="<?php echo esc_url($item['thumbnail']); ?>"
+                                alt="Video-Vorschaubild"
+                                style="max-width:240px;height:auto;display:block;margin-top:10px;">
+                        </p>
+                    <?php endif; ?>
+
+                    <p class="description">
+                        JPG, PNG oder WebP. Das Vorschaubild wird in der Videoliste
+                        und später bei der Produktdarstellung verwendet.
+                    </p>
+                </td>
+            </tr>
             <tr class="hk-provider-self">
                 <th scope="row">
                     <label for="hk_making_of_file">Videodatei</label>
                 </th>
                 <td>
                     <input type="file"
-                           id="hk_making_of_file"
-                           name="hk_making_of_file"
-                           accept="video/mp4,video/webm">
+                        id="hk_making_of_file"
+                        name="hk_making_of_file"
+                        accept="video/mp4,video/webm">
 
                     <p class="description">
                         Erlaubte Formate: MP4 und WebM.
                         <?php if ($item['provider'] === 'self' && $item['url']) : ?>
                             <br>Es ist bereits eine Videodatei hinterlegt.
                             <a href="<?php echo esc_url($item['url']); ?>"
-                               target="_blank" rel="noopener noreferrer">
+                                target="_blank" rel="noopener noreferrer">
                                 Aktuelles Video öffnen
                             </a>
                         <?php endif; ?>
@@ -106,15 +129,15 @@ $item = wp_parse_args($item ?? [], [
                 </th>
                 <td>
                     <input type="url"
-                           id="hk_making_of_url"
-                           name="hk_making_of_url"
-                           class="large-text"
-                           value="<?php echo esc_attr(
-                               in_array($item['provider'], ['youtube', 'vimeo'], true)
-                                   ? $item['url']
-                                   : ''
-                           ); ?>"
-                           placeholder="https://...">
+                        id="hk_making_of_url"
+                        name="hk_making_of_url"
+                        class="large-text"
+                        value="<?php echo esc_attr(
+                                    in_array($item['provider'], ['youtube', 'vimeo'], true)
+                                        ? $item['url']
+                                        : ''
+                                ); ?>"
+                        placeholder="https://...">
 
                     <p class="description">
                         URL des YouTube- oder Vimeo-Videos.
@@ -130,8 +153,8 @@ $item = wp_parse_args($item ?? [], [
 
     <p>
         <a href="<?php echo esc_url(
-            admin_url('admin.php?page=hk_settings_making_of')
-        ); ?>">
+                        admin_url('admin.php?page=hk_settings_making_of')
+                    ); ?>">
             &larr; Zurück zur Videoliste
         </a>
     </p>
@@ -139,22 +162,22 @@ $item = wp_parse_args($item ?? [], [
 </div>
 
 <script>
-jQuery(function ($) {
+    jQuery(function($) {
 
-    const $provider = $('#hk_making_of_provider');
+        const $provider = $('#hk_making_of_provider');
 
-    function toggleProviderFields() {
-        const provider = $provider.val();
+        function toggleProviderFields() {
+            const provider = $provider.val();
 
-        $('.hk-provider-self').toggle(provider === 'self');
-        $('.hk-provider-url').toggle(
-            provider === 'youtube' || provider === 'vimeo'
-        );
-    }
+            $('.hk-provider-self').toggle(provider === 'self');
+            $('.hk-provider-url').toggle(
+                provider === 'youtube' || provider === 'vimeo'
+            );
+        }
 
-    $provider.on('change', toggleProviderFields);
+        $provider.on('change', toggleProviderFields);
 
-    toggleProviderFields();
+        toggleProviderFields();
 
-});
+    });
 </script>
