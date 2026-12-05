@@ -129,16 +129,7 @@
                             </a>
 
                         </td>
-                        <td>
-                            <a href="<?php echo esc_url(
-                                            admin_url(
-                                                'admin.php?page=hk_settings_making_of&edit=' .
-                                                    rawurlencode($item['id'])
-                                            )
-                                        ); ?>">
-                                Bearbeiten
-                            </a>
-                        </td>
+                        
                     </tr>
                 <?php endforeach; ?>
 
