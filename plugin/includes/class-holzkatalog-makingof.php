@@ -12,6 +12,45 @@ class HOLZKATALOG_MakingOf
         }
         return self::$instance;
     }
+    private function __construct()
+    {
+        add_action('admin_menu', [$this, 'add_menu']);
+        add_action('admin_init', [$this, 'save']);
+    }
+    public function add_menu()
+    {
+        add_submenu_page(
+            'holzarten-katalog',
+            'Making-of-Videos',
+            'Making-of-Videos',
+            'manage_options',
+            'hk_settings_making_of',
+            [$this, 'render']
+           
+        );
+    }
+    public function render()
+{
+    $edit_id = isset($_GET['edit'])
+        ? sanitize_text_field(wp_unslash($_GET['edit']))
+        : '';
+
+    if ($edit_id !== '') {
+        $item = self::get($edit_id);
+
+        if (!$item) {
+            wp_die('Das Making-of-Video wurde nicht gefunden.');
+        }
+
+        include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-editor.php';
+
+    } else {
+
+        $items = self::get_all();
+
+        include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-liste.php';
+    }
+}
     private static function get_file(): string
     {
         $upload_dir = wp_upload_dir();
