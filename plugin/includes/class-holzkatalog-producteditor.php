@@ -145,7 +145,7 @@ class HOLZKATALOG_Product_Editor
             'linked_product' => 'linked_product',
             'attributes'     => 'attribute',
             'advanced'       => 'advanced',
-            'get_more_options'  => 'marketplace-suggestions',
+                'get_more_options'  => 'marketplace-suggestions',
         ];
 
         foreach ($tab_map as $setting => $tab) {
@@ -165,7 +165,7 @@ class HOLZKATALOG_Product_Editor
 
         $meta_boxes = [
             'product_brands'     => 'product_branddiv',
-            'reviews'            => 'commentsdiv',
+            'reviews' => ['commentsdiv', 'normal'],
             'product_categories' => 'product_catdiv',
             'product_tags'       => 'tagsdiv-product_tag',
         ];
