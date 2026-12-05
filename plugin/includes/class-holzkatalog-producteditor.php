@@ -16,7 +16,6 @@ class HOLZKATALOG_Product_Editor
     }
     private function __construct()
     {
-
         add_action(
             'admin_init',
             [$this, 'register_product_editor_settings']
@@ -25,7 +24,7 @@ class HOLZKATALOG_Product_Editor
         add_action(
             'admin_menu',
             [$this, 'register_admin_menu'],
-            20
+            1
         );
     }
 
