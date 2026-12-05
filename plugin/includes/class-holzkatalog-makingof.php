@@ -1,7 +1,8 @@
 <?php
 
 class HOLZKATALOG_MakingOf
-{   private $settings = [];
+{
+    private $settings = [];
     private const FILE = 'making-of.json';
     private static $instance = null;
 
@@ -16,7 +17,33 @@ class HOLZKATALOG_MakingOf
     {
         add_action('admin_menu', [$this, 'add_menu']);
         add_action('admin_init', [$this, 'save']);
+        add_action('admin_post_hk_delete_making_of', [$this, 'handle_delete']);
     }
+
+    public function handle_delete()
+    {
+        if (!current_user_can('manage_options')) {
+            wp_die('Keine Berechtigung.');
+        }
+
+        $id = sanitize_text_field($_GET['id'] ?? '');
+
+        if (!$id) {
+            wp_die('Keine Video-ID angegeben.');
+        }
+
+        check_admin_referer('hk_delete_making_of_' . $id);
+
+        if (!self::delete($id)) {
+            wp_die('Das Video konnte nicht gelöscht werden.');
+        }
+
+        wp_safe_redirect(
+            admin_url('admin.php?page=hk_settings_making_of&deleted=1')
+        );
+        exit;
+    }
+    
     public function add_menu()
     {
         add_submenu_page(
@@ -220,20 +247,17 @@ class HOLZKATALOG_MakingOf
     {
         $options = [
             '' => '– Kein Video ausgewählt –',
-        ];  
+        ];
         $items = self::get_all();
         foreach ($items as $item) {
             if (!empty($item['id'])) {
                 $options[$item['id']] = $item['title'] ?? 'Unbenanntes Video';
             }
         }
-        error_log('#########');
-        error_log(print_r($items,true));
-        error_log(print_r($options,true));
 
         global $post;
         $product = wc_get_product($post->ID ?? 0);
-        woocommerce_wp_select([
+        ([
             'id'          => '_hk_making_of_id',
             'label'       => 'Making-of-Video',
             'description' => 'Video auswählen, das diesem Produkt zugeordnet werden soll.',

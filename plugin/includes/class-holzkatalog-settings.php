@@ -69,7 +69,6 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
-        error_log($hook);
 
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED) {
             wp_enqueue_style(

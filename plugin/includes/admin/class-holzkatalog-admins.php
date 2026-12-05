@@ -436,7 +436,6 @@ class HOLZKATALOG_Admins
         ]);
     }
 
-
     private function get_en13556_suggestions($json_file, $current_id = '')
     {
         if (!file_exists($json_file)) {
