@@ -128,10 +128,17 @@ class HOLZKATALOG_Product_Editor
         ];
 ?>
         <div class="wrap">
-            <h1>WooCommerce-Produkteditor</h1>
-            <p>Hier kannst Du den WooCommerce-Produkteditor auf die notwendigen Blöcke beschränken. Das erhöht die Bedienfreundlichkeit.<br>
-            Für einen einfachen Standardshop reicht der Punkt 'Allgemein'.
-        </p>
+<?php
+            render_admin_header(
+                'WooCommerce-Produkteditor',
+                'Hier kannst Du den WooCommerce-Produkteditor auf die notwendigen Blöcke beschränken. 
+                Das erhöht die Bedienfreundlichkeit.
+                Für einen einfachen Standardshop reicht der Punkt „Allgemein“'
+            );
+            ?>
+
+        
+           
             <form method="post" action="options.php">
                 <?php settings_fields('hk_product_editor_group'); ?>
 
