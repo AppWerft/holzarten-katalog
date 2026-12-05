@@ -1,7 +1,7 @@
 <?php
 
 class HOLZKATALOG_MakingOf
-{
+{   private $settings = [];
     private const FILE = 'making-of.json';
     private static $instance = null;
 
