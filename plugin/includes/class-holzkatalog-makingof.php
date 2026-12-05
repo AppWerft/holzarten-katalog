@@ -48,7 +48,7 @@ class HOLZKATALOG_MakingOf
             // JavaScript nur im Editor laden
             wp_enqueue_script(
                 'hk-making-of-editor',
-                HOLZKATALOG_URL . 'assets/js/making-of-editor.js',
+                HOLZKATALOG_URL . 'assets/js/hk-makingof-editor.js',
                 [],
                 HOLZKATALOG_VERSION,
                 true
