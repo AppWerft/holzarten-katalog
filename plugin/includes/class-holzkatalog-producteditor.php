@@ -145,9 +145,7 @@ class HOLZKATALOG_Product_Editor
             'linked_product' => 'linked_product',
             'attributes'     => 'attribute',
             'advanced'       => 'advanced',
-            'general'           => 'general',
-   
-    'get_more_options'  => 'marketplace-suggestions',
+            'get_more_options'  => 'marketplace-suggestions',
         ];
 
         foreach ($tab_map as $setting => $tab) {
