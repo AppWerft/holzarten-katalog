@@ -33,7 +33,29 @@ document.addEventListener('DOMContentLoaded', () => {
             logo.style.display = 'none';
         }
 
-        
+        document.querySelectorAll('.hk-provider-url').forEach(element => {
+            console.log({
+                element: element,
+                inline: element.style.display,
+                computed: getComputedStyle(element).display,
+                hidden: element.hidden
+            });
+            console.log('Parent:', row.parentElement);
+            console.log('Parent display:', getComputedStyle(row.parentElement).display);
+            console.log('Table:', row.closest('table'));
+            console.log('Table display:', getComputedStyle(row.closest('table')).display);
+
+            element.style.display = value === 'self'
+                ? 'table-row'
+                : 'none';
+        });
+
+        document.querySelectorAll('.hk-provider-url').forEach(element => {
+            console.log(element)
+            element.style.display = ['youtube', 'odysee'].includes(value)
+                ? 'table-row'
+                : 'none';
+        });
 
         updatePreview();
     }
