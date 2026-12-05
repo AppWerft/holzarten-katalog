@@ -157,6 +157,24 @@ class HOLZKATALOG_Product_Editor
                 <?php submit_button(); ?>
             </form>
         </div>
+        <style>
+            .hk-settings-section {
+                border: 1px solid #ccc;
+                padding: 15px 20px;
+                margin: 20px 0;
+                background: #fff;
+            }
+
+            .hk-settings-section>legend {
+                font-size: 14px;
+                font-weight: 500;
+                padding: 0 8px;
+                background-color: #eee;
+                border-radius: 3px;
+                color: blue !important;
+            }
+        </style>
+
 <?php
     }
     /**
