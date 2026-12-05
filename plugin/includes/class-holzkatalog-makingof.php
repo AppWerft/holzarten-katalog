@@ -226,6 +226,7 @@ class HOLZKATALOG_MakingOf
                 $options[$item['id']] = $item['title'] ?? 'Unbenanntes Video';
             }
         }
+        error_log('#########');
         error_log(print_r($options),true);
         global $post;
         $product = wc_get_product($post->ID ?? 0);
