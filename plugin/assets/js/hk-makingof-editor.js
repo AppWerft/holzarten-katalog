@@ -25,7 +25,13 @@ document.addEventListener('DOMContentLoaded', () => {
             clearPreview();
         }
 
-        
+        if (logos[value]) {
+            logo.src = hkMakingOf.logoUrl + logos[value];
+            logo.style.display = '';
+        } else {
+            logo.removeAttribute('src');
+            logo.style.display = 'none';
+        }
 
         document.querySelectorAll('.hk-provider-url').forEach(element => {
             
@@ -41,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : 'none';
         });
 
-        updatePreview();
+       // updatePreview();
     }
 
     function showPlayer(html) {
