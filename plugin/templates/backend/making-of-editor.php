@@ -143,7 +143,7 @@ $item = wp_parse_args($item ?? [], [
                     <input type="url"
                         id="hk_making_of_url"
                         name="hk_making_of_url"
-                        
+                        size=12
                         value="<?php echo esc_attr(
                                     in_array($item['provider'], ['youtube','odysee'], true)
                                         ? $item['url']
@@ -152,7 +152,7 @@ $item = wp_parse_args($item ?? [], [
                         placeholder="https://…">
 
                     <p class="description">
-                        URL des Videos bei YouTube, Vimeo oder Odysee.
+                        URL des Videos bei YouTube oder Odysee.
                     </p>
                 </td>
             </tr>
