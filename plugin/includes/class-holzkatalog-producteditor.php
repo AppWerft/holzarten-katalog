@@ -16,19 +16,17 @@ class HOLZKATALOG_Product_Editor
     }
     private function __construct()
     {
-    
-    add_action(
-        'admin_init',
-        [$this, 'register_product_editor_settings']
-    );
 
-    add_action(
-        'admin_menu',
-        [$this, 'register_admin_menu'],
-        20
-    );
-}
-        
+        add_action(
+            'admin_init',
+            [$this, 'register_product_editor_settings']
+        );
+
+        add_action(
+            'admin_menu',
+            [$this, 'register_admin_menu'],
+            20
+        );
     }
 
     public function register_admin_menu()
@@ -106,9 +104,6 @@ class HOLZKATALOG_Product_Editor
                 <?php submit_button(); ?>
             </form>
         </div>
-    <?php
+<?php
     }
-
-
-
 }
