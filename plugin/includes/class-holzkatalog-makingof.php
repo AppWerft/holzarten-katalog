@@ -45,6 +45,23 @@ class HOLZKATALOG_MakingOf
                 wp_die('Das Making-of-Video wurde nicht gefunden.');
             }
 
+            // JavaScript nur im Editor laden
+            wp_enqueue_script(
+                'hk-making-of-editor',
+                HOLZKATALOG_URL . 'assets/js/making-of-editor.js',
+                [],
+                HOLZKATALOG_VERSION,
+                true
+            );
+
+            wp_localize_script(
+                'hk-making-of-editor',
+                'hkMakingOf',
+                [
+                    'logoUrl' => HOLZKATALOG_URL . 'assets/images/',
+                ]
+            );
+
             include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-editor.php';
         } else {
 
