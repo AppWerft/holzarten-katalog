@@ -32,10 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
             logo.style.display = 'none';
         }
         document.querySelectorAll('.hk-provider-url').forEach(element => {
-             element.style.display = value === 'self'? 'table-row': 'none';
+             element.style.display = value != 'self'? 'table-row': 'none';
         });
         document.querySelectorAll('.hk-provider-self').forEach(element => {
-             element.style.display = value != 'self'? 'table-row': 'none';
+             element.style.display = value == 'self'? 'table-row': 'none';
         });
         updatePreview();
     }
