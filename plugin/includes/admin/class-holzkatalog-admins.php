@@ -188,14 +188,10 @@ class HOLZKATALOG_Admins
 ?>
 
         <div class="wrap">
-
-            <h1 class="wp-heading-inline">
-                Holzarten-Katalog
-            </h1>
-
-            <hr class="wp-header-end">
-
-            <?php
+         
+             <?php
+    render_admin_header('Liste der Holzarten','Auf dieser Seite kann die Liste der Holzarten bearbeitet werden.')
+    
 
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
             if (isset($_GET['saved'])) {
