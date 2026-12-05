@@ -245,7 +245,24 @@ class HOLZKATALOG_MakingOf
             'value'       => $product ? $product->get_meta('_hk_making_of_id') : '',
         ]);
     }
+    public function save_making_of_field($product)
+    {
+        $id = sanitize_text_field(
+            wp_unslash($_POST['_hk_making_of_id'] ?? '')
+        );
 
+        if ($id === '') {
+            $product->delete_meta_data('_hk_making_of_id');
+            return;
+        }
+
+        // Prüfen, ob das Video tatsächlich existiert
+        if (HOLZKATALOG_MakingOf::get($id)) {
+            $product->update_meta_data('_hk_making_of_id', $id);
+        } else {
+            $product->delete_meta_data('_hk_making_of_id');
+        }
+    }
     public static function save()
     {
         if (($_POST['hk_action'] ?? '') !== 'hk_save_making_of') {

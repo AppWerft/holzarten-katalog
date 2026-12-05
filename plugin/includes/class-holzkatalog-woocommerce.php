@@ -63,6 +63,15 @@ class HOLZKATALOG_WooCommerce
             'woocommerce_admin_process_product_object',
             [$this, 'save_holzart_field']
         );
+        add_action(
+            'woocommerce_product_options_general_product_data',
+            [$this, 'add_making_of_field']
+        );
+
+        add_action(
+            'woocommerce_admin_process_product_object',
+            [$this, 'save_making_of_field']
+        );
     }
     /**
      * Synchronisierung für den nächsten Admin-Aufruf vormerken.
