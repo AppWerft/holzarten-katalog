@@ -18,8 +18,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     function updateProvider() {
-
         const value = provider.value;
+
+        // URL und Vorschau zurücksetzen
+        urlInput.value = '';
+        clearPreview();
+
 
         // Anbieterlogo
         if (logos[value]) {
@@ -101,20 +105,6 @@ document.addEventListener('DOMContentLoaded', () => {
                     : null;
             }
 
-            if (value === 'vimeo') {
-
-                const host = parsed.hostname.toLowerCase();
-
-                if (!['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(host)) {
-                    return null;
-                }
-
-                const match = parsed.pathname.match(/\/(?:video\/)?(\d+)/);
-
-                return match
-                    ? 'https://player.vimeo.com/video/' + match[1]
-                    : null;
-            }
 
             if (value === 'odysee') {
                 const host = parsed.hostname.toLowerCase();
