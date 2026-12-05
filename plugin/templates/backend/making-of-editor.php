@@ -53,28 +53,41 @@ $item = wp_parse_args($item ?? [], [
             </tr>
 
             <tr>
-                <th scope="row">
-                    <label for="hk_making_of_provider">Videoquelle</label>
-                </th>
-                <td>
-                    <select id="hk_making_of_provider"
-                        name="hk_making_of_provider">
+    <th scope="row">
+        <label for="hk_making_of_provider">Videoquelle</label>
+    </th>
+    <td>
+        <div style="display:flex; align-items:center; gap:12px;">
 
-                        <option value="self" <?php selected($item['provider'], 'self'); ?>>
-                            Selbst gehostete Videodatei
-                        </option>
+            <select id="hk_making_of_provider"
+                    name="hk_making_of_provider">
 
-                        <option value="youtube" <?php selected($item['provider'], 'youtube'); ?>>
-                            YouTube
-                        </option>
+                <option value="self" <?php selected($item['provider'], 'self'); ?>>
+                    Selbst gehostet
+                </option>
 
-                        <option value="vimeo" <?php selected($item['provider'], 'vimeo'); ?>>
-                            Vimeo
-                        </option>
+                <option value="youtube" <?php selected($item['provider'], 'youtube'); ?>>
+                    YouTube
+                </option>
 
-                    </select>
-                </td>
-            </tr>
+                <option value="vimeo" <?php selected($item['provider'], 'vimeo'); ?>>
+                    Vimeo
+                </option>
+
+                <option value="odysee" <?php selected($item['provider'], 'odysee'); ?>>
+                    Odysee
+                </option>
+
+            </select>
+
+            <img id="hk-provider-logo"
+                 src=""
+                 alt=""
+                 style="width:32px;height:32px;object-fit:contain;">
+
+        </div>
+    </td>
+</tr>
             <tr>
                 <th scope="row">
                     <label for="hk_making_of_thumbnail">Vorschaubild</label>
