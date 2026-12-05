@@ -163,8 +163,8 @@ function render_admin_header($title='Titel', $description = 'Beschreibung')
 
 .hk-admin-logo img {
     display: block;
-    width: 30px;
-    height: 30px;
+    width: 50px;
+    height: 50px;
     object-fit: contain;
 }
 
