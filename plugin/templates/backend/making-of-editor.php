@@ -11,9 +11,11 @@ $max_upload = wp_max_upload_size();
 ?>
 <div class="wrap">
 
-    <h1>
-        <?php echo $item['id'] ? 'Making-of-Video bearbeiten' : 'Neues Making-of-Video'; ?>
-    </h1>
+   <?php
+            render_admin_header(
+                'Erstellung und Bearbeitung von Bewegtbilder mit Tonspur',
+                '');
+    ?>
 
     <form method="post"
         action=""
