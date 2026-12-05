@@ -143,7 +143,8 @@ class HOLZKATALOG_Product_Editor
                 <?php 
                 settings_fields('hk_product_editor_group'); 
                 foreach ($sections as $key => $label) : ?>
-                    <p>
+                    <fieldset>
+                        <legend>Tabs</legend>
                         <label>
                             <input
                                 type="checkbox"
@@ -152,7 +153,7 @@ class HOLZKATALOG_Product_Editor
                                 <?php checked(!empty($settings[$key])); ?>>
                             <?php echo esc_html($label); ?>
                         </label>
-                    </p>
+                </fieldset>
                 <?php endforeach; ?>
 
                 <?php submit_button(); ?>
