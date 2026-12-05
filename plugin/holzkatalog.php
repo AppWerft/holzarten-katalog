@@ -131,7 +131,6 @@ function render_admin_header($title='Titel', $description = 'Beschreibung')
 {
     ?>
     <div class="hk-admin-header">
-
         <div class="hk-admin-logo">
             <img
                 src="<?php echo esc_url(
@@ -140,15 +139,46 @@ function render_admin_header($title='Titel', $description = 'Beschreibung')
                 alt="Holzverwaltung"
             >
         </div>
-
         <div class="hk-admin-heading">
             <h1><?php echo esc_html($title); ?></h1>
-
             <?php if ($description) : ?>
                 <p><?php echo esc_html($description); ?></p>
             <?php endif; ?>
         </div>
 
     </div>
+    <style>
+        .hk-admin-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.hk-admin-logo {
+    flex: 0 0 80px;
+}
+
+.hk-admin-logo img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.hk-admin-heading h1 {
+    margin: 0 0 8px;
+    padding: 0;
+}
+
+.hk-admin-heading p {
+    margin: 0;
+    color: #646970;
+    font-size: 13px;
+    max-width: 750px;
+}
+    </style>
     <?php
 }
