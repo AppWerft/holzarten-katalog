@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
             urlInput.value = '';
             clearPreview();
         }
-
         if (logos[value]) {
             logo.src = hkMakingOf.logoUrl + logos[value];
             logo.style.display = '';
@@ -32,18 +31,9 @@ document.addEventListener('DOMContentLoaded', () => {
             logo.removeAttribute('src');
             logo.style.display = 'none';
         }
-
         document.querySelectorAll('.hk-provider-url').forEach(element => {
-            // element.style.display = value === 'self'? 'table-row': 'none';
+             element.style.display = value === 'self'? 'table-row': 'none';
         });
-
-        document.querySelectorAll('.hk-provider-url').forEach(element => {
-            console.log(element)
-            element.style.display = ['youtube', 'odysee'].includes(value)
-                ? 'table-row'
-                : 'none';
-        });
-
         updatePreview();
     }
 
