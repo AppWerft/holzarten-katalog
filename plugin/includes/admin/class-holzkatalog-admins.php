@@ -142,13 +142,7 @@ class HOLZKATALOG_Admins
         echo '<div class="wrap">';
         echo '
             <div class="hk-import-export-header">
-                <img
-                    src="' . esc_url(HOLZKATALOG_URL . 'assets/images/exportimport.webp')
-            . '" 
-                    width="72"
-                    height="72"
-                    alt="ExportImport"
-                >
+               
                 <h1>Holzarten – Import / Export</h1>
             </div>
             <p>
