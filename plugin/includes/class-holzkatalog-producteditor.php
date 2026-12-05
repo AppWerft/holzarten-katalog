@@ -136,11 +136,8 @@ class HOLZKATALOG_Product_Editor
                 Für einen einfachen Standardshop reicht der Punkt „Allgemein“'
             );
             ?>
-
-
-
             <form method="post" action="options.php">
-                <fieldset>
+                <fieldset class="hk-settings-section">
                     <legend>Tabs im Produkteditor</legend>
                     <?php
                     settings_fields('hk_product_editor_group');
