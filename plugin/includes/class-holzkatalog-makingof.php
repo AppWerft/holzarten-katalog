@@ -221,12 +221,14 @@ class HOLZKATALOG_MakingOf
         $options = [
             '' => '– Kein Video ausgewählt –',
         ];  
-        foreach (self::get_all() as $item) {
+        $items = self::get_all();
+        foreach ($items as $item) {
             if (!empty($item['id'])) {
                 $options[$item['id']] = $item['title'] ?? 'Unbenanntes Video';
             }
         }
         error_log('#########');
+        error_log(print_r($items),true);
         error_log(print_r($options),true);
         global $post;
         $product = wc_get_product($post->ID ?? 0);
