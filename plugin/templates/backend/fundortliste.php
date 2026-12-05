@@ -5,11 +5,10 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
-
-    <h1>
-        Holzfundorte
-    </h1>
-    <br>
+    <?php
+    render_admin_header('Liste der Holzfundorte','Auf dieser Seite kann die Liste der Fundorte bearbeitet werden.')
+    ?>
+    
     <a href="<?php echo esc_url(
                     admin_url('admin.php?page=hk_settings_fundorte&new=1')
                 ); ?>" class="page-title-action">
