@@ -216,7 +216,7 @@ class HOLZKATALOG_MakingOf
         return $upload['url'];
     }
 
-    public function add_making_of_field()
+    public static function add_making_of_field()
     {
         $options = [
             '' => '– Kein Video ausgewählt –',
@@ -245,7 +245,7 @@ class HOLZKATALOG_MakingOf
             'value'       => $product ? $product->get_meta('_hk_making_of_id') : '',
         ]);
     }
-    public function save_making_of_field($product)
+    public static function save_making_of_field($product)
     {
         $id = sanitize_text_field(
             wp_unslash($_POST['_hk_making_of_id'] ?? '')
