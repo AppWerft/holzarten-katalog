@@ -70,10 +70,9 @@ $item = wp_parse_args($item ?? [], [
                                 YouTube
                             </option>
 
-                            <option value="vimeo" <?php selected($item['provider'], 'vimeo'); ?>>
+                          <!--  <option value="vimeo" <?php selected($item['provider'], 'vimeo'); ?>>
                                 Vimeo
-                            </option>
-
+                            </option>-->
                             <option value="odysee" <?php selected($item['provider'], 'odysee'); ?>>
                                 Odysee
                             </option>
