@@ -18,7 +18,7 @@
                 <th>Beschreibung</th>
                 <th>Videoanbieter</th>
                 <th>Vorschau</th>
-                <th width="30">Aktionen</th>
+                <th width="50">Aktionen</th>
             </tr>
         </thead>
 
