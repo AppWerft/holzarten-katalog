@@ -26,6 +26,11 @@ class HOLZKATALOG_Product_Editor
             [$this, 'register_admin_menu'],
             20
         );
+        add_filter(
+            'woocommerce_product_data_tabs',
+            [$this, 'filter_product_data_tabs'],
+            99
+        );
     }
 
     public function register_admin_menu()
@@ -40,36 +45,36 @@ class HOLZKATALOG_Product_Editor
         );
     }
     public function register_product_editor_settings(): void
-{
-    register_setting(
-        'hk_product_editor_group',
-        'hk_product_editor_settings',
-        [
-            'type' => 'array',
-            'sanitize_callback' => function ($input) {
+    {
+        register_setting(
+            'hk_product_editor_group',
+            'hk_product_editor_settings',
+            [
+                'type' => 'array',
+                'sanitize_callback' => function ($input) {
 
-                $keys = [
-                    'general',
-                    'inventory',
-                    'shipping',
-                    'linked_product',
-                    'attributes',
-                    'advanced',
-                ];
+                    $keys = [
+                        'general',
+                        'inventory',
+                        'shipping',
+                        'linked_product',
+                        'attributes',
+                        'advanced',
+                    ];
 
-                $input = is_array($input) ? $input : [];
-                $output = [];
+                    $input = is_array($input) ? $input : [];
+                    $output = [];
 
-                foreach ($keys as $key) {
-                    $output[$key] = !empty($input[$key]) ? 1 : 0;
-                }
+                    foreach ($keys as $key) {
+                        $output[$key] = !empty($input[$key]) ? 1 : 0;
+                    }
 
-                return $output;
-            },
-            'default' => [],
-        ]
-    );
-}
+                    return $output;
+                },
+                'default' => [],
+            ]
+        );
+    }
     public static function render_product_editor_settings(): void
     {
         $settings = get_option('hk_product_editor_settings', []);
@@ -106,5 +111,31 @@ class HOLZKATALOG_Product_Editor
             </form>
         </div>
 <?php
+    }
+    /**
+     * WooCommerce-Produkteditor-Tabs ein- und ausblenden.
+     */
+    public function filter_product_data_tabs($tabs)
+    {
+        $settings = get_option('hk_product_editor_settings', []);
+
+        $tab_map = [
+            'general'        => 'general',
+            'inventory'      => 'inventory',
+            'shipping'       => 'shipping',
+            'linked_product' => 'linked_product',
+            'attributes'     => 'attribute',
+            'advanced'       => 'advanced',
+        ];
+
+        foreach ($tab_map as $setting => $tab) {
+
+            // Nicht aktivierte Bereiche ausblenden
+            if (empty($settings[$setting])) {
+                unset($tabs[$tab]);
+            }
+        }
+
+        return $tabs;
     }
 }
