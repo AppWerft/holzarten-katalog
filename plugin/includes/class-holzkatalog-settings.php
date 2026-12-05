@@ -496,7 +496,13 @@ class HOLZKATALOG_Settings
 
 ?>
         <div class="wrap">
-            <h1>Ähnliche Produkte (gleiches Holz oder Fundort)</h1>
+            <?php
+            render_admin_header(
+                'Ähnliche Produkte (gleiches Holz oder Fundort)',
+                ''
+            );
+            ?>
+
             <form method="post" action="options.php">
                 <?php
                 settings_fields('hk_related_group');
