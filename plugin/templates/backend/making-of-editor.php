@@ -157,6 +157,21 @@ $item = wp_parse_args($item ?? [], [
                     </p>
                 </td>
             </tr>
+            <tr>
+                <th scope="row">Videovorschau</th>
+                <td>
+                    <div id="hk-making-of-preview"
+                        style="max-width:640px;">
+
+                        <div id="hk-preview-player"></div>
+
+                        <p id="hk-preview-placeholder" class="description">
+                            Hier erscheint die Videovorschau.
+                        </p>
+
+                    </div>
+                </td>
+            </tr>
 
         </table>
 
