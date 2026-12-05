@@ -41,6 +41,24 @@ class HOLZKATALOG_Product_Editor
             [$this, 'filter_product_type_selector'],
             99
         );
+        add_filter(
+            'wp_editor_settings',
+            function ($settings, $editor_id) {
+
+                if (
+                    $editor_id === 'excerpt'
+                    && get_post_type() === 'product'
+                ) {
+                    $settings['tinymce']       = false;
+                    $settings['quicktags']     = false;
+                    $settings['media_buttons'] = false;
+                }
+
+                return $settings;
+            },
+            10,
+            2
+        );
     }
     public function filter_product_type_selector($types)
     {
@@ -145,7 +163,7 @@ class HOLZKATALOG_Product_Editor
             'linked_product' => 'linked_product',
             'attributes'     => 'attribute',
             'advanced'       => 'advanced',
-                'get_more_options'  => 'marketplace-suggestions',
+            'get_more_options'  => 'marketplace-suggestions',
         ];
 
         foreach ($tab_map as $setting => $tab) {
@@ -160,40 +178,40 @@ class HOLZKATALOG_Product_Editor
      * Produkt-Metaboxen ein- und ausblenden.
      */
     /**
- * Produkt-Metaboxen ein- und ausblenden.
- */
-public function filter_product_meta_boxes(): void
-{
-    $settings = get_option('hk_product_editor_settings', []);
+     * Produkt-Metaboxen ein- und ausblenden.
+     */
+    public function filter_product_meta_boxes(): void
+    {
+        $settings = get_option('hk_product_editor_settings', []);
 
-    $meta_boxes = [
-        'product_brands' => [
-            'id'      => 'product_branddiv',
-            'context' => 'side',
-        ],
-        'reviews' => [
-            'id'      => 'commentsdiv',
-            'context' => 'normal',
-        ],
-        'product_categories' => [
-            'id'      => 'product_catdiv',
-            'context' => 'side',
-        ],
-        'product_tags' => [
-            'id'      => 'tagsdiv-product_tag',
-            'context' => 'side',
-        ],
-    ];
+        $meta_boxes = [
+            'product_brands' => [
+                'id'      => 'product_branddiv',
+                'context' => 'side',
+            ],
+            'reviews' => [
+                'id'      => 'commentsdiv',
+                'context' => 'normal',
+            ],
+            'product_categories' => [
+                'id'      => 'product_catdiv',
+                'context' => 'side',
+            ],
+            'product_tags' => [
+                'id'      => 'tagsdiv-product_tag',
+                'context' => 'side',
+            ],
+        ];
 
-    foreach ($meta_boxes as $setting => $box) {
+        foreach ($meta_boxes as $setting => $box) {
 
-        if (empty($settings[$setting])) {
-            remove_meta_box(
-                $box['id'],
-                'product',
-                $box['context']
-            );
+            if (empty($settings[$setting])) {
+                remove_meta_box(
+                    $box['id'],
+                    'product',
+                    $box['context']
+                );
+            }
         }
     }
-}
 }
