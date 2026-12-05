@@ -90,7 +90,45 @@
 
                             <?php endif; ?>
                         </td>
+                        <td>
 
+                            <a href="<?php echo esc_url(
+                                            admin_url(
+                                                'admin.php?page=hk_settings_making_of&edit=' .
+                                                    rawurlencode($item['id'])
+                                            )
+                                        ); ?>">
+                                <img
+                                    style="width:30px;"
+                                    src="<?php echo esc_url(
+                                                HOLZKATALOG_URL . 'assets/images/edit.svg'
+                                            ); ?>"
+                                    alt="Bearbeiten">
+                            </a>
+
+                            &nbsp;
+
+                            <a href="<?php echo esc_url(
+                                            wp_nonce_url(
+                                                admin_url(
+                                                    'admin-post.php?action=hk_delete_item&id='
+                                                        . rawurlencode($item['id'])
+                                                ),
+                                                'holzkatalog_delete_item_' . $item['id']
+                                            )
+                                        ); ?>"
+                                onclick="return confirm('Diese Holzart wirklich löschen?');">
+
+                                <img
+                                    style="width:28px;"
+                                    src="<?php echo esc_url(
+                                                HOLZKATALOG_URL . 'assets/images/delete.svg'
+                                            ); ?>"
+                                    alt="Löschen">
+
+                            </a>
+
+                        </td>
                         <td>
                             <a href="<?php echo esc_url(
                                             admin_url(
