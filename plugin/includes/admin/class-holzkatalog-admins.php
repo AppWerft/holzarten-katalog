@@ -31,6 +31,10 @@ class HOLZKATALOG_Admins
             HOLZKATALOG_HOOKS::WC_AJAX_SAVE_ONLYACTIVE,
             [$this, 'save_only_active']
         );
+        add_action(
+            'admin_init',
+            [$this, 'register_product_editor_settings']
+        );
     }
 
     /**
@@ -111,6 +115,7 @@ class HOLZKATALOG_Admins
             'hk_settings_product_editor',
             [self::class, 'render_product_editor_settings']
         );
+       
     }
 
     public static function render_product_editor_settings(): void
@@ -128,7 +133,7 @@ class HOLZKATALOG_Admins
 ?>
         <div class="wrap">
             <h1>WooCommerce-Produkteditor</h1>
-<p>Hier kannst Du den WooCommerce-Produkteditor auf die notwendigen Blöcke beschränken. Das erhöht die Bedienfreundlichkeit.</p>
+            <p>Hier kannst Du den WooCommerce-Produkteditor auf die notwendigen Blöcke beschränken. Das erhöht die Bedienfreundlichkeit.</p>
             <form method="post" action="options.php">
                 <?php settings_fields('hk_product_editor_group'); ?>
 
