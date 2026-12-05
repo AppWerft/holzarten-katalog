@@ -499,7 +499,7 @@ class HOLZKATALOG_Settings
             <?php
             render_admin_header(
                 'Ähnliche Produkte (gleiches Holz oder Fundort)',
-                ''
+                'Anzeige auf Produktdetailseiten'
             );
             ?>
 
