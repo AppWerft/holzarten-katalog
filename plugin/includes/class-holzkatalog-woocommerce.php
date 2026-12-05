@@ -65,12 +65,12 @@ class HOLZKATALOG_WooCommerce
         );
         add_action(
             'woocommerce_product_options_general_product_data',
-            [$this, 'add_making_of_field']
+            [HOLZKATALOG_MakingOf::class, 'add_making_of_field']
         );
 
         add_action(
             'woocommerce_admin_process_product_object',
-            [$this, 'save_making_of_field']
+            [HOLZKATALOG_MakingOf::class, 'save_making_of_field']
         );
     }
     /**
