@@ -14,7 +14,7 @@ $max_upload = wp_max_upload_size();
    <?php
             render_admin_header(
                 'Erstellung und Bearbeitung von Bewegtbilder mit Tonspur',
-                '');
+                'Es können eigene Filme hochgeladen oder Filme von Plattformen referenziert werden.');
     ?>
 
     <form method="post"
