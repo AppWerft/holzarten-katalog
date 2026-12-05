@@ -71,7 +71,7 @@ $max_upload = wp_max_upload_size();
                                 YouTube
                             </option>
 
-                          <!--  <option value="vimeo" <?php selected($item['provider'], 'vimeo'); ?>>
+                            <!--  <option value="vimeo" <?php selected($item['provider'], 'vimeo'); ?>>
                                 Vimeo
                             </option>-->
                             <option value="odysee" <?php selected($item['provider'], 'odysee'); ?>>
@@ -125,13 +125,7 @@ $max_upload = wp_max_upload_size();
 
                     <p class="description">
                         Erlaubte Formate: MP4 und WebM.
-                        <?php if ($item['provider'] === 'self' && $item['url']) : ?>
-                            <br>Es ist bereits eine Videodatei hinterlegt.
-                            <a href="<?php echo esc_url($item['url']); ?>"
-                                target="_blank" rel="noopener noreferrer">
-                                Aktuelles Video öffnen
-                            </a>
-                        <?php endif; ?>
+
                     </p>
                 </td>
             </tr>
@@ -146,7 +140,7 @@ $max_upload = wp_max_upload_size();
                         name="hk_making_of_url"
                         size=32
                         value="<?php echo esc_attr(
-                                    in_array($item['provider'], ['youtube','odysee'], true)
+                                    in_array($item['provider'], ['youtube', 'odysee'], true)
                                         ? $item['url']
                                         : ''
                                 ); ?>"
@@ -160,15 +154,12 @@ $max_upload = wp_max_upload_size();
             <tr>
                 <th scope="row">Videovorschau</th>
                 <td>
-                    <div id="hk-making-of-preview"
-                        style="max-width:640px;">
-
+                    <div id="hk-making-of-preview" style="max-width:640px;">
                         <div id="hk-preview-player"></div>
 
                         <p id="hk-preview-placeholder" class="description">
-                            Hier erscheint die Videovorschau.
+                            Noch keine Videovorschau verfügbar.
                         </p>
-
                     </div>
                 </td>
             </tr>

@@ -58,7 +58,9 @@ class HOLZKATALOG_MakingOf
                 'hk-making-of-editor',
                 'hkMakingOf',
                 [
-                    'logoUrl' => HOLZKATALOG_URL . 'assets/images/',
+                    'logoUrl'  => HOLZKATALOG_URL . 'assets/images/',
+                    'videoUrl' => $item['url'] ?? '',
+                    'provider' => $item['provider'] ?? 'self',
                 ]
             );
 
