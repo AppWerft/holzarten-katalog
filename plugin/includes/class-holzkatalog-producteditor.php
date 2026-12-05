@@ -159,25 +159,41 @@ class HOLZKATALOG_Product_Editor
     /**
      * Produkt-Metaboxen ein- und ausblenden.
      */
-    public function filter_product_meta_boxes(): void
-    {
-        $settings = get_option('hk_product_editor_settings', []);
+    /**
+ * Produkt-Metaboxen ein- und ausblenden.
+ */
+public function filter_product_meta_boxes(): void
+{
+    $settings = get_option('hk_product_editor_settings', []);
 
-        $meta_boxes = [
-            'product_brands'     => 'product_branddiv',
-            'reviews' => ['commentsdiv', 'normal'],
-            'product_categories' => 'product_catdiv',
-            'product_tags'       => 'tagsdiv-product_tag',
-        ];
+    $meta_boxes = [
+        'product_brands' => [
+            'id'      => 'product_branddiv',
+            'context' => 'side',
+        ],
+        'reviews' => [
+            'id'      => 'commentsdiv',
+            'context' => 'normal',
+        ],
+        'product_categories' => [
+            'id'      => 'product_catdiv',
+            'context' => 'side',
+        ],
+        'product_tags' => [
+            'id'      => 'tagsdiv-product_tag',
+            'context' => 'side',
+        ],
+    ];
 
-        foreach ($meta_boxes as $setting => $meta_box) {
-            if (empty($settings[$setting])) {
-                remove_meta_box(
-                    $meta_box,
-                    'product',
-                    'side'
-                );
-            }
+    foreach ($meta_boxes as $setting => $box) {
+
+        if (empty($settings[$setting])) {
+            remove_meta_box(
+                $box['id'],
+                'product',
+                $box['context']
+            );
         }
     }
+}
 }
