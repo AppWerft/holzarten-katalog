@@ -105,9 +105,7 @@
                                             ); ?>"
                                     alt="Bearbeiten">
                             </a>
-
                             &nbsp;
-
                             <a href="<?php echo esc_url(
                                             wp_nonce_url(
                                                 admin_url(
