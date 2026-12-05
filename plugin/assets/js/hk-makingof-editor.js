@@ -25,26 +25,10 @@ document.addEventListener('DOMContentLoaded', () => {
             clearPreview();
         }
 
-        if (logos[value]) {
-            logo.src = hkMakingOf.logoUrl + logos[value];
-            logo.style.display = '';
-        } else {
-            logo.removeAttribute('src');
-            logo.style.display = 'none';
-        }
+        
 
         document.querySelectorAll('.hk-provider-url').forEach(element => {
-            console.log({
-                element: element,
-                inline: element.style.display,
-                computed: getComputedStyle(element).display,
-                hidden: element.hidden
-            });
-            console.log('Parent:', row.parentElement);
-            console.log('Parent display:', getComputedStyle(row.parentElement).display);
-            console.log('Table:', row.closest('table'));
-            console.log('Table display:', getComputedStyle(row.closest('table')).display);
-
+            
             element.style.display = value === 'self'
                 ? 'table-row'
                 : 'none';
