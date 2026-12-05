@@ -34,14 +34,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.querySelectorAll('.hk-provider-self').forEach(element => {
-            console.log(element)
-            element.style.display = value === 'self' 
-                ? 'table-row' 
+            document.querySelectorAll('.hk-provider-url').forEach(element => {
+                console.log({
+                    element: element,
+                    inline: element.style.display,
+                    computed: getComputedStyle(element).display,
+                    hidden: element.hidden
+                });
+            });
+            element.style.display = value === 'self'
+                ? 'table-row'
                 : 'none';
         });
 
         document.querySelectorAll('.hk-provider-url').forEach(element => {
-            console.log(element)
+            document.querySelectorAll('.hk-provider-url').forEach(element => {
+                console.log({
+                    element: element,
+                    inline: element.style.display,
+                    computed: getComputedStyle(element).display,
+                    hidden: element.hidden
+                });
+            });
             element.style.display = ['youtube', 'odysee'].includes(value)
                 ? 'table-row'
                 : 'none';
