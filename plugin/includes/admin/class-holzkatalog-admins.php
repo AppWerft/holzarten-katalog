@@ -103,7 +103,57 @@ class HOLZKATALOG_Admins
             [$this, 'import_export_page'],
             99
         );
+        add_submenu_page(
+            'holzarten-katalog',
+            'Produkteditor',
+            'Produkteditor',
+            'manage_woocommerce',
+            'hk_settings_product_editor',
+            [HOLZKATALOG_Settings::class, 'render_product_editor_settings']
+        );
     }
+
+    public static function render_product_editor_settings(): void
+    {
+        $settings = get_option('hk_product_editor_settings', []);
+
+        $sections = [
+            'general'       => 'Allgemein',
+            'inventory'     => 'Lagerbestand',
+            'shipping'      => 'Versand',
+            'linked_product' => 'Verknüpfte Produkte',
+            'attributes'    => 'Attribute',
+            'advanced'      => 'Erweitert',
+        ];
+
+?>
+        <div class="wrap">
+            <h1>WooCommerce-Produkteditor</h1>
+
+            <form method="post" action="options.php">
+                <?php
+                settings_fields('hk_product_editor_group');
+                ?>
+
+                <?php foreach ($sections as $key => $label) : ?>
+                    <p>
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="hk_product_editor_settings[<?php echo esc_attr($key); ?>]"
+                                value="1"
+                                <?php checked(!empty($settings[$key])); ?>>
+                            <?php echo esc_html($label); ?>
+                        </label>
+                    </p>
+                <?php endforeach; ?>
+
+                <?php submit_button(); ?>
+            </form>
+        </div>
+    <?php
+    }
+
 
     /**
      * Fundortverwaltung anzeigen.
@@ -192,7 +242,7 @@ class HOLZKATALOG_Admins
             });
         }
 
-?>
+    ?>
 
         <div class="wrap">
 
