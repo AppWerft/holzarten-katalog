@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 : 'none';
         });
 
-       // updatePreview();
+        updatePreview();
     }
 
     function showPlayer(html) {
@@ -142,30 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
             }
 
-            if (value === 'vimeo') {
-                const host = parsed.hostname.toLowerCase();
-
-                if (
-                    host === 'player.vimeo.com' &&
-                    parsed.pathname.includes('/progressive_redirect/')
-                ) {
-                    return {
-                        type: 'video',
-                        url: url
-                    };
-                }
-
-                if (['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(host)) {
-                    const match = parsed.pathname.match(/\/(?:video\/)?(\d+)/);
-
-                    return match
-                        ? {
-                            type: 'iframe',
-                            url: 'https://player.vimeo.com/video/' + match[1]
-                        }
-                        : null;
-                }
-            }
+            
 
         } catch (error) {
             return null;
