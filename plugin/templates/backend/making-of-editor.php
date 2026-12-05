@@ -6,6 +6,14 @@ $item = wp_parse_args($item ?? [], [
     'provider'    => 'self',
     'url'         => '',
 ]);
+
+echo '<pre>';
+echo 'upload_max_filesize: ' . ini_get('upload_max_filesize') . "\n";
+echo 'post_max_size: ' . ini_get('post_max_size') . "\n";
+echo 'memory_limit: ' . ini_get('memory_limit') . "\n";
+echo 'max_execution_time: ' . ini_get('max_execution_time') . "\n";
+echo 'WordPress Uploadlimit: ' . size_format(wp_max_upload_size()) . "\n";
+echo '</pre>';
 ?>
 
 <div class="wrap">
@@ -187,7 +195,3 @@ $item = wp_parse_args($item ?? [], [
     </p>
 
 </div>
-
-<script>
-    
-</script>
