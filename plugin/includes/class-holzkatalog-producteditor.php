@@ -40,34 +40,36 @@ class HOLZKATALOG_Product_Editor
         );
     }
     public function register_product_editor_settings(): void
-    {
-        register_setting(
-            'hk_product_editor_group',
-            'hk_product_editor_settings',
-            [
-                'type' => 'array',
-                'sanitize_callback' => function ($input) {
-                    $keys = [
-                        'general',
-                        'inventory',
-                        'shipping',
-                        'linked_product',
-                        'attributes',
-                        'advanced',
-                    ];
+{
+    register_setting(
+        'hk_product_editor_group',
+        'hk_product_editor_settings',
+        [
+            'type' => 'array',
+            'sanitize_callback' => function ($input) {
 
-                    $output = [];
+                $keys = [
+                    'general',
+                    'inventory',
+                    'shipping',
+                    'linked_product',
+                    'attributes',
+                    'advanced',
+                ];
 
-                    foreach ($keys as $key) {
-                        $output[$key] = !empty($input[$key]) ? 1 : 0;
-                    }
+                $input = is_array($input) ? $input : [];
+                $output = [];
 
-                    return $output;
-                },
-                'default' => [],
-            ]
-        );
-    }
+                foreach ($keys as $key) {
+                    $output[$key] = !empty($input[$key]) ? 1 : 0;
+                }
+
+                return $output;
+            },
+            'default' => [],
+        ]
+    );
+}
     public static function render_product_editor_settings(): void
     {
         $settings = get_option('hk_product_editor_settings', []);
