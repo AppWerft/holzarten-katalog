@@ -34,11 +34,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.querySelectorAll('.hk-provider-self').forEach(element => {
-            element.hidden = value !== 'self';
+            element.style.display = value === 'self' ? 'table-row' : 'none';
         });
 
         document.querySelectorAll('.hk-provider-url').forEach(element => {
-            element.hidden = !['youtube', 'vimeo', 'odysee'].includes(value);
+            element.style.display = ['youtube', 'odysee'].includes(value)
+                ? 'table-row'
+                : 'none';
         });
 
         updatePreview();
