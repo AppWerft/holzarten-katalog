@@ -135,7 +135,7 @@ $item = wp_parse_args($item ?? [], [
                 </td>
             </tr>
 
-            <tr class="hk-provider-url" style="border:3px dotted green">
+            <tr class="hk-provider-url">
                 <th scope="row">
                     <label for="hk_making_of_url">Video-URL</label>
                 </th>
@@ -189,22 +189,5 @@ $item = wp_parse_args($item ?? [], [
 </div>
 
 <script>
-    jQuery(function($) {
-
-        const $provider = $('#hk_making_of_provider');
-
-        function toggleProviderFields() {
-            const provider = $provider.val();
-
-            $('.hk-provider-self').toggle(provider === 'self');
-            $('.hk-provider-url').toggle(
-                provider === 'youtube' || provider === 'vimeo'
-            );
-        }
-
-        $provider.on('change', toggleProviderFields);
-
-        toggleProviderFields();
-
-    });
+    
 </script>
