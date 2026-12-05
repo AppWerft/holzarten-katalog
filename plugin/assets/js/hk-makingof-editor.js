@@ -140,7 +140,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     function updatePreview() {
+        const url = urlInput.value.trim();
 
+        // Ohne URL keine Vorschau und keine Fehlermeldung
+        if (!url) {
+            clearPreview();
+            return;
+        }
         const value = provider.value;
 
         if (value === 'self') {
@@ -159,13 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             clearPreview('Bitte eine Videodatei auswählen.');
-            return;
-        }
-
-        const url = urlInput?.value.trim();
-
-        if (!url) {
-            clearPreview();
             return;
         }
 
