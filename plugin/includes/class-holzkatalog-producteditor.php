@@ -141,7 +141,7 @@ class HOLZKATALOG_Product_Editor
 
             <form method="post" action="options.php">
                 <fieldset>
-                    <legend>Tabs</legend>
+                    <legend>Tabs im Produkteditor</legend>
                     <?php
                     settings_fields('hk_product_editor_group');
                     foreach ($sections as $key => $label) : ?>
