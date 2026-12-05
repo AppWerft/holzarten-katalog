@@ -128,7 +128,7 @@ class HOLZKATALOG_Admins
 ?>
         <div class="wrap">
             <h1>WooCommerce-Produkteditor</h1>
-
+<p>Hier kannst Du den WooCommerce-Produkteditor auf die notwendigen Blöcke beschränken. Das erhöht die Bedienfreundlichkeit.</p>
             <form method="post" action="options.php">
                 <?php settings_fields('hk_product_editor_group'); ?>
 
