@@ -117,18 +117,37 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (value === 'odysee') {
-
                 const host = parsed.hostname.toLowerCase();
 
                 if (!['odysee.com', 'www.odysee.com'].includes(host)) {
                     return null;
                 }
 
-                const path = parsed.pathname.replace(/^\/\$/, '').replace(/^\/+/, '');
+                let path = decodeURIComponent(parsed.pathname)
+                    .replace(/^\/+|\/+$/g, '');
 
-                return path
-                    ? 'https://odysee.com/$/embed/' + path
-                    : null;
+                // Bereits vorhandene Embed-Adresse
+                if (path.startsWith('$/embed/')) {
+                    return {
+                        type: 'iframe',
+                        url: 'https://odysee.com/' + path
+                    };
+                }
+
+                // Kanaladressen ausschließen
+                if (!path || (path.startsWith('@') && !path.includes('/'))) {
+                    return null;
+                }
+
+                // Videoadresse benötigt eine Claim-ID
+                if (!/:[a-zA-Z0-9]+$/.test(path)) {
+                    return null;
+                }
+
+                return {
+                    type: 'iframe',
+                    url: 'https://odysee.com/$/embed/' + path
+                };
             }
 
         } catch (error) {
