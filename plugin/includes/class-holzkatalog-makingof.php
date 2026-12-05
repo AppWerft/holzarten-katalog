@@ -222,14 +222,10 @@ class HOLZKATALOG_MakingOf
             '' => '– Kein Video ausgewählt –',
         ];
 
-        foreach (HOLZKATALOG_MakingOf::get_all() as $item) {
-            $id = $item['id'] ?? '';
-
-            if (!$id) {
-                continue;
+        foreach (self::get_all() as $item) {
+            if (!empty($item['id'])) {
+                $options[$item['id']] = $item['title'] ?? 'Unbenanntes Video';
             }
-
-            $options[$id] = $item['title'] ?? 'Unbenanntes Video';
         }
 
         global $post;
