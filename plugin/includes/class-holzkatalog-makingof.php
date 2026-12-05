@@ -1,57 +1,205 @@
 <?php
 
-if (!defined('ABSPATH')) {
-    exit;
-}
-
 class HOLZKATALOG_MakingOf
-{   private static $instance = null;
-    public static function instance()
+{
+    private const FILE = 'making-of.json';
+
+    private static function get_file(): string
     {
-        if (self::$instance === null) {
-            self::$instance = new self();
+        $upload_dir = wp_upload_dir();
+        $dir = $upload_dir['basedir'] . '/holzarten-daten';
+
+        if (!file_exists($dir)) {
+            wp_mkdir_p($dir);
         }
-        return self::$instance;
-    }
-    
-    public function __construct()
-    {
-        add_action('init', [$this, 'register_post_type']);
-        add_action('admin_menu', [$this, 'add_menu']);
+
+        return $dir . '/' . self::FILE;
     }
 
-    /**
-     * Custom Post Type registrieren
-     */
-    public function register_post_type(): void
+    public static function get_all(): array
     {
-        register_post_type('hk_making_of', [
-            'labels' => [
-                'name'          => 'Making-of-Videos',
-                'singular_name' => 'Making-of-Video',
-                'add_new_item'  => 'Neues Making-of-Video',
-                'edit_item'     => 'Making-of-Video bearbeiten',
-            ],
-            'public'       => false,
-            'show_ui'      => true,
-            'show_in_menu' => false,
-            'supports'     => ['title', 'thumbnail'],
-            'capability_type' => 'post',
-        ]);
+        $file = self::get_file();
+
+        if (!file_exists($file)) {
+            return [];
+        }
+
+        $data = json_decode(file_get_contents($file), true);
+
+        return is_array($data) ? $data : [];
     }
 
-    /**
-     * Menüpunkt im Holzarten-Katalog
-     */
-    public function add_menu(): void
+    public static function get($id): ?array
     {
-        add_submenu_page(
-            'holzarten-katalog',
-            'Making-of-Videos',
-            'Making-of-Videos',
-            'manage_woocommerce',
-            'edit.php?post_type=hk_making_of'
+        foreach (self::get_all() as $item) {
+            if ((string) ($item['id'] ?? '') === (string) $id) {
+                return $item;
+            }
+        }
+
+        return null;
+    }
+    private static function handle_video_upload(): string|false|null
+    {
+        if (
+            empty($_FILES['hk_making_of_file']['name'])
+            || ($_FILES['hk_making_of_file']['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE
+        ) {
+            return null;
+        }
+
+        $file = $_FILES['hk_making_of_file'];
+
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+            return false;
+        }
+
+        $allowed_mimes = [
+            'mp4' => 'video/mp4',
+            'webm' => 'video/webm',
+        ];
+
+        $check = wp_check_filetype_and_ext(
+            $file['tmp_name'],
+            $file['name'],
+            $allowed_mimes
         );
+
+        if (empty($check['ext']) || empty($check['type'])) {
+            return false;
+        }
+
+        if (!in_array($check['type'], $allowed_mimes, true)) {
+            return false;
+        }
+
+        require_once ABSPATH . 'wp-admin/includes/file.php';
+
+        $upload = wp_handle_upload($file, [
+            'test_form' => false,
+            'mimes' => $allowed_mimes,
+        ]);
+
+        if (isset($upload['error'])) {
+            return false;
+        }
+
+        return $upload['url'];
     }
-    
+    public static function save()
+    {
+        if (($_POST['hk_action'] ?? '') !== 'hk_save_making_of') {
+            return;
+        }
+
+        if (!current_user_can('manage_options')) {
+            wp_die('Keine Berechtigung.');
+        }
+
+        check_admin_referer('hk_save_making_of', 'hk_making_of_nonce');
+
+        $id = isset($_POST['hk_making_of_id'])
+            ? sanitize_text_field(wp_unslash($_POST['hk_making_of_id']))
+            : '';
+
+        // Vorhandenen Datensatz laden
+        $existing = $id ? self::get($id) : null;
+
+        $provider = sanitize_key(
+            wp_unslash($_POST['hk_making_of_provider'] ?? 'self')
+        );
+
+        if (!in_array($provider, ['self', 'youtube', 'vimeo'], true)) {
+            wp_die('Ungültiger Videoanbieter.');
+        }
+
+        // Gemeinsame Daten
+        $item = [
+            'id'          => $id,
+            'title'       => sanitize_text_field(
+                wp_unslash($_POST['hk_making_of_title'] ?? '')
+            ),
+            'description' => sanitize_textarea_field(
+                wp_unslash($_POST['hk_making_of_description'] ?? '')
+            ),
+            'provider'    => $provider,
+            'url'         => '',
+        ];
+
+        // Anbieterabhängige Verarbeitung
+        if ($provider === 'self') {
+
+            // Neue Videodatei hochladen
+            $upload = self::handle_video_upload();
+
+            if ($upload === false) {
+                wp_die('Die Videodatei ist ungültig oder konnte nicht hochgeladen werden.');
+            }
+
+            // Neue Datei oder vorhandene Datei übernehmen
+            $item['url'] = $upload ?? ($existing['url'] ?? '');
+
+            if (empty($item['url'])) {
+                wp_die('Bitte eine Videodatei auswählen.');
+            }
+        } else {
+
+            // YouTube / Vimeo
+            $url = esc_url_raw(
+                wp_unslash($_POST['hk_making_of_url'] ?? '')
+            );
+
+            if (empty($url) || !wp_http_validate_url($url)) {
+                wp_die('Bitte eine gültige Video-URL angeben.');
+            }
+
+            $item['url'] = $url;
+        }
+
+        // Datensatz speichern
+        $saved_id = self::save_item($item);
+
+        if (!$saved_id) {
+            wp_die('Das Video konnte nicht gespeichert werden.');
+        }
+
+        wp_safe_redirect(
+            admin_url('admin.php?page=hk_settings_making_of&saved=1')
+        );
+
+        exit;
+    }
+    private static function save_item(array $item): string|false
+    {
+        $items = self::get_all();
+        $id = $item['id'] ?: wp_generate_uuid4();
+        $item['id'] = $id;
+        $items[$id] = $item;
+        $file = self::get_file();
+        $result = file_put_contents(
+            $file,
+            wp_json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            LOCK_EX
+        );
+        return $result !== false ? $id : false;
+    }
+    public static function delete($id): bool
+    {
+        $items = self::get_all();
+
+        $filtered = array_values(array_filter(
+            $items,
+            fn($item) => (string) ($item['id'] ?? '') !== (string) $id
+        ));
+
+        if (count($filtered) === count($items)) {
+            return false;
+        }
+
+        return file_put_contents(
+            self::get_file(),
+            wp_json_encode($filtered, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            LOCK_EX
+        ) !== false;
+    }
 }
