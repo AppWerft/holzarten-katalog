@@ -3,7 +3,15 @@
 class HOLZKATALOG_MakingOf
 {
     private const FILE = 'making-of.json';
+    private static $instance = null;
 
+    public static function instance()
+    {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
     private static function get_file(): string
     {
         $upload_dir = wp_upload_dir();
