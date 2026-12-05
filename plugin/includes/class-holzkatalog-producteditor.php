@@ -36,8 +36,18 @@ class HOLZKATALOG_Product_Editor
             [$this, 'filter_product_meta_boxes'],
             99
         );
+        add_filter(
+            'product_type_selector',
+            [$this, 'filter_product_type_selector'],
+            99
+        );
     }
-
+    public function filter_product_type_selector($types)
+    {
+        return isset($types['simple'])
+            ? ['simple' => $types['simple']]
+            : [];
+    }
     public function register_admin_menu()
     {
         add_submenu_page(
