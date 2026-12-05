@@ -17,15 +17,14 @@ document.addEventListener('DOMContentLoaded', () => {
         odysee: 'odysee.svg'
     };
 
-    function updateProvider() {
+    function updateProvider(clearUrl = false) {
         const value = provider.value;
 
-        // URL und Vorschau zurücksetzen
-        urlInput.value = '';
-        clearPreview();
+        if (clearUrl) {
+            urlInput.value = '';
+            clearPreview();
+        }
 
-
-        // Anbieterlogo
         if (logos[value]) {
             logo.src = hkMakingOf.logoUrl + logos[value];
             logo.style.display = '';
@@ -34,7 +33,6 @@ document.addEventListener('DOMContentLoaded', () => {
             logo.style.display = 'none';
         }
 
-        // Upload oder URL-Eingabe
         document.querySelectorAll('.hk-provider-self').forEach(element => {
             element.hidden = value !== 'self';
         });
@@ -93,7 +91,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     function getEmbedUrl(value, url) {
-
         try {
             const parsed = new URL(url);
 
@@ -101,10 +98,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 const id = getYouTubeId(url);
 
                 return id
-                    ? 'https://www.youtube-nocookie.com/embed/' + id
+                    ? {
+                        type: 'iframe',
+                        url: 'https://www.youtube-nocookie.com/embed/' + id
+                    }
                     : null;
             }
-
 
             if (value === 'odysee') {
                 const host = parsed.hostname.toLowerCase();
@@ -116,7 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 let path = decodeURIComponent(parsed.pathname)
                     .replace(/^\/+|\/+$/g, '');
 
-                // Bereits vorhandene Embed-Adresse
                 if (path.startsWith('$/embed/')) {
                     return {
                         type: 'iframe',
@@ -124,12 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     };
                 }
 
-                // Kanaladressen ausschließen
                 if (!path || (path.startsWith('@') && !path.includes('/'))) {
                     return null;
                 }
 
-                // Videoadresse benötigt eine Claim-ID
                 if (!/:[a-zA-Z0-9]+$/.test(path)) {
                     return null;
                 }
@@ -138,6 +134,31 @@ document.addEventListener('DOMContentLoaded', () => {
                     type: 'iframe',
                     url: 'https://odysee.com/$/embed/' + path
                 };
+            }
+
+            if (value === 'vimeo') {
+                const host = parsed.hostname.toLowerCase();
+
+                if (
+                    host === 'player.vimeo.com' &&
+                    parsed.pathname.includes('/progressive_redirect/')
+                ) {
+                    return {
+                        type: 'video',
+                        url: url
+                    };
+                }
+
+                if (['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(host)) {
+                    const match = parsed.pathname.match(/\/(?:video\/)?(\d+)/);
+
+                    return match
+                        ? {
+                            type: 'iframe',
+                            url: 'https://player.vimeo.com/video/' + match[1]
+                        }
+                        : null;
+                }
             }
 
         } catch (error) {
@@ -177,27 +198,45 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const embedUrl = getEmbedUrl(value, url);
+        const embed = getEmbedUrl(value, url);
 
-        if (!embedUrl) {
+        if (!embed) {
             clearPreview('Die Video-URL konnte nicht erkannt werden.');
             return;
         }
 
-        const iframe = document.createElement('iframe');
+        if (embed.type === 'video') {
+            const video = document.createElement('video');
+            video.controls = true;
+            video.playsInline = true;
+            video.style.width = '100%';
 
-        iframe.src = embedUrl;
-        iframe.width = '640';
-        iframe.height = '360';
-        iframe.style.maxWidth = '100%';
-        iframe.style.aspectRatio = '16 / 9';
-        iframe.style.border = '0';
-        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-        iframe.allowFullscreen = true;
-        iframe.title = 'Videovorschau';
+            const source = document.createElement('source');
+            source.src = embed.url;
+            source.type = 'video/mp4';
 
-        player.replaceChildren(iframe);
+            video.appendChild(source);
+            player.replaceChildren(video);
+
+        } else {
+            const iframe = document.createElement('iframe');
+
+            iframe.src = embed.url;
+            iframe.width = '640';
+            iframe.height = '360';
+            iframe.style.maxWidth = '100%';
+            iframe.style.aspectRatio = '16 / 9';
+            iframe.style.border = '0';
+            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            iframe.allowFullscreen = true;
+            iframe.title = 'Videovorschau';
+
+            player.replaceChildren(iframe);
+        }
+
         placeholder.hidden = true;
+
+
     }
 
     provider.addEventListener('change', updateProvider);
