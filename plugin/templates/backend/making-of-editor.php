@@ -135,7 +135,7 @@ $item = wp_parse_args($item ?? [], [
                 </td>
             </tr>
 
-            <tr class="hk-provider-url">
+            <tr class="hk-provider-url" style="border:3px dotted green">
                 <th scope="row">
                     <label for="hk_making_of_url">Video-URL</label>
                 </th>
