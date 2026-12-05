@@ -147,7 +147,7 @@ class HOLZKATALOG_Admins
             . '" 
                     width="72"
                     height="72"
-                    alt="ExportImport"
+                    alt=""
                 >
                 <h1>Holzarten – Import / Export</h1>
             </div>
