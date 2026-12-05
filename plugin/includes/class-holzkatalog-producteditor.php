@@ -140,9 +140,9 @@ class HOLZKATALOG_Product_Editor
         
            
             <form method="post" action="options.php">
-                <?php settings_fields('hk_product_editor_group'); ?>
-
-                <?php foreach ($sections as $key => $label) : ?>
+                <?php 
+                settings_fields('hk_product_editor_group'); 
+                foreach ($sections as $key => $label) : ?>
                     <p>
                         <label>
                             <input
