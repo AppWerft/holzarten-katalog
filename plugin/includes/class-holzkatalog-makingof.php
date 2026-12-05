@@ -238,7 +238,7 @@ class HOLZKATALOG_MakingOf
             wp_unslash($_POST['hk_making_of_provider'] ?? 'self')
         );
 
-        if (!in_array($provider, ['self', 'youtube', 'vimeo'], true)) {
+        if (!in_array($provider, ['self', 'youtube', 'odysee'], true)) {
             wp_die('Ungültiger Videoanbieter.');
         }
 
