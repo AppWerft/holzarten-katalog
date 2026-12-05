@@ -5,12 +5,14 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
-    <h1>Holzfundortkarten – Darstellungseinstellungen</h1>
-    <p>
-        Den Produkten kann ein Fundort zugeordnet werden der wiederum ein geoposition haben kann.
+    <?php
+    render_admin_header(
+            'Holzfundortkarten – Darstellungseinstellungen',
+            'Den Produkten kann ein Fundort zugeordnet werden der wiederum ein geoposition haben kann.
         In diesem Formular kann die Darstellung für alle Produkte
-        konfiguriert werden.
-    </p>
+        konfiguriert werden.'
+        );
+   ?>
     <form method="post" action="options.php">
         <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::FUNDORTE); ?>
         <fieldset class="hk-settings-section">
