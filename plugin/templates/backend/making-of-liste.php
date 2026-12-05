@@ -1,6 +1,6 @@
 <div class="wrap">
     <h1 class="wp-heading-inline">
-        Verwaltung der Liste der Gemachtwie-Bewegtbilder mit Tonspur
+        Verwaltung der Liste der Bewegtbilder mit Tonspur
     </h1>
     <div style="margin:10px 0">
         <a href="<?php echo esc_url(
