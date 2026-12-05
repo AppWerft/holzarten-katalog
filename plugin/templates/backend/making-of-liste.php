@@ -1,7 +1,10 @@
 <div class="wrap">
-    <h1 class="wp-heading-inline">
-        Verwaltung der Liste der Bewegtbilder mit Tonspur
-    </h1>
+     <?php
+            render_admin_header(
+                'Verwaltung der Liste der Bewegtbilder mit Tonspur',
+                '');
+    ?>
+
     <div style="margin:10px 0">
         <a href="<?php echo esc_url(
                         admin_url('admin.php?page=hk_settings_making_of&action=new')
