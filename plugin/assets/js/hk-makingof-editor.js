@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
             logo.style.display = 'none';
         }
         document.querySelectorAll('.hk-provider-url').forEach(element => {
-          //   element.style.display = value === 'self'? 'table-row': 'none';
+             element.style.display = value === 'self'? 'table-row': 'none';
         });
         updatePreview();
     }
@@ -140,74 +140,59 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     function updatePreview() {
-        const url = urlInput.value.trim();
+    const value = provider.value;
 
-        // Ohne URL keine Vorschau und keine Fehlermeldung
-        if (!url) {
-            clearPreview();
-            return;
-        }
-        const value = provider.value;
+    if (value === 'self') {
+        const file = fileInput?.files[0];
 
-        if (value === 'self') {
-            const file = fileInput?.files[0];
+        // Neu ausgewählte Datei hat Vorrang
+        const videoUrl = file
+            ? URL.createObjectURL(file)
+            : hkMakingOf.videoUrl;
 
-            if (file) {
-                const objectUrl = URL.createObjectURL(file);
-
-                showPlayer(`
-                    <video controls playsinline
-                           style="width:100%;height:auto;">
-                        <source src="${objectUrl}">
-                    </video>
-                `);
-                return;
-            }
-
+        if (!videoUrl) {
             clearPreview('Bitte eine Videodatei auswählen.');
             return;
         }
 
-        const embed = getEmbedUrl(value, url);
+        player.replaceChildren();
 
-        if (!embed) {
-            clearPreview('Die Video-URL konnte nicht erkannt werden.');
-            return;
-        }
+        const video = document.createElement('video');
+        video.src = videoUrl;
+        video.controls = true;
+        video.preload = 'metadata';
+        video.style.width = '100%';
 
-        if (embed.type === 'video') {
-            const video = document.createElement('video');
-            video.controls = true;
-            video.playsInline = true;
-            video.style.width = '100%';
-
-            const source = document.createElement('source');
-            source.src = embed.url;
-            source.type = 'video/mp4';
-
-            video.appendChild(source);
-            player.replaceChildren(video);
-
-        } else {
-            const iframe = document.createElement('iframe');
-
-            iframe.src = embed.url;
-            iframe.width = '640';
-            iframe.height = '360';
-            iframe.style.maxWidth = '100%';
-            iframe.style.aspectRatio = '16 / 9';
-            iframe.style.border = '0';
-            iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-            iframe.allowFullscreen = true;
-            iframe.title = 'Videovorschau';
-
-            player.replaceChildren(iframe);
-        }
-
+        player.appendChild(video);
         placeholder.hidden = true;
-
-
+        return;
     }
+
+    // Externe Anbieter
+    const url = urlInput.value.trim();
+
+    if (!url) {
+        clearPreview();
+        return;
+    }
+
+    const embed = getEmbedUrl(value, url);
+
+    if (!embed) {
+        clearPreview('Die Video-URL konnte nicht erkannt werden.');
+        return;
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.src = embed.url;
+    iframe.width = '100%';
+    iframe.height = '360';
+    iframe.allowFullscreen = true;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+
+    player.replaceChildren(iframe);
+    placeholder.hidden = true;
+}
 
     provider.addEventListener('change', updateProvider);
     urlInput?.addEventListener('input', updatePreview);
