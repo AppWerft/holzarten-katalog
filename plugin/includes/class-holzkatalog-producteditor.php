@@ -79,32 +79,34 @@ class HOLZKATALOG_Product_Editor
     }
     public function register_product_editor_settings(): void
     {
+        $defaults = [
+            'general'        => 1,
+            'inventory'      => 0,
+            'shipping'       => 0,
+            'linked_product' => 0,
+            'attributes'     => 0,
+            'advanced'       => 0,
+        ];
+
         register_setting(
             'hk_product_editor_group',
             'hk_product_editor_settings',
             [
                 'type' => 'array',
-                'sanitize_callback' => function ($input) {
-
-                    $keys = [
-                        'general',
-                        'inventory',
-                        'shipping',
-                        'linked_product',
-                        'attributes',
-                        'advanced',
-                    ];
+                'sanitize_callback' => function ($input) use ($defaults) {
 
                     $input = is_array($input) ? $input : [];
                     $output = [];
 
-                    foreach ($keys as $key) {
-                        $output[$key] = !empty($input[$key]) ? 1 : 0;
+                    foreach ($defaults as $key => $default) {
+                        $output[$key] = isset($input[$key])
+                            ? (int) (bool) $input[$key]
+                            : $default;
                     }
 
                     return $output;
                 },
-                'default' => [],
+                'default' => $defaults,
             ]
         );
     }
@@ -127,7 +129,9 @@ class HOLZKATALOG_Product_Editor
 ?>
         <div class="wrap">
             <h1>WooCommerce-Produkteditor</h1>
-            <p>Hier kannst Du den WooCommerce-Produkteditor auf die notwendigen Blöcke beschränken. Das erhöht die Bedienfreundlichkeit.</p>
+            <p>Hier kannst Du den WooCommerce-Produkteditor auf die notwendigen Blöcke beschränken. Das erhöht die Bedienfreundlichkeit.<br>
+            Für einen einfachen Standardshop reicht der Punkt 'Allgemein'.
+        </p>
             <form method="post" action="options.php">
                 <?php settings_fields('hk_product_editor_group'); ?>
 
