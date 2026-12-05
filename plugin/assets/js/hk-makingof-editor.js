@@ -53,51 +53,81 @@ document.addEventListener('DOMContentLoaded', () => {
         placeholder.hidden = false;
     }
 
+
+    function getYouTubeId(url) {
+
+        try {
+            const parsed = new URL(url);
+            const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+
+            let id = '';
+
+            if (host === 'youtu.be') {
+                id = parsed.pathname.split('/')[1];
+
+            } else if (
+                ['youtube.com', 'm.youtube.com', 'youtube-nocookie.com'].includes(host)
+            ) {
+                if (parsed.pathname === '/watch') {
+                    id = parsed.searchParams.get('v');
+
+                } else {
+                    const match = parsed.pathname.match(
+                        /^\/(?:embed|shorts|live|v)\/([^/?]+)/
+                    );
+
+                    id = match ? match[1] : '';
+                }
+            }
+
+            return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+
+        } catch (error) {
+            return null;
+        }
+    }
+
+
     function getEmbedUrl(value, url) {
 
         try {
             const parsed = new URL(url);
 
             if (value === 'youtube') {
-                let id = '';
-
-                if (parsed.hostname === 'youtu.be') {
-                    id = parsed.pathname.split('/')[1];
-                } else if (
-                    ['youtube.com', 'www.youtube.com', 'm.youtube.com'].includes(parsed.hostname)
-                ) {
-                    if (parsed.pathname === '/watch') {
-                        id = parsed.searchParams.get('v');
-                    } else {
-                        const match = parsed.pathname.match(/^\/(?:embed|shorts)\/([^/?]+)/);
-                        id = match ? match[1] : '';
-                    }
-                }
+                const id = getYouTubeId(url);
 
                 return id
-                    ? 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(id)
+                    ? 'https://www.youtube-nocookie.com/embed/' + id
                     : null;
             }
 
             if (value === 'vimeo') {
-                if (!['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(parsed.hostname)) {
+
+                const host = parsed.hostname.toLowerCase();
+
+                if (!['vimeo.com', 'www.vimeo.com', 'player.vimeo.com'].includes(host)) {
                     return null;
                 }
 
                 const match = parsed.pathname.match(/\/(?:video\/)?(\d+)/);
+
                 return match
                     ? 'https://player.vimeo.com/video/' + match[1]
                     : null;
             }
 
             if (value === 'odysee') {
-                if (!['odysee.com', 'www.odysee.com'].includes(parsed.hostname)) {
+
+                const host = parsed.hostname.toLowerCase();
+
+                if (!['odysee.com', 'www.odysee.com'].includes(host)) {
                     return null;
                 }
 
-                const path = parsed.pathname.replace(/^\/\$/, '');
+                const path = parsed.pathname.replace(/^\/\$/, '').replace(/^\/+/, '');
+
                 return path
-                    ? 'https://odysee.com/$/embed/' + path.replace(/^\/+/, '')
+                    ? 'https://odysee.com/$/embed/' + path
                     : null;
             }
 
@@ -107,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         return null;
     }
+
 
     function updatePreview() {
 
@@ -167,3 +198,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
     updateProvider();
 });
+
+
