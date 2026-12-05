@@ -139,16 +139,11 @@ class HOLZKATALOG_Admins
             wp_die('Keine Berechtigung.');
         }
 
-        echo '<div class="wrap">';
-        echo '
-            <div class="hk-import-export-header">
-                <h1>Holzarten – Import / Export</h1>
-            </div>
-            <p>
-                Hier können erfasste Datenbestände, einschließlich der Holzbilder,
-                zwischen zwei WordPress-Instanzen kopiert werden.
-            </p>
-        ';
+        render_admin_header(
+            'Holzarten – Import / Export',
+            'Hier können erfasste Datenbestände, einschließlich der Holzbilder,
+                zwischen zwei WordPress-Instanzen kopiert werden.'
+        );
 
         $this->render_importexport_form();
 
@@ -188,12 +183,13 @@ class HOLZKATALOG_Admins
 ?>
 
         <div class="wrap">
-         
-             <?php
+
+            <?php
             render_admin_header(
                 'Liste der Holzarten',
-                'Auf dieser Seite kann die Liste der Holzarten bearbeitet werden.');
-    
+                'Auf dieser Seite kann die Liste der Holzarten bearbeitet werden.'
+            );
+
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
             if (isset($_GET['saved'])) {
                 echo '<div class="notice notice-success is-dismissible">';
