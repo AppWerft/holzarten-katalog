@@ -18,7 +18,7 @@
                 <th>Beschreibung</th>
                 <th>Videoanbieter</th>
                 <th>Vorschau</th>
-                <th width="50">Aktionen</th>
+                <th style="width:60px">Aktionen</th>
             </tr>
         </thead>
 
@@ -104,9 +104,7 @@
                                                 HOLZKATALOG_URL . 'assets/images/edit.svg'
                                             ); ?>"
                                     alt="Bearbeiten">
-                            </a>
-                            &nbsp;
-                            <a href="<?php echo esc_url(
+                            </a>&nbsp;<a href="<?php echo esc_url(
                                             wp_nonce_url(
                                                 admin_url(
                                                     'admin-post.php?action=hk_delete_making_of&id=' .
