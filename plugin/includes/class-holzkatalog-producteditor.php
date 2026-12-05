@@ -31,6 +31,11 @@ class HOLZKATALOG_Product_Editor
             [$this, 'filter_product_data_tabs'],
             99
         );
+        add_action(
+            'add_meta_boxes_product',
+            [$this, 'filter_product_meta_boxes'],
+            99
+        );
     }
 
     public function register_admin_menu()
@@ -129,13 +134,35 @@ class HOLZKATALOG_Product_Editor
         ];
 
         foreach ($tab_map as $setting => $tab) {
-
-            // Nicht aktivierte Bereiche ausblenden
             if (empty($settings[$setting])) {
                 unset($tabs[$tab]);
             }
         }
 
         return $tabs;
+    }
+    /**
+     * Produkt-Metaboxen ein- und ausblenden.
+     */
+    public function filter_product_meta_boxes(): void
+    {
+        $settings = get_option('hk_product_editor_settings', []);
+
+        $meta_boxes = [
+            'product_brands'     => 'product_branddiv',
+            'reviews'            => 'commentsdiv',
+            'product_categories' => 'product_catdiv',
+            'product_tags'       => 'tagsdiv-product_tag',
+        ];
+
+        foreach ($meta_boxes as $setting => $meta_box) {
+            if (empty($settings[$setting])) {
+                remove_meta_box(
+                    $meta_box,
+                    'product',
+                    'side'
+                );
+            }
+        }
     }
 }
