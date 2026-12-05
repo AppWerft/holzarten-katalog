@@ -145,14 +145,14 @@ class HOLZKATALOG_Product_Editor
                 foreach ($sections as $key => $label) : ?>
                     <fieldset>
                         <legend>Tabs</legend>
-                        <label>
+                        <div>
                             <input
                                 type="checkbox"
                                 name="hk_product_editor_settings[<?php echo esc_attr($key); ?>]"
                                 value="1"
                                 <?php checked(!empty($settings[$key])); ?>>
                             <?php echo esc_html($label); ?>
-                        </label>
+                </div>
                 </fieldset>
                 <?php endforeach; ?>
 
