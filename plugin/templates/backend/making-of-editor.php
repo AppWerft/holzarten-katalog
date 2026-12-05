@@ -1,0 +1,160 @@
+
+<?php
+$item = wp_parse_args($item ?? [], [
+    'id'          => '',
+    'title'       => '',
+    'description' => '',
+    'provider'    => 'self',
+    'url'         => '',
+]);
+?>
+
+<div class="wrap">
+
+    <h1>
+        <?php echo $item['id'] ? 'Making-of-Video bearbeiten' : 'Neues Making-of-Video'; ?>
+    </h1>
+
+    <form method="post"
+          action=""
+          enctype="multipart/form-data">
+
+        <?php wp_nonce_field('hk_save_making_of', 'hk_making_of_nonce'); ?>
+
+        <input type="hidden" name="hk_action" value="hk_save_making_of">
+        <input type="hidden" name="hk_making_of_id"
+               value="<?php echo esc_attr($item['id']); ?>">
+
+        <table class="form-table">
+
+            <tr>
+                <th scope="row">
+                    <label for="hk_making_of_title">Titel</label>
+                </th>
+                <td>
+                    <input type="text"
+                           id="hk_making_of_title"
+                           name="hk_making_of_title"
+                           class="regular-text"
+                           required
+                           value="<?php echo esc_attr($item['title']); ?>">
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row">
+                    <label for="hk_making_of_description">Beschreibung</label>
+                </th>
+                <td>
+                    <textarea id="hk_making_of_description"
+                              name="hk_making_of_description"
+                              class="large-text"
+                              rows="5"><?php echo esc_textarea($item['description']); ?></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row">
+                    <label for="hk_making_of_provider">Videoquelle</label>
+                </th>
+                <td>
+                    <select id="hk_making_of_provider"
+                            name="hk_making_of_provider">
+
+                        <option value="self" <?php selected($item['provider'], 'self'); ?>>
+                            Selbst gehostete Videodatei
+                        </option>
+
+                        <option value="youtube" <?php selected($item['provider'], 'youtube'); ?>>
+                            YouTube
+                        </option>
+
+                        <option value="vimeo" <?php selected($item['provider'], 'vimeo'); ?>>
+                            Vimeo
+                        </option>
+
+                    </select>
+                </td>
+            </tr>
+
+            <tr class="hk-provider-self">
+                <th scope="row">
+                    <label for="hk_making_of_file">Videodatei</label>
+                </th>
+                <td>
+                    <input type="file"
+                           id="hk_making_of_file"
+                           name="hk_making_of_file"
+                           accept="video/mp4,video/webm">
+
+                    <p class="description">
+                        Erlaubte Formate: MP4 und WebM.
+                        <?php if ($item['provider'] === 'self' && $item['url']) : ?>
+                            <br>Es ist bereits eine Videodatei hinterlegt.
+                            <a href="<?php echo esc_url($item['url']); ?>"
+                               target="_blank" rel="noopener noreferrer">
+                                Aktuelles Video öffnen
+                            </a>
+                        <?php endif; ?>
+                    </p>
+                </td>
+            </tr>
+
+            <tr class="hk-provider-url">
+                <th scope="row">
+                    <label for="hk_making_of_url">Video-URL</label>
+                </th>
+                <td>
+                    <input type="url"
+                           id="hk_making_of_url"
+                           name="hk_making_of_url"
+                           class="large-text"
+                           value="<?php echo esc_attr(
+                               in_array($item['provider'], ['youtube', 'vimeo'], true)
+                                   ? $item['url']
+                                   : ''
+                           ); ?>"
+                           placeholder="https://...">
+
+                    <p class="description">
+                        URL des YouTube- oder Vimeo-Videos.
+                    </p>
+                </td>
+            </tr>
+
+        </table>
+
+        <?php submit_button('Video speichern'); ?>
+
+    </form>
+
+    <p>
+        <a href="<?php echo esc_url(
+            admin_url('admin.php?page=hk_settings_making_of')
+        ); ?>">
+            &larr; Zurück zur Videoliste
+        </a>
+    </p>
+
+</div>
+
+<script>
+jQuery(function ($) {
+
+    const $provider = $('#hk_making_of_provider');
+
+    function toggleProviderFields() {
+        const provider = $provider.val();
+
+        $('.hk-provider-self').toggle(provider === 'self');
+        $('.hk-provider-url').toggle(
+            provider === 'youtube' || provider === 'vimeo'
+        );
+    }
+
+    $provider.on('change', toggleProviderFields);
+
+    toggleProviderFields();
+
+});
+</script>
