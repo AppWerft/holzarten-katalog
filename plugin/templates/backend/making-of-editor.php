@@ -144,7 +144,7 @@ $max_upload = wp_max_upload_size();
                         name="hk_making_of_url"
                         size=32
                         value="<?php echo esc_attr(
-                                    in_array($item['provider'],['rumble'], ['youtube', 'odysee'], true)
+                                    in_array($item['provider'],['rumble', 'youtube', 'odysee'], true)
                                         ? $item['url']
                                         : ''
                                 ); ?>"
