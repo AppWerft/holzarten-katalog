@@ -10,7 +10,7 @@ if (!$video_id) {
     return;
 }
 
-$video = HOLZKATALOG_MakingOf::get_by_id($video_id);
+$video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
 
 if (!$video || empty($video['url'])) {
     return;
