@@ -257,7 +257,7 @@ class HOLZKATALOG_MakingOf
     }
 
     public static function add_making_of_field()
-    {
+    {   error_log('MakingOf: add_making_of_field aufgerufen');
         $options = [
             '' => '– Kein Video ausgewählt –',
         ];
