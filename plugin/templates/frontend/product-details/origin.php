@@ -1,3 +1,4 @@
+
 <?php
 if (!defined('ABSPATH')) {
     exit;
@@ -10,7 +11,7 @@ $fundort = $fundort_id
     ? HOLZKATALOG_Fundorte::get($fundort_id)
     : null;
 
-// Einstellungen
+// Einstellungen laden
 $settings = wp_parse_args(
     get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
     [
@@ -36,6 +37,10 @@ $detail_order = $settings[HOLZKATALOG_OPTIONS::DETAIL_ORDER];
 
 if (is_string($detail_order)) {
     $detail_order = explode(',', $detail_order);
+}
+
+if (!is_array($detail_order)) {
+    $detail_order = $allowed_order;
 }
 
 $detail_order = array_values(array_filter(
@@ -71,7 +76,7 @@ $renderers = [
         }
     },
 
-    // Fundortkarte
+    // Karte
     'karte' => function () use ($settings, $fundort, $renderer) {
 
         if (
@@ -114,16 +119,11 @@ $renderers = [
         );
 
         echo wp_kses_post(
-            $renderer->render_geomap(
-                $zoom ?: 6,
-                false,
-                $lat,
-                $lng
-            )
+            $renderer->render_geomap($zoom ?: 6, false, $lat, $lng)
         );
     },
 
-    // Holzbeschreibung
+    // Holzbeschreibung innerhalb des Fundortbereichs
     'holzbeschreibung' => function () use ($settings, $renderer) {
 
         if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT])) {
@@ -132,7 +132,7 @@ $renderers = [
     },
 ];
 
-// Ausgabe in der gespeicherten Reihenfolge
+// Unterbereiche in der konfigurierten Reihenfolge ausgeben
 foreach ($detail_order as $key) {
     $renderers[$key]();
 }
