@@ -184,7 +184,20 @@ class HOLZKATALOG_MakingOf
 
         return $dir . '/' . self::FILE;
     }
+    public static function getVideoByID($id)
+    {
+        if (empty($id)) {
+            return null;
+        }
 
+        foreach (self::get_all() as $item) {
+            if ((string) ($item['id'] ?? '') === (string) $id) {
+                return $item;
+            }
+        }
+
+        return null;
+    }
     public static function get_all(): array
     {
         $file = self::get_file();
