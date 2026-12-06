@@ -2,14 +2,14 @@
      <?php
             render_admin_header(
                 'Verwaltung der Liste der Bewegtbilder mit Tonspur',
-                '');
+                'Jedem Produkt kann ein Bewegtbild zugefügt werden. Es erscheint dann auf der Produktdetailseite.');
     ?>
 
     <div style="margin:10px 0">
         <a href="<?php echo esc_url(
                         admin_url('admin.php?page=hk_settings_making_of&action=new')
                     ); ?>" class="page-title-action">
-            Neues Video hinzufügen
+            Neues Bewegtbild hinzufügen
         </a>
     </div>
     <hr class="wp-header-end">
