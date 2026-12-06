@@ -75,10 +75,9 @@ $max_upload = wp_max_upload_size();
                             <option value="youtube" <?php selected($item['provider'], 'youtube'); ?>>
                                 YouTube
                             </option>
-
-                            <!--  <option value="vimeo" <?php selected($item['provider'], 'vimeo'); ?>>
-                                Vimeo
-                            </option>-->
+                              <option value="rumble" <?php selected($item['provider'], 'rumble'); ?>>
+                                Rumble
+                            </option>
                             <option value="odysee" <?php selected($item['provider'], 'odysee'); ?>>
                                 Odysee
                             </option>
