@@ -31,11 +31,11 @@ class HOLZKATALOG_WC_Origin
         );
 
         // Frontend: Read-only-Karte
-       /* add_action(
+        add_action(
             HOLZKATALOG_HOOKS::WC_SINGLE_PRODUCT_SUMMARY,
             [$this, 'render_productdetails'],
             absint($settings[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35)
-        );*/
+        );
 
         add_action(
             HOLZKATALOG_HOOKS::WC_ADMIN_PROCESS_PRODUCT_OBJECT, // Hook
