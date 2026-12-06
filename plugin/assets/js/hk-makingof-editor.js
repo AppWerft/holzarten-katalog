@@ -310,7 +310,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Start des self hosted Videos:
 document.addEventListener('click', event => {
-
+    console.clear()
+    console.log('Handling Poster')
     const poster = event.target.closest('.hk-video-poster');
     const button = event.target.closest('.hk-video-play');
 
