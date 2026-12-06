@@ -29,8 +29,7 @@ $settings = wp_parse_args(
 // Reihenfolge absichern
 $allowed_order = [
     'fundortbeschreibung',
-    'karte',
-    'holzbeschreibung',
+    'karte'
 ];
 
 $detail_order = $settings[HOLZKATALOG_OPTIONS::DETAIL_ORDER];
@@ -121,14 +120,6 @@ $renderers = [
         echo wp_kses_post(
             $renderer->render_geomap($zoom ?: 6, false, $lat, $lng)
         );
-    },
-
-    // Holzbeschreibung innerhalb des Fundortbereichs
-    'holzbeschreibung' => function () use ($settings, $renderer) {
-
-        if (!empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT])) {
-            $renderer->render_holzbeschreibung($settings);
-        }
     },
 ];
 
