@@ -48,6 +48,7 @@
                                 'self'    => 'self.svg',
                                 'youtube' => 'youtube.svg',
                                 'odysee'  => 'odysee.svg',
+                                'rumble' => 'rumble.svg'
                             ];
 
                             $logo = $provider_logos[$provider] ?? 'self.svg';
