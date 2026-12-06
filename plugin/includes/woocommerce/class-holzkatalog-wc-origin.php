@@ -256,7 +256,7 @@ class HOLZKATALOG_WC_Origin
     /**
      * Holzartbeschreibung aus dem JSON-Katalog anzeigen.
      */
-    public function render_holzbeschreibung($settings)
+   /* public function render_holzbeschreibung($settings)
     {
         global $product;
 
@@ -294,7 +294,7 @@ class HOLZKATALOG_WC_Origin
                 return;
             }
         }
-    }
+    }*/
 
     public function enqueue_admin_scripts($hook)
     {
