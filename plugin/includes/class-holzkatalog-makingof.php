@@ -87,7 +87,7 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_VERSION,
                 true
             );
-            
+
             wp_localize_script(
                 'hk-making-of-editor',
                 'hkMakingOf',
@@ -257,11 +257,13 @@ class HOLZKATALOG_MakingOf
     }
 
     public static function add_making_of_field()
-    {   error_log('MakingOf: add_making_of_field aufgerufen');
+    {
         $options = [
             '' => '– Kein Video ausgewählt –',
         ];
+
         $items = self::get_all();
+
         foreach ($items as $item) {
             if (!empty($item['id'])) {
                 $options[$item['id']] = $item['title'] ?? 'Unbenanntes Video';
@@ -269,8 +271,10 @@ class HOLZKATALOG_MakingOf
         }
 
         global $post;
+
         $product = wc_get_product($post->ID ?? 0);
-        ([
+
+        woocommerce_wp_select([
             'id'          => '_hk_making_of_id',
             'label'       => 'Making-of-Video',
             'description' => 'Video auswählen, das diesem Produkt zugeordnet werden soll.',
