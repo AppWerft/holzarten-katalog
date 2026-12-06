@@ -1,4 +1,4 @@
- alert('making')
+
 document.addEventListener('DOMContentLoaded', () => {
    
     document.addEventListener('click', event => {
