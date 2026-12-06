@@ -85,7 +85,7 @@ class HOLZKATALOG_Productdetails
     }
     
     public static function render_product_details()
-    {
+    {   error_log('render_product_details() in HOLZKATALOG_Productdetails');
         if (!function_exists('wc_get_product')) {
             return;
         }

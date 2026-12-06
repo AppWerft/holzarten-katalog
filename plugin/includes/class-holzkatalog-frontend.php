@@ -15,11 +15,11 @@ class HOLZKATALOG_Frontend
     {
         add_shortcode('hk_holzarten', [$this, 'render_wood_catalog']);
         add_action(HOLZKATALOG_HOOKS::WP_ADMIN_ENQUEUE_SCRIPTS, [$this, 'enqueue_frontend_assets']);
-        add_action(
+        /*add_action(
             'woocommerce_single_product_summary',
             [$this, 'render_product_details'],
             25
-        );
+        );*/
         add_action(
             'woocommerce_after_single_product_summary',
             [HOLZKATALOG_Related_Products::instance(), 'render'],
@@ -272,7 +272,7 @@ class HOLZKATALOG_Frontend
     }
 
     public static function render_product_details()
-    {
+    {   error_log('render_product_details() in HOLZKATALOG_Frontend');
         if (!function_exists('wc_get_product')) {
             return;
         }
