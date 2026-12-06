@@ -25,11 +25,12 @@ class HOLZKATALOG_Productdetails
         add_action('admin_init', [$this, 'register_settings']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_scripts']);
     }
-    
+
     public function enqueue_scripts($hook)
     {
         error_log($hook);
-        if ($hook !== 'holzarten-katalog_page_hk_settings_product_details') {
+        if ($hook !== 'holzartenkatalog_page_hk_settings_product_details') {
+            error_log('falscher Hook');
             return;
         }
         error_log('enqueue_script');
