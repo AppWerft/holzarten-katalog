@@ -83,7 +83,7 @@ class HOLZKATALOG_Productdetails
 
         return ['order' => $order];
     }
-    
+    /*
     public static function render_product_details()
     {   error_log('render_product_details() in HOLZKATALOG_Productdetails');
         if (!function_exists('wc_get_product')) {
@@ -128,7 +128,7 @@ class HOLZKATALOG_Productdetails
                 include $template;
             }
         }
-    }
+    }*/
     public static function render()
     {
         $settings = wp_parse_args(
