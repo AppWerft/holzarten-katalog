@@ -3,6 +3,13 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+wp_enqueue_script(
+    HOLZKATALOG_SCRIPT_HANDLES::MAKING_OF_PLAYER,
+    HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_JS::MAKING_OF_PLAYER,
+    [],
+    HOLZKATALOG_VERSION,
+    true
+);
 
 $video_id = $product->get_meta('_hk_making_of_id');
 
