@@ -43,7 +43,7 @@ class HOLZKATALOG_MakingOf
         );
         exit;
     }
-    
+
     public function add_menu()
     {
         add_submenu_page(
@@ -285,6 +285,8 @@ class HOLZKATALOG_MakingOf
             $product->delete_meta_data('_hk_making_of_id');
         }
     }
+
+
     public static function save()
     {
         if (($_POST['hk_action'] ?? '') !== 'hk_save_making_of') {
@@ -297,9 +299,9 @@ class HOLZKATALOG_MakingOf
 
         check_admin_referer('hk_save_making_of', 'hk_making_of_nonce');
 
-        $id = isset($_POST['hk_making_of_id'])
-            ? sanitize_text_field(wp_unslash($_POST['hk_making_of_id']))
-            : '';
+        $id = sanitize_text_field(
+            wp_unslash($_POST['hk_making_of_id'] ?? '')
+        );
 
         // Vorhandenen Datensatz laden
         $existing = $id ? self::get($id) : null;
@@ -323,16 +325,59 @@ class HOLZKATALOG_MakingOf
             ),
             'provider'    => $provider,
             'url'         => '',
+            'thumbnail'   => $existing['thumbnail'] ?? '',
         ];
 
         // Anbieterabhängige Verarbeitung
         if ($provider === 'self') {
 
+            // Thumbnail hochladen, falls eine neue Datei ausgewählt wurde
+            if (isset($_FILES['hk_making_of_thumbnail'])) {
+
+                $file = $_FILES['hk_making_of_thumbnail'];
+
+                if ($file['error'] !== UPLOAD_ERR_NO_FILE) {
+
+                    if ($file['error'] !== UPLOAD_ERR_OK) {
+                        wp_die('Fehler beim Hochladen des Vorschaubildes.');
+                    }
+
+                    require_once ABSPATH . 'wp-admin/includes/file.php';
+
+                    $thumbnail_upload = wp_handle_upload(
+                        $file,
+                        [
+                            'test_form' => false,
+                            'mimes' => [
+                                'jpg|jpeg' => 'image/jpeg',
+                                'png'      => 'image/png',
+                                'webp'     => 'image/webp',
+                            ],
+                        ]
+                    );
+
+                    if (!empty($thumbnail_upload['error'])) {
+                        wp_die(
+                            'Das Vorschaubild konnte nicht hochgeladen werden: ' .
+                                esc_html($thumbnail_upload['error'])
+                        );
+                    }
+
+                    if (!empty($thumbnail_upload['url'])) {
+                        $item['thumbnail'] = esc_url_raw(
+                            $thumbnail_upload['url']
+                        );
+                    }
+                }
+            }
+
             // Neue Videodatei hochladen
             $upload = self::handle_video_upload();
 
             if ($upload === false) {
-                wp_die('Die Videodatei ist ungültig oder konnte nicht hochgeladen werden.');
+                wp_die(
+                    'Die Videodatei ist ungültig oder konnte nicht hochgeladen werden.'
+                );
             }
 
             // Neue Datei oder vorhandene Datei übernehmen
@@ -343,7 +388,9 @@ class HOLZKATALOG_MakingOf
             }
         } else {
 
-            // YouTube / Vimeo
+            // Bei externen Videos kein eigenes Thumbnail verwenden
+            $item['thumbnail'] = '';
+
             $url = esc_url_raw(
                 wp_unslash($_POST['hk_making_of_url'] ?? '')
             );
@@ -368,6 +415,7 @@ class HOLZKATALOG_MakingOf
 
         exit;
     }
+
     private static function save_item(array $item): string|false
     {
         $items = self::get_all();

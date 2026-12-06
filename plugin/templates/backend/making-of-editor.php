@@ -5,6 +5,7 @@ $item = wp_parse_args($item ?? [], [
     'description' => '',
     'provider'    => 'self',
     'url'         => '',
+    'thumbnail'   => '',
 ]);
 
 $max_upload = wp_max_upload_size();
@@ -98,7 +99,6 @@ $max_upload = wp_max_upload_size();
                 </th>
                 <td>
                     <input type="file"
-                        data-has-thumbnail="<?php echo !empty($item['thumbnail']) ? '1' : '0'; ?>"
                         id="hk_making_of_thumbnail"
                         name="hk_making_of_thumbnail"
                         accept="image/jpeg,image/png,image/webp"
