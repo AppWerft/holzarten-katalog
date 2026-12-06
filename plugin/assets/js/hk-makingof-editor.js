@@ -16,8 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const logos = {
         youtube: 'youtube.svg',
-        vimeo: 'vimeo.svg',
+        rumble: 'rumble.svg',
         odysee: 'odysee.svg'
+
     };
 
     let videoObjectUrl = null;
@@ -155,6 +156,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
         try {
             const parsed = new URL(url);
+
+            if (value === 'rumble') {
+
+                const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+
+                if (host !== 'rumble.com') return null;
+
+                // Nur offizielle Rumble-Embed-URLs akzeptieren
+                const match = parsed.pathname.match(/^\/embed\/([a-zA-Z0-9]+)\/?$/);
+
+                if (!match) return null;
+
+                return {
+                    type: 'iframe',
+                    url: parsed.origin + parsed.pathname + parsed.search
+                };
+            }
 
             if (value === 'youtube') {
 
@@ -305,7 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
             URL.revokeObjectURL(thumbnailObjectUrl);
         }
     });
-   
+
 
 });
 
