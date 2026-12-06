@@ -91,7 +91,7 @@ $max_upload = wp_max_upload_size();
                     </div>
                 </td>
             </tr>
-            <tr>
+            <tr class="hk-provider-self">
                 <th scope="row">
                     <label for="hk_making_of_thumbnail">Vorschaubild</label>
                 </th>
