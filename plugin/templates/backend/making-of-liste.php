@@ -1,8 +1,9 @@
 <div class="wrap">
-     <?php
-            render_admin_header(
-                'Verwaltung der Liste der Bewegtbilder mit Tonspur',
-                'Jedem Produkt kann ein Bewegtbild zugefügt werden. Es erscheint dann auf der Produktdetailseite.');
+    <?php
+    render_admin_header(
+        'Verwaltung der Liste der Bewegtbilder mit Tonspur',
+        'Jedem Produkt kann ein Bewegtbild zugefügt werden. Es erscheint dann auf der Produktdetailseite.'
+    );
     ?>
 
     <div style="margin:10px 0">
@@ -40,9 +41,9 @@
                             <?php echo esc_html($item['description'] ?? ''); ?>
                         </td>
 
+                        <!-- Provider -->
                         <td style="text-align:center; vertical-align:middle;">
                             <?php $provider = $item['provider'] ?? 'self';
-
                             $provider_logos = [
                                 'self'    => 'self.svg',
                                 'youtube' => 'youtube.svg',
@@ -61,18 +62,41 @@
                                 style="display:block;">
                         </td>
 
+                        <!-- Videovorschau -->
 
                         <td>
-                            <?php if (!empty($item['url'])) : ?>
+                            <?php if (!empty($item['url'])) :
 
-                                <?php if ($provider === 'self') : ?>
+                                if ($provider === 'self') : ?>
 
-                                    <video
-                                        src="<?php echo esc_url($item['url']); ?>"
-                                        controls
-                                        preload="none"
-                                        style="width:220px; max-width:100%; height:auto;">
-                                    </video>
+                                    <div class="hk-video-preview">
+
+                                        <video
+                                            controls
+                                            preload="none"
+                                            poster="<?php echo esc_url($item['thumbnail'] ?? ''); ?>"
+                                            style="display:none; width:220px; max-width:100%; height:auto;">
+                                            <source src="<?php echo esc_url($item['url']); ?>">
+                                        </video>
+
+                                        <?php if (!empty($item['thumbnail'])) : ?>
+
+                                            <img
+                                                class="hk-video-poster"
+                                                src="<?php echo esc_url($item['thumbnail']); ?>"
+                                                alt="<?php echo esc_attr($item['title']); ?>"
+                                                title="Video abspielen"
+                                                style="width:220px; max-width:100%; height:auto; cursor:pointer;">
+
+                                        <?php else : ?>
+
+                                            <button type="button" class="button hk-video-play">
+                                                Video abspielen
+                                            </button>
+
+                                        <?php endif; ?>
+
+                                    </div>
 
                                 <?php elseif ($provider === 'youtube' || $provider === 'odysee') : ?>
 
@@ -93,6 +117,10 @@
 
                             <?php endif; ?>
                         </td>
+
+
+
+                        <!--  Aktionen   -->
                         <td style="text-align:center; vertical-align:middle;">
 
                             <a href="<?php echo esc_url(
@@ -109,14 +137,14 @@
                                             ); ?>"
                                     alt="Bearbeiten">
                             </a>&nbsp;<a href="<?php echo esc_url(
-                                            wp_nonce_url(
-                                                admin_url(
-                                                    'admin-post.php?action=hk_delete_making_of&id=' .
-                                                        rawurlencode($item['id'])
-                                                ),
-                                                'hk_delete_making_of_' . $item['id']
-                                            )
-                                        ); ?>"
+                                                    wp_nonce_url(
+                                                        admin_url(
+                                                            'admin-post.php?action=hk_delete_making_of&id=' .
+                                                                rawurlencode($item['id'])
+                                                        ),
+                                                        'hk_delete_making_of_' . $item['id']
+                                                    )
+                                                ); ?>"
                                 onclick="return confirm('Dieses Video wirklich löschen?');">
                                 <img
                                     style="width:28px;"
