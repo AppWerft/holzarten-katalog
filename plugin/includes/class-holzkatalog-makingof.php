@@ -80,7 +80,14 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_VERSION,
                 true
             );
-
+            wp_enqueue_script(
+                'hk-making-of-editor',
+                HOLZKATALOG_URL . 'assets/js/hk-makingof-editor.js',
+                [],
+                HOLZKATALOG_VERSION,
+                true
+            );
+            
             wp_localize_script(
                 'hk-making-of-editor',
                 'hkMakingOf',
@@ -93,7 +100,13 @@ class HOLZKATALOG_MakingOf
 
             include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-editor.php';
         } else {
-
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAKING_OF_PLAYER,
+                HOLZKATALOG_URL . HOLZKATALOG_JS::MAKING_OF_PLAYER,
+                [],
+                HOLZKATALOG_VERSION,
+                true
+            );
             $items = self::get_all();
 
             include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/making-of-liste.php';
