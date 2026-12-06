@@ -3,13 +3,7 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-wp_enqueue_script(
-    HOLZKATALOG_SCRIPT_HANDLES::MAKING_OF_PLAYER,
-    HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_JS::MAKING_OF_PLAYER,
-    [],
-    HOLZKATALOG_VERSION,
-    true
-);
+
 
 $video_id = $product->get_meta('_hk_making_of_id');
 
@@ -22,6 +16,14 @@ $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
 if (!$video || empty($video['url'])) {
     return;
 }
+
+wp_enqueue_script(
+    HOLZKATALOG_SCRIPT_HANDLES::MAKING_OF_PLAYER,
+    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKING_OF_PLAYER,
+    [],
+    HOLZKATALOG_VERSION,
+    true
+);
 
 $provider = $video['provider'] ?? 'self';
 ?>
