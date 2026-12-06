@@ -3,8 +3,8 @@
 class HOLZKATALOG_Productdetails
 {
     private static $instance = null;
-    private const OPTION = 'hk_product_detail_settings';
-    private const DEFAULT_ORDER = [
+    public const OPTION = 'hk_product_detail_settings';
+    public const DEFAULT_ORDER = [
         'wood',
         'origin',
         'making_of',
