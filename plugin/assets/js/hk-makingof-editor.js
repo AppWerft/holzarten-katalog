@@ -6,6 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const urlInput = document.getElementById('hk_making_of_url');
     const fileInput = document.getElementById('hk_making_of_file');
 
+    const thumbnail = document.getElementById('hk_making_of_thumbnail');
+    const thumbnailPreview = document.getElementById('hk-thumbnail-preview');
+
     const player = document.getElementById('hk-preview-player');
     const placeholder = document.getElementById('hk-preview-placeholder');
 
@@ -17,13 +20,22 @@ document.addEventListener('DOMContentLoaded', () => {
         odysee: 'odysee.svg'
     };
 
+    let videoObjectUrl = null;
+    let thumbnailObjectUrl = null;
+
+    // --------------------------------------------------
+    // Provider umschalten
+    // --------------------------------------------------
+
     function updateProvider(clearUrl = false) {
+
         const value = provider.value;
 
         if (clearUrl) {
-            urlInput.value = '';
+            if (urlInput) urlInput.value = '';
             clearPreview();
         }
+
         if (logos[value]) {
             logo.src = hkMakingOf.logoUrl + logos[value];
             logo.style.display = '';
@@ -31,26 +43,80 @@ document.addEventListener('DOMContentLoaded', () => {
             logo.removeAttribute('src');
             logo.style.display = 'none';
         }
+
         document.querySelectorAll('.hk-provider-url').forEach(element => {
-            element.style.display = value != 'self' ? 'table-row' : 'none';
+            element.style.display = value !== 'self' ? 'table-row' : 'none';
         });
+
         document.querySelectorAll('.hk-provider-self').forEach(element => {
-            element.style.display = value == 'self' ? 'table-row' : 'none';
+            element.style.display = value === 'self' ? 'table-row' : 'none';
         });
+
+        updateThumbnailRequirement();
         updatePreview();
     }
 
-    function showPlayer(html) {
-        player.innerHTML = html;
-        placeholder.hidden = true;
+    // --------------------------------------------------
+    // Thumbnail
+    // --------------------------------------------------
+
+    function updateThumbnailRequirement() {
+
+        if (!thumbnail) return;
+
+        const isSelf = provider.value === 'self';
+        const hasThumbnail = thumbnail.dataset.hasThumbnail === '1';
+
+        thumbnail.required = isSelf && !hasThumbnail;
     }
 
+    thumbnail?.addEventListener('change', function () {
+
+        const file = this.files[0];
+
+        if (!file) return;
+
+        const allowedTypes = [
+            'image/jpeg',
+            'image/png',
+            'image/webp'
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert('Bitte eine JPG-, PNG- oder WebP-Datei auswählen.');
+            this.value = '';
+            return;
+        }
+
+        if (thumbnailObjectUrl) {
+            URL.revokeObjectURL(thumbnailObjectUrl);
+        }
+
+        thumbnailObjectUrl = URL.createObjectURL(file);
+
+        const img = document.createElement('img');
+        img.src = thumbnailObjectUrl;
+        img.alt = 'Neue Bildvorschau';
+        img.style.cssText = 'max-width:240px;height:auto;display:block;';
+
+        thumbnailPreview.replaceChildren(img);
+    });
+
+    // --------------------------------------------------
+    // Videovorschau
+    // --------------------------------------------------
+
     function clearPreview(message = 'Hier erscheint die Videovorschau.') {
+
+        if (videoObjectUrl) {
+            URL.revokeObjectURL(videoObjectUrl);
+            videoObjectUrl = null;
+        }
+
         player.replaceChildren();
         placeholder.textContent = message;
         placeholder.hidden = false;
     }
-
 
     function getYouTubeId(url) {
 
@@ -85,12 +151,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-
     function getEmbedUrl(value, url) {
+
         try {
             const parsed = new URL(url);
 
             if (value === 'youtube') {
+
                 const id = getYouTubeId(url);
 
                 return id
@@ -102,11 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             if (value === 'odysee') {
-                const host = parsed.hostname.toLowerCase();
 
-                if (!['odysee.com', 'www.odysee.com'].includes(host)) {
-                    return null;
-                }
+                const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
+
+                if (host !== 'odysee.com') return null;
 
                 let path = decodeURIComponent(parsed.pathname)
                     .replace(/^\/+|\/+$/g, '');
@@ -132,8 +198,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 };
             }
 
-
-
         } catch (error) {
             return null;
         }
@@ -142,20 +206,39 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updatePreview() {
+
         const value = provider.value;
-        const url = urlInput.value.trim();
+        const url = urlInput?.value.trim() || '';
 
         // Selbst gehostetes Video
         if (value === 'self') {
+
             const file = fileInput?.files[0];
-            const videoUrl = file
-                ? URL.createObjectURL(file)
-                : hkMakingOf.videoUrl;
+
+            let videoUrl = hkMakingOf.videoUrl;
+
+            if (file) {
+
+                if (videoObjectUrl) {
+                    URL.revokeObjectURL(videoObjectUrl);
+                }
+
+                videoObjectUrl = URL.createObjectURL(file);
+                videoUrl = videoObjectUrl;
+            } else {
+                if (videoObjectUrl) {
+                    URL.revokeObjectURL(videoObjectUrl);
+                    videoObjectUrl = null;
+                }
+            }
 
             if (!videoUrl) {
                 clearPreview('Bitte eine Videodatei auswählen.');
                 return;
             }
+
+            // Vorheriges Video entfernen, ohne URL erneut freizugeben
+            player.replaceChildren();
 
             const video = document.createElement('video');
             video.src = videoUrl;
@@ -163,12 +246,18 @@ document.addEventListener('DOMContentLoaded', () => {
             video.preload = 'metadata';
             video.style.width = '100%';
 
-            player.replaceChildren(video);
+            player.appendChild(video);
             placeholder.hidden = true;
+
             return;
         }
 
-        // Externe Video-URL (YouTube oder Odysee)
+        // Externe Video-URL
+        if (videoObjectUrl) {
+            URL.revokeObjectURL(videoObjectUrl);
+            videoObjectUrl = null;
+        }
+
         if (!url) {
             clearPreview();
             return;
@@ -181,6 +270,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        player.replaceChildren();
+
         const iframe = document.createElement('iframe');
         iframe.src = embed.url;
         iframe.width = '100%';
@@ -188,15 +279,31 @@ document.addEventListener('DOMContentLoaded', () => {
         iframe.allowFullscreen = true;
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
 
-        player.replaceChildren(iframe);
+        player.appendChild(iframe);
         placeholder.hidden = true;
     }
 
-    provider.addEventListener('change', updateProvider);
+    // --------------------------------------------------
+    // Event-Listener
+    // --------------------------------------------------
+
+    provider.addEventListener('change', () => updateProvider(true));
+
     urlInput?.addEventListener('input', updatePreview);
     fileInput?.addEventListener('change', updatePreview);
 
     updateProvider();
+
+    // Object-URLs beim Verlassen freigeben
+    window.addEventListener('beforeunload', () => {
+
+        if (videoObjectUrl) {
+            URL.revokeObjectURL(videoObjectUrl);
+        }
+
+        if (thumbnailObjectUrl) {
+            URL.revokeObjectURL(thumbnailObjectUrl);
+        }
+    });
+
 });
-
-

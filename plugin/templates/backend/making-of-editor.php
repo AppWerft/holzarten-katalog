@@ -11,10 +11,11 @@ $max_upload = wp_max_upload_size();
 ?>
 <div class="wrap">
 
-   <?php
-            render_admin_header(
-                'Erstellung und Bearbeitung von Bewegtbilder mit Tonspur',
-                'Es können eigene Filme hochgeladen oder Filme von Plattformen referenziert werden.');
+    <?php
+    render_admin_header(
+        'Erstellung und Bearbeitung von Bewegtbilder mit Tonspur',
+        'Es können eigene Filme hochgeladen oder Filme von Plattformen referenziert werden.'
+    );
     ?>
 
     <form method="post"
@@ -99,16 +100,17 @@ $max_upload = wp_max_upload_size();
                     <input type="file"
                         id="hk_making_of_thumbnail"
                         name="hk_making_of_thumbnail"
-                        accept="image/jpeg,image/png,image/webp">
+                        accept="image/jpeg,image/png,image/webp"
+                        data-has-thumbnail="<?php echo !empty($item['thumbnail']) ? '1' : '0'; ?>">
 
-                    <?php if (!empty($item['thumbnail'])) : ?>
-                        <p>
+                    <div id="hk-thumbnail-preview" style="margin-top:10px;">
+                        <?php if (!empty($item['thumbnail'])) : ?>
                             <img
                                 src="<?php echo esc_url($item['thumbnail']); ?>"
                                 alt="Video-Vorschaubild"
-                                style="max-width:240px;height:auto;display:block;margin-top:10px;">
-                        </p>
-                    <?php endif; ?>
+                                style="max-width:240px;height:auto;display:block;">
+                        <?php endif; ?>
+                    </div>
 
                     <p class="description">
                         JPG, PNG oder WebP. Das Vorschaubild wird in der Videoliste
@@ -128,7 +130,6 @@ $max_upload = wp_max_upload_size();
 
                     <p class="description">
                         Erlaubte Formate: MP4 und WebM.
-
                     </p>
                 </td>
             </tr>
