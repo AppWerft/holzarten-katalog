@@ -8,7 +8,7 @@
     <form method="post" action="options.php">
         <?php settings_fields('hk_product_detail_settings_group'); ?>
 
-        <ul id="hk-product-details-sortable">
+        <ul id="hk-product-details-sortable" draggable>
             <?php foreach ($settings['order'] as $item) : ?>
                 <li class="hk-sortable-item" data-id="<?php echo esc_attr($item); ?>">
                     <span class="dashicons dashicons-menu"></span>
