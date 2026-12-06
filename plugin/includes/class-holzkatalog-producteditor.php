@@ -233,16 +233,27 @@ class HOLZKATALOG_Product_Editor
      */
     public function filter_product_data_tabs($tabs)
     {
-        $settings = get_option('hk_product_editor_settings', []);
+        $settings = wp_parse_args(
+            get_option('hk_product_editor_settings', []),
+            [
+                'general'          => 1,
+                'inventory'        => 0,
+                'shipping'         => 0,
+                'linked_product'   => 0,
+                'attributes'       => 0,
+                'advanced'         => 0,
+                'get_more_options' => 0,
+            ]
+        );
 
         $tab_map = [
-            'general'        => 'general',
-            'inventory'      => 'inventory',
-            'shipping'       => 'shipping',
-            'linked_product' => 'linked_product',
-            'attributes'     => 'attribute',
-            'advanced'       => 'advanced',
-            'get_more_options'  => 'marketplace-suggestions',
+            'general'          => 'general',
+            'inventory'        => 'inventory',
+            'shipping'         => 'shipping',
+            'linked_product'   => 'linked_product',
+            'attributes'       => 'attribute',
+            'advanced'         => 'advanced',
+            'get_more_options' => 'marketplace-suggestions',
         ];
 
         foreach ($tab_map as $setting => $tab) {
