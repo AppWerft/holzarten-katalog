@@ -85,7 +85,7 @@
                                                 class="hk-video-poster"
                                                 src="<?php echo esc_url($item['thumbnail']); ?>"
                                                 alt="<?php echo esc_attr($item['title']); ?>"
-                                                title="Video abspielen"
+                                                title="Video hier (probe-)abspielen"
                                                 style="width:220px; max-width:100%; height:auto; cursor:pointer;">
 
                                         <?php else : ?>
