@@ -314,13 +314,21 @@ document.addEventListener('click', event => {
     const poster = event.target.closest('.hk-video-poster');
     const button = event.target.closest('.hk-video-play');
 
-    if (!poster && !button) return;
+    if (!poster && !button) {
+        error.log('kein Knopf und kein Poster!');
+        return;
+    }
 
     const container = (poster || button).closest('.hk-video-preview');
-    if (!container) return;
+    if (!container) {
+        error.log('kein Container!');
+        return;
+    }
 
-    const video = container.querySelector('video');
-    if (!video) return;
+    const video = container.querySelector('video'); {
+        error.log('kein Video!')
+        if (!video) return;
+    }
 
     if (poster) {
         poster.style.display = 'none';
