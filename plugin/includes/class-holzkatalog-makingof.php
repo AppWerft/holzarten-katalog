@@ -121,7 +121,18 @@ class HOLZKATALOG_MakingOf
         }
 
         $host = strtolower($parts['host']);
+        if ($provider === 'rumble') {
+            // Beispiel: https://rumble.com/v7jg9qk-ep.-344-brian-cole-jr.-andrew-tate-jacky-liang-nidal-hasan-zohran-mamdani-j.html?e9s=a_hpft_c%2Csrc_v1_rsr%2Csrc_v3_hp&pri=3N72E0e5klufShH2xZempnOal48
+            if (preg_match(
+                '~rumble\.com/(?:v|embed/)([a-zA-Z0-9]+)~i',
+                $url,
+                $matches
+            )) {
+                return 'https://rumble.com/embed/' . $matches[1] . '/';
+            }
 
+            return '';
+        }
         // YouTube
         if ($provider === 'youtube') {
             $id = '';
@@ -338,7 +349,7 @@ class HOLZKATALOG_MakingOf
             wp_unslash($_POST['hk_making_of_provider'] ?? 'self')
         );
 
-        if (!in_array($provider, ['self', 'youtube','rumble', 'odysee'], true)) {
+        if (!in_array($provider, ['self', 'youtube', 'rumble', 'odysee'], true)) {
             wp_die('Ungültiger Videoanbieter.');
         }
 
