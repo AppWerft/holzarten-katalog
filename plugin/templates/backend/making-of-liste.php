@@ -99,7 +99,7 @@
 
                                     </div>
 
-                                <?php elseif ($provider === 'youtube' || $provider === 'odysee') : ?>
+                                <?php elseif ($provider != 'self') : ?>
 
                                     <?php $embed_url = HOLZKATALOG_MakingOf::get_embed_url($provider, $item['url']); ?>
 
