@@ -273,66 +273,11 @@ class HOLZKATALOG_Frontend
     }
 
     public static function render_product_details()
-    {
-
-
-        $product_id = 13;
-
-        error_log(print_r(
-            wp_get_object_terms($product_id, 'pa_holzart', ['fields' => 'names']),
-            true
-        ));
-
-        error_log(print_r(
-            wc_get_product($product_id)->get_attributes(),
-            true
-        ));
-
-        $terms = get_terms([
-            'taxonomy'   => 'pa_holzart',
-            'hide_empty' => false,
-        ]);
-
-        foreach ($terms as $term) {
-            if (
-                stripos($term->name, 'Platane') !== false ||
-                stripos($term->name, 'Lebensbaum') !== false
-            ) {
-                error_log(
-                    $term->term_id . ' | ' .
-                        $term->name . ' | ' .
-                        $term->slug
-                );
-            }
-        }
-        error_log('render_product_details() in HOLZKATALOG_Frontend');
+    {   
         if (!function_exists('wc_get_product')) {
             return;
         }
-$product_id = 13;
-$product = wc_get_product($product_id);
 
-$attribute = $product->get_attributes()['pa_holzart'] ?? null;
-
-error_log('Taxonomie: ' . print_r(
-    wp_get_object_terms(
-        $product_id,
-        'pa_holzart',
-        ['fields' => 'ids']
-    ),
-    true
-));
-
-error_log('Produktattribut: ' . print_r(
-    $attribute ? $attribute->get_options() : null,
-    true
-));
-
-error_log('Holzart-Meta: ' . get_post_meta(
-    $product_id,
-    '_hk_holzart_id',
-    true
-));
         $product = wc_get_product(get_the_ID());
 
         if (!$product) {
@@ -356,8 +301,6 @@ error_log('Holzart-Meta: ' . get_post_meta(
             $order = explode(',', $order);
         }
 
-        $renderer = HOLZKATALOG_WC_Origin::instance();
-
         $templates = [
             'making_of' => 'making-of.php',
             'wood'      => 'wood.php',
@@ -374,7 +317,7 @@ error_log('Holzart-Meta: ' . get_post_meta(
                 . $templates[$section];
 
             if (file_exists($template)) {
-                include $template;
+              //  include $template;
             }
         }
     }
