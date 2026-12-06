@@ -17,4 +17,4 @@ if (!$video || empty($video['url'])) {
 
 $provider = $video['provider'] ?? 'self';
 
-print($provider);
+print_r($video);
