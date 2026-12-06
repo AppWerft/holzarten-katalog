@@ -159,7 +159,7 @@ class HOLZKATALOG_WC_Origin
                 $detail_order[] = $key;
             }
         }
-
+/*
         // Ausgabefunktionen
         $renderers = [
 
@@ -246,7 +246,7 @@ class HOLZKATALOG_WC_Origin
         // Ausgabe in der gespeicherten Reihenfolge
         foreach ($detail_order as $key) {
             $renderers[$key]();
-        }
+        }*/
     }
 
 
