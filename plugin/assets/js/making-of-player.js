@@ -1,6 +1,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-   
+   alert('')
     document.addEventListener('click', event => {
 
         const poster = event.target.closest('.hk-video-poster');
