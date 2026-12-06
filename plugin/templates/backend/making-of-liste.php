@@ -93,7 +93,7 @@
 
                             <?php endif; ?>
                         </td>
-                        <td style="text-align:right; vertical-align:middle;">
+                        <td style="text-align:center; vertical-align:middle;">
 
                             <a href="<?php echo esc_url(
                                             admin_url(
