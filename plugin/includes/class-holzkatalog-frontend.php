@@ -317,7 +317,7 @@ class HOLZKATALOG_Frontend
                 . $templates[$section];
 
             if (file_exists($template)) {
-              //  include $template;
+                include $template;
             }
         }
     }

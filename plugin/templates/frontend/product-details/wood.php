@@ -1,4 +1,3 @@
-
 <?php
 if (!defined('ABSPATH')) {
     exit;
@@ -57,6 +56,10 @@ if (is_string($text_order)) {
     $text_order = explode(',', $text_order);
 }
 
+if (!is_array($text_order)) {
+    $text_order = ['description', 'lat', 'ger'];
+}
+
 // Felder vorbereiten
 $fields = [
     'description' => [
@@ -76,11 +79,7 @@ $fields = [
     ],
 ];
 
-// Ausgabe in der konfigurierten Reihenfolge
-$i = 0;
-
 foreach ($text_order as $key) {
-
     if (
         !isset($fields[$key]) ||
         !$fields[$key]['enabled'] ||
@@ -88,12 +87,9 @@ foreach ($text_order as $key) {
     ) {
         continue;
     }
-    ?>
-
+?>
     <div class="<?php echo esc_attr($fields[$key]['class']); ?>">
         <?php
-        $i++;
-
         if ($key === 'description') {
             echo wp_kses_post($fields[$key]['content']);
         } else {
@@ -101,6 +97,5 @@ foreach ($text_order as $key) {
         }
         ?>
     </div>
-
-    <?php
+<?php
 }
