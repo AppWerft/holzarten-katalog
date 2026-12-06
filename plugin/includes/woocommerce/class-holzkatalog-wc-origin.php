@@ -545,26 +545,28 @@ class HOLZKATALOG_WC_Origin
             ? absint(wp_unslash($_POST['_hk_holzart_id']))
             : 0;
 
-        $holzart = $holzart_id
-            ? get_term($holzart_id, 'pa_holzart')
-            : null;
+        if ($holzart_id) {
+            $term = get_term($holzart_id, 'pa_holzart');
 
-        if ($holzart && !is_wp_error($holzart)) {
-            wp_set_object_terms(
-                $product->get_id(),
-                [$holzart->term_id],
-                'pa_holzart',
-                false
-            );
+            if ($term && !is_wp_error($term)) {
+                $attribute = $product->get_attributes();
+
+                if (!isset($attribute['pa_holzart'])) {
+                    $attribute['pa_holzart'] = new WC_Product_Attribute();
+                }
+
+                $attribute['pa_holzart']->set_id(1);
+                $attribute['pa_holzart']->set_name('pa_holzart');
+                $attribute['pa_holzart']->set_options([$holzart_id]);
+                $attribute['pa_holzart']->set_visible(true);
+
+                $product->set_attributes($attribute);
+            }
         } else {
-            wp_set_object_terms(
-                $product->get_id(),
-                [],
-                'pa_holzart',
-                false
-            );
+            $attribute = $product->get_attributes();
+            unset($attribute['pa_holzart']);
+            $product->set_attributes($attribute);
         }
-
         // Alte produktbezogene Koordinaten entfernen
         $product->delete_meta_data('_hk_origin_lat');
         $product->delete_meta_data('_hk_origin_lng');
