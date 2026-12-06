@@ -133,6 +133,7 @@ class HOLZKATALOG_Product_Editor
                 'reviews'             => 0,
                 'product_categories' => 0,
                 'product_tags'        => 0,
+                'get_more_options' => 0,
             ]
         );
 
@@ -146,6 +147,7 @@ class HOLZKATALOG_Product_Editor
                     'linked_product' => 'Verknüpfte Produkte',
                     'attributes'     => 'Attribute',
                     'advanced'       => 'Erweitert',
+                    'get_more_options' => 'Weitere Optionen (WooCommerce-Marktplatz)',
                 ],
             ],
             'metaboxes' => [
