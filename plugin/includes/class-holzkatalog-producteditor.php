@@ -80,12 +80,19 @@ class HOLZKATALOG_Product_Editor
     public function register_product_editor_settings(): void
     {
         $defaults = [
-            'general'        => 1,
-            'inventory'      => 0,
-            'shipping'       => 0,
-            'linked_product' => 0,
-            'attributes'     => 0,
-            'advanced'       => 0,
+            // Produktdaten-Tabs
+            'general'             => 1,
+            'inventory'           => 0,
+            'shipping'            => 0,
+            'linked_product'      => 0,
+            'attributes'          => 0,
+            'advanced'            => 0,
+
+            // Metaboxen
+            'product_brands'      => 0,
+            'reviews'              => 0,
+            'product_categories'  => 0,
+            'product_tags'         => 0,
         ];
 
         register_setting(
@@ -101,7 +108,7 @@ class HOLZKATALOG_Product_Editor
                     foreach ($defaults as $key => $default) {
                         $output[$key] = isset($input[$key])
                             ? (int) (bool) $input[$key]
-                            : $default;
+                            : 0;
                     }
 
                     return $output;
@@ -110,21 +117,46 @@ class HOLZKATALOG_Product_Editor
             ]
         );
     }
+
     public static function render_product_editor_settings(): void
     {
-        $settings = get_option('hk_product_editor_settings', []);
+        $settings = wp_parse_args(
+            get_option('hk_product_editor_settings', []),
+            [
+                'general'            => 1,
+                'inventory'          => 0,
+                'shipping'           => 0,
+                'linked_product'     => 0,
+                'attributes'         => 0,
+                'advanced'           => 0,
+                'product_brands'     => 0,
+                'reviews'             => 0,
+                'product_categories' => 0,
+                'product_tags'        => 0,
+            ]
+        );
 
         $sections = [
-            'general'        => 'Allgemein',
-            'inventory'      => 'Lagerbestand',
-            'shipping'       => 'Versand',
-            'linked_product' => 'Verknüpfte Produkte',
-            'attributes'     => 'Attribute',
-            'advanced'       => 'Erweitert',
-            'product_brands'    => 'Product brands',
-            'reviews'           => 'Reviews',
-            'product_categories' => 'Product categories',
-            'product_tags'      => 'Product tags',
+            'tabs' => [
+                'title' => 'Tabs im Produkteditor',
+                'items' => [
+                    'general'        => 'Allgemein',
+                    'inventory'      => 'Lagerbestand',
+                    'shipping'       => 'Versand',
+                    'linked_product' => 'Verknüpfte Produkte',
+                    'attributes'     => 'Attribute',
+                    'advanced'       => 'Erweitert',
+                ],
+            ],
+            'metaboxes' => [
+                'title' => 'Metaboxen im Produkteditor',
+                'items' => [
+                    'product_brands'     => 'Produktmarken',
+                    'reviews'             => 'Bewertungen',
+                    'product_categories' => 'Produktkategorien',
+                    'product_tags'        => 'Produkt-Schlagwörter',
+                ],
+            ],
         ];
 ?>
         <div class="wrap">
@@ -137,45 +169,61 @@ class HOLZKATALOG_Product_Editor
             );
             ?>
             <form method="post" action="options.php">
-                <fieldset class="hk-settings-section">
-                    <legend>Tabs im Produkteditor</legend>
-                    <?php
-                    settings_fields('hk_product_editor_group');
-                    foreach ($sections as $key => $label) : ?>
 
-                        <div style="margin:5px 0">
-                            <input
-                                type="checkbox"
-                                name="hk_product_editor_settings[<?php echo esc_attr($key); ?>]"
-                                value="1"
-                                <?php checked(!empty($settings[$key])); ?>>
-                            <?php echo esc_html($label); ?>
-                        </div>
+                <?php settings_fields('hk_product_editor_group'); ?>
 
-                    <?php endforeach; ?>
-                </fieldset>
+                <?php foreach ($sections as $section) : ?>
+
+                    <fieldset class="hk-settings-section">
+
+                        <legend>
+                            <?php echo esc_html($section['title']); ?>
+                        </legend>
+
+                        <?php foreach ($section['items'] as $key => $label) : ?>
+
+                            <div style="margin:5px 0">
+
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        name="hk_product_editor_settings[<?php echo esc_attr($key); ?>]"
+                                        value="1"
+                                        <?php checked(!empty($settings[$key])); ?>>
+
+                                    <?php echo esc_html($label); ?>
+                                </label>
+
+                            </div>
+
+                        <?php endforeach; ?>
+
+                    </fieldset>
+
+                <?php endforeach; ?>
+
                 <?php submit_button(); ?>
+
             </form>
-        </div>
-        <style>
-            .hk-settings-section {
-                border: 1px solid #ccc;
-                padding: 15px 20px;
-                margin: 20px 0;
-                background: #fff;
-            }
+            <style>
+                .hk-settings-section {
+                    border: 1px solid #ccc;
+                    padding: 15px 20px;
+                    margin: 20px 0;
+                    background: #fff;
+                }
 
-            .hk-settings-section>legend {
-                font-size: 14px;
-                font-weight: 500;
-                padding: 0 8px;
-                background-color: #eee;
-                border-radius: 3px;
-                color: blue !important;
-            }
-        </style>
+                .hk-settings-section>legend {
+                    font-size: 14px;
+                    font-weight: 500;
+                    padding: 0 8px;
+                    background-color: #eee;
+                    border-radius: 3px;
+                    color: blue !important;
+                }
+            </style>
 
-<?php
+    <?php
     }
     /**
      * WooCommerce-Produkteditor-Tabs ein- und ausblenden.
