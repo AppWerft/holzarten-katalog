@@ -518,14 +518,12 @@ class HOLZKATALOG_WC_Origin
             return;
         }
 
+        // Fundort speichern
         $fundort_id = isset($_POST['_hk_fundort_id'])
             ? sanitize_text_field(
                 wp_unslash($_POST['_hk_fundort_id'])
             )
             : '';
-        $holzart_id = isset($_POST['_hk_holzart_id'])
-            ? absint($_POST['_hk_holzart_id'])
-            : 0;
 
         if ($fundort_id !== '') {
             $fundort = HOLZKATALOG_Fundorte::get($fundort_id);
@@ -541,19 +539,33 @@ class HOLZKATALOG_WC_Origin
         } else {
             $product->delete_meta_data('_hk_fundort_id');
         }
+
+        // Holzart als WooCommerce-Taxonomie speichern
+        $holzart_id = isset($_POST['_hk_holzart_id'])
+            ? absint(wp_unslash($_POST['_hk_holzart_id']))
+            : 0;
+
         $holzart = $holzart_id
             ? get_term($holzart_id, 'pa_holzart')
             : null;
 
         if ($holzart && !is_wp_error($holzart)) {
-            $product->update_meta_data(
-                '_hk_holzart_id',
-                $holzart_id
+            wp_set_object_terms(
+                $product->get_id(),
+                [$holzart->term_id],
+                'pa_holzart',
+                false
             );
         } else {
-            $product->delete_meta_data('_hk_holzart_id');
+            wp_set_object_terms(
+                $product->get_id(),
+                [],
+                'pa_holzart',
+                false
+            );
         }
-        // Alte produktbezogene Koordinaten entfernen.
+
+        // Alte produktbezogene Koordinaten entfernen
         $product->delete_meta_data('_hk_origin_lat');
         $product->delete_meta_data('_hk_origin_lng');
         $product->delete_meta_data('_hk_origin_zoom');

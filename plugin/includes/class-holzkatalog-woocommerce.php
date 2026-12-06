@@ -492,6 +492,10 @@ class HOLZKATALOG_WooCommerce
     {
         global $post;
 
+        if (!$post || !isset($post->ID)) {
+            return;
+        }
+
         $terms = get_terms([
             'taxonomy'   => 'pa_holzart',
             'hide_empty' => false,
@@ -511,17 +515,21 @@ class HOLZKATALOG_WooCommerce
             $options[$term->term_id] = $term->name;
         }
 
+        $selected = wp_get_object_terms(
+            $post->ID,
+            'pa_holzart',
+            ['fields' => 'ids']
+        );
+
         woocommerce_wp_select([
             'id'          => '_hk_holzart_id',
             'label'       => 'Holzart',
             'description' => 'Holzart dieser Urne auswählen.',
             'desc_tip'    => true,
             'options'     => $options,
-            'value'       => get_post_meta(
-                $post->ID,
-                '_hk_holzart_id',
-                true
-            ),
+            'value'       => (
+                !is_wp_error($selected) && !empty($selected)
+            ) ? $selected[0] : '',
         ]);
     }
     /**
@@ -537,14 +545,21 @@ class HOLZKATALOG_WooCommerce
             $term = get_term($holzart_id, 'pa_holzart');
 
             if ($term && !is_wp_error($term)) {
-                $product->update_meta_data(
-                    '_hk_holzart_id',
-                    $holzart_id
+                wp_set_object_terms(
+                    $product->get_id(),
+                    [$holzart_id],
+                    'pa_holzart',
+                    false
                 );
                 return;
             }
         }
 
-        $product->delete_meta_data('_hk_holzart_id');
+        wp_set_object_terms(
+            $product->get_id(),
+            [],
+            'pa_holzart',
+            false
+        );
     }
 }

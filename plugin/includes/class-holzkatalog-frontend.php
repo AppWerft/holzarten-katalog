@@ -309,7 +309,30 @@ class HOLZKATALOG_Frontend
         if (!function_exists('wc_get_product')) {
             return;
         }
+$product_id = 13;
+$product = wc_get_product($product_id);
 
+$attribute = $product->get_attributes()['pa_holzart'] ?? null;
+
+error_log('Taxonomie: ' . print_r(
+    wp_get_object_terms(
+        $product_id,
+        'pa_holzart',
+        ['fields' => 'ids']
+    ),
+    true
+));
+
+error_log('Produktattribut: ' . print_r(
+    $attribute ? $attribute->get_options() : null,
+    true
+));
+
+error_log('Holzart-Meta: ' . get_post_meta(
+    $product_id,
+    '_hk_holzart_id',
+    true
+));
         $product = wc_get_product(get_the_ID());
 
         if (!$product) {
