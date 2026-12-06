@@ -102,6 +102,7 @@
                                             )
                                         ); ?>">
                                 <img
+                                    title="Video  bearbeiten"
                                     style="width:30px;"
                                     src="<?php echo esc_url(
                                                 HOLZKATALOG_URL . 'assets/images/edit.svg'
