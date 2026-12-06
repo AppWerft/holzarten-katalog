@@ -49,26 +49,26 @@ class HOLZKATALOG_Productdetails
     }
 
     public static function sanitize_settings($input)
-{
-    $allowed = self::DEFAULT_ORDER;
+    {
+        $allowed = self::DEFAULT_ORDER;
 
-    $order = isset($input['order'])
-        ? explode(',', sanitize_text_field($input['order']))
-        : [];
+        $order = isset($input['order'])
+            ? explode(',', sanitize_text_field($input['order']))
+            : [];
 
-    $order = array_values(array_filter(
-        array_unique(array_map('sanitize_key', $order)),
-        fn($item) => in_array($item, $allowed, true)
-    ));
+        $order = array_values(array_filter(
+            array_unique(array_map('sanitize_key', $order)),
+            fn($item) => in_array($item, $allowed, true)
+        ));
 
-    foreach ($allowed as $item) {
-        if (!in_array($item, $order, true)) {
-            $order[] = $item;
+        foreach ($allowed as $item) {
+            if (!in_array($item, $order, true)) {
+                $order[] = $item;
+            }
         }
-    }
 
-    return ['order' => $order];
-}
+        return ['order' => $order];
+    }
 
     public static function render()
     {
@@ -77,7 +77,6 @@ class HOLZKATALOG_Productdetails
             ['order' => self::DEFAULT_ORDER]
         );
 
-        include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/product-details.php';      
-       
+        include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/product-details.php';
     }
 }

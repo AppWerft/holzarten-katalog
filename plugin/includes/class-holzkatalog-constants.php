@@ -122,7 +122,7 @@ final class HOLZKATALOG_JS
     public const ADMIN_HOLZARTEN_KATALOG = 'assets/js/admin-holzarten-katalog.js';
     public const ADMIN_GEOSETTINGS = 'assets/js/admin-geosettings.js';
     public const MAKING_OF_PLAYER = 'assets/js/making-of-player.js';
-
+    public const PRODUCT_DETAILS = 'assets/js/product-details.js';
     public const HK_ADMIN = 'assets/js/hk-admin.js';
     public const HOLZKATLOG_ADMIN_JS = 'assets/js/holzkatalog-admin.js';
     public const LEAFLET = 'assets/vendor/leaflet/leaflet.js';
