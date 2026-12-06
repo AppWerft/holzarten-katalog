@@ -20,15 +20,12 @@ $max_upload = wp_max_upload_size();
     <form method="post"
         action=""
         enctype="multipart/form-data">
-
         <?php wp_nonce_field('hk_save_making_of', 'hk_making_of_nonce'); ?>
-
         <input type="hidden" name="hk_action" value="hk_save_making_of">
         <input type="hidden" name="hk_making_of_id"
             value="<?php echo esc_attr($item['id']); ?>">
 
         <table class="form-table">
-
             <tr>
                 <th scope="row">
                     <label for="hk_making_of_title">Titel</label>
@@ -37,6 +34,8 @@ $max_upload = wp_max_upload_size();
                     <input type="text"
                         id="hk_making_of_title"
                         name="hk_making_of_title"
+                        placeholder="Titel des Kurzfilmes"
+                        autocomplete="off"
                         class="regular-text"
                         required
                         value="<?php echo esc_attr($item['title']); ?>">
@@ -50,6 +49,8 @@ $max_upload = wp_max_upload_size();
                 <td>
                     <textarea id="hk_making_of_description"
                         name="hk_making_of_description"
+                        placeholder="Beschreibung des Kurzfilmes"
+                        autocomplete="off"
                         class="large-text"
                         rows="5"><?php echo esc_textarea($item['description']); ?></textarea>
                 </td>
