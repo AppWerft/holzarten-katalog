@@ -144,14 +144,14 @@ $max_upload = wp_max_upload_size();
                         name="hk_making_of_url"
                         size=32
                         value="<?php echo esc_attr(
-                                    in_array($item['provider'], ['youtube', 'odysee'], true)
+                                    in_array($item['provider'],['rumble'], ['youtube', 'odysee'], true)
                                         ? $item['url']
                                         : ''
                                 ); ?>"
                         placeholder="https://…">
 
                     <p class="description">
-                        URL des Videos bei YouTube oder Odysee.
+                        URL des Videos bei YouTube, Rumble oder Odysee. Bei Rumble findet man die embed Url unter den drei Punkten.
                     </p>
                 </td>
             </tr>
