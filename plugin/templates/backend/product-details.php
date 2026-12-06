@@ -7,7 +7,7 @@
     ?>
     <form method="post" action="options.php">
         <?php settings_fields('hk_product_detail_settings_group'); ?>
-        <fieldset>
+        <fieldset class="hk-settings-section">
             <legend>Reihenfolge der Blöcke auf der Produktdetailseite</legend>
             <ul id="hk-product-details-sortable">
                 <?php foreach ($settings['order'] as $item) : ?>
