@@ -23,8 +23,24 @@ class HOLZKATALOG_Productdetails
     {
         add_action('admin_menu', [$this, 'add_menu']);
         add_action('admin_init', [$this, 'register_settings']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueue_scripts']);
     }
-
+    
+    public function enqueue_scripts($hook)
+    {
+        error_log($hook);
+        if ($hook !== 'holzarten-katalog_page_hk_settings_product_details') {
+            return;
+        }
+        error_log('enqueue_script');
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::PRODUCT_DETAILS,
+            HOLZKATALOG_URL . HOLZKATALOG_JS::PRODUCT_DETAILS,
+            [],
+            HOLZKATALOG_VERSION,
+            true
+        );
+    }
     public function add_menu()
     {
         add_submenu_page(

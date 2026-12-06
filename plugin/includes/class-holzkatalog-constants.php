@@ -63,6 +63,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const WC_ENHANCED_SELECT = 'wc-enhanced-select';
     public const RELATED = 'wc-related';
     public const MAKING_OF_PLAYER = 'making-of-player';
+    public const PRODUCT_DETAILS = 'product-details';
 
 }
 
