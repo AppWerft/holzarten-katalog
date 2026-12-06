@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
-
+alert('T')
 // Start des self hosted Videos:
 document.addEventListener('click', event => {
     console.clear()
