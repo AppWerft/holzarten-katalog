@@ -87,6 +87,7 @@ class HOLZKATALOG_Product_Editor
             'linked_product'      => 0,
             'attributes'          => 0,
             'advanced'            => 0,
+            'get_more_options'   => 0,
 
             // Metaboxen
             'product_brands'      => 0,
