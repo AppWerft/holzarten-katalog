@@ -306,7 +306,7 @@ class HOLZKATALOG_Frontend
             'wood'      => 'wood.php',
             'origin'    => 'origin.php',
         ];
-
+        $renderer = HOLZKATALOG_WC_Origin::instance();
         foreach ($order as $section) {
             if (!isset($templates[$section])) {
                 continue;
