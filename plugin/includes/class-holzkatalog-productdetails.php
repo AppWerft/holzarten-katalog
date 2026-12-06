@@ -28,19 +28,16 @@ class HOLZKATALOG_Productdetails
 
     public function enqueue_scripts($hook)
     {
-        error_log($hook);
-        if ($hook !== 'holzartenkatalog_page_hk_settings_product_details') {
-            error_log('falscher Hook');
-            return;
+        if ($hook == 'holzartenkatalog_page_hk_settings_product_details') {
+            error_log('enqueue_script');
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::PRODUCT_DETAILS,
+                HOLZKATALOG_URL . HOLZKATALOG_JS::PRODUCT_DETAILS,
+                [],
+                HOLZKATALOG_VERSION,
+                true
+            );
         }
-        error_log('enqueue_script');
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::PRODUCT_DETAILS,
-            HOLZKATALOG_URL . HOLZKATALOG_JS::PRODUCT_DETAILS,
-            [],
-            HOLZKATALOG_VERSION,
-            true
-        );
     }
     public function add_menu()
     {
@@ -86,7 +83,51 @@ class HOLZKATALOG_Productdetails
 
         return ['order' => $order];
     }
+    public static function render_product_details()
+    {
+        if (!function_exists('wc_get_product')) {
+            return;
+        }
 
+        $product = wc_get_product(get_the_ID());
+
+        if (!$product) {
+            return;
+        }
+
+        $settings = wp_parse_args(
+            get_option('hk_product_detail_settings', []),
+            [
+                'order' => ['making_of', 'wood', 'origin'],
+            ]
+        );
+
+        $order = $settings['order'];
+
+        if (is_string($order)) {
+            $order = explode(',', $order);
+        }
+
+        $templates = [
+            'making_of' => 'making-of.php',
+            'wood'      => 'wood.php',
+            'origin'    => 'origin.php',
+        ];
+
+        foreach ($order as $section) {
+            if (!isset($templates[$section])) {
+                continue;
+            }
+
+            $template = HOLZKATALOG_PLUGIN_DIR
+                . 'templates/frontend/product-details/'
+                . $templates[$section];
+
+            if (file_exists($template)) {
+                include $template;
+            }
+        }
+    }
     public static function render()
     {
         $settings = wp_parse_args(

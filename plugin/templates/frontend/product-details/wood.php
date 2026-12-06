@@ -20,7 +20,7 @@ foreach ($text_order as $key) : ?>
 
     <div class="<?php echo esc_attr($fields[$key]['class']); ?>">
         <?php
-        echo 'I=' + $i;
+        
         $i += 1;
         if ($key === 'description') {
             echo wp_kses_post($fields[$key]['content']);

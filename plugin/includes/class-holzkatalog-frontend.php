@@ -346,17 +346,17 @@ class HOLZKATALOG_Frontend
 
         $fields = [
             'description' => [
-                'enabled' => !empty($settings[HOLZKATALOG_OPTIONS::DESCRIPTION]),
+                'enabled' => !empty($holz_settings[HOLZKATALOG_OPTIONS::DESCRIPTION]),
                 'content' => $wood['description'] ?? '',
                 'class'   => 'hk-wood-description',
             ],
             'lat' => [
-                'enabled' => !empty($settings[HOLZKATALOG_OPTIONS::LAT]),
+                'enabled' => !empty($holz_settings[HOLZKATALOG_OPTIONS::LAT]),
                 'content' => $wood['name_latin'] ?? '',
                 'class'   => 'hk-wood-latin',
             ],
             'ger' => [
-                'enabled' => !empty($settings[HOLZKATALOG_OPTIONS::GER]),
+                'enabled' => !empty($holz_settings[HOLZKATALOG_OPTIONS::GER]),
                 'content' => $wood['name_de'] ?? '',
                 'class'   => 'hk-wood-german',
             ],

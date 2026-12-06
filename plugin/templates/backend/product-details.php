@@ -36,7 +36,7 @@
         <?php submit_button(); ?>
     </form>
 </div>
-<style>/* holztabelle */
+<style>
 .hk-settings-section {
     border: 1px solid #ccc;
     padding: 15px 20px;
