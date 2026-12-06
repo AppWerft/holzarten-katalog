@@ -32,7 +32,7 @@ $provider = $video['provider'] ?? 'self';
 
     <?php if ($provider === 'self') : ?>
 
-        <div class="hk-video-preview"  style="margin-top:50px">
+        <div class="hk-video-preview"  style="margin:50px 0 20px 0">
 
             <video
                 controls
