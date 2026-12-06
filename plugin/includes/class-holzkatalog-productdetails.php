@@ -49,29 +49,26 @@ class HOLZKATALOG_Productdetails
     }
 
     public static function sanitize_settings($input)
-    {
-        $allowed = self::DEFAULT_ORDER;
-        $order   = [];
+{
+    $allowed = self::DEFAULT_ORDER;
 
-        if (!empty($input['order']) && is_array($input['order'])) {
-            foreach ($input['order'] as $item) {
-                $item = sanitize_key($item);
+    $order = isset($input['order'])
+        ? explode(',', sanitize_text_field($input['order']))
+        : [];
 
-                if (in_array($item, $allowed, true) && !in_array($item, $order, true)) {
-                    $order[] = $item;
-                }
-            }
+    $order = array_values(array_filter(
+        array_unique(array_map('sanitize_key', $order)),
+        fn($item) => in_array($item, $allowed, true)
+    ));
+
+    foreach ($allowed as $item) {
+        if (!in_array($item, $order, true)) {
+            $order[] = $item;
         }
-
-        // Fehlende Einträge ergänzen
-        foreach ($allowed as $item) {
-            if (!in_array($item, $order, true)) {
-                $order[] = $item;
-            }
-        }
-
-        return ['order' => $order];
     }
+
+    return ['order' => $order];
+}
 
     public static function render()
     {
