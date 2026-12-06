@@ -83,6 +83,7 @@ class HOLZKATALOG_Productdetails
 
         return ['order' => $order];
     }
+    
     public static function render_product_details()
     {
         if (!function_exists('wc_get_product')) {

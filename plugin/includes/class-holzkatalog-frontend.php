@@ -271,8 +271,6 @@ class HOLZKATALOG_Frontend
         return $html;
     }
 
-
-
     public static function render_product_details()
     {
         if (!function_exists('wc_get_product')) {
@@ -285,87 +283,43 @@ class HOLZKATALOG_Frontend
             return;
         }
 
-        // Holzart des Produkts ermitteln
-        $terms = get_the_terms($product->get_id(), HOLZKATALOG_ATTRIBUTES::PA_HOLZART);
-
-        if (empty($terms) || is_wp_error($terms)) {
-            return;
-        }
-
-        // Aktive Katalogeinträge laden
-        $items = array_filter(
-            HOLZKATALOG_Catalog::get_all(),
-            function ($item) {
-                return !empty($item['active']);
-            }
-        );
-
-        // Passenden Katalogeintrag anhand des WooCommerce-Term-Slugs finden
-        $wood = null;
-
-        foreach ($terms as $term) {
-            foreach ($items as $item) {
-                if (
-                    sanitize_title($item['name_de'] ?? '') === $term->slug
-                ) {
-                    $wood = $item;
-                    break 2;
-                }
-            }
-        }
-
-        if (!$wood) {
-            return;
-        }
-        // Darstellungseinstellungen laden
-        // Katalog-Einstellungen
-        $katalog_settings = wp_parse_args(
-            get_option(HOLZKATALOG_OPTIONS::KATALOG_SETTINGS, []),
+        $settings = wp_parse_args(
+            get_option(HOLZKATALOG_PRODUCTDETAILS::OPTION, []),
             [
-                HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT  => 1,
-                HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
-                HOLZKATALOG_OPTIONS::ANZEIGEKARTE    => 1,
+                'order' => [
+                    'making_of',
+                    'wood',
+                    'origin',
+                ],
             ]
         );
 
-        // Einstellungen für die Darstellung der Holzarten
-        $holz_settings = wp_parse_args(
-            get_option(HOLZKATALOG_OPTIONS::HOLZARTEN_SETTINGS, []),
-            [
-                HOLZKATALOG_OPTIONS::DESCRIPTION => 0,
-                HOLZKATALOG_OPTIONS::LAT         => 1,
-                HOLZKATALOG_OPTIONS::GER         => 1,
-                'text_order' => ['description', 'lat', 'ger'],
-            ]
-        );
+        $order = $settings['order'];
 
-        $text_order = $holz_settings['text_order'];
-        if (is_string($text_order)) {
-            $text_order = explode(',', $text_order);
+        if (is_string($order)) {
+            $order = explode(',', $order);
         }
 
-        $fields = [
-            'description' => [
-                'enabled' => !empty($holz_settings[HOLZKATALOG_OPTIONS::DESCRIPTION]),
-                'content' => $wood['description'] ?? '',
-                'class'   => 'hk-wood-description',
-            ],
-            'lat' => [
-                'enabled' => !empty($holz_settings[HOLZKATALOG_OPTIONS::LAT]),
-                'content' => $wood['name_latin'] ?? '',
-                'class'   => 'hk-wood-latin',
-            ],
-            'ger' => [
-                'enabled' => !empty($holz_settings[HOLZKATALOG_OPTIONS::GER]),
-                'content' => $wood['name_de'] ?? '',
-                'class'   => 'hk-wood-german',
-            ],
+        $renderer = HOLZKATALOG_WC_Origin::instance();
+
+        $templates = [
+            'making_of' => 'making-of.php',
+            'wood'      => 'wood.php',
+            'origin'    => 'origin.php',
         ];
 
-        $template = HOLZKATALOG_PLUGIN_DIR . 'templates/frontend/product-details.php';
-        if (file_exists($template)) {
-            include $template;
+        foreach ($order as $section) {
+            if (!isset($templates[$section])) {
+                continue;
+            }
+
+            $template = HOLZKATALOG_PLUGIN_DIR
+                . 'templates/frontend/product-details/'
+                . $templates[$section];
+
+            if (file_exists($template)) {
+                include $template;
+            }
         }
-   
     }
 }
