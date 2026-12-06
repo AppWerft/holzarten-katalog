@@ -25,7 +25,7 @@ class HOLZKATALOG_WC_Origin
             [$this, 'save_fields']
         );
 
-        $settings = wp_parse_args(
+        /*$settings = wp_parse_args(
             get_option('hk_map_settings', []),
             ['priority' => 35]
         );
@@ -36,7 +36,7 @@ class HOLZKATALOG_WC_Origin
             [$this, 'render_productdetails'],
             absint($settings[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35)
         );
-
+*/
         add_action(
             HOLZKATALOG_HOOKS::WC_ADMIN_PROCESS_PRODUCT_OBJECT, // Hook
             [$this, 'limit_wood_attribute'],
