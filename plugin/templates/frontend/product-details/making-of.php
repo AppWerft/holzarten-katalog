@@ -28,11 +28,11 @@ wp_enqueue_script(
 $provider = $video['provider'] ?? 'self';
 ?>
 
-<div class="hk-making-of" style="margin:10px 0">
+<div class="hk-making-of">
 
     <?php if ($provider === 'self') : ?>
 
-        <div class="hk-video-preview">
+        <div class="hk-video-preview"  style="margin:10px 0">
 
             <video
                 controls
