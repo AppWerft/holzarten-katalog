@@ -87,17 +87,7 @@ class HOLZKATALOG_Frontend
      */
     public static function render_catalog($settings = [])
     {
-        $product_id = 13;
-
-        error_log(print_r(
-            wp_get_object_terms($product_id, 'pa_holzart', ['fields' => 'names']),
-            true
-        ));
-
-        error_log(print_r(
-            wc_get_product($product_id)->get_attributes(),
-            true
-        ));
+        
         // Katalog-Einstellungen
         $settings = wp_parse_args(
             $settings,
@@ -284,6 +274,19 @@ class HOLZKATALOG_Frontend
 
     public static function render_product_details()
     {
+
+
+    $product_id = 13;
+
+        error_log(print_r(
+            wp_get_object_terms($product_id, 'pa_holzart', ['fields' => 'names']),
+            true
+        ));
+
+        error_log(print_r(
+            wc_get_product($product_id)->get_attributes(),
+            true
+        ));
         error_log('render_product_details() in HOLZKATALOG_Frontend');
         if (!function_exists('wc_get_product')) {
             return;
