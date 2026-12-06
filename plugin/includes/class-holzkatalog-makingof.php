@@ -48,8 +48,8 @@ class HOLZKATALOG_MakingOf
     {
         add_submenu_page(
             'holzarten-katalog',
-            'Making-of-Videos',
-            'Making-of-Videos',
+            'Tonbewegtbilder',
+            'Tonbewegtbilder',
             'manage_options',
             'hk_settings_making_of',
             [$this, 'render']
