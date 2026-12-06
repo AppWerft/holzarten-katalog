@@ -83,52 +83,7 @@ class HOLZKATALOG_Productdetails
 
         return ['order' => $order];
     }
-    /*
-    public static function render_product_details()
-    {   error_log('render_product_details() in HOLZKATALOG_Productdetails');
-        if (!function_exists('wc_get_product')) {
-            return;
-        }
-
-        $product = wc_get_product(get_the_ID());
-
-        if (!$product) {
-            return;
-        }
-
-        $settings = wp_parse_args(
-            get_option('hk_product_detail_settings', []),
-            [
-                'order' => ['making_of', 'wood', 'origin'],
-            ]
-        );
-
-        $order = $settings['order'];
-
-        if (is_string($order)) {
-            $order = explode(',', $order);
-        }
-
-        $templates = [
-            'making_of' => 'making-of.php',
-            'wood'      => 'wood.php',
-            'origin'    => 'origin.php',
-        ];
-
-        foreach ($order as $section) {
-            if (!isset($templates[$section])) {
-                continue;
-            }
-
-            $template = HOLZKATALOG_PLUGIN_DIR
-                . 'templates/frontend/product-details/'
-                . $templates[$section];
-
-            if (file_exists($template)) {
-                include $template;
-            }
-        }
-    }*/
+    
     public static function render()
     {
         $settings = wp_parse_args(
