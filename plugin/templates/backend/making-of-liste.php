@@ -19,7 +19,7 @@
             <tr>
                 <th>Name</th>
                 <th>Beschreibung</th>
-                <th>Videoanbieter</th>
+                <th>Lagerort</th>
                 <th>Vorschau</th>
                 <th style="width:90px">Aktionen</th>
             </tr>
@@ -40,7 +40,7 @@
                             <?php echo esc_html($item['description'] ?? ''); ?>
                         </td>
 
-                        <td>
+                        <td style="text-align:center; vertical-align:middle;">
                             <?php $provider = $item['provider'] ?? 'self';
 
                             $provider_logos = [
@@ -56,8 +56,8 @@
                                 src="<?php echo esc_url(HOLZKATALOG_URL . 'assets/images/' . $logo); ?>"
                                 alt="<?php echo esc_attr($provider); ?>"
                                 title="<?php echo esc_attr($provider); ?>"
-                                width="32"
-                                height="32"
+                                width="48"
+                                height="48"
                                 style="display:block;">
                         </td>
 
@@ -93,7 +93,7 @@
 
                             <?php endif; ?>
                         </td>
-                        <td>
+                        <td style="text-align:right; vertical-align:middle;">
 
                             <a href="<?php echo esc_url(
                                             admin_url(
