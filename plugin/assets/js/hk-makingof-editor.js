@@ -306,26 +306,26 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
     // Start des self hosted Videos:
+    
     document.addEventListener('click', event => {
-        console.clear()
-        console.log('Handling Poster')
+
         const poster = event.target.closest('.hk-video-poster');
         const button = event.target.closest('.hk-video-play');
 
-        if (!poster && !button) {
-            error.log('kein Knopf und kein Poster!');
-            return;
-        }
+        if (!poster && !button) return;
 
         const container = (poster || button).closest('.hk-video-preview');
+
         if (!container) {
-            error.log('kein Container!');
+            console.error('Kein Video-Container gefunden!');
             return;
         }
 
-        const video = container.querySelector('video'); {
-            error.log('kein Video!')
-            if (!video) return;
+        const video = container.querySelector('video');
+
+        if (!video) {
+            console.error('Kein Video im Container gefunden!');
+            return;
         }
 
         if (poster) {
