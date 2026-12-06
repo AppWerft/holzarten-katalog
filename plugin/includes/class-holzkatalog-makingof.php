@@ -184,7 +184,7 @@ class HOLZKATALOG_MakingOf
 
         return $dir . '/' . self::FILE;
     }
-    public static function get_by_id($id)
+    public static function get_video_by_id($id)
     {
         if (empty($id)) {
             return null;
