@@ -87,7 +87,7 @@ class HOLZKATALOG_Frontend
      */
     public static function render_catalog($settings = [])
     {
-        
+
         // Katalog-Einstellungen
         $settings = wp_parse_args(
             $settings,
@@ -276,7 +276,7 @@ class HOLZKATALOG_Frontend
     {
 
 
-    $product_id = 13;
+        $product_id = 13;
 
         error_log(print_r(
             wp_get_object_terms($product_id, 'pa_holzart', ['fields' => 'names']),
@@ -287,6 +287,24 @@ class HOLZKATALOG_Frontend
             wc_get_product($product_id)->get_attributes(),
             true
         ));
+
+        $terms = get_terms([
+            'taxonomy'   => 'pa_holzart',
+            'hide_empty' => false,
+        ]);
+
+        foreach ($terms as $term) {
+            if (
+                stripos($term->name, 'Platane') !== false ||
+                stripos($term->name, 'Lebensbaum') !== false
+            ) {
+                error_log(
+                    $term->term_id . ' | ' .
+                        $term->name . ' | ' .
+                        $term->slug
+                );
+            }
+        }
         error_log('render_product_details() in HOLZKATALOG_Frontend');
         if (!function_exists('wc_get_product')) {
             return;
