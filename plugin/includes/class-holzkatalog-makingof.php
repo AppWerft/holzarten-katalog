@@ -269,9 +269,7 @@ class HOLZKATALOG_MakingOf
                 $options[$item['id']] = $item['title'] ?? 'Unbenanntes Video';
             }
         }
-
         global $post;
-
         $product = wc_get_product($post->ID ?? 0);
 
         woocommerce_wp_select([
