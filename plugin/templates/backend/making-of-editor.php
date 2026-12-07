@@ -6,6 +6,7 @@ $item = wp_parse_args($item ?? [], [
     'provider'    => 'self',
     'url'         => '',
     'thumbnail'   => '',
+    'show_play_button' => 0,
 ]);
 $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
 $max_upload = wp_max_upload_size();
