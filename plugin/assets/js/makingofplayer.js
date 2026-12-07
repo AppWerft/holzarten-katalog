@@ -17,7 +17,7 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         position: absolute;
         top: 50%;
         left: 50%;
-        z-index: 10;
+        z-index: 1111;
         transform: translate(-50%, -50%);
         width: 56px;
         height: 56px;
