@@ -185,7 +185,7 @@
     }
 
     .hk-making-of-iframe {
-        width: 3300px;
+        width: 330px;
         height: 184px;
         border: 0;
     }
