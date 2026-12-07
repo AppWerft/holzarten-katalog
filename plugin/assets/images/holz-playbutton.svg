@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Holz-Playbutton</title>
+  <desc id="desc">Runder Playbutton aus rötlich braunem Holz mit dunkler Vertiefung und orangefarbenem Dreieck.</desc>
+
+  <defs>
+    <linearGradient id="outerWood" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#a95b37"/>
+      <stop offset=".28" stop-color="#874326"/>
+      <stop offset=".62" stop-color="#71351f"/>
+      <stop offset="1" stop-color="#a45a35"/>
+    </linearGradient>
+    <linearGradient id="outerBevel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d08a5d"/>
+      <stop offset=".35" stop-color="#6e321d"/>
+      <stop offset=".72" stop-color="#4b2117"/>
+      <stop offset="1" stop-color="#c0784c"/>
+    </linearGradient>
+    <radialGradient id="innerWood" cx="38%" cy="28%" r="78%">
+      <stop offset="0" stop-color="#3b2b25"/>
+      <stop offset=".55" stop-color="#30231f"/>
+      <stop offset="1" stop-color="#1b1513"/>
+    </radialGradient>
+    <linearGradient id="playWood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff8b38"/>
+      <stop offset=".55" stop-color="#f36a1d"/>
+      <stop offset="1" stop-color="#d94b12"/>
+    </linearGradient>
+    <pattern id="grainOuter" width="150" height="54" patternUnits="userSpaceOnUse">
+      <path d="M-12 10 C18 3 35 17 61 10 S108 3 164 12 M-20 23 C15 16 31 30 58 23 S112 16 166 25 M-10 39 C20 32 43 46 73 38 S123 34 162 42"
+            fill="none" stroke="#3e1d12" stroke-width="2.4" opacity=".34"/>
+      <path d="M12 5 C35 1 43 8 60 6 M75 29 C96 24 111 32 132 28 M23 48 C42 43 52 50 68 47"
+            fill="none" stroke="#e1a078" stroke-width="1.4" opacity=".22"/>
+      <path d="M91 13 C105 9 113 12 124 10" fill="none" stroke="#24120d" stroke-width="1.2" opacity=".35"/>
+    </pattern>
+    <pattern id="grainInner" width="130" height="48" patternUnits="userSpaceOnUse">
+      <path d="M-8 9 C18 2 38 16 65 9 S105 4 142 12 M-10 26 C24 18 42 32 69 25 S111 20 142 29 M-8 42 C19 35 43 48 70 41 S112 36 142 44"
+            fill="none" stroke="#0d0908" stroke-width="2" opacity=".32"/>
+      <path d="M8 16 C27 12 34 19 50 16 M77 35 C91 31 103 38 118 34"
+            fill="none" stroke="#8a5a43" stroke-width="1.2" opacity=".2"/>
+    </pattern>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5"/>
+      <feOffset dx="1" dy="5" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".38"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="outerClip"><circle cx="256" cy="256" r="229"/></clipPath>
+    <clipPath id="innerClip"><circle cx="256" cy="256" r="154"/></clipPath>
+  </defs>
+
+  <!-- Outer wooden body -->
+  <circle cx="256" cy="256" r="231" fill="#542718" opacity=".45"/>
+  <circle cx="256" cy="252" r="229" fill="url(#outerBevel)"/>
+  <circle cx="256" cy="250" r="222" fill="url(#outerWood)"/>
+  <g clip-path="url(#outerClip)">
+    <rect x="20" y="20" width="472" height="472" fill="url(#grainOuter)" opacity=".95"/>
+    <path d="M42 180 C125 153 160 170 215 154 S333 153 461 177
+             M33 294 C110 273 151 294 207 276 S333 271 477 300
+             M58 365 C130 347 166 365 222 350 S349 347 450 370"
+          fill="none" stroke="#2b140e" stroke-width="5" opacity=".17"/>
+    <path d="M70 111 C126 91 166 111 210 96 M295 90 C349 81 387 98 434 86
+             M56 411 C117 395 157 410 197 397 M321 414 C369 402 402 416 452 401"
+          fill="none" stroke="#e3a17b" stroke-width="2" opacity=".18"/>
+  </g>
+  <circle cx="256" cy="250" r="222" fill="none" stroke="#d28a5d" stroke-width="3" opacity=".48"/>
+  <circle cx="256" cy="250" r="218" fill="none" stroke="#4b2116" stroke-width="3" opacity=".55"/>
+
+  <!-- Recessed dark center -->
+  <circle cx="256" cy="258" r="157" fill="#2a1b17" opacity=".9" filter="url(#shadow)"/>
+  <circle cx="256" cy="253" r="151" fill="url(#innerWood)" stroke="#4d3027" stroke-width="4"/>
+  <g clip-path="url(#innerClip)">
+    <rect x="98" y="95" width="316" height="316" fill="url(#grainInner)"/>
+    <path d="M116 191 C166 179 196 193 239 181 S333 180 393 194
+             M111 321 C164 309 201 326 244 313 S330 310 400 324"
+          fill="none" stroke="#080605" stroke-width="4" opacity=".22"/>
+  </g>
+  <circle cx="256" cy="253" r="151" fill="none" stroke="#17100e" stroke-width="3" opacity=".65"/>
+
+  <!-- Play symbol -->
+  <path d="M197 143 Q197 132 208 138 L365 246 Q376 253 365 261 L208 369 Q197 376 197 364 Z"
+        fill="#140d0a" opacity=".55" transform="translate(2 5)"/>
+  <path d="M194 141 Q194 131 205 137 L362 245 Q373 252 362 260 L205 368 Q194 375 194 363 Z"
+        fill="url(#playWood)" stroke="#b94b19" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M201 148 Q201 142 207 145 L349 244" fill="none" stroke="#ffad66" stroke-width="2.5" opacity=".42"/>
+</svg>
