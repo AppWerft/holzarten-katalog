@@ -1,6 +1,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-
+    alert('')
     const provider = document.getElementById('hk_making_of_provider');
     const logo = document.getElementById('hk-provider-logo');
     const urlInput = document.getElementById('hk_making_of_url');
