@@ -118,7 +118,7 @@ $max_upload = wp_max_upload_size();
                     </p>
                 </td>
             </tr>
-            <tr hk-provider-self>
+            <tr class="hk-provider-self">
                 <th scope="row">
                     <label for="hk_making_of_show_play_button">
                         Abspielbutton anzeigen
