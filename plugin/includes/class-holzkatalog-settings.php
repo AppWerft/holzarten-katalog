@@ -58,7 +58,7 @@ class HOLZKATALOG_Settings
             'manage_options',
             'hk_related',
             [self::class, 'render_related'],
-            HOLZKATALOG_SUBMENU::HOLZARTEN_LISTE
+            HOLZKATALOG_SUBMENU::ÄHNLICHEPRODUKTE
         );
         // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
