@@ -165,3 +165,28 @@
 
 
 </div>
+<style>
+    /* video */
+    .hk-making-of-list-preview .hk-video-preview {
+        width: 220px;
+        height: 124px;
+    }
+
+    .hk-making-of-list-preview .hk-video-poster-wrapper,
+    .hk-making-of-list-preview .hk-video-preview video {
+        width: 100%;
+        height: 100%;
+    }
+
+    .hk-making-of-list-preview .hk-video-poster {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hk-making-of-iframe {
+        width: 220px;
+        height: 124px;
+        border: 0;
+    }
+</style>
