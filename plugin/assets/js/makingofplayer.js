@@ -1,80 +1,89 @@
-const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
+
+const createMakingOfPlayer = (initialVideoUrl, posterUrl, playbutton = null) => {
+
+    let videoUrl = initialVideoUrl;
+
     const style = document.createElement('style');
     style.textContent = `
-    .hk-video-poster-wrapper {
-        position: relative;
-        display: inline-block;
-        cursor: pointer;
+        .hk-video-preview {
+            width: 100%;
+        }
+
+        .hk-video-poster-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .hk-video-poster {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .hk-video-playbutton {
+            position: absolute;
+            z-index: 10;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            object-fit: contain;
+            pointer-events: none;
+            display: none;
+        }
+    `;
+
+    if (!document.getElementById('hk-video-player-style')) {
+        style.id = 'hk-video-player-style';
+        document.head.appendChild(style);
     }
 
-    .hk-video-poster {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
-
-    .hk-video-playbutton {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        z-index: 1111;
-        transform: translate(-50%, -50%);
-        width: 56px;
-        height: 56px;
-        object-fit: contain;
-        pointer-events: none;
-        display: none;
-    }
-`;
-
-
-    document.head.appendChild(style);
     const container = document.createElement('div');
     container.className = 'hk-video-preview';
 
     const video = document.createElement('video');
     video.controls = true;
     video.preload = 'none';
-    video.poster = posterUrl || '';
     video.style.display = 'none';
+    video.style.width = '100%';
 
     const source = document.createElement('source');
-    source.src = videoUrl;
     video.appendChild(source);
-
-    container.appendChild(video);
 
     const wrapper = document.createElement('div');
     wrapper.className = 'hk-video-poster-wrapper';
 
     const poster = document.createElement('img');
     poster.className = 'hk-video-poster';
+    poster.alt = 'Videovorschau';
 
     const button = document.createElement('img');
     button.className = 'hk-video-playbutton';
     button.alt = 'Play';
 
-    wrapper.appendChild(poster);
-    wrapper.appendChild(button);
-
-    container.appendChild(wrapper);
+    wrapper.append(poster, button);
+    container.append(video, wrapper);
 
     wrapper.addEventListener('click', () => {
+
+        source.src = videoUrl;
+        video.load();
+
         wrapper.style.display = 'none';
         video.style.display = 'block';
 
         video.play().catch(error => {
             console.error('Video konnte nicht gestartet werden:', error);
-            wrapper.style.display = 'block';
+            wrapper.style.display = 'inline-block';
             video.style.display = 'none';
         });
     });
 
-
-
     const setVideourl = url => {
-        source.src = url;
-        video.load();
+        videoUrl = url;
     };
 
     const setPosterurl = url => {
@@ -82,44 +91,24 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         poster.style.display = url ? 'block' : 'none';
         video.poster = url || '';
 
-        // Ohne Vorschaubild das Video direkt anzeigen
-        if (url) {
-            wrapper.style.display = 'block';
-            video.style.display = 'none';
-        } else {
-            wrapper.style.display = 'none';
-            video.style.display = 'block';
-        }
+        wrapper.style.display = url ? 'inline-block' : 'none';
+        video.style.display = url ? 'none' : 'block';
     };
 
     const enablePlaybutton = url => {
         if (!url) return;
-
-        button.style.display = 'none';
-        console.clear()
-        button.onload = () => {
-           
-            button.style.display = 'block';
-        };
-
-        button.onerror = () => {
-            console.error('Playbutton konnte nicht geladen werden:', url);
-        };
-
         button.src = url;
+        button.style.display = 'block';
     };
 
     const disablePlaybutton = () => {
         button.style.display = 'none';
     };
 
-    setVideourl(videoUrl);
     setPosterurl(posterUrl);
 
     if (playbutton) {
         enablePlaybutton(playbutton);
-    } else {
-        disablePlaybutton();
     }
 
     return {
@@ -130,20 +119,3 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         disablePlaybutton
     };
 };
-
-/* Verwendung:
-const player = createMakingOfPlayer(videoUrl, posterUrl, playbuttonUrl);
-
-document.querySelector('#hk-video-preview').replaceChildren(player.element);
-
-// Video ändern
-player.setVideourl(newVideoUrl);
-
-// Vorschaubild ändern
-player.setPosterurl(newPosterUrl);
-
-// Playbutton einblenden
-player.enablePlaybutton(playbuttonUrl);
-
-// Playbutton ausblenden
-player.disablePlaybutton();*/
