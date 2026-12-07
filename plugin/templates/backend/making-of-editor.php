@@ -118,6 +118,26 @@ $max_upload = wp_max_upload_size();
                     </p>
                 </td>
             </tr>
+            <tr hk-provider-self>
+                <th scope="row">
+                    <label for="hk_making_of_show_play_button">
+                        Abspielbutton anzeigen
+                    </label>
+                </th>
+                <td>
+                    <input
+                        type="checkbox"
+                        id="hk_making_of_show_play_button"
+                        name="hk_making_of_show_play_button"
+                        value="1"
+                        <?php checked(
+                            !empty($item['show_play_button'])
+                        ); ?>>
+                    <p class="description">
+                        Legt einen Abspielbutton über das Vorschaubild.
+                    </p>
+                </td>
+            </tr>
             <tr class="hk-provider-self">
                 <th scope="row">
                     <label for="hk_making_of_file">Videodatei</label>
@@ -167,26 +187,7 @@ $max_upload = wp_max_upload_size();
                     </div>
                 </td>
             </tr>
-            <tr hk-provider-self>
-                <th scope="row">
-                    <label for="hk_making_of_show_play_button">
-                        Abspielbutton anzeigen
-                    </label>
-                </th>
-                <td>
-                    <input
-                        type="checkbox"
-                        id="hk_making_of_show_play_button"
-                        name="hk_making_of_show_play_button"
-                        value="1"
-                        <?php checked(
-                            !empty($item['show_play_button'])
-                        ); ?>>
-                    <p class="description">
-                        Legt einen Abspielbutton über das Vorschaubild.
-                    </p>
-                </td>
-            </tr>
+            
 
         </table>
 
