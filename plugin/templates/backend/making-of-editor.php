@@ -75,7 +75,7 @@ $max_upload = wp_max_upload_size();
                             <option value="youtube" <?php selected($item['provider'], 'youtube'); ?>>
                                 YouTube
                             </option>
-                              <option value="rumble" <?php selected($item['provider'], 'rumble'); ?>>
+                            <option value="rumble" <?php selected($item['provider'], 'rumble'); ?>>
                                 Rumble
                             </option>
                             <option value="odysee" <?php selected($item['provider'], 'odysee'); ?>>
@@ -144,7 +144,7 @@ $max_upload = wp_max_upload_size();
                         name="hk_making_of_url"
                         size=32
                         value="<?php echo esc_attr(
-                                    in_array($item['provider'],['rumble', 'youtube', 'odysee'], true)
+                                    in_array($item['provider'], ['rumble', 'youtube', 'odysee'], true)
                                         ? $item['url']
                                         : ''
                                 ); ?>"
@@ -165,6 +165,26 @@ $max_upload = wp_max_upload_size();
                             Noch keine Videovorschau verfügbar.
                         </p>
                     </div>
+                </td>
+            </tr>
+            <tr hk-provider-self>
+                <th scope="row">
+                    <label for="hk_making_of_show_play_button">
+                        Abspielbutton anzeigen
+                    </label>
+                </th>
+                <td>
+                    <input
+                        type="checkbox"
+                        id="hk_making_of_show_play_button"
+                        name="hk_making_of_show_play_button"
+                        value="1"
+                        <?php checked(
+                            !empty($item['show_play_button'])
+                        ); ?>>
+                    <p class="description">
+                        Legt einen Abspielbutton über das Vorschaubild.
+                    </p>
                 </td>
             </tr>
 
