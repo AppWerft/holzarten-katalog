@@ -10,6 +10,13 @@ $item = wp_parse_args($item ?? [], [
 ]);
 $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
 $max_upload = wp_max_upload_size();
+wp_enqueue_script(
+    HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
+    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::VIDEOPLAYER,
+    [],
+    HOLZKATALOG_VERSION,
+    true
+);
 ?>
 <div class="wrap">
 
@@ -183,7 +190,15 @@ $max_upload = wp_max_upload_size();
             <tr>
                 <th scope="row">Videovorschau</th>
                 <td>
-                    <div id="hk-making-of-preview" style="max-width:640px;">
+                    <div id="hk-making-of-preview"
+                        style="max-width:640px;"
+                        data-video-url="<?php echo esc_url($item['url']); ?>"
+                        data-poster-url="<?php echo esc_url($item['thumbnail']); ?>"
+                        data-playbutton="<?php
+                                            echo !empty($item['show_play_button'])
+                                                ? esc_url($playbutton)
+                                                : '';
+                                            ?>">
                         <div id="hk-preview-player"></div>
 
                         <p id="hk-preview-placeholder" class="description">

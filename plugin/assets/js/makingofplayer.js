@@ -1,5 +1,31 @@
 const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
+    const style = document.createElement('style');
+    style.textContent = `
+    .hk-video-poster-wrapper {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+    }
 
+    .hk-video-poster {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .hk-video-playbutton {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        pointer-events: none;
+    }
+`;
+
+    document.head.appendChild(style);
     const container = document.createElement('div');
     container.className = 'hk-video-preview';
 
@@ -33,8 +59,15 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     wrapper.addEventListener('click', () => {
         wrapper.style.display = 'none';
         video.style.display = 'block';
-        video.play();
+
+        video.play().catch(error => {
+            console.error('Video konnte nicht gestartet werden:', error);
+            wrapper.style.display = 'block';
+            video.style.display = 'none';
+        });
     });
+
+
 
     const setVideourl = url => {
         source.src = url;

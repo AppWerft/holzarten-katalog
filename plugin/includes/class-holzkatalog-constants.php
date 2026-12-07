@@ -79,6 +79,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const RELATED = 'wc-related';
     public const MAKING_OF_PLAYER = 'making-of-player';
     public const PRODUCT_DETAILS = 'product-details';
+    public const MAKINGOFPLAYER = 'makingofplayer';
 }
 
 final class HOLZKATALOG_SETTINGSGROUP
@@ -148,6 +149,7 @@ final class HOLZKATALOG_JS
     public const GEOPOSITION_MAP = 'assets/js/geoposition-map.js';
     public const HK_ORIGIN_MAP = 'assets/js/hk-origin-map.js';
     public const RELATED = 'assets/js/hk-related.js';
+    public const MAKINGOFPLAYER = 'assets/js/makingofplayer.js';
 
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';

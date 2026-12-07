@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     url: parsed.origin + parsed.pathname + parsed.search
                 };
             }
-            
+
             if (value === 'youtube') {
 
                 const id = getYouTubeId(url);
@@ -229,6 +229,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = urlInput?.value.trim() || '';
 
         // Selbst gehostetes Video
+        // Selbst gehostetes Video
         if (value === 'self') {
 
             const file = fileInput?.files[0];
@@ -243,7 +244,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 videoObjectUrl = URL.createObjectURL(file);
                 videoUrl = videoObjectUrl;
+
             } else {
+
                 if (videoObjectUrl) {
                     URL.revokeObjectURL(videoObjectUrl);
                     videoObjectUrl = null;
@@ -255,16 +258,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Vorheriges Video entfernen, ohne URL erneut freizugeben
             player.replaceChildren();
 
-            const video = document.createElement('video');
-            video.src = videoUrl;
-            video.controls = true;
-            video.preload = 'metadata';
-            video.style.width = '100%';
+            const posterUrl = thumbnailObjectUrl ||
+                thumbnail?.value ||
+                hkMakingOf.thumbnailUrl ||
+                '';
 
-            player.appendChild(video);
+            const playbutton = document.getElementById(
+                'hk_making_of_show_play_button'
+            )?.checked
+                ? hkMakingOf.playbuttonUrl
+                : null;
+
+            const videoPlayer = createMakingOfPlayer(
+                videoUrl,
+                posterUrl,
+                playbutton
+            );
+
+            videoPlayer.element.style.width = '100%';
+
+            player.appendChild(videoPlayer.element);
+
             placeholder.hidden = true;
 
             return;
