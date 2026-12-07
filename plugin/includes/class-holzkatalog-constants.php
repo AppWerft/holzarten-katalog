@@ -23,6 +23,7 @@ final class HOLZKATALOG_SUBMENU
      public const TONBEWEGTBILDER = 10;
      public const HOLZARTENKATALOG = 11;
      public const IMPORTEXPORT =12;
+     public const ÄHNLICHEPRODUKTE=13;
 }
 final class HOLZKATALOG_HOOKS
 {
