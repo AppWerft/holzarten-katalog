@@ -132,7 +132,7 @@ $max_upload = wp_max_upload_size();
                         value="1"
                         <?php checked(
                             !empty($item['show_play_button'])
-                        ); ?>><img="<?php HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg'?>" width="32">
+                        ); ?>><img src="<?php HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg'?>" width="32">
                     <p class="description">
                         Legt einen Abspielbutton über das Vorschaubild.
                     </p>
