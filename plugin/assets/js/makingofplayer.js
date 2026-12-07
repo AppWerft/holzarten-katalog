@@ -26,8 +26,8 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         display: none;
     }
 `;
-    console.clear()
-    console.log('playbutton=',playbutton)
+
+
     document.head.appendChild(style);
     const container = document.createElement('div');
     container.className = 'hk-video-preview';
@@ -93,20 +93,20 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     };
 
     const enablePlaybutton = url => {
-    if (!url) return;
+        if (!url) return;
 
-    button.style.display = 'none';
+        button.style.display = 'none';
+        console.clear()
+        button.onload = () => {
+            button.style.display = 'block';
+        };
 
-    button.onload = () => {
-        button.style.display = 'block';
+        button.onerror = () => {
+            console.error('Playbutton konnte nicht geladen werden:', url);
+        };
+
+        button.src = url;
     };
-
-    button.onerror = () => {
-        console.error('Playbutton konnte nicht geladen werden:', url);
-    };
-
-    button.src = url;
-};
 
     const disablePlaybutton = () => {
         button.style.display = 'none';
