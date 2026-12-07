@@ -22,9 +22,10 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         height: 56px;
         object-fit: contain;
         pointer-events: none;
+        display: none;
     }
 `;
-
+  console.log(playbutton)
     document.head.appendChild(style);
     const container = document.createElement('div');
     container.className = 'hk-video-preview';
