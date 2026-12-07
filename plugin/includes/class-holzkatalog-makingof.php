@@ -52,7 +52,8 @@ class HOLZKATALOG_MakingOf
             'Tonbewegtbilder',
             'manage_options',
             'hk_settings_making_of',
-            [$this, 'render']
+            [$this, 'render'],
+            99
 
         );
     }
