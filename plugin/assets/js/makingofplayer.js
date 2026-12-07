@@ -75,10 +75,18 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     };
 
     const setPosterurl = url => {
-        poster.src = url;
+        poster.src = url || '';
         poster.style.display = url ? 'block' : 'none';
         video.poster = url || '';
-        wrapper.style.display = url ? 'block' : 'none';
+
+        // Ohne Vorschaubild das Video direkt anzeigen
+        if (url) {
+            wrapper.style.display = 'block';
+            video.style.display = 'none';
+        } else {
+            wrapper.style.display = 'none';
+            video.style.display = 'block';
+        }
     };
 
     const enablePlaybutton = url => {
