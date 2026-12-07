@@ -93,7 +93,9 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
 
     const enablePlaybutton = url => {
         if (url) {
+            
             button.src = url;
+            console.log(button)
         }
         button.style.display = 'block';
     };
