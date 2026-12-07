@@ -98,6 +98,7 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         button.style.display = 'none';
         console.clear()
         button.onload = () => {
+            alert('')
             button.style.display = 'block';
         };
 
