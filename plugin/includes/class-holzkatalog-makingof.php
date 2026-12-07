@@ -63,7 +63,7 @@ class HOLZKATALOG_MakingOf
         $edit_id = sanitize_text_field(
             wp_unslash($_GET['edit'] ?? '')
         );
-
+        
         $is_new = ($_GET['action'] ?? '') === 'new';
 
         if ($edit_id !== '' || $is_new) {
