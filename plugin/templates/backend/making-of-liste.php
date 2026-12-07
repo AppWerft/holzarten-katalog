@@ -170,6 +170,7 @@
     .hk-making-of-list-preview .hk-video-preview {
         width: 220px;
         height: 124px;
+         border-radius:5px;
     }
 
     .hk-making-of-list-preview .hk-video-poster-wrapper,
@@ -188,5 +189,6 @@
         width: 220px;
         height: 124px;
         border: 0;
+        border-radius:5px;
     }
 </style>
