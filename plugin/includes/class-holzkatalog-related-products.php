@@ -152,36 +152,36 @@ class HOLZKATALOG_Related_Products
     }
 
     private static function get_products_by_wood($product_id)
-    {
-      
-        $holzart_id = absint(
-            get_post_meta($product_id, '_hk_holzart_id', true)
-        );
+{
+    $terms = wp_get_object_terms(
+        $product_id,
+        'pa_holzart',
+        ['fields' => 'ids']
+    );
 
-        if ($holzart_id === 0) {
-            return [];
-        }
-
-        $query = new WP_Query([
-            'post_type'      => 'product',
-            'post_status'    => 'publish',
-            'posts_per_page' => -1,
-            'post__not_in'   => [$product_id],
-            'fields'         => 'ids',
-            'meta_query'     => [
-                [
-                    'key'     => '_hk_holzart_id',
-                    'value'   => $holzart_id,
-                    'compare' => '=',
-                    'type'    => 'NUMERIC',
-                ],
-            ],
-        ]);
-
-        return array_filter(
-            array_map('wc_get_product', $query->posts)
-        );
+    if (is_wp_error($terms) || empty($terms)) {
+        return [];
     }
+
+    $query = new WP_Query([
+        'post_type'      => 'product',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'post__not_in'   => [$product_id],
+        'fields'         => 'ids',
+        'tax_query'      => [
+            [
+                'taxonomy' => 'pa_holzart',
+                'field'    => 'term_id',
+                'terms'    => $terms,
+            ],
+        ],
+    ]);
+
+    return array_filter(
+        array_map('wc_get_product', $query->posts)
+    );
+}
 
     /**
      * Rendert eine Produktsektion.

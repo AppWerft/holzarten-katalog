@@ -10,6 +10,19 @@ final class HOLZKATALOG_CONSTANTS
 {
     public const HOLZARTEN_GEOPOSITION_MAP = 'holzkat-geopositions-map';
 }*/
+
+final class HOLZKATALOG_SUBMENU
+{
+    public const TONBEWEGTBILDER = 1;
+    public const PRODUKTDETAIL_ANZEIGE = 2;
+    public const HOLZFUNDORTE_ANZEIGE = 3;
+    public const HOLZFUNDORTE_LISTE = 4;
+    public const HOLZARTEN_ANZEIGE = 5;
+    public const HOLZLISTEN_ANZEIGE=6;
+    public const HOLZARTERN_LISTE=7;
+    
+    
+}
 final class HOLZKATALOG_HOOKS
 {
     public const HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN = 'holzartenkatalog_page_hk_settings_holzarten';
@@ -64,7 +77,6 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const RELATED = 'wc-related';
     public const MAKING_OF_PLAYER = 'making-of-player';
     public const PRODUCT_DETAILS = 'product-details';
-
 }
 
 final class HOLZKATALOG_SETTINGSGROUP

@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     url: parsed.origin + parsed.pathname + parsed.search
                 };
             }
-
+            
             if (value === 'youtube') {
 
                 const id = getYouTubeId(url);
