@@ -168,8 +168,8 @@
 <style>
     /* video */
     .hk-making-of-list-preview .hk-video-preview {
-        width: 330px;
-        height: 184px;
+        width: 220px;
+        height: 124px;
     }
 
     .hk-making-of-list-preview .hk-video-poster-wrapper,
@@ -185,8 +185,8 @@
     }
 
     .hk-making-of-iframe {
-        width: 330px;
-        height: 184px;
+        width: 220px;
+        height: 124px;
         border: 0;
     }
 </style>
