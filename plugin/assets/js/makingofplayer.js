@@ -93,13 +93,20 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     };
 
     const enablePlaybutton = url => {
-        if (url) {
-            
-            button.src = url;
-            console.log(button)
-        }
+    if (!url) return;
+
+    button.style.display = 'none';
+
+    button.onload = () => {
         button.style.display = 'block';
     };
+
+    button.onerror = () => {
+        console.error('Playbutton konnte nicht geladen werden:', url);
+    };
+
+    button.src = url;
+};
 
     const disablePlaybutton = () => {
         button.style.display = 'none';
