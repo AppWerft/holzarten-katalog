@@ -25,7 +25,8 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         display: none;
     }
 `;
-  console.log(playbutton)
+    console.clear()
+    console.log(playbutton)
     document.head.appendChild(style);
     const container = document.createElement('div');
     container.className = 'hk-video-preview';
