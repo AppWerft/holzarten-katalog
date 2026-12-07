@@ -10,13 +10,6 @@ $item = wp_parse_args($item ?? [], [
 ]);
 $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
 $max_upload = wp_max_upload_size();
-wp_enqueue_script(
-    HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
-    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::VIDEOPLAYER,
-    [],
-    HOLZKATALOG_VERSION,
-    true
-);
 ?>
 <div class="wrap">
 
