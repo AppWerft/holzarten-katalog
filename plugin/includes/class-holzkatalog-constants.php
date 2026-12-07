@@ -77,9 +77,12 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const ORIGIN_MAP = 'holzkat-origin-picker';
     public const WC_ENHANCED_SELECT = 'wc-enhanced-select';
     public const RELATED = 'wc-related';
-    public const MAKING_OF_PLAYER = 'making-of-player';
     public const PRODUCT_DETAILS = 'product-details';
+
     public const MAKINGOFPLAYER = 'makingofplayer';
+    public const MAKINGOF_PLAYER = 'hk-makingof-player';
+    public const MAKINGOF_EDITOR = 'hk-makingof-editor';
+
 }
 
 final class HOLZKATALOG_SETTINGSGROUP
@@ -137,7 +140,7 @@ final class HOLZKATALOG_JS
     public const ADMIN_HOLZARTEN_SETTINGS = 'assets/js/admin-holzarten-settings.js';
     public const ADMIN_HOLZARTEN_KATALOG = 'assets/js/admin-holzarten-katalog.js';
     public const ADMIN_GEOSETTINGS = 'assets/js/admin-geosettings.js';
-    public const MAKING_OF_PLAYER = 'assets/js/making-of-player.js';
+
     public const PRODUCT_DETAILS = 'assets/js/product-details.js';
     public const HK_ADMIN = 'assets/js/hk-admin.js';
     public const HOLZKATLOG_ADMIN_JS = 'assets/js/holzkatalog-admin.js';
@@ -150,6 +153,8 @@ final class HOLZKATALOG_JS
     public const HK_ORIGIN_MAP = 'assets/js/hk-origin-map.js';
     public const RELATED = 'assets/js/hk-related.js';
     public const MAKINGOFPLAYER = 'assets/js/makingofplayer.js';
+    public const HK_MAKING_OF_PLAYER = 'assets/js/hk-makingof-player.js';
+    public const HK_MAKING_OF_EDITOR = 'assets/js/hk-makingof-editor.js';
 
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';

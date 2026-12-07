@@ -1,5 +1,13 @@
 <div class="wrap">
     <?php
+    // Playerkram
+    wp_enqueue_script(
+        HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
+        [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
+        HOLZKATALOG_VERSION,
+        true
+    );
     render_admin_header(
         'Verwaltung der Liste der Bewegtbilder mit Tonspur',
         'Jedem Produkt kann ein Bewegtbild zugefügt werden. Es erscheint dann auf der Produktdetailseite.'

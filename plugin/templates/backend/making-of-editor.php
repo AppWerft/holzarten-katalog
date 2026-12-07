@@ -1,4 +1,12 @@
 <?php
+// Editor
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
+                [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
+                HOLZKATALOG_VERSION,
+                true
+            );
 $item = wp_parse_args($item ?? [], [
     'id'          => '',
     'title'       => '',
