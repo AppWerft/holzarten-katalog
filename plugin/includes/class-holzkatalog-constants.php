@@ -18,10 +18,8 @@ final class HOLZKATALOG_SUBMENU
     public const HOLZFUNDORTE_ANZEIGE = 3;
     public const HOLZFUNDORTE_LISTE = 4;
     public const HOLZARTEN_ANZEIGE = 5;
-    public const HOLZLISTEN_ANZEIGE=6;
-    public const HOLZARTERN_LISTE=7;
-    
-    
+    public const HOLZLISTEN_ANZEIGE = 6;
+    public const HOLZARTERN_LISTE = 7;
 }
 final class HOLZKATALOG_HOOKS
 {
