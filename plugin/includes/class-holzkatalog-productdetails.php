@@ -48,8 +48,7 @@ class HOLZKATALOG_Productdetails
             'manage_woocommerce',
             'hk_settings_product_details',
             [self::class, 'render'],
-            HOLZKATALOG_SUBMENU::PRODUKTDETAIL_DARSTELLUNG
-
+            HOLZKATALOG_SUBMENU::PRODUKTDETAIL_ANZEIGE
         );
     }
 
