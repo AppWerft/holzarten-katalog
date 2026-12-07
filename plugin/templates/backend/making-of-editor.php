@@ -132,7 +132,7 @@ $max_upload = wp_max_upload_size();
                         value="1"
                         <?php checked(
                             !empty($item['show_play_button'])
-                        ); ?>><img src="<?php echo $playbutton ?>" width="32">
+                        ); ?>><img src="<?php echo $playbutton ?>" width="48">
                     <p class="description">
                         Legt einen Abspielbutton über das Vorschaubild.
                     </p>
