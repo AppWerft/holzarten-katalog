@@ -92,7 +92,7 @@ class HOLZKATALOG_Admins
             'holzarten-katalog',
             [$this, 'admin_page'],
             'dashicons-palmtree',
-            56
+            HOLZKATALOG_SUBMENU::HOLZARTENKATALOG
         );
         add_submenu_page(
             'holzarten-katalog',

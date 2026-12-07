@@ -21,6 +21,8 @@ final class HOLZKATALOG_SUBMENU
     public const HOLZLISTEN_ANZEIGE = 6;
     public const HOLZARTERN_LISTE = 7;
      public const TONBEWEGTBILDER = 10;
+     public const HOLZARTENKATALOG = 11;
+     public const IMPORTEXPORT =12;
 }
 final class HOLZKATALOG_HOOKS
 {

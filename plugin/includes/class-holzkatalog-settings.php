@@ -21,7 +21,7 @@ class HOLZKATALOG_Settings
             'manage_options',                 // Erforderliche Berechtigung: Nur Benutzer mit dieser Fähigkeit dürfen die Seite aufrufen (standardmäßig Administratoren).
             'hk_settings_fundortanzeige',           // Eindeutiger Slug der Untermenüseite, über den WordPress sie intern identifiziert.
             [self::class, 'render_fundortanzeige'],  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
-            13
+            HOLZKATALOG_SUBMENU::HOLZFUNDORTE_ANZEIGE
         );
         add_submenu_page(
             'holzarten-katalog',
@@ -30,7 +30,7 @@ class HOLZKATALOG_Settings
             'manage_options',
             'hk_settings_fundorte',
             [self::class, 'render_fundortliste'],
-            2
+            HOLZKATALOG_SUBMENU::HOLZFUNDORTE_LISTE
         );
         // Einstellungen Holzarten
         add_submenu_page(
@@ -40,7 +40,7 @@ class HOLZKATALOG_Settings
             'manage_options',
             'hk_settings_holzarten',
             [self::class, 'render_holzarten'],
-            10
+            HOLZKATALOG_SUBMENU::HOLZARTEN_ANZEIGE
         );
         add_submenu_page(
             'holzarten-katalog',
@@ -49,7 +49,7 @@ class HOLZKATALOG_Settings
             'manage_options',
             'hk_settings_katalog',
             [self::class, 'render_katalog'],
-            11
+            HOLZKATALOG_SUBMENU::HOLZLISTEN_ANZEIGE
         );
         add_submenu_page(
             'holzarten-katalog',
@@ -58,7 +58,7 @@ class HOLZKATALOG_Settings
             'manage_options',
             'hk_related',
             [self::class, 'render_related'],
-            1
+            HOLZKATALOG_SUBMENU::HOLZARTEN_LISTE
         );
         // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
