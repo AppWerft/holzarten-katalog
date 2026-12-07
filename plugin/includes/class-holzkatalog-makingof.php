@@ -53,7 +53,7 @@ class HOLZKATALOG_MakingOf
             'manage_options',
             'hk_settings_making_of',
             [$this, 'render'],
-            99
+            9
 
         );
     }
