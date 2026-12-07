@@ -38,9 +38,7 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     video.poster = posterUrl || '';
     video.style.display = 'none';
 
-    const source = document.createElement('source');
-    source.src = videoUrl;
-    video.appendChild(source);
+
 
     container.appendChild(video);
 
@@ -61,6 +59,10 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
 
     wrapper.addEventListener('click', () => {
         wrapper.style.display = 'none';
+
+        source.src = videoUrl;
+        video.load();
+
         video.style.display = 'block';
 
         video.play().catch(error => {
@@ -98,7 +100,7 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         button.style.display = 'none';
         console.clear()
         button.onload = () => {
-            alert('')
+
             button.style.display = 'block';
         };
 
