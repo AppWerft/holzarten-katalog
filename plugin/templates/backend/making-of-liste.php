@@ -66,42 +66,29 @@
                         <!-- Videovorschau -->
 
                         <td>
-                            <?php if (!empty($item['url'])) :
+                            <?php if (!empty($item['url'])) : ?>
 
-                                if ($provider === 'self') : ?>
+                                <?php if ($provider === 'self') : ?>
 
-                                    <div class="hk-video-preview">
-
-                                        <video
-                                            controls
-                                            preload="none"
-                                            poster="<?php echo esc_url($item['thumbnail'] ?? ''); ?>"
-                                            style="display:none; width:220px; max-width:100%; height:auto;">
-                                            <source src="<?php echo esc_url($item['url']); ?>">
-                                        </video>
-
-                                        <?php if (!empty($item['thumbnail'])) : ?>
-
-                                            <img
-                                                class="hk-video-poster"
-                                                src="<?php echo esc_url($item['thumbnail']); ?>"
-                                                alt="<?php echo esc_attr($item['title']); ?>"
-                                                title="Video hier (probe-)abspielen"
-                                                style="width:220px; max-width:100%; height:auto; cursor:pointer;">
-
-                                        <?php else : ?>
-
-                                            <button type="button" class="button hk-video-play">
-                                                Video abspielen
-                                            </button>
-
-                                        <?php endif; ?>
-
+                                    <div
+                                        class="hk-making-of-list-preview"
+                                        data-video-url="<?php echo esc_url($item['url']); ?>"
+                                        data-poster-url="<?php echo esc_url($item['thumbnail'] ?? ''); ?>"
+                                        data-playbutton="<?php
+                                                            echo !empty($item['show_play_button'])
+                                                                ? esc_url(HOLZKATALOG_URL . 'assets/images/holz-playbutton.svg')
+                                                                : '';
+                                                            ?>">
                                     </div>
 
-                                <?php elseif ($provider != 'self') : ?>
+                                <?php else : ?>
 
-                                    <?php $embed_url = HOLZKATALOG_MakingOf::get_embed_url($provider, $item['url']); ?>
+                                    <?php
+                                    $embed_url = HOLZKATALOG_MakingOf::get_embed_url(
+                                        $provider,
+                                        $item['url']
+                                    );
+                                    ?>
 
                                     <?php if ($embed_url) : ?>
                                         <iframe

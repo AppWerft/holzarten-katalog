@@ -1,4 +1,7 @@
 const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
+    console.log('video=',videoUrl)
+    console.log('poster=',posterUrl)
+    
     const style = document.createElement('style');
     style.textContent = `
     .hk-video-poster-wrapper {
