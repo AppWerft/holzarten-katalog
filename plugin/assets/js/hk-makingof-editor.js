@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------------------------------------------------
     // Vorschau in der Verwaltungsliste
     // --------------------------------------------------
-
+    console.log('Vorschau in der Verwaltungsliste')
     document.querySelectorAll('.hk-making-of-list-preview').forEach(element => {
 
         const videoUrl = element.dataset.videoUrl;

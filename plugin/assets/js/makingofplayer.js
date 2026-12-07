@@ -1,6 +1,6 @@
 const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
-    //console.log('video=',videoUrl)
-    //console.log('poster=',posterUrl)
+    console.log('video=',videoUrl)
+    console.log('poster=',posterUrl)
     
     const style = document.createElement('style');
     style.textContent = `
