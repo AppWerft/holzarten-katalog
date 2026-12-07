@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
         ];
 
         if (!allowedTypes.includes(file.type)) {
-         //   alert('Bitte eine JPG-, PNG- oder WebP-Datei auswählen.');
+            alert('Bitte eine JPG-, PNG- oder WebP-Datei auswählen.');
             this.value = '';
             return;
         }
