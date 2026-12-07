@@ -366,6 +366,8 @@ class HOLZKATALOG_MakingOf
             'provider'    => $provider,
             'url'         => '',
             'thumbnail'   => $existing['thumbnail'] ?? '',
+            // Playbutton über dem Vorschaubild anzeigen
+            'show_play_button' => !empty($_POST['hk_making_of_show_play_button']) ? 1 : 0,
         ];
 
         // Anbieterabhängige Verarbeitung
