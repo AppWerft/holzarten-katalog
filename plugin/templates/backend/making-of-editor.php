@@ -294,7 +294,7 @@ $max_upload = wp_max_upload_size();
         height: 64px;
         object-fit: contain;
         opacity: .4;
-        filter: grayscale(1);
+        filter: grayscale(.6);
         transition: opacity .15s, filter .15s;
     }
 
