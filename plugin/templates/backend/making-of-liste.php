@@ -76,7 +76,7 @@
                         <td>
                             <?php if (!empty($item['url'])) : ?>
 <?php  
-print_r( esc_url(set_url_scheme($item['url'], 'https'))); 
+error_log( esc_url(set_url_scheme($item['url'], 'https'))); 
 ?>"
                                      
                                 <?php if ($provider === 'self') : ?>
