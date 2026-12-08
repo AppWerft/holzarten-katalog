@@ -11,7 +11,7 @@ $item = wp_parse_args($item ?? [], [
 ]);
 
 $playbuttons = [
-    'wood'    => 'wood.svg',
+    'wood'    => 'holz.svg',
     'classic' => 'red.svg',
     'minimal' => 'sw.svg',
     'orange' => 'orange.svg',
