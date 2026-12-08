@@ -9,6 +9,13 @@ $item = wp_parse_args($item ?? [], [
     'thumbnail'   => '',
     'show_play_button' => 0,
 ]);
+
+$playbuttons = [
+    'wood'    => 'wood.svg',
+    'classic' => 'classic.svg',
+    'minimal' => 'minimal.svg',
+];
+
 $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
 $max_upload = wp_max_upload_size();
 ?>
@@ -121,6 +128,31 @@ $max_upload = wp_max_upload_size();
                 </td>
             </tr>
             <tr class="hk-provider-self">
+                <th scope="row"></th>
+                <td>
+                    <?php
+                    $selected ='';
+                    foreach ($playbuttons as $value => $filename) :
+                        $url = HOLZKATALOG_URL
+                            . 'assets/images/playbuttons/'
+                            . $filename;
+                    ?>
+                        <label class="hk-playbutton-option">
+                            <input type="radio"
+                                name="hk_playbutton"
+                                value="<?php echo esc_attr($value); ?>"
+                                <?php checked($selected, $value); ?>>
+
+                            <img src="<?php echo esc_url($url); ?>"
+                                alt="<?php echo esc_attr($value); ?>">
+                        </label>
+                    <?php endforeach; ?>
+                </td>
+
+
+
+            </tr>
+            <tr class="hk-provider-self">
                 <th scope="row">
                     <label for="hk_making_of_show_play_button">
                         Abspielbutton anzeigen
@@ -201,13 +233,12 @@ $max_upload = wp_max_upload_size();
             <tr>
                 <th scope="row">Videovorschau</th>
                 <td>
-                   
+
                     <div id="hk-making-of-preview"
                         style="max-width:640px;"
                         data-video-url="<?php echo esc_url($this->secure_url($item['url'] ?? '')); ?>"
-                        data-poster-url="<?php echo esc_url($this->secure_url($item['thumbnail'] ?? '')); ?>" 
-                        data-playbutton="<?php echo !empty($item['show_play_button']) ? esc_url($this->secure_url($playbutton)) : ''; ?>"
-                    >
+                        data-poster-url="<?php echo esc_url($this->secure_url($item['thumbnail'] ?? '')); ?>"
+                        data-playbutton="<?php echo !empty($item['show_play_button']) ? esc_url($this->secure_url($playbutton)) : ''; ?>">
                         <div id="hk-preview-player"></div>
 
                         <p id="hk-preview-placeholder" class="description">
