@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
         thumbnailpreviewDiv = document.getElementById('hk-thumbnail-preview'),
         playerpreviewDiv = document.getElementById('hk-preview-player'),
         placeholderP = document.getElementById('hk-preview-placeholder');
+        
     console.log(previewContainer,providerSelect,providerlogoImg);
     if (!providerSelect || !providerlogoImg || !playerpreviewDiv) return;
 
@@ -194,18 +195,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updatePreview() {
-
-        const value = providerSelect.value;
+        console.log('updatePreview')
+        const providername = providerSelect.value;
         const url = videoUrlInput?.value.trim() || '';
 
         // Selbst gehostetes Video
         // Selbst gehostetes Video
-        if (value === 'self') {
+        if (providername === 'self') {
 
             const file = videofileInput?.files[0];
 
             let videoUrl = hkMakingOf.videoUrl;
-
+            console.log('videoUrl='+videoUrl)
             if (file) {
 
                 if (videoObjectUrl) {
