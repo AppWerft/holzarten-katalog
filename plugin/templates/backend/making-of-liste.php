@@ -1,7 +1,8 @@
 <div class="wrap">
     <?php
     
-    
+    $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
+
     render_admin_header(
         'Verwaltung der Liste der Bewegtbilder mit Tonspur',
         'Jedem Produkt kann ein Bewegtbild zugefügt werden. Es erscheint dann auf der Produktdetailseite.'
@@ -78,8 +79,8 @@ error_log( esc_url(set_url_scheme($item['url'], 'https')));
                                     <div
                                         class="hk-making-of-list-preview"
                                         data-video-url="<?php echo esc_url($this->secure_url($item['url'] ?? '')); ?>"
-                        data-poster-url="<?php echo esc_url($this->secure_url($item['thumbnail'] ?? '')); ?>" 
-                        data-playbutton="<?php echo !empty($item['show_play_button']) ? esc_url($this->secure_url($playbutton)) : ''; ?>"
+                                        data-poster-url="<?php echo esc_url($this->secure_url($item['thumbnail'] ?? '')); ?>" 
+                                        data-playbutton="<?php echo !empty($item['show_play_button']) ? esc_url($this->secure_url($playbutton)) : ''; ?>"
 
                                         data-video-url="<?php echo esc_url(set_url_scheme($item['url'], 'https')); ?>"
                                         data-poster-url="<?php echo esc_url(set_url_scheme($item['thumbnail'] ?? '', 'https')); ?>" 
