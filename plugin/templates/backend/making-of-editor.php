@@ -1,12 +1,12 @@
 <?php
 // Editor
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
-                [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
-                HOLZKATALOG_VERSION,
-                true
-            );
+wp_enqueue_script(
+    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
+    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
+    [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
+    HOLZKATALOG_VERSION,
+    true
+);
 $item = wp_parse_args($item ?? [], [
     'id'          => '',
     'title'       => '',
@@ -184,8 +184,25 @@ $max_upload = wp_max_upload_size();
                         placeholder="https://…">
 
                     <p class="description">
-                        URL des Videos bei YouTube, Rumble oder Odysee. Bei Rumble findet man die embed Url unter den drei Punkten.
+                        URL des Videos bei YouTube, Rumble oder Odysee. Bei Rumble findet man die Embed-URL unter den drei Punkten.
                     </p>
+                    <div class="warnung">
+                        <p>
+                            Bei der Nutzung eines externen Providers können sich folgende Nachteile ergeben:
+                        </p>
+                        <ul>
+                            <li>Abhängigkeit von Werbeeinblendungen und den Autoplay-Regelungen des Anbieters.</li>
+                            <li>
+                                Bereits beim Laden eines extern eingebundenen Videos können personenbezogene
+                                Daten, insbesondere die IP-Adresse und Browserinformationen, an den
+                                Plattformbetreiber und gegebenenfalls weitere Dritte übermittelt werden.
+                                Dies unterliegt den Anforderungen der DSGVO und gegebenenfalls des TDDDG.
+                                Je nach Einbindung sind eine vorherige Einwilligung und entsprechende
+                                Datenschutzhinweise erforderlich.
+                            </li>
+                            <li>Es entsteht ein Vertragsverhältnis mit dem Provider. Dadurch können Trafficbeschränkungen gelten oder zusätzliche Kosten entstehen.</li>
+                        </ul>
+                    </div>
                 </td>
             </tr>
             <tr>
