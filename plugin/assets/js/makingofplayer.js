@@ -50,8 +50,11 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     video.preload = 'none';
     video.poster = posterUrl || '';
     video.style.display = 'none';
+
     video.addEventListener('pause', () => {
         if (!video.ended) {
+            wrapper.style.position = 'absolute';
+            wrapper.style.inset = '0';
             wrapper.style.display = 'block';
         }
     });
@@ -61,8 +64,11 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     });
 
     video.addEventListener('ended', () => {
+        wrapper.style.position = 'absolute';
+        wrapper.style.inset = '0';
         wrapper.style.display = 'block';
     });
+
     const source = document.createElement('source');
     source.src = videoUrl;
     video.appendChild(source);
@@ -88,16 +94,16 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
             video.style.display = 'none';
         });
     });
- console.log('PLAYER INITIALISIERT', {
-    videoUrl,
-    posterUrl,
-    playbutton,
-    videoPoster: video.poster,
-    videoDisplay: video.style.display,
-    wrapperDisplay: wrapper.style.display,
-    buttonSrc: button.src,
-    buttonDisplay: button.style.display
-});
+    console.log('PLAYER INITIALISIERT', {
+        videoUrl,
+        posterUrl,
+        playbutton,
+        videoPoster: video.poster,
+        videoDisplay: video.style.display,
+        wrapperDisplay: wrapper.style.display,
+        buttonSrc: button.src,
+        buttonDisplay: button.style.display
+    });
     const setVideourl = url => {
         source.src = url;
         video.load();
