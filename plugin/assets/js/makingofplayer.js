@@ -25,6 +25,7 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
             width: 100%;
             height: 100%;
             object-fit: contain;
+             object-fit: cover; 
         }
         .hk-video-playbutton {
             position: absolute;
