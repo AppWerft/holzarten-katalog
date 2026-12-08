@@ -14,7 +14,7 @@ $playbuttons = [
     'wood'    => 'holz.svg',
     'classic' => 'red.svg',
     'minimal' => 'sw.svg',
-    'orange' => 'orange.svg',
+   
 ];
 
 $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
@@ -129,30 +129,32 @@ $max_upload = wp_max_upload_size();
                 </td>
             </tr>
             <tr class="hk-provider-self">
-                <th scope="row"></th>
-                <td>
-                    <?php
-                    $selected = '';
-                    foreach ($playbuttons as $value => $filename) :
-                        $url = HOLZKATALOG_URL
-                            . 'assets/images/playbuttons/'
-                            . $filename;
-                    ?>
-                        <label class="hk-playbutton-option">
-                            <input type="radio"
-                                name="hk_playbutton"
-                                value="<?php echo esc_attr($value); ?>"
-                                <?php checked($selected, $value); ?>>
+    <th scope="row">Playbutton-Design</th>
+    <td>
+        <div class="hk-playbutton-selector">
 
-                            <img src="<?php echo esc_url($url); ?>"
-                                alt="<?php echo esc_attr($value); ?>">
-                        </label>
-                    <?php endforeach; ?>
-                </td>
+            <?php
+            $selected = $item['playbutton'] ?? 'wood';
 
+            foreach ($playbuttons as $value => $filename) :
+                $url = HOLZKATALOG_URL
+                    . 'assets/images/playbuttons/'
+                    . $filename;
+            ?>
+                <label class="hk-playbutton-option">
+                    <input type="radio"
+                        name="hk_playbutton"
+                        value="<?php echo esc_attr($value); ?>"
+                        <?php checked($selected, $value); ?>>
 
+                    <img src="<?php echo esc_url($url); ?>"
+                        alt="<?php echo esc_attr($value); ?>">
+                </label>
+            <?php endforeach; ?>
 
-            </tr>
+        </div>
+    </td>
+</tr>
             <tr class="hk-provider-self">
                 <th scope="row">
                     <label for="hk_making_of_show_play_button">
