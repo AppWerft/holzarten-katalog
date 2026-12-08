@@ -2,25 +2,25 @@
 // Datei: hk_makingof-editor.js
 document.addEventListener('DOMContentLoaded', () => {
     const previewContainer = document.getElementById('hk-making-of-preview'),       
-        provider = document.getElementById('hk_making_of_provider'),
-        logo = document.getElementById('hk-provider-logo'),
-        urlInput = document.getElementById('hk_making_of_url'),
-        fileInput = document.getElementById('hk_making_of_file'),
-        thumbnail = document.getElementById('hk_making_of_thumbnail'),
-        thumbnailPreview = document.getElementById('hk-thumbnail-preview'),
-        player = document.getElementById('hk-preview-player'),
-        placeholder = document.getElementById('hk-preview-placeholder');
-    console.log(previewContainer,provider,logo);
-    if (!provider || !logo || !player) return;
+        providerSelect = document.getElementById('hk_making_of_provider'),
+        providerlogoImg = document.getElementById('hk-provider-logo'),
+        videoUrlInput = document.getElementById('hk_making_of_url'),
+        videofileInput = document.getElementById('hk_making_of_file'),
+        thumbnailfileInput = document.getElementById('hk_making_of_thumbnailfileInput'),
+        thumbnailpreviewDiv = document.getElementById('hk-thumbnail-preview'),
+        playerpreviewDiv = document.getElementById('hk-preview-player'),
+        placeholderP = document.getElementById('hk-preview-placeholder');
+    console.log(previewContainer,providerSelect,providerlogoImg);
+    if (!providerSelect || !providerlogoImg || !playerpreviewDiv) return;
 
-    const logos = {
+    const logoSVGs = {
         youtube: 'youtube.svg',
         rumble: 'rumble.svg',
         odysee: 'odysee.svg'
     };
 
     let videoObjectUrl = null;
-    let thumbnailObjectUrl = null;
+    let thumbnailfileInputObjectUrl = null;
 
 
     // --------------------------------------------------
@@ -28,20 +28,20 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------------------------------------------------
 
     function updateProvider(clearUrl = false) {
-
-        const value = provider.value;
+        console.log('updateProvider')
+        const value = providerSelect.value;
 
         if (clearUrl) {
-            if (urlInput) urlInput.value = '';
+            if (videoUrlInput) videoUrlInput.value = '';
             clearPreview();
         }
 
-        if (logos[value]) {
-            logo.src = hkMakingOf.logoUrl + logos[value];
-            logo.style.display = '';
+        if (logoSVGs[value]) {
+            providerlogoImg.src = hkMakingOf.logoUrl + logoSVGs[value];
+            providerlogoImg.style.display = '';
         } else {
-            logo.removeAttribute('src');
-            logo.style.display = 'none';
+            providerlogoImg.removeAttribute('src');
+            providerlogoImg.style.display = 'none';
         }
 
         document.querySelectorAll('.hk-provider-url').forEach(element => {
@@ -63,45 +63,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateThumbnailRequirement() {
 
-        if (!thumbnail) return;
+        if (!thumbnailfileInput) return;
 
-        const isSelf = provider.value === 'self';
-        const hasThumbnail = thumbnail.dataset.hasThumbnail === '1';
+        const isSelf = providerSelect.value === 'self';
+        const hasThumbnail = thumbnailfileInput.dataset.hasThumbnail === '1';
 
-        thumbnail.required = isSelf && !hasThumbnail;
+        thumbnailfileInput.required = isSelf && !hasThumbnail;
     }
 
-    thumbnail?.addEventListener('change', function () {
-
-        const file = this.files[0];
-
-        if (!file) return;
-
-        const allowedTypes = [
-            'image/jpeg',
-            'image/png',
-            'image/webp'
-        ];
-
-        if (!allowedTypes.includes(file.type)) {
-            alert('Bitte eine JPG-, PNG- oder WebP-Datei auswählen.');
-            this.value = '';
-            return;
-        }
-
-        if (thumbnailObjectUrl) {
-            URL.revokeObjectURL(thumbnailObjectUrl);
-        }
-
-        thumbnailObjectUrl = URL.createObjectURL(file);
-
-        const img = document.createElement('img');
-        img.src = thumbnailObjectUrl;
-        img.alt = 'Neue Bildvorschau';
-        img.style.cssText = 'max-width:240px;height:auto;display:block;';
-
-        thumbnailPreview.replaceChildren(img);
-    });
+    
 
     // --------------------------------------------------
     // Videovorschau
@@ -114,9 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
             videoObjectUrl = null;
         }
 
-        player.replaceChildren();
-        placeholder.textContent = message;
-        placeholder.hidden = false;
+        playerpreviewDiv.replaceChildren();
+        placeholderP.textContent = message;
+        placeholderP.hidden = false;
     }
 
     function getYouTubeId(url) {
@@ -225,14 +195,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updatePreview() {
 
-        const value = provider.value;
-        const url = urlInput?.value.trim() || '';
+        const value = providerSelect.value;
+        const url = videoUrlInput?.value.trim() || '';
 
         // Selbst gehostetes Video
         // Selbst gehostetes Video
         if (value === 'self') {
 
-            const file = fileInput?.files[0];
+            const file = videofileInput?.files[0];
 
             let videoUrl = hkMakingOf.videoUrl;
 
@@ -258,9 +228,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            player.replaceChildren();
+            playerpreviewDiv.replaceChildren();
 
-            const posterUrl = thumbnailObjectUrl ||
+            const posterUrl = thumbnailfileInputObjectUrl ||
                 previewContainer?.dataset.posterUrl ||
                 '';
 
@@ -273,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 videoUrl,
                 posterUrl,
                 playbutton,
-                thumbnailUrl: previewContainer?.dataset.posterUrl
+                thumbnailfileInputUrl: previewContainer?.dataset.posterUrl
             });
             const videoPlayer = createMakingOfPlayer(
                 videoUrl,
@@ -283,7 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             videoPlayer.element.style.width = '100%';
 
-            player.appendChild(videoPlayer.element);
+            playerpreviewDiv.appendChild(videoPlayer.element);
 
 
             const wrapper = videoPlayer.element.querySelector('.hk-video-poster-wrapper');
@@ -300,7 +270,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 buttonWidth: button.naturalWidth
             });
 
-            placeholder.hidden = true;
+            placeholderP.hidden = true;
 
             return;
         }
@@ -323,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        player.replaceChildren();
+        playerpreviewDiv.replaceChildren();
 
         const iframe = document.createElement('iframe');
         iframe.src = embed.url;
@@ -332,26 +302,65 @@ document.addEventListener('DOMContentLoaded', () => {
         iframe.allowFullscreen = true;
         iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
 
-        player.appendChild(iframe);
-        placeholder.hidden = true;
+        playerpreviewDiv.appendChild(iframe);
+        placeholderP.hidden = true;
     }
 
     // --------------------------------------------------
     // Event-Listener
     // --------------------------------------------------
+    
+    // Poster geändert
+    thumbnailfileInput?.addEventListener('change', function () {
 
-    provider.addEventListener('change', () => updateProvider(true));
+        const file = this.files[0];
 
-    urlInput?.addEventListener('input', updatePreview);
-    fileInput?.addEventListener('change', updatePreview);
+        if (!file) return;
+
+        const allowedTypes = [
+            'image/jpeg',
+            'image/png',
+            'image/webp'
+        ];
+
+        if (!allowedTypes.includes(file.type)) {
+            alert('Bitte eine JPG-, PNG- oder WebP-Datei auswählen.');
+            this.value = '';
+            return;
+        }
+
+        if (thumbnailfileInputObjectUrl) {
+            URL.revokeObjectURL(thumbnailfileInputObjectUrl);
+        }
+
+        thumbnailfileInputObjectUrl = URL.createObjectURL(file);
+
+        const img = document.createElement('img');
+        img.src = thumbnailfileInputObjectUrl;
+        img.alt = 'Neue Bildvorschau';
+        img.style.cssText = 'max-width:240px;height:auto;display:block;';
+
+        thumbnailpreviewDiv.replaceChildren(img);
+    });
+
+    // Provider geändert
+    providerSelect.addEventListener('change', () => updateProvider(true));
+
+    // 
+    videoUrlInput?.addEventListener('input', updatePreview);
+    
+    
+    videofileInput?.addEventListener('change', updatePreview);
+
     updateProvider();
+
     // Object-URLs beim Verlassen freigeben
     window.addEventListener('beforeunload', () => {
         if (videoObjectUrl) {
             URL.revokeObjectURL(videoObjectUrl);
         }
-        if (thumbnailObjectUrl) {
-            URL.revokeObjectURL(thumbnailObjectUrl);
+        if (thumbnailfileInputObjectUrl) {
+            URL.revokeObjectURL(thumbnailfileInputObjectUrl);
         }
     });
 });

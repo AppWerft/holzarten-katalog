@@ -1,12 +1,5 @@
 <?php
-// Editor
-wp_enqueue_script(
-    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
-    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
-    [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
-    HOLZKATALOG_VERSION,
-    true
-);
+
 $item = wp_parse_args($item ?? [], [
     'id'          => '',
     'title'       => '',
@@ -211,9 +204,9 @@ $max_upload = wp_max_upload_size();
                    
                     <div id="hk-making-of-preview"
                         style="max-width:640px;"
-                        data-video-url="<?php echo esc_url(set_url_scheme($item['url'], 'https')); ?>"
-                        data-poster-url="<?php echo esc_url(set_url_scheme($item['thumbnail'] ?? '', 'https')); ?>"
-                        data-playbutton="<?php echo !empty($item['show_play_button']) ? esc_url($playbutton): ''; ?>"
+                        data-video-url="<?php echo esc_url($this->secure_url($item['url'] ?? '')); ?>"
+                        data-poster-url="<?php echo esc_url($this->secure_url($item['thumbnail'] ?? '')); ?>" 
+                        data-playbutton="<?php echo !empty($item['show_play_button']) ? esc_url($this->secure_url($playbutton)) : ''; ?>"
                     >
                         <div id="hk-preview-player"></div>
 
