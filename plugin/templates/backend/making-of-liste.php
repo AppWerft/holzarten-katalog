@@ -1,8 +1,6 @@
 <div class="wrap">
     <?php
     
-    $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
-
     render_admin_header(
         'Verwaltung der Liste der Bewegtbilder mit Tonspur',
         'Jedem Produkt kann ein Bewegtbild zugefügt werden. Es erscheint dann auf der Produktdetailseite.'

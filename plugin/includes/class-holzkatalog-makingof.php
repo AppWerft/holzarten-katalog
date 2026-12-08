@@ -3,6 +3,8 @@
 class HOLZKATALOG_MakingOf
 {
     private $settings = [];
+    private $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
+
     private const FILE = 'making-of.json';
     private static $instance = null;
 
