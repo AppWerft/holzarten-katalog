@@ -208,10 +208,13 @@ $max_upload = wp_max_upload_size();
             <tr>
                 <th scope="row">Videovorschau</th>
                 <td>
+                    <?php  
+error_log( esc_url(set_url_scheme($item['url'], 'https'))); 
+?>"
                     <div id="hk-making-of-preview"
                         style="max-width:640px;"
-                        data-video-url="<?php echo esc_url($item['url']); ?>"
-                        data-poster-url="<?php echo esc_url($item['thumbnail']); ?>"
+                        data-video-url="<?php echo esc_url(set_url_scheme($item['url'], 'https')); ?>"
+                        data-poster-url="<?php echo esc_url(set_url_scheme($item['thumbnail'] ?? '', 'https')); ?>"
                         data-playbutton="<?php
                                             echo !empty($item['show_play_button'])
                                                 ? esc_url($playbutton)
