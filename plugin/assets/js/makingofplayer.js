@@ -1,7 +1,7 @@
 const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
-    console.log('video=',videoUrl)
-    console.log('poster=',posterUrl)
-    
+    console.log('video=', videoUrl)
+    console.log('poster=', posterUrl)
+
     const style = document.createElement('style');
     style.textContent = `
     .hk-video-poster-wrapper {
@@ -36,11 +36,23 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     container.className = 'hk-video-preview';
 
     const video = document.createElement('video');
-    video.controls = true;
+    video.controls = false;
     video.preload = 'none';
     video.poster = posterUrl || '';
     video.style.display = 'none';
+    video.addEventListener('pause', () => {
+        if (!video.ended) {
+            wrapper.style.display = 'block';
+        }
+    });
 
+    video.addEventListener('play', () => {
+        wrapper.style.display = 'none';
+    });
+
+    video.addEventListener('ended', () => {
+        wrapper.style.display = 'block';
+    });
     const source = document.createElement('source');
     source.src = videoUrl;
     video.appendChild(source);
@@ -101,7 +113,7 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         button.style.display = 'none';
         console.clear()
         button.onload = () => {
-           
+
             button.style.display = 'block';
         };
 
