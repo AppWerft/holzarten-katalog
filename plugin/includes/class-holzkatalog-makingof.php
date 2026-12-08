@@ -120,10 +120,11 @@ class HOLZKATALOG_MakingOf
                 'templates/backend/making-of-liste.php';
         }
     }
-    private function secure_url(string $url): string
+    private function secure_url(?string $url): string
     {
-        if (empty($url))
+        if (empty($url)) {
             return '';
+        }
         return set_url_scheme($url, 'https');
     }
     public static function get_embed_url(string $provider, string $url): string
