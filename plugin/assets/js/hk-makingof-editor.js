@@ -1,6 +1,6 @@
 
 document.addEventListener('DOMContentLoaded', () => {
-   
+    const previewContainer = document.getElementById('hk-making-of-preview');
     const provider = document.getElementById('hk_making_of_provider');
     const logo = document.getElementById('hk-provider-logo');
     const urlInput = document.getElementById('hk_making_of_url');
@@ -44,7 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
             posterUrl,
             playbuttonUrl || null
         );
-        videoPlayer.setPosterurl(posterUrl);
+
+
+
 
         element.appendChild(videoPlayer.element);
     });
@@ -71,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.querySelectorAll('.hk-provider-url').forEach(element => {
-            
+
             element.style.display = value !== 'self' ? 'table-row' : 'none';
         });
 
@@ -287,8 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
             player.replaceChildren();
 
             const posterUrl = thumbnailObjectUrl ||
-                thumbnail?.value ||
-                hkMakingOf.thumbnailUrl ||
+                previewContainer?.dataset.posterUrl ||
                 '';
 
             const playbutton = document.getElementById(
