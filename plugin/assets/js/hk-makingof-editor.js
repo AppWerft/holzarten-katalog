@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
             posterUrl,
             playbuttonUrl || null
         );
+        videoPlayer.setPosterurl(posterUrl);
 
         element.appendChild(videoPlayer.element);
     });
@@ -70,6 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         document.querySelectorAll('.hk-provider-url').forEach(element => {
+            
             element.style.display = value !== 'self' ? 'table-row' : 'none';
         });
 
