@@ -36,7 +36,7 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     container.className = 'hk-video-preview';
 
     const video = document.createElement('video');
-    video.controls = false;
+    video.controls = true;
     video.preload = 'none';
     video.poster = posterUrl || '';
     video.style.display = 'none';
