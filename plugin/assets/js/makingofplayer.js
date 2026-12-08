@@ -3,13 +3,14 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     const style = document.createElement('style');
     style.textContent = `
         .hk-video-preview {
-        position: relative;
-        width: 100%;
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
         }
         .hk-video-preview video {
             display: block;
             width: 100%;
-            height: auto;
+            height: 100%;
         }
         .hk-video-poster-wrapper {
             position: absolute;
