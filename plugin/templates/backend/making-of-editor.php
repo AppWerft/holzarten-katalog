@@ -290,8 +290,8 @@ $max_upload = wp_max_upload_size();
     }
 
     .hk-playbutton-option img {
-        width: 48px;
-        height: 48px;
+        width: 64px;
+        height: 64px;
         object-fit: contain;
         opacity: .4;
         filter: grayscale(1);
