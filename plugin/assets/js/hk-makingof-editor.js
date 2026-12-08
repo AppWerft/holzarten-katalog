@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------------------------------------------------
 
     function updateProvider(clearUrl = false) {
-        console.log('updateProvider')
+       
         const value = providerSelect.value;
 
         if (clearUrl) {
@@ -195,20 +195,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updatePreview() {
-        console.log('updatePreview')
+       
         const providername = providerSelect.value;
         const url = videoUrlInput?.value.trim() || '';
 
         // Selbst gehostetes Video
-        // Selbst gehostetes Video
         if (providername === 'self') {
-
             const file = videofileInput?.files[0];
-
             let videoUrl = hkMakingOf.videoUrl;
-            console.log('videoUrl='+videoUrl)
+            console.log('videoUrl='+videoUrl,file);
             if (file) {
-
                 if (videoObjectUrl) {
                     URL.revokeObjectURL(videoObjectUrl);
                 }
