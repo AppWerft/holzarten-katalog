@@ -313,6 +313,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
             player.appendChild(videoPlayer.element);
 
+
+            const wrapper = videoPlayer.element.querySelector('.hk-video-poster-wrapper');
+            const poster = videoPlayer.element.querySelector('.hk-video-poster');
+            const button = videoPlayer.element.querySelector('.hk-video-playbutton');
+
+            console.log('DOM-ZUSTAND:', {
+                wrapperDisplay: getComputedStyle(wrapper).display,
+                posterSrc: poster.src,
+                posterDisplay: getComputedStyle(poster).display,
+                posterComplete: poster.complete,
+                posterWidth: poster.naturalWidth,
+                buttonDisplay: getComputedStyle(button).display,
+                buttonWidth: button.naturalWidth
+            });
+
             placeholder.hidden = true;
 
             return;
