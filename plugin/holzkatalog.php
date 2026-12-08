@@ -109,7 +109,8 @@ add_filter(
 HOLZKATALOG_Assets::init();
 HOLZKATALOG_Settings::init();
 
-define('HOLZKATALOG_URL', set_url_scheme(plugin_dir_url(__FILE__), 'https'));
+define('HOLZKATALOG_URL', plugin_dir_url(__FILE__));
+
 
 
 add_action('woocommerce_loaded', function () {
