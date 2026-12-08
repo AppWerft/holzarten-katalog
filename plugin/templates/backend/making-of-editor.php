@@ -186,9 +186,9 @@ $max_upload = wp_max_upload_size();
                     <p class="description">
                         URL des Videos bei YouTube, Rumble oder Odysee. Bei Rumble findet man die Embed-URL unter den drei Punkten.
                     </p>
-                    <div class="warnung" style="color:red">
+                    <div class="warnung" style="color:darkred;margin-top:20px">
                         <p>
-                            Bei der Nutzung eines externen Providers können sich folgende Nachteile ergeben:
+                            <b>Bei der Nutzung eines externen Providers können sich folgende Nachteile ergeben:</b>
                         </p>
                         <ul>
                             <li>Abhängigkeit von Werbeeinblendungen und den Autoplay-Regelungen des Anbieters.</li>
