@@ -12,8 +12,9 @@ $item = wp_parse_args($item ?? [], [
 
 $playbuttons = [
     'wood'    => 'wood.svg',
-    'classic' => 'classic.svg',
-    'minimal' => 'minimal.svg',
+    'classic' => 'red.svg',
+    'minimal' => 'sw.svg',
+    'orange' => 'orange.svg',
 ];
 
 $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
@@ -131,7 +132,7 @@ $max_upload = wp_max_upload_size();
                 <th scope="row"></th>
                 <td>
                     <?php
-                    $selected ='';
+                    $selected = '';
                     foreach ($playbuttons as $value => $filename) :
                         $url = HOLZKATALOG_URL
                             . 'assets/images/playbuttons/'
@@ -264,3 +265,51 @@ $max_upload = wp_max_upload_size();
     </p>
 
 </div>
+<style>
+    .hk-playbutton-selector {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .hk-playbutton-option {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        padding: 6px;
+        border: 2px solid transparent;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .hk-playbutton-option input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .hk-playbutton-option img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+        opacity: .4;
+        filter: grayscale(1);
+        transition: opacity .15s, filter .15s;
+    }
+
+    .hk-playbutton-option:has(input:checked) {
+        border-color: #2271b1;
+        background: #f0f6fc;
+    }
+
+    .hk-playbutton-option:has(input:checked) img {
+        opacity: 1;
+        filter: none;
+    }
+
+    .hk-playbutton-option:focus-within {
+        outline: 2px solid #2271b1;
+        outline-offset: 2px;
+    }   
+</style>
