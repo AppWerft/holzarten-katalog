@@ -1,7 +1,7 @@
 
 // Datei: hk_makingof-editor.js
 document.addEventListener('DOMContentLoaded', () => {
-    const previewContainer = document.getElementById('hk-making-of-preview'),       
+    const previewContainer = document.getElementById('hk-making-of-preview'),
         providerSelect = document.getElementById('hk_making_of_provider'),
         providerlogoImg = document.getElementById('hk-provider-logo'),
         videoUrlInput = document.getElementById('hk_making_of_url'),
@@ -10,8 +10,8 @@ document.addEventListener('DOMContentLoaded', () => {
         thumbnailpreviewDiv = document.getElementById('hk-thumbnail-preview'),
         playerpreviewDiv = document.getElementById('hk-preview-player'),
         placeholderP = document.getElementById('hk-preview-placeholder');
-        
-    console.log(previewContainer,providerSelect,providerlogoImg);
+
+    console.log(previewContainer, providerSelect, providerlogoImg);
     if (!providerSelect || !providerlogoImg || !playerpreviewDiv) return;
 
     const logoSVGs = {
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------------------------------------------------
 
     function updateProvider(clearUrl = false) {
-       
+
         const value = providerSelect.value;
 
         if (clearUrl) {
@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         thumbnailfileInput.required = isSelf && !hasThumbnail;
     }
 
-    
+
 
     // --------------------------------------------------
     // Videovorschau
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updatePreview() {
-       
+
         const providername = providerSelect.value;
         const url = videoUrlInput?.value.trim() || '';
 
@@ -203,7 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (providername === 'self') {
             const file = videofileInput?.files[0];
             let videoUrl = hkMakingOf.videoUrl;
-            console.log('videoUrl='+videoUrl,file);
+            console.log('videoUrl=' + videoUrl, file);
             if (file) {
                 if (videoObjectUrl) {
                     URL.revokeObjectURL(videoObjectUrl);
@@ -251,7 +251,10 @@ document.addEventListener('DOMContentLoaded', () => {
             videoPlayer.element.style.width = '100%';
 
             playerpreviewDiv.appendChild(videoPlayer.element);
-
+            console.log('playerpreviewDiv')
+            videoPlayer.element.style.width = '100%';
+            videoPlayer.element.style.display = 'block';
+            videoPlayer.element.style.minHeight = '200px';
 
             const wrapper = videoPlayer.element.querySelector('.hk-video-poster-wrapper');
             const poster = videoPlayer.element.querySelector('.hk-video-poster');
@@ -306,7 +309,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --------------------------------------------------
     // Event-Listener
     // --------------------------------------------------
-    
+
     // Poster geändert
     thumbnailfileInput?.addEventListener('change', function () {
 
@@ -345,8 +348,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 
     videoUrlInput?.addEventListener('input', updatePreview);
-    
-    
+
+
     videofileInput?.addEventListener('change', updatePreview);
 
     updateProvider();
