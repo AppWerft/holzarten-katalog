@@ -71,6 +71,7 @@ class HOLZKATALOG_MakingOf
             HOLZKATALOG_VERSION,
             true
         );
+        error_log(HOLZKATALOG_JS::MAKINGOFPLAYER . ' eingebunden');
         $edit_id = sanitize_text_field(
             wp_unslash($_GET['edit'] ?? '')
         );
@@ -109,13 +110,13 @@ class HOLZKATALOG_MakingOf
         } else {
             // Einbindung Playeraufrufer nur für Videoliste
             wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
+                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
                 [],
                 HOLZKATALOG_VERSION,
                 true
             );
-
+            error_log(HOLZKATALOG_JS::HK_MAKING_OF_PLAYER . ' eingebunden' );
             $items = self::get_all();
 
             include HOLZKATALOG_PLUGIN_DIR .
