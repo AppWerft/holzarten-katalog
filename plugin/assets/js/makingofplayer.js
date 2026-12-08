@@ -4,30 +4,44 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
 
     const style = document.createElement('style');
     style.textContent = `
-    .hk-video-poster-wrapper {
-        position: relative;
-        display: inline-block;
-        cursor: pointer;
-    }
+    .hk-video-preview {
+    position: relative;
+    width: 100%;
+}
 
-    .hk-video-poster {
-        display: block;
-        width: 100%;
-        height: auto;
-    }
+.hk-video-preview video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 
-    .hk-video-playbutton {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        z-index: 1111;
-        transform: translate(-50%, -50%);
-        width: 56px;
-        height: 56px;
-        object-fit: contain;
-        pointer-events: none;
-        display: none;
-    }
+.hk-video-poster-wrapper {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.hk-video-poster {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.hk-video-playbutton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 11;
+}
 `;
 
 
