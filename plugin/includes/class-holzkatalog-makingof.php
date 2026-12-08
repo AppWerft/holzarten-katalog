@@ -54,12 +54,14 @@ class HOLZKATALOG_MakingOf
             'hk_settings_making_of',
             [$this, 'render'],
             HOLZKATALOG_SUBMENU::TONBEWEGTBILDER
-
         );
     }
 
     public function render()
     {
+        // Einbindung des eigentlichen Players,
+        // wird für Liste und Editor benötigt
+
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
@@ -74,13 +76,20 @@ class HOLZKATALOG_MakingOf
         $is_new = ($_GET['action'] ?? '') === 'new';
 
         if ($edit_id !== '' || $is_new) {
+            // Einbindung JS für Aufruf des Players
+            // für Editor
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
+                [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
+                HOLZKATALOG_VERSION,
+                true
+            );
+            // Hier Logik für Editor:
             $item = $edit_id !== '' ? self::get($edit_id) : [];
             if ($edit_id !== '' && !$item) {
                 wp_die('Das Making-of-Video wurde nicht gefunden.');
             }
-
-
-
 
             wp_localize_script(
                 'hk-making-of-editor',
@@ -93,12 +102,10 @@ class HOLZKATALOG_MakingOf
                         'assets/images/holz-playbutton.svg',
                 ]
             );
-
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
         } else {
-
-            // Player-Funktion für die Videoliste
+            // Einbindung Playeraufrufer nur für Videoliste
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
@@ -115,10 +122,8 @@ class HOLZKATALOG_MakingOf
     }
     private function secure_url(string $url): string
     {
-        if (empty($url)) {
+        if (empty($url))
             return '';
-        }
-
         return set_url_scheme($url, 'https');
     }
     public static function get_embed_url(string $provider, string $url): string
