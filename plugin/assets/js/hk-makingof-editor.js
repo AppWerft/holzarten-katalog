@@ -297,7 +297,12 @@ document.addEventListener('DOMContentLoaded', () => {
             )?.checked
                 ? hkMakingOf.playbuttonUrl
                 : null;
-
+            console.log('EDITOR PLAYER:', {
+                videoUrl,
+                posterUrl,
+                playbutton,
+                thumbnailUrl: previewContainer?.dataset.posterUrl
+            });
             const videoPlayer = createMakingOfPlayer(
                 videoUrl,
                 posterUrl,

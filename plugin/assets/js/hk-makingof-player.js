@@ -20,4 +20,4 @@ document.addEventListener('DOMContentLoaded', () => {
         element.appendChild(videoPlayer.element);
     });
 
-});
+}); 
