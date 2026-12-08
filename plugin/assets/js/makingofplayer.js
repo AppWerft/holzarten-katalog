@@ -1,5 +1,4 @@
 const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
-   
 
     const style = document.createElement('style');
     style.textContent = `

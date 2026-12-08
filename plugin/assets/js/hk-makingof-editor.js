@@ -1,55 +1,27 @@
 
+// Datei: hk_makingof-editor.js
 document.addEventListener('DOMContentLoaded', () => {
-    const previewContainer = document.getElementById('hk-making-of-preview');
-    const provider = document.getElementById('hk_making_of_provider');
-    const logo = document.getElementById('hk-provider-logo');
-    const urlInput = document.getElementById('hk_making_of_url');
-    const fileInput = document.getElementById('hk_making_of_file');
-
-    const thumbnail = document.getElementById('hk_making_of_thumbnail');
-    const thumbnailPreview = document.getElementById('hk-thumbnail-preview');
-
-    const player = document.getElementById('hk-preview-player');
-    const placeholder = document.getElementById('hk-preview-placeholder');
-
+    const previewContainer = document.getElementById('hk-making-of-preview'),       
+        provider = document.getElementById('hk_making_of_provider'),
+        logo = document.getElementById('hk-provider-logo'),
+        urlInput = document.getElementById('hk_making_of_url'),
+        fileInput = document.getElementById('hk_making_of_file'),
+        thumbnail = document.getElementById('hk_making_of_thumbnail'),
+        thumbnailPreview = document.getElementById('hk-thumbnail-preview'),
+        player = document.getElementById('hk-preview-player'),
+        placeholder = document.getElementById('hk-preview-placeholder');
+    console.log(previewContainer,provider,logo);
     if (!provider || !logo || !player) return;
 
     const logos = {
         youtube: 'youtube.svg',
         rumble: 'rumble.svg',
         odysee: 'odysee.svg'
-
     };
 
     let videoObjectUrl = null;
     let thumbnailObjectUrl = null;
 
-    // --------------------------------------------------
-    // Vorschau in der Verwaltungsliste
-    // --------------------------------------------------
-    console.log('Vorschau in der Verwaltungsliste')
-    document.querySelectorAll('.hk-making-of-list-preview').forEach(element => {
-
-        const videoUrl = element.dataset.videoUrl;
-        const posterUrl = element.dataset.posterUrl;
-        const playbuttonUrl = element.dataset.playbutton;
-
-        if (!videoUrl || !posterUrl) {
-            element.textContent = 'Noch keine Videovorschau verfügbar.';
-            return;
-        }
-
-        const videoPlayer = createMakingOfPlayer(
-            videoUrl,
-            posterUrl,
-            playbuttonUrl || null
-        );
-
-
-
-
-        element.appendChild(videoPlayer.element);
-    });
 
     // --------------------------------------------------
     // Provider umschalten
@@ -372,22 +344,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     urlInput?.addEventListener('input', updatePreview);
     fileInput?.addEventListener('change', updatePreview);
-
     updateProvider();
-
     // Object-URLs beim Verlassen freigeben
     window.addEventListener('beforeunload', () => {
-
         if (videoObjectUrl) {
             URL.revokeObjectURL(videoObjectUrl);
         }
-
         if (thumbnailObjectUrl) {
             URL.revokeObjectURL(thumbnailObjectUrl);
         }
     });
-
-
 });
 
 
