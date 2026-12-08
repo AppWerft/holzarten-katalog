@@ -60,10 +60,17 @@ class HOLZKATALOG_MakingOf
 
     public function render()
     {
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
+            [],
+            HOLZKATALOG_VERSION,
+            true
+        );
         $edit_id = sanitize_text_field(
             wp_unslash($_GET['edit'] ?? '')
         );
-        
+
         $is_new = ($_GET['action'] ?? '') === 'new';
 
         if ($edit_id !== '' || $is_new) {
@@ -72,23 +79,8 @@ class HOLZKATALOG_MakingOf
                 wp_die('Das Making-of-Video wurde nicht gefunden.');
             }
 
-            // Player-Funktion
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
-                [],
-                HOLZKATALOG_VERSION,
-                true
-            );
 
-            // Editor
-            wp_enqueue_script(
-                'hk-making-of-editor',
-                HOLZKATALOG_PLUGIN_URL . 'assets/js/hk-makingof-editor.js',
-                [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
-                HOLZKATALOG_VERSION,
-                true
-            );
+
 
             wp_localize_script(
                 'hk-making-of-editor',
@@ -120,6 +112,14 @@ class HOLZKATALOG_MakingOf
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-liste.php';
         }
+    }
+    private function secure_url(string $url): string
+    {
+        if (empty($url)) {
+            return '';
+        }
+
+        return set_url_scheme($url, 'https');
     }
     public static function get_embed_url(string $provider, string $url): string
     {
