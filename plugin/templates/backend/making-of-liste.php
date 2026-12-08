@@ -80,13 +80,13 @@
 
                                     <div
                                         class="hk-making-of-list-preview"
-                                        data-video-url="<?php echo esc_url($item['url']); ?>"
-                                        data-poster-url="<?php echo esc_url($item['thumbnail'] ?? ''); ?>"
-                                        data-playbutton="<?php
-                                                            echo !empty($item['show_play_button'])
-                                                                ? esc_url(HOLZKATALOG_URL . 'assets/images/holz-playbutton.svg')
-                                                                : '';
-                                                            ?>">
+                                        data-video-url="<?php echo esc_url(set_url_scheme($item['url'], 'https')); ?>"
+                                        data-poster-url="<?php echo esc_url(set_url_scheme($item['thumbnail'] ?? '', 'https')); ?>" data-playbutton="
+                                        <?php
+                                        echo !empty($item['show_play_button'])
+                                            ? esc_url(HOLZKATALOG_URL . 'assets/images/holz-playbutton.svg')
+                                            : '';
+                                        ?>">
                                     </div>
 
                                 <?php else : ?>
@@ -170,7 +170,7 @@
     .hk-making-of-list-preview .hk-video-preview {
         width: 220px;
         height: 124px;
-         border-radius:5px;
+        border-radius: 5px;
     }
 
     .hk-making-of-list-preview .hk-video-poster-wrapper,
@@ -189,6 +189,6 @@
         width: 220px;
         height: 124px;
         border: 0;
-        border-radius:5px;
+        border-radius: 5px;
     }
 </style>
