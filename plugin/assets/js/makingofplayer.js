@@ -98,10 +98,10 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
         poster.style.display = url ? 'block' : 'none';
         video.poster = url || '';
 
-        // Ohne Vorschaubild das Video direkt anzeigen
         if (url) {
             wrapper.style.display = 'block';
             video.style.display = 'none';
+            enablePlaybutton(playbutton);
         } else {
             wrapper.style.display = 'none';
             video.style.display = 'block';
