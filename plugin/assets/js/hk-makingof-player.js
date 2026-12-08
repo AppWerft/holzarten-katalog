@@ -1,7 +1,5 @@
-document.addEventListener('DOMContentLoaded', () => {
-    alert('hk-making-of-player')
+document.addEventListener('DOMContentLoaded', () => { 
     document.querySelectorAll('.hk-making-of-list-preview').forEach(element => {
-
         const videoUrl = element.dataset.videoUrl;
         const posterUrl = element.dataset.posterUrl;
         const playbuttonUrl = element.dataset.playbutton;
