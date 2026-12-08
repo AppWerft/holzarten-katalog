@@ -1,6 +1,5 @@
 const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
-    console.log('video=', videoUrl)
-    console.log('poster=', posterUrl)
+   
 
     const style = document.createElement('style');
     style.textContent = `
@@ -87,7 +86,16 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
             video.style.display = 'none';
         });
     });
-
+ console.log('PLAYER INITIALISIERT', {
+    videoUrl,
+    posterUrl,
+    playbutton,
+    videoPoster: video.poster,
+    videoDisplay: video.style.display,
+    wrapperDisplay: wrapper.style.display,
+    buttonSrc: button.src,
+    buttonDisplay: button.style.display
+});
     const setVideourl = url => {
         source.src = url;
         video.load();
