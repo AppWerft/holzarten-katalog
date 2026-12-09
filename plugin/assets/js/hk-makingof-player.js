@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        createMakingOfPlayer(
+        let videoPlayer= createMakingOfPlayer(
             videoUrl,
             posterUrl,
             hkMakingOf.playbuttonUrl,
