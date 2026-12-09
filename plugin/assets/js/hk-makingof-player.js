@@ -14,8 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
         createMakingOfPlayer(
             videoUrl,
             posterUrl,
-            hkMakingOfPlayer.playbuttonUrl,
-            hkMakingOfPlayer.playbuttonSize
+            hkMakingOf.playbuttonUrl,
+            hkMakingOf.playbuttonSize
         );
 
         element.appendChild(videoPlayer.element);
