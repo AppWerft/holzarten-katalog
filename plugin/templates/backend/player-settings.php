@@ -142,16 +142,14 @@
         height: 96px;
         object-fit: contain;
         opacity: .4;
-        /* filter: grayscale(.6);*/
         transition: opacity .15s, filter .15s;
     }
 
     .hk-playbutton-option:has(input:checked) {
         border-color: #2271b1;
-        background-image: url('../images/playbuttons/_.png');
+        background-image: url('<?php echo esc_url(HOLZKATALOG_PLUGIN_URL . 'assets/images/playbuttons/_.png'); ?>');
         background-repeat: repeat;
         background-position: center;
-
     }
 
     .hk-playbutton-option:has(input:checked) img {

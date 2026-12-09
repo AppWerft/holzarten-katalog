@@ -11,7 +11,6 @@ document.addEventListener('DOMContentLoaded', () => {
         playerpreviewDiv = document.getElementById('hk-preview-player'),
         placeholderP = document.getElementById('hk-preview-placeholder');
 
-    console.log(previewContainer, providerSelect, providerlogoImg);
     if (!providerSelect || !providerlogoImg || !playerpreviewDiv) return;
 
     const logoSVGs = {
@@ -203,8 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (providername === 'self') {
             const file = videofileInput?.files[0];
             let videoUrl = hkMakingOf.videoUrl;
-            console.log('videoUrl=' + videoUrl, file);
-            if (file) {
+           if (file) {
                 if (videoObjectUrl) {
                     URL.revokeObjectURL(videoObjectUrl);
                 }
@@ -236,12 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
             )?.checked
                 ? hkMakingOf.playbuttonUrl
                 : null;
-            console.log('EDITOR PLAYER:', {
-                videoUrl,
-                posterUrl,
-                playbutton,
-                thumbnailfileInputUrl: previewContainer?.dataset.posterUrl
-            });
+          
             createMakingOfPlayer(
                 videoUrl,
                 posterUrl,
@@ -252,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
             videoPlayer.element.style.width = '100%';
 
             playerpreviewDiv.appendChild(videoPlayer.element);
-            console.log('playerpreviewDiv')
+           
             videoPlayer.element.style.width = '100%';
             videoPlayer.element.style.display = 'block';
             videoPlayer.element.style.minHeight = '200px';
@@ -260,16 +253,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const wrapper = videoPlayer.element.querySelector('.hk-video-poster-wrapper');
             const poster = videoPlayer.element.querySelector('.hk-video-poster');
             const button = videoPlayer.element.querySelector('.hk-video-playbutton');
-
-            console.log('DOM-ZUSTAND:', {
-                wrapperDisplay: getComputedStyle(wrapper).display,
-                posterSrc: poster.src,
-                posterDisplay: getComputedStyle(poster).display,
-                posterComplete: poster.complete,
-                posterWidth: poster.naturalWidth,
-                buttonDisplay: getComputedStyle(button).display,
-                buttonWidth: button.naturalWidth
-            });
 
             placeholderP.hidden = true;
 
