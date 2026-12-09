@@ -18,8 +18,11 @@
             'playbutton_size' => 60,
         ]
     );
-    ?>
-
+    if (isset($_GET['settings_saved'])) : ?>
+        <div class="notice notice-success is-dismissible">
+            <p>Player-Einstellungen wurden gespeichert.</p>
+        </div>
+    <?php endif; ?>
     <form method="post">
 
         <?php wp_nonce_field('hk_save_player_settings', 'hk_player_settings_nonce'); ?>
