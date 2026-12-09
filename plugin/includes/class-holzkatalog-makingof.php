@@ -122,6 +122,9 @@ class HOLZKATALOG_MakingOf
 
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-liste.php';
+            include HOLZKATALOG_PLUGIN_DIR .
+                'templates/backend/player-settings.php';
+                
         }
     }
     private function secure_url(?string $url): string
