@@ -11,10 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        const videoPlayer = createMakingOfPlayer(
+        createMakingOfPlayer(
             videoUrl,
             posterUrl,
-            playbuttonUrl || null
+            hkMakingOf.playbuttonUrl,
+            hkMakingOf.playbuttonSize
         );
 
         element.appendChild(videoPlayer.element);

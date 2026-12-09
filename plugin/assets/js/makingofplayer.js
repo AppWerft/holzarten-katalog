@@ -1,4 +1,8 @@
-const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
+const createMakingOfPlayer = (
+        videoUrl, 
+        posterUrl, 
+        playbutton = null,
+        playbuttonSize = 60) => {
 
     const style = document.createElement('style');
     style.textContent = `
@@ -38,6 +42,18 @@ const createMakingOfPlayer = (videoUrl, posterUrl, playbutton = null) => {
     pointer-events: none;
     z-index: 11;
 }   
+
+.hk-video-playbutton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: ${playbuttonSize}px;
+    height: ${playbuttonSize}px;
+    object-fit: contain;
+    pointer-events: none;
+    z-index: 11;
+}
     `;
 
 

@@ -93,7 +93,7 @@ class HOLZKATALOG_MakingOf
             if ($edit_id !== '' && !$item) {
                 wp_die('Das Making-of-Video wurde nicht gefunden.');
             }
-
+            $player_settings = self::get_player_settings();
             wp_localize_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 'hkMakingOf',
@@ -102,8 +102,8 @@ class HOLZKATALOG_MakingOf
                     'videoUrl'      => $this->secure_url($item['url'] ?? ''),
                     'posterUrl'     => $this->secure_url($item['thumbnail'] ?? ''),
                     'provider'      => $item['provider'] ?? 'self',
-                    'playbuttonUrl' => HOLZKATALOG_PLUGIN_URL .
-                        'assets/images/holz-playbutton.svg',
+                    'playbuttonUrl' => $player_settings['playbuttonUrl'],
+                    'playbuttonSize' => $player_settings['playbutton_size'],
                     'showPlayButton' => !empty($item['show_play_button']),
                 ]
             );
@@ -230,6 +230,39 @@ class HOLZKATALOG_MakingOf
         }
 
         return null;
+    }
+    public static function get_player_settings(): array
+    {
+        $playbuttons = [
+            'wood'    => 'holz.svg',
+            'classic' => 'red.svg',
+            'minimal' => 'sw.svg',
+        ];
+
+        $settings = wp_parse_args(
+            get_option(HOLZKATALOG_OPTIONS::PLAYER_SETTINGS, []),
+            [
+                'playbutton'      => 'wood',
+                'playbutton_size' => 60,
+            ]
+        );
+
+        $design = $settings['playbutton'];
+
+        if (!isset($playbuttons[$design])) {
+            $design = 'wood';
+        }
+
+        return [
+            'playbutton' => $design,
+            'playbutton_size' => max(
+                30,
+                min(100, absint($settings['playbutton_size']))
+            ),
+            'playbuttonUrl' => HOLZKATALOG_PLUGIN_URL
+                . 'assets/images/playbuttons/'
+                . $playbuttons[$design],
+        ];
     }
     public static function get_all(): array
     {
@@ -380,6 +413,7 @@ class HOLZKATALOG_MakingOf
         ];
 
         update_option(HOLZKATALOG_OPTIONS::PLAYER_SETTINGS, $settings);
+
         wp_safe_redirect(
             add_query_arg(
                 [
@@ -390,7 +424,6 @@ class HOLZKATALOG_MakingOf
             )
         );
         exit;
-       
     }
     public static function save()
     {
