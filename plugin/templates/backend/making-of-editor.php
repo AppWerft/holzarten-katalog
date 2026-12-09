@@ -8,6 +8,8 @@ $item = wp_parse_args($item ?? [], [
     'url'         => '',
     'thumbnail'   => '',
     'show_play_button' => 0,
+    'playbutton' => 'wood',
+    'playbuttonsize' => 48,
 ]);
 
 $playbuttons = [
@@ -158,18 +160,19 @@ $max_upload = wp_max_upload_size();
             <tr class="hk-provider-self">
                 <th scope="row">
                     <label for="hk_making_of_show_play_button">
-                        Abspielbutton anzeigen
+                        Größe des Abspielbuttons
                     </label>
                 </th>
                 <td>
                     <input
-                        type="checkbox"
-                        id="hk_making_of_show_play_button"
-                        name="hk_making_of_show_play_button"
-                        value="1"
-                        <?php checked(
-                            !empty($item['show_play_button'])
-                        ); ?>>
+                        type="range"
+                        min=30
+                        max=100
+                        step=5
+                        id="hk_making_of_playbuttonsize"
+                        name="hk_making_of_playbuttonsize"
+                       
+                       >
                     <img
                         src="<?php echo esc_url($playbutton); ?>"
                         style="height: 36px; width: auto; vertical-align: middle;"
@@ -267,51 +270,3 @@ $max_upload = wp_max_upload_size();
     </p>
 
 </div>
-<style>
-    .hk-playbutton-selector {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .hk-playbutton-option {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 64px;
-        height: 64px;
-        padding: 6px;
-        border: 2px solid transparent;
-        border-radius: 6px;
-        cursor: pointer;
-    }
-
-    .hk-playbutton-option input {
-        position: absolute;
-        opacity: 0;
-    }
-
-    .hk-playbutton-option img {
-        width: 64px;
-        height: 64px;
-        object-fit: contain;
-        opacity: .4;
-       /* filter: grayscale(.6);*/
-        transition: opacity .15s, filter .15s;
-    }
-
-    .hk-playbutton-option:has(input:checked) {
-        border-color: #2271b1;
-        background: #f0f6fc;
-    }
-
-    .hk-playbutton-option:has(input:checked) img {
-        opacity: 1;
-        filter: none;
-    }
-
-    .hk-playbutton-option:focus-within {
-        outline: 2px solid #2271b1;
-        outline-offset: 2px;
-    }   
-</style>

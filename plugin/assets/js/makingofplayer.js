@@ -124,7 +124,15 @@ const createMakingOfPlayer = (
         source.src = url;
         video.load();
     };
+const setPlaybutton = url => {
+    playbutton = url;
 
+    if (url) {
+        enablePlaybutton(url);
+    } else {
+        disablePlaybutton();
+    }
+};
     const setPosterurl = url => {
         poster.src = url || '';
         poster.style.display = url ? 'block' : 'none';
@@ -183,6 +191,7 @@ const createMakingOfPlayer = (
         setVideourl,
         setPosterurl,
         enablePlaybutton,
-        disablePlaybutton
+        disablePlaybutton,
+        setPlaybutton
     };
 };

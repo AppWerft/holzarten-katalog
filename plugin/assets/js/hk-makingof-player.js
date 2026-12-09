@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const videoUrl = element.dataset.videoUrl;
         const posterUrl = element.dataset.posterUrl;
-        const playbuttonUrl = element.dataset.playbutton;
+       
 
         if (!videoUrl || !posterUrl) {
             element.textContent = 'Noch keine Videovorschau verfügbar.';
@@ -20,23 +20,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
         element.appendChild(videoPlayer.element);
     });
-    document.querySelectorAll('input[name="hk_player_settings[playbutton]"]').forEach(radio => {
-        console.log('radiolistener')
+    let listPlayer = null;
+
+    // Einmalige Initialisierung
+    listPlayer = createMakingOfPlayer(
+        videoUrl,
+        posterUrl,
+        playbutton,
+        playbuttonSize
+    );
+
+    document.querySelector('.hk-making-of-list-preview')
+        .appendChild(listPlayer.element);
+
+
+    // Radioliste
+    document.querySelectorAll(
+        'input[name="hk_player_settings[playbutton]"]'
+    ).forEach(radio => {
+
         radio.addEventListener('change', function () {
 
-            if (!this.checked) {
+            if (!this.checked || !listPlayer) {
                 return;
             }
 
-            const player = document.querySelector(
-                '.hk-making-of-list-preview .hk-video-playbutton'
-            );
-
-            if (!player) {
-                return;
-            }
-
-            player.src = playbuttons[this.value];
+            listPlayer.setPlaybutton(this.value);
 
         });
 
