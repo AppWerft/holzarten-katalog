@@ -72,6 +72,17 @@ class HOLZKATALOG_MakingOf
             HOLZKATALOG_VERSION,
             true
         );
+        $player_settings = self::get_player_settings();
+
+        $player_config = [
+            'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
+            'videoUrl'       => '',
+            'posterUrl'      => '',
+            'provider'       => 'self',
+            'playbuttonUrl'  => $player_settings['playbuttonUrl'],
+            'playbuttonSize' => $player_settings['playbutton_size'],
+            'showPlayButton' => true,
+        ];
         $edit_id = sanitize_text_field(
             wp_unslash($_GET['edit'] ?? '')
         );
@@ -80,7 +91,7 @@ class HOLZKATALOG_MakingOf
 
         if ($edit_id !== '' || $is_new) {
             // Einbindung JS für Aufruf des Players
-            // für Editor
+            // und für Editor
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
@@ -97,19 +108,16 @@ class HOLZKATALOG_MakingOf
             wp_localize_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 'hkMakingOf',
-                [
-                    'logoUrl'       => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
-                    'videoUrl'      => $this->secure_url($item['url'] ?? ''),
-                    'posterUrl'     => $this->secure_url($item['thumbnail'] ?? ''),
-                    'provider'      => $item['provider'] ?? 'self',
-                    'playbuttonUrl' => $player_settings['playbuttonUrl'],
-                    'playbuttonSize' => $player_settings['playbutton_size'],
-                    'showPlayButton' => !empty($item['show_play_button']),
-                ]
+                $player_config
             );
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
         } else {
+            wp_localize_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+                'hkMakingOf',
+                $player_config
+            );
             // Einbindung Playeraufrufer nur für Videoliste
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
