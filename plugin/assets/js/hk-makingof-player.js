@@ -54,14 +54,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll(
         'input[name="hk_player_settings[playbutton]"]'
     ).forEach(radio => {
-
+        console.log(radio)
         radio.addEventListener('change', function () {
-
             if (!this.checked) return;
-
             setButtonUrl(this.value);
         });
-
     });
 
 
@@ -69,9 +66,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll(
         'input[name="hk_player_settings[playbutton_size]"]'
     ).forEach(slider => {
-
         slider.addEventListener('input', function () {
-
             setButtonSize(this.value);
         });
 
