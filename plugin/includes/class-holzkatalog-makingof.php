@@ -117,14 +117,13 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_VERSION,
                 true
             );
-            error_log(HOLZKATALOG_JS::HK_MAKING_OF_PLAYER . ' eingebunden');
             $items = self::get_all();
-
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-liste.php';
+                
+            // Einbindung Playbuttongestaltung
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/player-settings.php';
-                
         }
     }
     private function secure_url(?string $url): string
