@@ -20,10 +20,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         element.appendChild(videoPlayer.element);
     });
-    document.querySelectorAll(
-        'input[name="hk_player_settings[playbutton]"]'
-    ).forEach(radio => {
-
+    document.querySelectorAll('input[name="hk_player_settings[playbutton]"]').forEach(radio => {
+        console.log('radiolistener')
         radio.addEventListener('change', function () {
 
             if (!this.checked) {
