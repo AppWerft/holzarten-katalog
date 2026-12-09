@@ -7,9 +7,10 @@
     );
     $item = array()
     ?>
+
     <form method="post"
-        action=""
-        enctype="multipart/form-data">
+       >
+       
         <?php wp_nonce_field('hk_save_making_of', 'hk_making_of_nonce'); ?>
         <input type="hidden" name="hk_action" value="hk_save_making_of">
         <input type="hidden" name="hk_making_of_id"
