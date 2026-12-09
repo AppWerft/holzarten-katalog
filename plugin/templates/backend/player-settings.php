@@ -83,3 +83,51 @@
 
     </form>
 </div>
+<style>
+    .hk-playbutton-selector {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .hk-playbutton-option {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        padding: 6px;
+        border: 2px solid transparent;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .hk-playbutton-option input {
+        position: absolute;
+        opacity: 0;
+    }
+
+    .hk-playbutton-option img {
+        width: 64px;
+        height: 64px;
+        object-fit: contain;
+        opacity: .4;
+       /* filter: grayscale(.6);*/
+        transition: opacity .15s, filter .15s;
+    }
+
+    .hk-playbutton-option:has(input:checked) {
+        border-color: #2271b1;
+        background: #f0f6fc;
+    }
+
+    .hk-playbutton-option:has(input:checked) img {
+        opacity: 1;
+        filter: none;
+    }
+
+    .hk-playbutton-option:focus-within {
+        outline: 2px solid #2271b1;
+        outline-offset: 2px;
+    }   
+</style>
