@@ -123,8 +123,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        width: 64px;
-        height: 64px;
+        width: 96px;
+        height: 96px;
         padding: 6px;
         border: 2px solid transparent;
         border-radius: 6px;
@@ -137,8 +137,8 @@
     }
 
     .hk-playbutton-option img {
-        width: 64px;
-        height: 64px;
+        width: 96px;
+        height: 96px;
         object-fit: contain;
         opacity: .4;
         /* filter: grayscale(.6);*/
