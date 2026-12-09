@@ -65,6 +65,7 @@
                             <label class="hk-playbutton-option">
                                 <input type="radio"
                                     name="hk_player_settings[playbutton]"
+                                    data-url="<?php echo esc_url($url); ?>"
                                     value="<?php echo esc_attr($value); ?>"
                                     <?php checked($selected, $value); ?>>
 

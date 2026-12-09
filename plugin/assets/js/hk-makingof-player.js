@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    
+
     function setButtonUrl(url) {
 
         const playButtons = document.querySelectorAll(
@@ -51,11 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll(
         'input[name="hk_player_settings[playbutton]"]'
     ).forEach(radio => {
-       // console.log('radio',radio)
+        // console.log('radio',radio)
         radio.addEventListener('change', function () {
             if (!this.checked) return;
-            console.log(this.value)
-            setButtonUrl(this.value);
+            console.log(this.dataset.url);
+            setButtonUrl(this.dataset.url);
         });
     });
 

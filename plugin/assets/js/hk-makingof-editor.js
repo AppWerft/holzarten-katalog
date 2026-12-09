@@ -242,10 +242,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 playbutton,
                 thumbnailfileInputUrl: previewContainer?.dataset.posterUrl
             });
-            const videoPlayer = createMakingOfPlayer(
+            createMakingOfPlayer(
                 videoUrl,
                 posterUrl,
-                playbutton
+                hkMakingOf.playbuttonUrl,
+                hkMakingOf.playbuttonSize
             );
 
             videoPlayer.element.style.width = '100%';
