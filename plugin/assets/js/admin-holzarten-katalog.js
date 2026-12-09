@@ -254,7 +254,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const grid = preview.querySelector('.hk-wood-grid');
         
         if (!grid) {
-            console.log('no grid');
+           
             return;
         }
         // Bild anzeigen?
