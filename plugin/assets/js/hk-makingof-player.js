@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll(
         'input[name="hk_player_settings[playbutton]"]'
     ).forEach(radio => {
-        console.log(radio)
+        console.log('radio',radio)
         radio.addEventListener('change', function () {
             if (!this.checked) return;
             setButtonUrl(this.value);
