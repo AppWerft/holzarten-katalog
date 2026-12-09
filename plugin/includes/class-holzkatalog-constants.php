@@ -99,6 +99,7 @@ final class HOLZKATALOG_ATTRIBUTES
 }
 final class HOLZKATALOG_OPTIONS
 {
+    public const PLAYER_SETTINGS = 'hk_player_settings';
     public const HOLZARTEN_SETTINGS = 'hk_holzarten_settings';
     public const KATALOG_SETTINGS   = 'hk_katalog_settings';
     public const MAP_SETTINGS = 'hk_map_settings';

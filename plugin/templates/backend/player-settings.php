@@ -6,19 +6,27 @@
         'minimal' => 'sw.svg',
 
     ];
+
     render_admin_header(
         'Videoplayer-Einstellungen',
         'Hier kann insbesondere der PLAY-Button gestaltet werden.'
     );
-    $item = array()
+    $settings = wp_parse_args(
+        get_option(HOLZKATALOG_OPTIONS::PLAYER_SETTINGS, []),
+        [
+            'playbutton'     => 'wood',
+            'playbutton_size' => 60,
+        ]
+    );
     ?>
 
     <form method="post">
 
-        <?php wp_nonce_field('hk_save_making_of', 'hk_making_of_nonce'); ?>
-        <input type="hidden" name="hk_action" value="hk_save_making_of">
-        <input type="hidden" name="hk_making_of_id"
-            value="<?php echo esc_attr($item['id']); ?>">
+        <?php wp_nonce_field('hk_save_player_settings', 'hk_player_settings_nonce'); ?>
+        <input
+            type="hidden"
+            name="hk_action"
+            value="hk_save_player_settings">
 
         <table class="form-table">
 
@@ -28,8 +36,13 @@
                     <div class="hk-playbutton-selector">
 
                         <?php
-                        $selected = $item['playbutton'] ?? 'wood';
-
+                        $selected = $settings['playbutton'];
+                        if (!isset($playbuttons[$selected])) {
+                            $selected = 'wood';
+                        }
+                        $playbutton = HOLZKATALOG_URL
+                            . 'assets/images/playbuttons/'
+                            . $playbuttons[$selected];
                         foreach ($playbuttons as $value => $filename) :
                             $url = HOLZKATALOG_URL
                                 . 'assets/images/playbuttons/'
@@ -37,7 +50,7 @@
                         ?>
                             <label class="hk-playbutton-option">
                                 <input type="radio"
-                                    name="hk_playbutton"
+                                    name="hk_player_settings[playbutton]"
                                     value="<?php echo esc_attr($value); ?>"
                                     <?php checked($selected, $value); ?>>
 
@@ -61,7 +74,8 @@
                         max=100
                         step=5
                         id="hk_making_of_playbuttonsize"
-                        name="hk_making_of_playbuttonsize">
+                        name="hk_player_settings[playbutton_size]"
+                        value="<?php echo esc_attr($settings['playbutton_size']); ?>">
                     <img
                         src="<?php echo esc_url($playbutton); ?>"
                         style="height: 36px; width: auto; vertical-align: middle;"
@@ -112,7 +126,7 @@
         height: 64px;
         object-fit: contain;
         opacity: .4;
-       /* filter: grayscale(.6);*/
+        /* filter: grayscale(.6);*/
         transition: opacity .15s, filter .15s;
     }
 
@@ -129,5 +143,5 @@
     .hk-playbutton-option:focus-within {
         outline: 2px solid #2271b1;
         outline-offset: 2px;
-    }   
+    }
 </style>
