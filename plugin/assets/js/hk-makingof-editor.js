@@ -202,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (providername === 'self') {
             const file = videofileInput?.files[0];
             let videoUrl = hkMakingOf.videoUrl;
-           if (file) {
+            if (file) {
                 if (videoObjectUrl) {
                     URL.revokeObjectURL(videoObjectUrl);
                 }
@@ -234,8 +234,8 @@ document.addEventListener('DOMContentLoaded', () => {
             )?.checked
                 ? hkMakingOf.playbuttonUrl
                 : null;
-          
-            createMakingOfPlayer(
+
+            let videoPlayer = createMakingOfPlayer(
                 videoUrl,
                 posterUrl,
                 hkMakingOf.playbuttonUrl,
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
             videoPlayer.element.style.width = '100%';
 
             playerpreviewDiv.appendChild(videoPlayer.element);
-           
+
             videoPlayer.element.style.width = '100%';
             videoPlayer.element.style.display = 'block';
             videoPlayer.element.style.minHeight = '200px';

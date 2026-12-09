@@ -1,9 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     const list = document.querySelector('#hk-product-details-sortable');
     const input = document.querySelector('#hk-product-details-order');
-    console.log(list, input)
+   
     if (!list || !input) return;
-    console.log('drin')
+   
     let draggedItem = null;
 
     list.addEventListener('dragstart', (event) => {
