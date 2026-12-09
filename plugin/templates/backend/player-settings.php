@@ -4,6 +4,7 @@
         'wood'    => 'holz.svg',
         'classic' => 'red.svg',
         'minimal' => 'sw.svg',
+        'silver' => 'silver.svg'
     ];
 
     $settings = wp_parse_args(
