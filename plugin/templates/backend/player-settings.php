@@ -4,8 +4,25 @@
         'wood'    => 'holz.svg',
         'classic' => 'red.svg',
         'minimal' => 'sw.svg',
-
     ];
+
+    $settings = wp_parse_args(
+        get_option(HOLZKATALOG_OPTIONS::PLAYER_SETTINGS, []),
+        [
+            'playbutton'      => 'wood',
+            'playbutton_size' => 60,
+        ]
+    );
+
+    $selected = $settings['playbutton'];
+
+    if (!isset($playbuttons[$selected])) {
+        $selected = 'wood';
+    }
+
+    $playbutton = HOLZKATALOG_URL
+        . 'assets/images/playbuttons/'
+        . $playbuttons[$selected];
 
     render_admin_header(
         'Videoplayer-Einstellungen',
@@ -16,13 +33,6 @@
             <p>Player-Einstellungen wurden gespeichert.</p>
         </div>
     <?php endif; ?>
-    $settings = wp_parse_args(
-        get_option(HOLZKATALOG_OPTIONS::PLAYER_SETTINGS, []),
-        [
-            'playbutton'     => 'wood',
-            'playbutton_size' => 60,
-        ]
-    );
     
     <form method="post">
 
