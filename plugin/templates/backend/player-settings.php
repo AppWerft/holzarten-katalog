@@ -88,6 +88,7 @@
                         min=30
                         max=100
                         step=5
+                        width="200"
                         id="hk_making_of_playbuttonsize"
                         name="hk_player_settings[playbutton_size]"
                         value="<?php echo esc_attr($settings['playbutton_size']); ?>">
