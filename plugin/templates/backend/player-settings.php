@@ -33,7 +33,7 @@
             <p>Player-Einstellungen wurden gespeichert.</p>
         </div>
     <?php endif; ?>
-    
+
     <form method="post">
 
         <?php wp_nonce_field('hk_save_player_settings', 'hk_player_settings_nonce'); ?>
@@ -147,7 +147,10 @@
 
     .hk-playbutton-option:has(input:checked) {
         border-color: #2271b1;
-        background: #f0f6fc;
+        background-image: url('../images/playbuttons/_.png');
+        background-repeat: repeat;
+        background-position: center;
+
     }
 
     .hk-playbutton-option:has(input:checked) img {
