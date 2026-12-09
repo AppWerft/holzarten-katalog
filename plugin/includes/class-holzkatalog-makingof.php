@@ -62,9 +62,7 @@ class HOLZKATALOG_MakingOf
 
     public function render()
     {
-        // Einbindung des eigentlichen Players,
-        // wird für Liste und Editor benötigt
-
+        // Gemeinsamer Player für Liste und Editor
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
@@ -72,8 +70,10 @@ class HOLZKATALOG_MakingOf
             HOLZKATALOG_VERSION,
             true
         );
+
         $player_settings = self::get_player_settings();
 
+        // Gemeinsame Konfiguration
         $player_config = [
             'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
             'videoUrl'       => '',
@@ -83,6 +83,7 @@ class HOLZKATALOG_MakingOf
             'playbuttonSize' => $player_settings['playbutton_size'],
             'showPlayButton' => true,
         ];
+
         $edit_id = sanitize_text_field(
             wp_unslash($_GET['edit'] ?? '')
         );
@@ -90,8 +91,8 @@ class HOLZKATALOG_MakingOf
         $is_new = ($_GET['action'] ?? '') === 'new';
 
         if ($edit_id !== '' || $is_new) {
-            // Einbindung JS für Aufruf des Players
-            // und für Editor
+
+            // Editor-JavaScript
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
@@ -99,38 +100,56 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_VERSION,
                 true
             );
-            // Hier Logik für Editor:
+
             $item = $edit_id !== '' ? self::get($edit_id) : [];
+
             if ($edit_id !== '' && !$item) {
                 wp_die('Das Making-of-Video wurde nicht gefunden.');
             }
-            $player_settings = self::get_player_settings();
+
+            // Videospezifische Konfiguration ergänzen
+            $player_config['videoUrl'] =
+                $this->secure_url($item['url'] ?? '');
+
+            $player_config['posterUrl'] =
+                $this->secure_url($item['thumbnail'] ?? '');
+
+            $player_config['provider'] =
+                $item['provider'] ?? 'self';
+
+            $player_config['showPlayButton'] =
+                !empty($item['show_play_button']);
+
             wp_localize_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 'hkMakingOf',
                 $player_config
             );
+
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
         } else {
+
+            // JavaScript für den Aufruf der Player in der Liste
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
+                [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
+                HOLZKATALOG_VERSION,
+                true
+            );
+
             wp_localize_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
                 'hkMakingOf',
                 $player_config
             );
-            // Einbindung Playeraufrufer nur für Videoliste
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
-                [],
-                HOLZKATALOG_VERSION,
-                true
-            );
+
             $items = self::get_all();
+
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-liste.php';
 
-            // Einbindung Playbuttongestaltung
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/player-settings.php';
         }
