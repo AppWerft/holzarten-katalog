@@ -19,6 +19,7 @@ class HOLZKATALOG_MakingOf
     {
         add_action('admin_menu', [$this, 'add_menu']);
         add_action('admin_init', [$this, 'save']);
+        add_action('admin_init', [$this, 'save_player_settings']);
         add_action('admin_post_hk_delete_making_of', [$this, 'handle_delete']);
     }
 
@@ -120,7 +121,7 @@ class HOLZKATALOG_MakingOf
             $items = self::get_all();
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-liste.php';
-                
+
             // Einbindung Playbuttongestaltung
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/player-settings.php';
@@ -346,7 +347,51 @@ class HOLZKATALOG_MakingOf
         }
     }
 
+    public static function save_player_settings()
+    {
+        if (($_POST['hk_action'] ?? '') !== 'hk_save_player_settings') {
+            return;
+        }
 
+        if (!current_user_can('manage_options')) {
+            wp_die('Keine Berechtigung.');
+        }
+
+        check_admin_referer(
+            'hk_save_player_settings',
+            'hk_player_settings_nonce'
+        );
+
+        $allowed = ['wood', 'classic', 'minimal'];
+
+        $posted = wp_unslash($_POST['hk_player_settings'] ?? []);
+
+        $settings = [
+            'playbutton' => in_array(
+                $posted['playbutton'] ?? '',
+                $allowed,
+                true
+            ) ? $posted['playbutton'] : 'wood',
+
+            'playbutton_size' => max(
+                30,
+                min(100, absint($posted['playbutton_size'] ?? 60))
+            ),
+        ];
+
+        update_option(HOLZKATALOG_OPTIONS::PLAYER_SETTINGS, $settings);
+        wp_safe_redirect(
+            add_query_arg(
+                [
+                    'page' => 'hk_settings_making_of',
+                    'settings_saved' => '1',
+                ],
+                admin_url('admin.php')
+            )
+        );
+        exit;
+       
+    }
     public static function save()
     {
         if (($_POST['hk_action'] ?? '') !== 'hk_save_making_of') {
