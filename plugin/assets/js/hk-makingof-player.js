@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        let videoPlayer= createMakingOfPlayer(
+        let videoPlayer = createMakingOfPlayer(
             videoUrl,
             posterUrl,
             hkMakingOf.playbuttonUrl,
@@ -19,6 +19,29 @@ document.addEventListener('DOMContentLoaded', () => {
         );
 
         element.appendChild(videoPlayer.element);
+    });
+    document.querySelectorAll(
+        'input[name="hk_player_settings[playbutton]"]'
+    ).forEach(radio => {
+
+        radio.addEventListener('change', function () {
+
+            if (!this.checked) {
+                return;
+            }
+
+            const player = document.querySelector(
+                '.hk-making-of-list-preview .hk-video-playbutton'
+            );
+
+            if (!player) {
+                return;
+            }
+
+            player.src = playbuttons[this.value];
+
+        });
+
     });
 
 }); 
