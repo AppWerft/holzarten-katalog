@@ -1,8 +1,8 @@
 const createMakingOfPlayer = (
-        videoUrl, 
-        posterUrl, 
-        playbutton = null,
-        playbuttonSize = 60) => {
+    videoUrl,
+    posterUrl,
+    playbutton = null,
+    playbuttonSize = 60) => {
 
     const style = document.createElement('style');
     style.textContent = `
@@ -124,15 +124,7 @@ const createMakingOfPlayer = (
         source.src = url;
         video.load();
     };
-const setPlaybutton = url => {
-    playbutton = url;
-
-    if (url) {
-        enablePlaybutton(url);
-    } else {
-        disablePlaybutton();
-    }
-};
+    
     const setPosterurl = url => {
         poster.src = url || '';
         poster.style.display = url ? 'block' : 'none';
@@ -191,7 +183,7 @@ const setPlaybutton = url => {
         setVideourl,
         setPosterurl,
         enablePlaybutton,
-        disablePlaybutton,
-        setPlaybutton
+        disablePlaybutton
+        
     };
 };

@@ -22,10 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // ==============================================
-    // Änderungen im Button-Editor
-    // ==============================================
-
+    
     function setButtonUrl(url) {
 
         const playButtons = document.querySelectorAll(
