@@ -65,6 +65,7 @@ class HOLZKATALOG_Longtext
                 justify-content: center;
                 cursor: pointer;
                 font-weight: bold;
+                font-size:150%;
                 user-select: none;
                 height: 24px;
                 margin-bottom: 10px;
