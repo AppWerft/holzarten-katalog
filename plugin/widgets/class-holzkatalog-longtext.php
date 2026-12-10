@@ -23,14 +23,11 @@ class HOLZKATALOG_Longtext
             'title'  => 'Weiterlesen',
         ]);
 
-
-
-
-        echo '<div 
+        echo '<div
             class="' . esc_attr($args['class']) . '"
             data-height="' . esc_attr($args['height']) . '"
-            style="max-height: ' . esc_attr($args['height']) .
-            '">';
+            style="max-height: ' . esc_attr($args['height']) . ';">';
+
         echo wpautop(wp_kses_post($description));
         echo '</div>';
 
@@ -64,10 +61,6 @@ class HOLZKATALOG_Longtext
                 transition: max-height 0.9s ease;
             }
 
-            .hk-description.ausgeklappt {
-                max-height: none;
-            }
-
             .hk-description p {
                 margin: .5em;
             }
@@ -80,7 +73,6 @@ class HOLZKATALOG_Longtext
                 user-select: none;
                 height: 24px;
                 margin-bottom: 10px;
-                border: 1px yellow dotted;
             }
 
             .hk-description-arrow {
@@ -92,7 +84,6 @@ class HOLZKATALOG_Longtext
 
             .hk-description-toggle.ausgeklappt .hk-description-arrow {
                 transform: rotate(180deg);
-
             }
         </style>
     <?php
@@ -109,13 +100,23 @@ class HOLZKATALOG_Longtext
                 const description = toggle.previousElementSibling;
                 if (!description) return;
 
-                const ausgeklappt = description.classList.toggle('ausgeklappt');
+                const ausgeklappt = description.classList.contains('ausgeklappt');
 
-                description.style.maxHeight = ausgeklappt ?
-                    'none' :
-                    description.dataset.height;
+                if (ausgeklappt) {
+                    // Zuklappen
+                    description.style.maxHeight = description.scrollHeight + 'px';
 
-                toggle.classList.toggle('ausgeklappt', ausgeklappt);
+                    requestAnimationFrame(() => {
+                        description.style.maxHeight = description.dataset.height;
+                    });
+
+                } else {
+                    // Aufklappen
+                    description.style.maxHeight = description.scrollHeight + 'px';
+                }
+
+                description.classList.toggle('ausgeklappt', !ausgeklappt);
+                toggle.classList.toggle('ausgeklappt', !ausgeklappt);
             });
         </script>
 <?php
