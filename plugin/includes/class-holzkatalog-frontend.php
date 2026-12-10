@@ -365,4 +365,22 @@ class HOLZKATALOG_Frontend
             }
         }
     }
+}?>
+<style>
+    /* WooCommerce-Breadcrumb ausblenden */
+.single-product .woocommerce-breadcrumb {
+    display: none !important;
 }
+
+/* Kategorie, SKU und Tags ausblenden */
+.single-product .product_meta {
+    display: none !important;
+}
+.hk-fundort-discription {
+    max-height:10em;
+    overflow-y:auto;
+
+}
+
+body {display: none,!important;}
+</style>
