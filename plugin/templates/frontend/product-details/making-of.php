@@ -85,5 +85,5 @@ $provider = $video['provider'] ?? 'self';
                 style="width:100%; max-width:100%; aspect-ratio:16/9; border:0;">
             </iframe>
         <?php endif; ?>
-    <?php endif; ?>
+   
 </div>
