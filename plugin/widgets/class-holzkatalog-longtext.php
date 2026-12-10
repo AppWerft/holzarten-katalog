@@ -28,7 +28,7 @@ class HOLZKATALOG_Longtext
         if ($args['toggle']) {
             echo '<div class="hk-description-toggle" title="'
                 . esc_attr($args['title'])
-                . '"><img class="hk-description-arrow"  src="' . HOLZKATALOG_PLUGIN_PATH . 'assets/images/expand-down-double.svg"></div>';
+                . '"><img class="hk-description-arrow"  src="' . HOLZKATALOG_PLUGIN_PATH . 'assets/images/edd.svg"></div>';
         }
     }
 
