@@ -46,9 +46,19 @@ class HOLZKATALOG_Longtext
 
     private static function render_css()
     {
-        error_log('render_css');;
-        ?>
+?>
         <style>
+            .hk-description {
+                max-height: 120px;
+                overflow: hidden;
+                position: relative;
+                transition: max-height 0.3s ease;
+            }
+
+            .hk-description.expanded {
+                max-height: none;
+            }
+
             .hk-description-toggle {
                 cursor: pointer;
                 text-align: center;
@@ -60,22 +70,22 @@ class HOLZKATALOG_Longtext
                 transform: rotate(180deg);
             }
         </style>
-        <?php
+    <?php
     }
 
     private static function render_js()
     {
-        ?>
+    ?>
         <script>
-        document.addEventListener('click', function(e) {
-            const toggle = e.target.closest('.hk-description-toggle');
-            if (!toggle) return;
-            const description = toggle.previousElementSibling;
-            if (!description) return;
-            const expanded = description.classList.toggle('expanded');
-            toggle.classList.toggle('expanded', expanded);
-        });
+            document.addEventListener('click', function(e) {
+                const toggle = e.target.closest('.hk-description-toggle');
+                if (!toggle) return;
+                const description = toggle.previousElementSibling;
+                if (!description) return;
+                const expanded = description.classList.toggle('expanded');
+                toggle.classList.toggle('expanded', expanded);
+            });
         </script>
-        <?php
+<?php
     }
 }
