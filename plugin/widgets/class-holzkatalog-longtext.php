@@ -64,6 +64,7 @@ class HOLZKATALOG_Longtext
                 cursor: pointer;
                 text-align: center;
                 user-select: none;
+                height:10px;
                 border: 1px dotted blue;
             }
 
