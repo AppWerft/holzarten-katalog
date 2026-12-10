@@ -546,7 +546,10 @@ class HOLZKATALOG_MakingOf
                     'Die Videodatei ist ungültig oder konnte nicht hochgeladen werden.'
                 );
             }
-
+            error_log('VIDEO JSON SAVE: ' . print_r([
+                'id'  => $id,
+                'url' => $items[$id]['url'] ?? 'KEINE URL',
+            ], true));
             // Neue Datei oder vorhandene Datei übernehmen
             $item['url'] = $upload ?? ($existing['url'] ?? '');
 
@@ -595,6 +598,10 @@ class HOLZKATALOG_MakingOf
             wp_json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
             LOCK_EX
         );
+        error_log('VIDEO JSON SAVE: ' . print_r([
+            'id'  => $id,
+            'url' => $items[$id]['url'] ?? 'KEINE URL',
+        ], true));
         return $result !== false ? $id : false;
     }
     public static function delete($id): bool
