@@ -64,7 +64,7 @@ class HOLZKATALOG_Longtext
                 align-items: center;
                 justify-content: center;
                 cursor: pointer;
-                font-weight:bold;
+                font-weight: bold;
                 user-select: none;
                 height: 24px;
                 margin-bottom: 20px;
@@ -85,10 +85,13 @@ class HOLZKATALOG_Longtext
             document.addEventListener('click', function(e) {
                 const toggle = e.target.closest('.hk-description-toggle');
                 if (!toggle) return;
+
                 const description = toggle.previousElementSibling;
-                if (!description) return;
-                const expanded = !description.classList.toggle('expanded');
-                toggle.classList.toggle('expanded', expanded);
+                if (!description || !description.classList.contains('hk-description')) return;
+
+                const expanded = toggle.classList.toggle('expanded');
+
+                description.classList.toggle('expanded', expanded);
             });
         </script>
 <?php
