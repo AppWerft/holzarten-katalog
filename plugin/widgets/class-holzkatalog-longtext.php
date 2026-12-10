@@ -49,10 +49,10 @@ class HOLZKATALOG_Longtext
 ?>
         <style>
             .hk-description {
-                max-height: 120px;
+                max-height: 100px;
                 overflow: hidden;
                 position: relative;
-                transition: max-height 0.3s ease;
+                transition: max-height 0.9s ease;
             }
 
             .hk-description.ausgeklappt {
@@ -64,8 +64,6 @@ class HOLZKATALOG_Longtext
                 align-items: center;
                 justify-content: center;
                 cursor: pointer;
-                font-weight: bold;
-                font-size: 150%;
                 user-select: none;
                 height: 24px;
                 margin-bottom: 10px;
@@ -75,7 +73,7 @@ class HOLZKATALOG_Longtext
                 display: block;
                 width: 20px;
                 height: 20px;
-                transition: transform 0.3s ease;
+                transition: transform 0.9s ease;
             }
 
             .hk-description-toggle.ausgeklappt .hk-description-arrow {
