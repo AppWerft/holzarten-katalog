@@ -55,7 +55,7 @@ class HOLZKATALOG_Longtext
                 transition: max-height 0.3s ease;
             }
 
-            .hk-description.expanded {
+            .hk-description.ausgeklappt {
                 max-height: none;
             }
 
@@ -75,7 +75,7 @@ class HOLZKATALOG_Longtext
                 transition: transform 0.3s ease;
             }
             /* Ausgeklappt: Pfeil zeigt nach oben */
-            .hk-description-toggle.expanded span {
+            .hk-description-toggle.ausgeklappt span {
                 transform: rotate(180deg);
             }
         </style>
@@ -93,9 +93,9 @@ class HOLZKATALOG_Longtext
                 const description = toggle.previousElementSibling;
                 if (!description || !description.classList.contains('hk-description')) return;
 
-                const expanded = toggle.classList.toggle('expanded');
+                const ausgeklappt = toggle.classList.toggle('ausgeklappt');
 
-                description.classList.toggle('expanded', expanded);
+                description.classList.toggle('ausgeklappt', ausgeklappt);
             });
         </script>
 <?php
