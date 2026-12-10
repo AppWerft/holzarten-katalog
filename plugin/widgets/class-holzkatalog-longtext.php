@@ -28,7 +28,7 @@ class HOLZKATALOG_Longtext
         if ($args['toggle']) {
             echo '<div class="hk-description-toggle" title="'
                 . esc_attr($args['title'])
-                . '"><span>⌄</span></div>';
+                . '"><span>W⌄W</span></div>';
         }
     }
 
