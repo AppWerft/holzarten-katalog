@@ -64,6 +64,7 @@ class HOLZKATALOG_Frontend
             [],
             HOLZKATALOG_VERSION
         );
+        error_log(HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND);
     }
     public static function remove_product_breadcrumb_and_meta()
     {
