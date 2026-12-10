@@ -77,7 +77,7 @@ class HOLZKATALOG_Longtext
                 transition: transform 0.3s ease;
             }
             /* Ausgeklappt: Pfeil zeigt nach oben */
-            .hk-description-toggle.ausgeklappt span {
+            .hk-description-toggle.ausgeklappt img {
                 transform: rotate(180deg);
             }
         </style>
