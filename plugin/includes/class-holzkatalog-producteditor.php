@@ -61,6 +61,7 @@ class HOLZKATALOG_Product_Editor
         );
         self::remove_product_media_button();
         self::remove_product_rich_editor();
+        self::remove_product_quicktags();
     }
     public static function remove_product_rich_editor(): void
     {
@@ -78,15 +79,35 @@ class HOLZKATALOG_Product_Editor
 
             return $can;
         });
-        add_filter('quicktags_settings', function ($settings, $editor_id) {
-
-            if ($editor_id === 'content') {
-                $settings['buttons'] = '';
-            }
-
-            return $settings;
-        }, 10, 2);
+        
     }
+    public static function remove_product_quicktags(): void
+{
+    add_filter('quicktags_settings', function ($settings, $editor_id) {
+
+        if ($editor_id === 'content') {
+            $settings['buttons'] = '';
+            $settings['media_buttons'] = false;
+        }
+
+        return $settings;
+
+    }, 999, 2);
+
+    add_action('admin_head', function () {
+        $screen = get_current_screen();
+
+        if (!$screen || $screen->post_type !== 'product') {
+            return;
+        }
+
+        echo '<style>
+            #postdivrich .quicktags-toolbar {
+                display: none !important;
+            }
+        </style>';
+    });
+}
     public static function remove_product_media_button(): void
     {
         add_action('admin_head', function () {
