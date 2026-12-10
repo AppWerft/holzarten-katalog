@@ -72,6 +72,7 @@ $renderers = [
             echo '<div class="hk-fundort-description">';
             echo wpautop(wp_kses_post($description));
             echo '</div>';
+            echo '<div class="hk-description-toggle" title="Weiterlesen"><span>⌄</span></div>';
         }
     },
 
