@@ -7,7 +7,6 @@ if (!defined('ABSPATH')) {
 class HOLZKATALOG_Longtext
 {
     private static $initialized = false;
-
     public static function render($description, $args = [])
     {
         if (trim($description) === '') {
@@ -47,6 +46,7 @@ class HOLZKATALOG_Longtext
 
     private static function render_css()
     {
+        error_log('render_css');;
         ?>
         <style>
             .hk-description-toggle {
@@ -68,19 +68,12 @@ class HOLZKATALOG_Longtext
         ?>
         <script>
         document.addEventListener('click', function(e) {
-
             const toggle = e.target.closest('.hk-description-toggle');
-
             if (!toggle) return;
-
             const description = toggle.previousElementSibling;
-
             if (!description) return;
-
             const expanded = description.classList.toggle('expanded');
-
             toggle.classList.toggle('expanded', expanded);
-
         });
         </script>
         <?php
