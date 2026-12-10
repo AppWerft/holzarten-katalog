@@ -66,11 +66,11 @@ class HOLZKATALOG_Product_Editor
         self::remove_product_description();
     }
     public static function remove_product_description(): void
-{
-    add_action('add_meta_boxes_product', function () {
-        remove_meta_box('postdivrich', 'product', 'normal');
-    }, 99);
-}
+    {
+        add_action('add_meta_boxes_product', function () {
+            remove_meta_box('postdivrich', 'product', 'normal');
+        }, 99);
+    }
     public static function remove_product_gallery(): void
     {
         add_action('add_meta_boxes_product', function () {
