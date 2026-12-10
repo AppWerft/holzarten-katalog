@@ -31,7 +31,8 @@ class HOLZKATALOG_Frontend
         );
         add_action(
             'wp',
-            [__CLASS__, 'remove_product_breadcrumb_and_meta']
+            [__CLASS__, 'remove_product_breadcrumb_and_meta'],
+            99
         );
     }
     /**
@@ -39,7 +40,7 @@ class HOLZKATALOG_Frontend
      * auf der WooCommerce-Produktseite.
      */
     public static function remove_product_breadcrumb_and_meta()
-    {   
+    {
         error_log('remove_product_breadcrumb_and_meta');
         // Brotkrümelnavigation entfernen
         remove_action(
@@ -52,7 +53,7 @@ class HOLZKATALOG_Frontend
         remove_action(
             'woocommerce_single_product_summary',
             'woocommerce_template_single_meta',
-            40  
+            40
         );
     }
 
