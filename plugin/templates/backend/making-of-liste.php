@@ -161,29 +161,30 @@
 
 </div>
 <style>
-    /* video */
-    .hk-making-of-list-preview .hk-video-preview {
-        width: 220px;
-        height: 124px;
-        border-radius: 5px;
-    }
+   /* Video-Vorschau */
+.hk-making-of-list-preview .hk-video-preview {
+    width: 220px;
+    height: auto;
+    border-radius: 5px;
+}
 
-    .hk-making-of-list-preview .hk-video-poster-wrapper,
-    .hk-making-of-list-preview .hk-video-preview video {
-        width: 100%;
-        height: 100%;
-    }
+.hk-making-of-list-preview .hk-video-poster-wrapper,
+.hk-making-of-list-preview .hk-video-preview video {
+    width: 100%;
+    height: auto;
+}
 
-    .hk-making-of-list-preview .hk-video-poster {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
+.hk-making-of-list-preview .hk-video-poster {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
 
-    .hk-making-of-iframe {
-        width: 220px;
-        height: 124px;
-        border: 0;
-        border-radius: 5px;
-    }
+.hk-making-of-iframe {
+    width: 220px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 5px;
+}
 </style>
