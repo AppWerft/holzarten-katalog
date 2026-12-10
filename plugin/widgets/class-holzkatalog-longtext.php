@@ -23,7 +23,7 @@ class HOLZKATALOG_Longtext
             'height' => '7em',
             'title'  => 'Weiterlesen',
         ]);
-        error_log(print_r($args,true));
+       
         self::$height = $args['height'];
 
 
@@ -52,6 +52,7 @@ class HOLZKATALOG_Longtext
 
     private static function render_css()
     {
+         error_log(print_r(self::$height,true));
 ?>
         <style>
             .hk-description {
