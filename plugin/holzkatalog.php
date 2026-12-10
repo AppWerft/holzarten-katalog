@@ -19,7 +19,10 @@ define('HOLZKATALOG_VERSION', '0.2.13');
 define('HOLZKATALOG_PLUGIN_FILE', __FILE__);
 define('HOLZKATALOG_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HOLZKATALOG_PLUGIN_URL', plugin_dir_url(__FILE__));
-
+define(
+    'HOLZKATALOG_PLUGIN_PATH',
+    wp_make_link_relative(HOLZKATALOG_PLUGIN_URL)
+);
 
 // --------------------------------------------------
 // BEGIN GITHUB UPDATE
@@ -135,7 +138,7 @@ function render_admin_header($title='Titel', $description = 'Beschreibung')
         <div class="hk-admin-logo">
             <img
                 src="<?php echo esc_url(
-                    HOLZKATALOG_URL . 'assets/images/wood.png'
+                    HOLZKATALOG_PLUGIN_PATH . 'assets/images/wood.png'
                 ); ?>"
                 alt="Holzverwaltung"
             >
