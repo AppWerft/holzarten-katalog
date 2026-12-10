@@ -35,21 +35,27 @@ class HOLZKATALOG_Frontend
             99
         );
     }
-    /**
-     * Entfernt Breadcrumb und Produkt-Metadaten
-     * auf der WooCommerce-Produktseite.
-     */
     public static function remove_product_breadcrumb_and_meta()
     {
-        error_log('remove_product_breadcrumb_and_meta');
-        // Brotkrümelnavigation entfernen
+        if (!is_product()) {
+            return;
+        }
+
+        // WooCommerce-Breadcrumb
         remove_action(
             'woocommerce_before_main_content',
             'woocommerce_breadcrumb',
             20
         );
 
-        // Produkt-Metadaten entfernen (Kategorie, Tags, SKU)
+        // Astra: Breadcrumb auf der Produktseite
+        remove_action(
+            'woocommerce_single_product_summary',
+            'woocommerce_breadcrumb',
+            2
+        );
+
+        // WooCommerce-Produkt-Metadaten
         remove_action(
             'woocommerce_single_product_summary',
             'woocommerce_template_single_meta',
