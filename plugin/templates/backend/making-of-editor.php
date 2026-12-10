@@ -29,7 +29,7 @@ $max_upload = wp_max_upload_size();
 <div class="wrap">
 
     <?php
-    render_admin_header(
+    HOLZKATALOG_Adminheader::render(
         'Erstellung und Bearbeitung von Bewegtbilder mit Tonspur',
         'Es können eigene Filme hochgeladen oder Filme von Plattformen referenziert werden.'
     );

@@ -31,7 +31,7 @@ if (!defined('ABSPATH')) {
         . 'assets/images/playbuttons/'
         . $playbuttons[$selected];
 
-    render_admin_header(
+    HOLZKATALOG_Adminheader::render(
         'Videoplayer-Einstellungen',
         'Hier kann insbesondere der PLAY-Button gestaltet werden.'
     );

@@ -139,7 +139,7 @@ class HOLZKATALOG_Admins
             wp_die('Keine Berechtigung.');
         }
 
-        render_admin_header(
+        HOLZKATALOG_Adminheader::render(
             'Holzarten – Import / Export',
             'Hier können erfasste Datenbestände, einschließlich der Holzbilder,
                 zwischen zwei WordPress-Instanzen kopiert werden.'

@@ -134,7 +134,7 @@ add_action('woocommerce_loaded', function () {
 
 }, 20);
 
-function render_admin_header($title='Titel', $description = 'Beschreibung')
+function HOLZKATALOG_Adminheader::render($title='Titel', $description = 'Beschreibung')
 {
     ?>
     <div class="hk-admin-header">

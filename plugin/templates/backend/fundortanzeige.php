@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 
 <div class="wrap">
     <?php
-    render_admin_header(
+    HOLZKATALOG_Adminheader::render(
             'Holzfundortkarten – Darstellungseinstellungen',
             'Den Produkten kann ein Fundort zugeordnet werden der wiederum ein geoposition haben kann.
         In diesem Formular kann die Darstellung für alle Produkte
@@ -225,7 +225,7 @@ if (!defined('ABSPATH')) {
                         <input
                             type="checkbox"
                             id="hk-map-allowpan"
-                            name="hk_map_settings[<?php echo HOLZKATALOG_OPTIONS::ALLOW_PAN ?>]"
+                            name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::ALLOW_PAN) ?>]"
                             value="1"
                             <?php checked(
                                 !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])

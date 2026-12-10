@@ -247,7 +247,7 @@ class HOLZKATALOG_Product_Editor
 ?>
         <div class="wrap">
             <?php
-            render_admin_header(
+            HOLZKATALOG_Adminheader::render(
                 'WooCommerce-Produkteditor',
                 'Hier kannst Du den WooCommerce-Produkteditor auf die notwendigen Blöcke beschränken. 
                 Das erhöht die Bedienfreundlichkeit.

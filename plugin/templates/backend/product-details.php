@@ -1,6 +1,6 @@
 <div class="wrap">
     <?php
-    render_admin_header(
+    HOLZKATALOG_Adminheader::render(
         'Produktdetail-Darstellung',
         'Hier kann die Reihenfolge der zusätzlichen Produktdetails festgelegt werden.'
     );
