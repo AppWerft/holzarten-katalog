@@ -15,21 +15,17 @@
     position: relative;
     max-height: 10em;
     overflow: hidden;
-    margin-bottom: 8px;
+    transition: max-height 0.4s ease;
 }
 
-.hk-fundort-description::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 3em;
-    background: linear-gradient(
-        to bottom,
-        transparent,
-        white
-    );
-    pointer-events: none;
+.hk-fundort-description.is-expanded {
+    max-height: 2000px;
 }
 
+.hk-description-toggle {
+    display: inline-block;
+    margin-top: 6px;
+    color: #777;
+    cursor: pointer;
+    font-size: 0.9em;
+}
