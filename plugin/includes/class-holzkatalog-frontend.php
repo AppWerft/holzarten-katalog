@@ -65,7 +65,6 @@ class HOLZKATALOG_Frontend
     {
         unset($tabs['additional_information']);
         unset($tabs['reviews']);
-
         return $tabs;
     }
     public function enqueue_assets()
@@ -76,32 +75,24 @@ class HOLZKATALOG_Frontend
             [],
             HOLZKATALOG_VERSION
         );
-        $jsfile = HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
-        $jsurl = HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
-            $jsurl,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
             ['jquery'],
-            file_exists($jsfile) ? filemtime($jsfile) : HOLZKATALOG_VERSION,
+            HOLZKATALOG_VERSION,
             true
         );
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::FRONTEND,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::FRONTEND,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::FRONTEND,
             [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
             HOLZKATALOG_VERSION,
             true
         );
     
         wp_enqueue_style(
-            HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
-            [],
-            HOLZKATALOG_VERSION
-        );
-        wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND,
             [],
             HOLZKATALOG_VERSION
         );

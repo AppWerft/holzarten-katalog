@@ -8,4 +8,4 @@
     display: none !important;
 }
 
-body {display:none}
+body {display: none,!important;}
