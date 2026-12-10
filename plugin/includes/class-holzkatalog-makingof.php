@@ -301,7 +301,7 @@ class HOLZKATALOG_MakingOf
 
         $data = json_decode(file_get_contents($file), true);
 
-       
+
         error_log('MAKING OF JSON: ' . print_r([
             'file'   => $file,
             'exists' => file_exists($file),
@@ -309,7 +309,14 @@ class HOLZKATALOG_MakingOf
             'count'  => is_array($data) ? count($data) : 0,
             'sample' => $data['c1cbfbec-c9ba-4574-b2c2-3f4fdcf38024'] ?? 'NICHT GEFUNDEN',
         ], true));
-
+        foreach ($data as $key => $item) {
+            if (($item['id'] ?? '') !== (string) $key) {
+                error_log(
+                    'ID-ABWEICHUNG: Key=' . $key .
+                        ', Item-ID=' . ($item['id'] ?? 'FEHLT')
+                );
+            }
+        }
         return is_array($data) ? $data : [];
 
 
@@ -606,7 +613,10 @@ class HOLZKATALOG_MakingOf
         $items = self::get_all();
         $id = $item['id'] ?: wp_generate_uuid4();
         $item['id'] = $id;
+
         $items[$id] = $item;
+
+
         $file = self::get_file();
         $result = file_put_contents(
             $file,
