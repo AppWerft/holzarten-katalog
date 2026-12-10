@@ -66,9 +66,11 @@ class HOLZKATALOG_Longtext
             .hk-description.ausgeklappt {
                 max-height: none;
             }
-.hk-description.ausgeklappt p {
-                margin:.5em;
+
+            .hk-description p {
+                margin: .5em;
             }
+
             .hk-description-toggle {
                 display: flex;
                 align-items: center;
