@@ -67,14 +67,10 @@ $renderers = [
         }
 
         $description = $fundort['description'] ?? '';
-
-        if ($description !== '') {
-            echo '<div class="hk-fundort-description">'
-                . wpautop(wp_kses_post($description))
-                . '</div>';
-
-            echo '<div class="hk-description-toggle" title="Weiterlesen"><span>⌄</span></div>';
-        }
+        
+        if ($description !== '') 
+            HOLZKATALOG_Longtext::render($description);
+        
     },
 
     // Karte
