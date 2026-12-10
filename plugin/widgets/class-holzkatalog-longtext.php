@@ -28,7 +28,7 @@ class HOLZKATALOG_Longtext
         if ($args['toggle']) {
             echo '<div class="hk-description-toggle" title="'
                 . esc_attr($args['title'])
-                . '"><span><img src="'.HOLZKATALOG_PLUGIN_PATH.'assets/images/expand-down-double.svg"></span></div>';
+                . '"><img class="hk-description-arrow"  src="' . HOLZKATALOG_PLUGIN_PATH . 'assets/images/expand-down-double.svg"></div>';
         }
     }
 
@@ -65,20 +65,22 @@ class HOLZKATALOG_Longtext
                 justify-content: center;
                 cursor: pointer;
                 font-weight: bold;
-                font-size:150%;
+                font-size: 150%;
                 user-select: none;
                 height: 24px;
                 margin-bottom: 10px;
             }
-            .hk-description-toggle img {
-                display: inline-block;
-                transform: rotate(0deg);
-                width:20px;
+
+            .hk-description-arrow {
+                display: block;
+                width: 20px;
+                height: 20px;
                 transition: transform 0.3s ease;
             }
-            /* Ausgeklappt: Pfeil zeigt nach oben */
-            .hk-description-toggle.ausgeklappt img {
+
+            .hk-description-toggle.ausgeklappt .hk-description-arrow {
                 transform: rotate(180deg);
+            
             }
         </style>
     <?php
@@ -91,11 +93,13 @@ class HOLZKATALOG_Longtext
             document.addEventListener('click', function(e) {
                 const toggle = e.target.closest('.hk-description-toggle');
                 if (!toggle) return;
+
                 const description = toggle.previousElementSibling;
-                if (!description || !description.classList.contains('hk-description')) return;
-                const ausgeklappt = toggle.classList.toggle('ausgeklappt');
-                console.log('ausgeklappt=',ausgeklappt)
-                description.classList.toggle('ausgeklappt', ausgeklappt);
+                if (!description) return;
+
+                const ausgeklappt = description.classList.toggle('ausgeklappt');
+
+                toggle.classList.toggle('ausgeklappt', ausgeklappt);
             });
         </script>
 <?php
