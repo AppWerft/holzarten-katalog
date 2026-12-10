@@ -87,7 +87,7 @@ class HOLZKATALOG_Longtext
                 if (!toggle) return;
                 const description = toggle.previousElementSibling;
                 if (!description) return;
-                const expanded = description.classList.toggle('expanded');
+                const expanded = !description.classList.toggle('expanded');
                 toggle.classList.toggle('expanded', expanded);
             });
         </script>
