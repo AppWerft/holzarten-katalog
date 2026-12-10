@@ -13,7 +13,7 @@ class HOLZKATALOG_Longtext
             return;
         }
 
-         self::initialize('');
+         self::initialize();
 
         $args = wp_parse_args($args, [
             'class'  => 'hk-description',
