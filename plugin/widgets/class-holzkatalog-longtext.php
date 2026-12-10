@@ -91,12 +91,10 @@ class HOLZKATALOG_Longtext
             document.addEventListener('click', function(e) {
                 const toggle = e.target.closest('.hk-description-toggle');
                 if (!toggle) return;
-
                 const description = toggle.previousElementSibling;
                 if (!description || !description.classList.contains('hk-description')) return;
-
                 const ausgeklappt = toggle.classList.toggle('ausgeklappt');
-
+                console.log('ausgeklappt=',ausgeklappt)
                 description.classList.toggle('ausgeklappt', ausgeklappt);
             });
         </script>
