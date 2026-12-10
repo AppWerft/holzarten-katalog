@@ -291,40 +291,36 @@ class HOLZKATALOG_MakingOf
                 . $playbuttons[$design],
         ];
     }
-    public static function get_all(): array
-    {
-        $file = self::get_file();
+    
+public static function get_all(): array
+{
+    $file = self::get_file();
 
-        if (!file_exists($file)) {
-            return [];
-        }
-
-        $data = json_decode(file_get_contents($file), true);
-
-
-        error_log('MAKING OF JSON: ' . print_r([
-            'file'   => $file,
-            'exists' => file_exists($file),
-            'valid'  => is_array($data),
-            'count'  => is_array($data) ? count($data) : 0,
-            'sample' => $data['c1cbfbec-c9ba-4574-b2c2-3f4fdcf38024'] ?? 'NICHT GEFUNDEN',
-        ], true));
-        foreach ($data as $key => $item) {
-            if (($item['id'] ?? '') !== (string) $key) {
-                error_log(
-                    'ID-ABWEICHUNG: Key=' . $key .
-                        ', Item-ID=' . ($item['id'] ?? 'FEHLT')
-                );
-            }
-        }
-        return is_array($data) ? $data : [];
-
-
-
-
-
-        return is_array($data) ? $data : [];
+    if (!file_exists($file)) {
+        return [];
     }
+
+    $data = json_decode(file_get_contents($file), true);
+
+    if (!is_array($data)) {
+        return [];
+    }
+
+    $normalized = [];
+
+    foreach ($data as $item) {
+        if (empty($item['id'])) {
+            continue;
+        }
+
+        $id = (string) $item['id'];
+
+        $normalized[$id] = $item;
+    }
+
+    return $normalized;
+}
+
 
     public static function get($id): ?array
     {
@@ -608,44 +604,71 @@ class HOLZKATALOG_MakingOf
         exit;
     }
 
+
     private static function save_item(array $item): string|false
     {
         $items = self::get_all();
+
         $id = $item['id'] ?: wp_generate_uuid4();
         $item['id'] = $id;
 
-        $items[$id] = $item;
+        // Bestehende Daten anhand ihrer tatsächlichen ID
+        // normalisieren und Dubletten dieser ID entfernen.
+        $normalized = [];
 
+        foreach ($items as $existing) {
+            if (empty($existing['id'])) {
+                continue;
+            }
 
-        $file = self::get_file();
-        $result = file_put_contents(
-            $file,
-            wp_json_encode($items, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
-            LOCK_EX
-        );
-        error_log('VIDEO JSON SAVE: ' . print_r([
-            'id'  => $id,
-            'url' => $items[$id]['url'] ?? 'KEINE URL',
-        ], true));
-        return $result !== false ? $id : false;
-    }
-    public static function delete($id): bool
-    {
-        $items = self::get_all();
+            $existing_id = (string) $existing['id'];
 
-        $filtered = array_values(array_filter(
-            $items,
-            fn($item) => (string) ($item['id'] ?? '') !== (string) $id
-        ));
+            // Den zu aktualisierenden Datensatz nicht übernehmen.
+            if ($existing_id === $id) {
+                continue;
+            }
 
-        if (count($filtered) === count($items)) {
-            return false;
+            // Bereits vorhandene Dubletten vermeiden.
+            $normalized[$existing_id] = $existing;
         }
 
-        return file_put_contents(
-            self::get_file(),
-            wp_json_encode($filtered, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+        // Neuen bzw. aktualisierten Datensatz einsetzen.
+        $normalized[$id] = $item;
+
+        $file = self::get_file();
+
+        $result = file_put_contents(
+            $file,
+            wp_json_encode(
+                $normalized,
+                JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+            ),
             LOCK_EX
-        ) !== false;
+        );
+
+        return $result !== false ? $id : false;
     }
+
+    
+public static function delete($id): bool
+{
+    $items = self::get_all();
+    $id = (string) $id;
+
+    if (!isset($items[$id])) {
+        return false;
+    }
+
+    unset($items[$id]);
+
+    return file_put_contents(
+        self::get_file(),
+        wp_json_encode(
+            $items,
+            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+        ),
+        LOCK_EX
+    ) !== false;
+}
+
 }
