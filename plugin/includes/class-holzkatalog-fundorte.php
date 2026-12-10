@@ -7,6 +7,7 @@ if (!defined('ABSPATH')) {
 class HOLZKATALOG_Fundorte
 {
     private const FILE = 'fundorte.json';
+   
 
     /**
      * Alle Fundorte laden.

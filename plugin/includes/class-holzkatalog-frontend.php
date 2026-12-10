@@ -24,8 +24,19 @@ class HOLZKATALOG_Frontend
             [HOLZKATALOG_Related_Products::instance(), 'render'],
             15
         );
+        add_filter(
+            'woocommerce_product_tabs',
+            [__CLASS__, 'remove_product_tabs'],
+            98
+        );
     }
+    public static function remove_product_tabs($tabs)
+    {
+        unset($tabs['additional_information']);
+        unset($tabs['reviews']);
 
+        return $tabs;
+    }
     public function enqueue_frontend_assets()
     {
         wp_enqueue_style(
@@ -272,7 +283,7 @@ class HOLZKATALOG_Frontend
     }
 
     public static function render_product_details()
-    {   
+    {
         if (!function_exists('wc_get_product')) {
             return;
         }
