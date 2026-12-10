@@ -15,17 +15,36 @@
     position: relative;
     max-height: 10em;
     overflow: hidden;
-    transition: max-height 0.4s ease;
+    margin-bottom: 0;
 }
 
-.hk-fundort-description.is-expanded {
-    max-height: 2000px;
+/* Dezenter Hinweis am unteren Rand */
+.hk-fundort-description::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2.5em;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        white
+    );
+    pointer-events: none;
 }
 
+/* Pfeil zum Weiterlesen */
 .hk-description-toggle {
-    display: inline-block;
-    margin-top: 6px;
-    color: #777;
+    display: block;
+    text-align: center;
+    color: #888;
+    font-size: 1.2em;
     cursor: pointer;
-    font-size: 0.9em;
+    padding: 5px;
+    transition: color 0.2s ease;
+}
+
+.hk-description-toggle:hover {
+    color: #333;
 }

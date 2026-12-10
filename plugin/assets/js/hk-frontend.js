@@ -3,8 +3,7 @@ document.querySelectorAll('.hk-description-toggle').forEach(button => {
         const description = button.previousElementSibling;
         const expanded = description.classList.toggle('is-expanded');
 
-        button.textContent = expanded
-            ? 'Weniger anzeigen'
-            : 'Beschreibung weiterlesen';
+        button.innerHTML = expanded ? '⌃' : '⌄';
+        button.title = expanded ? 'Weniger anzeigen' : 'Weiterlesen';
     });
 });
