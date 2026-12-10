@@ -122,10 +122,11 @@ $max_upload = wp_max_upload_size();
                                 alt="Video-Vorschaubild"
                                 style="max-width:240px;height:auto;display:block;">
                         <?php endif; ?>
-                        <span class="dashicons dashicons-editor-help"
+                        
+                    </div>
+                    <span class="dashicons dashicons-editor-help"
                             title="JPG, PNG oder WebP. Das Vorschaubild wird in der Videoliste und später bei der Produktdarstellung verwendet.">
                         </span>
-                    </div>
 
 
                 </td>
