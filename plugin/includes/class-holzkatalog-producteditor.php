@@ -78,6 +78,14 @@ class HOLZKATALOG_Product_Editor
 
             return $can;
         });
+        add_filter('quicktags_settings', function ($settings, $editor_id) {
+
+            if ($editor_id === 'content') {
+                $settings['buttons'] = '';
+            }
+
+            return $settings;
+        }, 10, 2);
     }
     public static function remove_product_media_button(): void
     {
