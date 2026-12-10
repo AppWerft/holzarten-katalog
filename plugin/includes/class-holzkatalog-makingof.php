@@ -301,6 +301,21 @@ class HOLZKATALOG_MakingOf
 
         $data = json_decode(file_get_contents($file), true);
 
+       
+        error_log('MAKING OF JSON: ' . print_r([
+            'file'   => $file,
+            'exists' => file_exists($file),
+            'valid'  => is_array($data),
+            'count'  => is_array($data) ? count($data) : 0,
+            'sample' => $data['c1cbfbec-c9ba-4574-b2c2-3f4fdcf38024'] ?? 'NICHT GEFUNDEN',
+        ], true));
+
+        return is_array($data) ? $data : [];
+
+
+
+
+
         return is_array($data) ? $data : [];
     }
 
