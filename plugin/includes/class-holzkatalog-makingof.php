@@ -3,7 +3,7 @@
 class HOLZKATALOG_MakingOf
 {
     private $settings = [];
-    private $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
+    private $playbutton = HOLZKATALOG_PLUGIN_PATH . 'assets/images/holz-playbutton.svg';
 
     private const FILE = 'making-of.json';
     private static $instance = null;
@@ -75,7 +75,7 @@ class HOLZKATALOG_MakingOf
 
         // Gemeinsame Konfiguration
         $player_config = [
-            'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
+            'logoUrl'        => HOLZKATALOG_PLUGIN_PATH . 'assets/images/',
             'videoUrl'       => '',
             'posterUrl'      => '',
             'provider'       => 'self',
@@ -291,35 +291,35 @@ class HOLZKATALOG_MakingOf
                 . $playbuttons[$design],
         ];
     }
-    
-public static function get_all(): array
-{
-    $file = self::get_file();
 
-    if (!file_exists($file)) {
-        return [];
-    }
+    public static function get_all(): array
+    {
+        $file = self::get_file();
 
-    $data = json_decode(file_get_contents($file), true);
-
-    if (!is_array($data)) {
-        return [];
-    }
-
-    $normalized = [];
-
-    foreach ($data as $item) {
-        if (empty($item['id'])) {
-            continue;
+        if (!file_exists($file)) {
+            return [];
         }
 
-        $id = (string) $item['id'];
+        $data = json_decode(file_get_contents($file), true);
 
-        $normalized[$id] = $item;
+        if (!is_array($data)) {
+            return [];
+        }
+
+        $normalized = [];
+
+        foreach ($data as $item) {
+            if (empty($item['id'])) {
+                continue;
+            }
+
+            $id = (string) $item['id'];
+
+            $normalized[$id] = $item;
+        }
+
+        return $normalized;
     }
-
-    return $normalized;
-}
 
 
     public static function get($id): ?array
@@ -649,26 +649,25 @@ public static function get_all(): array
         return $result !== false ? $id : false;
     }
 
-    
-public static function delete($id): bool
-{
-    $items = self::get_all();
-    $id = (string) $id;
 
-    if (!isset($items[$id])) {
-        return false;
+    public static function delete($id): bool
+    {
+        $items = self::get_all();
+        $id = (string) $id;
+
+        if (!isset($items[$id])) {
+            return false;
+        }
+
+        unset($items[$id]);
+
+        return file_put_contents(
+            self::get_file(),
+            wp_json_encode(
+                $items,
+                JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+            ),
+            LOCK_EX
+        ) !== false;
     }
-
-    unset($items[$id]);
-
-    return file_put_contents(
-        self::get_file(),
-        wp_json_encode(
-            $items,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
-        ),
-        LOCK_EX
-    ) !== false;
-}
-
 }
