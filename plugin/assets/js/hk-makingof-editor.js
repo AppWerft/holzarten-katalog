@@ -206,12 +206,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (videoObjectUrl) {
                     URL.revokeObjectURL(videoObjectUrl);
                 }
-
                 videoObjectUrl = URL.createObjectURL(file);
                 videoUrl = videoObjectUrl;
-
             } else {
-
                 if (videoObjectUrl) {
                     URL.revokeObjectURL(videoObjectUrl);
                     videoObjectUrl = null;
@@ -241,8 +238,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 hkMakingOf.playbuttonUrl,
                 hkMakingOf.playbuttonSize
             );
-
-            videoPlayer.element.style.width = '100%';
 
             playerpreviewDiv.appendChild(videoPlayer.element);
 

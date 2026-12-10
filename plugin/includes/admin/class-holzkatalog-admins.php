@@ -92,7 +92,7 @@ class HOLZKATALOG_Admins
             'holzarten-katalog',
             [$this, 'admin_page'],
             'dashicons-palmtree',
-            HOLZKATALOG_SUBMENU::HOLZARTENKATALOG
+            57  // magic: after woocommerce! 
         );
         add_submenu_page(
             'holzarten-katalog',
