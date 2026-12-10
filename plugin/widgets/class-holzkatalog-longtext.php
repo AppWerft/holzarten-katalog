@@ -18,6 +18,7 @@ class HOLZKATALOG_Longtext
         $args = wp_parse_args($args, [
             'class'  => 'hk-description',
             'toggle' => true,
+            'height' => '7em',
             'title'  => 'Weiterlesen',
         ]);
 
@@ -40,16 +41,16 @@ class HOLZKATALOG_Longtext
 
         self::$initialized = true;
 
-        self::render_css();
+        self::render_css($args['height']);
         self::render_js();
     }
 
-    private static function render_css()
+    private static function render_css(string $height)
     {
 ?>
         <style>
             .hk-description {
-                max-height: 5em;
+                max-height: <?php echo $height ?>;
                 overflow: hidden;
                 position: relative;
                 transition: max-height 0.9s ease;

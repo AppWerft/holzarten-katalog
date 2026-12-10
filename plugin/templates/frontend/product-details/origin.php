@@ -67,10 +67,11 @@ $renderers = [
         }
 
         $description = $fundort['description'] ?? '';
-        
-        if ($description !== '') 
-            HOLZKATALOG_Longtext::render($description);
-        
+
+        if ($description !== '')
+            HOLZKATALOG_Longtext::render($description, [
+                'height' => '10em',
+            ]);
     },
 
     // Karte

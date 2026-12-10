@@ -91,7 +91,11 @@ foreach ($text_order as $key) {
     <div class="<?php echo esc_attr($fields[$key]['class']); ?>">
         <?php
         if ($key === 'description') {
-            echo wp_kses_post($fields[$key]['content']);
+            
+            HOLZKATALOG_Longtext::render(wp_kses_post($fields[$key]['content']), [
+                'height' => '10em',
+            ]);
+           // echo wp_kses_post($fields[$key]['content']);
         } else {
             echo esc_html($fields[$key]['content']);
         }
