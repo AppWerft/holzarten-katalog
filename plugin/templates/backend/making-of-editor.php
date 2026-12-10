@@ -16,7 +16,7 @@ $playbuttons = [
     'wood'    => 'holz.svg',
     'classic' => 'red.svg',
     'minimal' => 'sw.svg',
-   
+
 ];
 
 $playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
@@ -123,14 +123,14 @@ $max_upload = wp_max_upload_size();
                                 style="max-width:240px;height:auto;display:block;">
                         <?php endif; ?>
                     </div>
-
-                    <p class="description">
-                        JPG, PNG oder WebP. Das Vorschaubild wird in der Videoliste
-                        und später bei der Produktdarstellung verwendet.
-                    </p>
+                     <span class="dashicons dashicons-editor-help"
+                        title="JPG, PNG oder WebP. Das Vorschaubild wird in der Videoliste
+                        und später bei der Produktdarstellung verwendet.">
+                    </span>           
+                    
                 </td>
             </tr>
-            
+
             <tr class="hk-provider-self">
                 <th scope="row">
                     <label for="hk_making_of_file">Videodatei</label>
@@ -142,8 +142,8 @@ $max_upload = wp_max_upload_size();
                         accept="video/mp4,video/webm">
 
                     <span class="dashicons dashicons-editor-help"
-      title="Erlaubte Formate: mp4 und webm">
-</span>
+                        title="Erlaubte Formate: mp4 und webm">
+                    </span>
                 </td>
             </tr>
 
