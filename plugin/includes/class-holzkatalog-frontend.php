@@ -35,6 +35,36 @@ class HOLZKATALOG_Frontend
             99
         );
     }
+    public function enqueue_assets()
+    {
+        wp_enqueue_style(
+            HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
+            [],
+            HOLZKATALOG_VERSION
+        );
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
+            ['jquery'],
+            HOLZKATALOG_VERSION,
+            true
+        );
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::FRONTEND,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::FRONTEND,
+            [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
+            HOLZKATALOG_VERSION,
+            true
+        );
+    
+        wp_enqueue_style(
+            HOLZKATALOG_STYLE_HANDLES::FRONTEND,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND,
+            [],
+            HOLZKATALOG_VERSION
+        );
+    }
     public static function remove_product_breadcrumb_and_meta()
     {
 
@@ -67,36 +97,7 @@ class HOLZKATALOG_Frontend
         unset($tabs['reviews']);
         return $tabs;
     }
-    public function enqueue_assets()
-    {
-        wp_enqueue_style(
-            HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
-            [],
-            HOLZKATALOG_VERSION
-        );
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
-            ['jquery'],
-            HOLZKATALOG_VERSION,
-            true
-        );
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::FRONTEND,
-            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::FRONTEND,
-            [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-            HOLZKATALOG_VERSION,
-            true
-        );
     
-        wp_enqueue_style(
-            HOLZKATALOG_STYLE_HANDLES::FRONTEND,
-            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND,
-            [],
-            HOLZKATALOG_VERSION
-        );
-    }
     /**
      * Shortcode [hk_holzarten]
      */
