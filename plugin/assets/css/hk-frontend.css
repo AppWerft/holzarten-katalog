@@ -7,6 +7,10 @@
 .single-product .product_meta {
     display: none !important;
 }
+.product-category {
+    display: none !important;
+}
+
 .hk-fundort-discription {
     max-height:10em;
     overflow-y:auto;
