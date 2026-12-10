@@ -152,36 +152,36 @@ class HOLZKATALOG_Related_Products
     }
 
     private static function get_products_by_wood($product_id)
-{
-    $terms = wp_get_object_terms(
-        $product_id,
-        'pa_holzart',
-        ['fields' => 'ids']
-    );
+    {
+        $terms = wp_get_object_terms(
+            $product_id,
+            'pa_holzart',
+            ['fields' => 'ids']
+        );
 
-    if (is_wp_error($terms) || empty($terms)) {
-        return [];
-    }
+        if (is_wp_error($terms) || empty($terms)) {
+            return [];
+        }
 
-    $query = new WP_Query([
-        'post_type'      => 'product',
-        'post_status'    => 'publish',
-        'posts_per_page' => -1,
-        'post__not_in'   => [$product_id],
-        'fields'         => 'ids',
-        'tax_query'      => [
-            [
-                'taxonomy' => 'pa_holzart',
-                'field'    => 'term_id',
-                'terms'    => $terms,
+        $query = new WP_Query([
+            'post_type'      => 'product',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+            'post__not_in'   => [$product_id],
+            'fields'         => 'ids',
+            'tax_query'      => [
+                [
+                    'taxonomy' => 'pa_holzart',
+                    'field'    => 'term_id',
+                    'terms'    => $terms,
+                ],
             ],
-        ],
-    ]);
+        ]);
 
-    return array_filter(
-        array_map('wc_get_product', $query->posts)
-    );
-}
+        return array_filter(
+            array_map('wc_get_product', $query->posts)
+        );
+    }
 
     /**
      * Rendert eine Produktsektion.
@@ -218,7 +218,7 @@ class HOLZKATALOG_Related_Products
                 <h2><?php echo esc_html($headline); ?></h2>
             <?php endif; ?>
 
-            <div class="hk-related-grid hk-cols-<?php echo $cols; ?>">
+            <div class="hk-related-grid hk-cols-<?php echo esc_attr($cols); ?>">
 
                 <?php foreach ($products as $related_product) : ?>
                     <article
@@ -234,8 +234,8 @@ class HOLZKATALOG_Related_Products
                             <?php if ($image) : ?>
                                 <div class="hk-related-image">
                                     <?php
-                                    echo $related_product->get_image(
-                                        [$imageSize, $imageSize]
+                                    echo wp_kses_post(
+                                        $related_product->get_image([$imageSize, $imageSize])
                                     );
                                     ?>
                                 </div>

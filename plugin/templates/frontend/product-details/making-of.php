@@ -1,4 +1,3 @@
-
 <?php
 if (!defined('ABSPATH')) {
     exit;
@@ -15,11 +14,19 @@ $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
 if (!$video || empty($video['url'])) {
     return;
 }
-
+// Player
 wp_enqueue_script(
-    HOLZKATALOG_SCRIPT_HANDLES::MAKING_OF_PLAYER,
-    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKING_OF_PLAYER,
+    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
     [],
+    HOLZKATALOG_VERSION,
+    true
+);
+// Playeraufruf
+wp_enqueue_script(
+    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
+    [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
     HOLZKATALOG_VERSION,
     true
 );
@@ -44,7 +51,7 @@ $provider = $video['provider'] ?? 'self';
             <?php if (!empty($video['thumbnail'])) : ?>
 
                 <div class="hk-video-poster-wrapper"
-                     style="position:relative; cursor:pointer;">
+                    style="position:relative; cursor:pointer;">
 
                     <img
                         class="hk-video-poster"
@@ -58,9 +65,9 @@ $provider = $video['provider'] ?? 'self';
                         <img
                             class="hk-video-playbutton"
                             src="<?php echo esc_url(
-                                HOLZKATALOG_PLUGIN_URL .
-                                'assets/images/holz-playbutton.svg'
-                            ); ?>"
+                                        HOLZKATALOG_PLUGIN_URL .
+                                            'assets/images/holz-playbutton.svg'
+                                    ); ?>"
                             alt="Video abspielen"
                             style="
                                 position:absolute;

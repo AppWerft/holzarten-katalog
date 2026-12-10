@@ -110,16 +110,7 @@ const createMakingOfPlayer = (
             video.style.display = 'none';
         });
     });
-    console.log('PLAYER INITIALISIERT', {
-        videoUrl,
-        posterUrl,
-        playbutton,
-        videoPoster: video.poster,
-        videoDisplay: video.style.display,
-        wrapperDisplay: wrapper.style.display,
-        buttonSrc: button.src,
-        buttonDisplay: button.style.display
-    });
+   
     const setVideourl = url => {
         source.src = url;
         video.load();

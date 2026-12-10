@@ -76,7 +76,7 @@ class HOLZKATALOG_Product_Editor
             remove_meta_box('postdivrich', 'product', 'normal');
             remove_meta_box('postexcerpt', 'product', 'normal');
         }, 999);
-    }
+    }   
     public static function remove_product_gallery(): void
     {
         add_action('add_meta_boxes_product', function () {

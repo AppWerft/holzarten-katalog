@@ -61,12 +61,12 @@ if (!defined('ABSPATH')) {
                         <?php else: ?>
 
                             <div>
-                                <img
-                                    class="hk-image-placeholder"
-                                    src="<?php echo esc_url(
-                                                HOLZKATALOG_URL . 'assets/images/holz.png'
-                                            ); ?>"
-                                    alt="[Kein Bild verfügbar]">
+                                    <img
+                                        class="hk-image-placeholder"
+                                        src="<?php echo esc_url(   
+                                                    HOLZKATALOG_PLUGIN_PATH . 'assets/images/holz.png'
+                                                ); ?>"
+                                        alt="[Kein Bild verfügbar]">
                             </div>
 
                         <?php endif; ?>
@@ -138,7 +138,7 @@ if (!defined('ABSPATH')) {
                             <img
                                 style="width:30px;"
                                 src="<?php echo esc_url(
-                                            HOLZKATALOG_URL . 'assets/images/edit.svg'
+                                            HOLZKATALOG_PLUGIN_PATH . 'assets/images/edit.svg'
                                         ); ?>"
                                 alt="Bearbeiten">
                         </a>
@@ -159,7 +159,7 @@ if (!defined('ABSPATH')) {
                             <img
                                 style="width:28px;"
                                 src="<?php echo esc_url(
-                                            HOLZKATALOG_URL . 'assets/images/delete.svg'
+                                            HOLZKATALOG_PLUGIN_PATH . 'assets/images/delete.svg'
                                         ); ?>"
                                 alt="Löschen">
 

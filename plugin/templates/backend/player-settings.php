@@ -61,11 +61,11 @@ if (!defined('ABSPATH')) {
                         if (!isset($playbuttons[$selected])) {
                             $selected = 'wood';
                         }
-                        $playbutton = HOLZKATALOG_URL
+                        $playbutton = HHOLZKATALOG_PLUGIN_PATH
                             . 'assets/images/playbuttons/'
                             . $playbuttons[$selected];
                         foreach ($playbuttons as $value => $filename) :
-                            $url = HOLZKATALOG_URL
+                            $url = HOLZKATALOG_PLUGIN_PATH
                                 . 'assets/images/playbuttons/'
                                 . $filename;
                         ?>
@@ -154,7 +154,7 @@ if (!defined('ABSPATH')) {
 
     .hk-playbutton-option:has(input:checked) {
         border-color: #2271b1;
-        background-image: url('<?php echo esc_url(HOLZKATALOG_PLUGIN_URL . 'assets/images/playbuttons/_.png'); ?>');
+        background-image: url('<?php echo esc_url(HOLZKATALOG_PLUGIN_PATH . 'assets/images/playbuttons/_.png'); ?>');
         background-repeat: repeat;
         background-position: center;
     }

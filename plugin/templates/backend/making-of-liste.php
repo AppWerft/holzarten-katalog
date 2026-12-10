@@ -62,7 +62,7 @@ if (!defined('ABSPATH')) {
 
                             ?>
                             <img
-                                src="<?php echo esc_url(HOLZKATALOG_URL . 'assets/images/' . $logo); ?>"
+                                src="<?php echo esc_url(HOLZKATALOG_PLUGIN_PATHL . 'assets/images/' . $logo); ?>"
                                 alt="<?php echo esc_attr($provider); ?>"
                                 title="<?php echo esc_attr($provider); ?>"
                                 width="48"
@@ -85,7 +85,7 @@ if (!defined('ABSPATH')) {
                                         data-playbutton="
                                         <?php
                                         echo !empty($item['show_play_button'])
-                                            ? esc_url(HOLZKATALOG_URL . 'assets/images/holz-playbutton.svg')
+                                            ? esc_url(HOLZKATALOG_PLUGIN_PATH . 'assets/images/holz-playbutton.svg')
                                             : '';
                                         ?>">
                                     </div>
@@ -130,7 +130,7 @@ if (!defined('ABSPATH')) {
                                     title="Video  bearbeiten"
                                     style="width:30px;"
                                     src="<?php echo esc_url(
-                                                HOLZKATALOG_URL . 'assets/images/edit.svg'
+                                                HOLZKATALOG_PLUGIN_PATH . 'assets/images/edit.svg'
                                             ); ?>"
                                     alt="Bearbeiten">
                             </a>&nbsp;<a href="<?php echo esc_url(
@@ -146,7 +146,7 @@ if (!defined('ABSPATH')) {
                                 <img
                                     style="width:28px;"
                                     src="<?php echo esc_url(
-                                                HOLZKATALOG_URL . 'assets/images/delete.svg'
+                                                HOLZKATALOG_PLUGIN_PATH . 'assets/images/delete.svg'
                                             ); ?>"
                                     alt="Löschen">
                             </a>

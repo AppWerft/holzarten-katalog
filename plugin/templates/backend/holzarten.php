@@ -165,7 +165,7 @@ if (!defined('ABSPATH')) {
                     <img
                         id="hk-wood-preview"
                         class="<?php echo $lupe ? 'hk-wood-zoom' : ''; ?>"
-                        src="<?php echo esc_url(HOLZKATALOG_URL . 'assets/images/liveholz.webp'); ?>"
+                        src="<?php echo esc_url(HOLZKATALOG_PLUGIN_PATH . 'assets/images/liveholz.webp'); ?>"
                         alt="Vorschau Holzbild in Holzurnenanzeige"
                         style="margin-top:10px;width: <?php echo esc_attr($size); ?>px;
                                     height: <?php echo esc_attr($size); ?>px;

@@ -1,5 +1,4 @@
 <?php
-
 class HOLZKATALOG_Frontend
 {
     private static $instance = null;
