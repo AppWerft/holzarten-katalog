@@ -142,7 +142,7 @@ $max_upload = wp_max_upload_size();
                         accept="video/mp4,video/webm">
 
                     <span class="dashicons dashicons-editor-help"
-      title="Hier steht der Hilfetext.">
+      title="Erlaubte Formate: mp4 und webm">
 </span>
                 </td>
             </tr>
