@@ -45,7 +45,8 @@ class HOLZKATALOG_Frontend
             99
         );
     }
-    public function enqueue_assets()
+    public function enqueue_admin_assets(){}
+    public function enqueue_frontend_assets()
     {
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
