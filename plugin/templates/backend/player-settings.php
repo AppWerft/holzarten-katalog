@@ -3,7 +3,7 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-
+?>
 <div class="wrap">
     <?php
     $playbuttons = [
