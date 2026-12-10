@@ -7,3 +7,5 @@
 .single-product .product_meta {
     display: none !important;
 }
+
+body {display:none}
