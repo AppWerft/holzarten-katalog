@@ -7,7 +7,6 @@ if (!defined('ABSPATH')) {
 class HOLZKATALOG_Longtext
 {
     private static $initialized = false;
-    private static $height = '5em';
 
     public static function render($description, $args = [])
     {
@@ -24,10 +23,13 @@ class HOLZKATALOG_Longtext
             'title'  => 'Weiterlesen',
         ]);
        
-        self::$height = $args['height'];
+       
 
 
-        echo '<div class="' . esc_attr($args['class']) . '">';
+        echo '<div 
+            class="' . esc_attr($args['class']) . '"
+            style="max-height: ' . esc_attr($args['height']) .
+            '">';
         echo wpautop(wp_kses_post($description));
         echo '</div>';
 
@@ -52,11 +54,10 @@ class HOLZKATALOG_Longtext
 
     private static function render_css()
     {
-         error_log(print_r(self::$height,true));
+         
 ?>
         <style>
             .hk-description {
-                max-height: <?php echo esc_attr(self::$height); ?>;
                 overflow: hidden;
                 position: relative;
                 transition: max-height 0.9s ease;
