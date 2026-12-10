@@ -28,6 +28,7 @@ class HOLZKATALOG_Longtext
 
         echo '<div 
             class="' . esc_attr($args['class']) . '"
+            data-height="' . esc_attr($args['height']) . '"
             style="max-height: ' . esc_attr($args['height']) .
             '">';
         echo wpautop(wp_kses_post($description));
@@ -110,11 +111,9 @@ class HOLZKATALOG_Longtext
 
                 const ausgeklappt = description.classList.toggle('ausgeklappt');
 
-                if (ausgeklappt) {
-                    description.style.maxHeight = 'none';
-                } else {
-                    description.style.maxHeight = description.dataset.height;
-                }
+                description.style.maxHeight = ausgeklappt ?
+                    'none' :
+                    description.dataset.height;
 
                 toggle.classList.toggle('ausgeklappt', ausgeklappt);
             });
