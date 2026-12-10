@@ -22,8 +22,8 @@ class HOLZKATALOG_Longtext
             'height' => '7em',
             'title'  => 'Weiterlesen',
         ]);
-       
-       
+
+
 
 
         echo '<div 
@@ -54,7 +54,7 @@ class HOLZKATALOG_Longtext
 
     private static function render_css()
     {
-         
+
 ?>
         <style>
             .hk-description {
@@ -105,6 +105,12 @@ class HOLZKATALOG_Longtext
                 if (!description) return;
 
                 const ausgeklappt = description.classList.toggle('ausgeklappt');
+
+                if (ausgeklappt) {
+                    description.style.maxHeight = 'none';
+                } else {
+                    description.style.maxHeight = description.dataset.height;
+                }
 
                 toggle.classList.toggle('ausgeklappt', ausgeklappt);
             });
