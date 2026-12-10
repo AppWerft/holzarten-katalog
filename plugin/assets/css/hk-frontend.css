@@ -12,11 +12,24 @@
 }
 
 .hk-fundort-description {
-    max-height:10em;
-    overflow-y:auto;
-    margin-bottom:20px
-
+    position: relative;
+    max-height: 10em;
+    overflow: hidden;
+    margin-bottom: 8px;
 }
 
-
+.hk-fundort-description::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3em;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        white
+    );
+    pointer-events: none;
+}
 
