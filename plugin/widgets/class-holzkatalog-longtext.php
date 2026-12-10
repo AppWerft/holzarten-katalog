@@ -67,6 +67,7 @@ class HOLZKATALOG_Longtext
                 user-select: none;
                 height: 24px;
                 margin-bottom: 10px;
+                border:1px yellow dotted;
             }
 
             .hk-description-arrow {
