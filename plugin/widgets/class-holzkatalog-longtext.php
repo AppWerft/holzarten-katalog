@@ -67,6 +67,7 @@ class HOLZKATALOG_Longtext
     {
         ?>
         <script>
+            alert();
         document.addEventListener('click', function(e) {
             const toggle = e.target.closest('.hk-description-toggle');
             if (!toggle) return;
