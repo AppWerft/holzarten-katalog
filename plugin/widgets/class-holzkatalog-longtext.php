@@ -67,7 +67,7 @@ class HOLZKATALOG_Longtext
                 font-weight: bold;
                 user-select: none;
                 height: 24px;
-                margin-bottom: 20px;
+                margin-bottom: 10px;
             }
             .hk-description-toggle span {
                 display: inline-block;
