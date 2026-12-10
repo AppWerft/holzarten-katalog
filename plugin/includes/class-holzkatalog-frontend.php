@@ -39,7 +39,8 @@ class HOLZKATALOG_Frontend
      * auf der WooCommerce-Produktseite.
      */
     public static function remove_product_breadcrumb_and_meta()
-    {
+    {   
+        error_log('remove_product_breadcrumb_and_meta');
         // Brotkrümelnavigation entfernen
         remove_action(
             'woocommerce_before_main_content',
@@ -51,7 +52,7 @@ class HOLZKATALOG_Frontend
         remove_action(
             'woocommerce_single_product_summary',
             'woocommerce_template_single_meta',
-            40
+            40  
         );
     }
 
