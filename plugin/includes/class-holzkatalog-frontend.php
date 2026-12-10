@@ -12,18 +12,18 @@ class HOLZKATALOG_Frontend
 
     private function __construct()
     {
-        //  add_shortcode('hk_holzarten', [$this, 'render_wood_catalog']);
+      //  add_shortcode('hk_holzarten', [$this, 'render_wood_catalog']);
+       
+      add_action(
+        HOLZKATALOG_HOOKS::WP_ADMIN_ENQUEUE_SCRIPTS,
+        [$this, 'enqueue_admin_assets']
+    );
 
-        add_action(
-            HOLZKATALOG_HOOKS::WP_ADMIN_ENQUEUE_SCRIPTS,
-            [$this, 'enqueue_admin_assets']
-        );
-
-        // Frontend
-        add_action(
-            'wp_enqueue_scripts',
-            [$this, 'enqueue_frontend_assets']
-        );
+    // Frontend
+    add_action(
+        'wp_enqueue_scripts',
+        [$this, 'enqueue_frontend_assets']
+    );
         add_action(
             'woocommerce_single_product_summary',
             [$this, 'render_product_details'],
@@ -45,7 +45,7 @@ class HOLZKATALOG_Frontend
             99
         );
     }
-    public function enqueue_admin_assets() {}
+    public function enqueue_admin_assets(){}
     public function enqueue_frontend_assets()
     {
         wp_enqueue_style(
@@ -68,14 +68,14 @@ class HOLZKATALOG_Frontend
             HOLZKATALOG_VERSION,
             true
         );
-
+    
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND,
             HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND,
             [],
             HOLZKATALOG_VERSION
         );
-        error_log(HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND);
+        error_log(HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND   );
     }
     public static function remove_product_breadcrumb_and_meta()
     {
@@ -107,7 +107,7 @@ class HOLZKATALOG_Frontend
         unset($tabs['reviews']);
         return $tabs;
     }
-
+    
     /**
      * Shortcode [hk_holzarten]
      */
@@ -318,8 +318,7 @@ class HOLZKATALOG_Frontend
             if ($description && !empty($item['description'])) {
                 $html .= '<div class="hk-wood-description">'
                     . wp_kses_post($item['description'])
-                    . '</div>'
-                    . '<div class="hk-description-toggle" title="Weiterlesen"><span>⌄</span></div>';
+                    . '</div>';
             }
             $html .= '</div>';
         }
