@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 class HOLZKATALOG_Longtext
 {
     private static $initialized = false;
-    private static $height = '';
+    private static $height = '5em';
 
     public static function render($description, $args = [])
     {
