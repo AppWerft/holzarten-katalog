@@ -110,7 +110,7 @@ $max_upload = wp_max_upload_size();
                 </th>
                 <td>
                     <input type="file"
-                        id="hk_making_of_thumbnail"
+                        id="hk_making_of_thumbnailfileInput"
                         name="hk_making_of_thumbnail"
                         accept="image/jpeg,image/png,image/webp"
                         data-has-thumbnail="<?php echo !empty($item['thumbnail']) ? '1' : '0'; ?>">
