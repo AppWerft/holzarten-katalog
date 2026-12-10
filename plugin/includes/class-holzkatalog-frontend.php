@@ -29,7 +29,32 @@ class HOLZKATALOG_Frontend
             [__CLASS__, 'remove_product_tabs'],
             98
         );
+        add_action(
+            'wp',
+            [__CLASS__, 'remove_product_breadcrumb_and_meta']
+        );
     }
+    /**
+     * Entfernt Breadcrumb und Produkt-Metadaten
+     * auf der WooCommerce-Produktseite.
+     */
+    public static function remove_product_breadcrumb_and_meta()
+    {
+        // Brotkrümelnavigation entfernen
+        remove_action(
+            'woocommerce_before_main_content',
+            'woocommerce_breadcrumb',
+            20
+        );
+
+        // Produkt-Metadaten entfernen (Kategorie, Tags, SKU)
+        remove_action(
+            'woocommerce_single_product_summary',
+            'woocommerce_template_single_meta',
+            40
+        );
+    }
+
     public static function remove_product_tabs($tabs)
     {
         unset($tabs['additional_information']);
