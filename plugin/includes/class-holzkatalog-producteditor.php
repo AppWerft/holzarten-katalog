@@ -59,6 +59,24 @@ class HOLZKATALOG_Product_Editor
             10,
             2
         );
+        self::remove_product_media_button();
+    }
+    public static function remove_product_media_button(): void
+    {
+        add_action('admin_head', function () {
+
+            $screen = get_current_screen();
+
+            if (!$screen || $screen->post_type !== 'product') {
+                return;
+            }
+
+            echo '<style>
+            #postdivrich .wp-media-buttons {
+                display: none !important;
+            }
+        </style>';
+        });
     }
     public function filter_product_type_selector($types)
     {
