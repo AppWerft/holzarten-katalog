@@ -23,6 +23,7 @@ class HOLZKATALOG_Longtext
             'height' => '7em',
             'title'  => 'Weiterlesen',
         ]);
+        error_log(print_r($args,true));
         self::$height = $args['height'];
 
 
