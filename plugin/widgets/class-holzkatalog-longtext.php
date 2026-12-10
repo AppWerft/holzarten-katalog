@@ -65,6 +65,7 @@ class HOLZKATALOG_Longtext
                 text-align: center;
                 user-select: none;
                 height:20px;
+                margin-bottom:20px;
                 background-color: #eee;
                 border: 1px dotted blue;
             }
