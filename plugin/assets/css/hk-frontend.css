@@ -1,0 +1,9 @@
+/* WooCommerce-Breadcrumb ausblenden */
+.single-product .woocommerce-breadcrumb {
+    display: none !important;
+}
+
+/* Kategorie, SKU und Tags ausblenden */
+.single-product .product_meta {
+    display: none !important;
+}

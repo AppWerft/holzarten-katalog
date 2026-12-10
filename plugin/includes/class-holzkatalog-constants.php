@@ -12,8 +12,7 @@ final class HOLZKATALOG_CONSTANTS
 }*/
 
 final class HOLZKATALOG_SUBMENU
-{
-   
+{ 
     public const PRODUKTDETAIL_ANZEIGE = 2;
     public const HOLZFUNDORTE_ANZEIGE = 3;
     public const HOLZFUNDORTE_LISTE = 4;
@@ -54,12 +53,13 @@ final class HOLZKATALOG_NONCES
 
 final class HOLZKATALOG_STYLE_HANDLES
 {
-    public const LEAFLET = 'holzcat-leaflet_css';
-    public const GEOSETTINGS = 'holzkat-holzarten-geosettings_css';
-    public const SETTING = 'holzkat-holzarten-settings-css';
-    public const FRONTEND_KATALOG = 'holzkat-frontend-katalog-css';
-    public const FRONTEND = 'holzkat-frontend-holzarten';
+    public const LEAFLET = 'holzcat-leaflet';
+    public const GEOSETTINGS = 'holzkat-holzarten-geosettings';
+    public const SETTING = 'holzkat-holzarten-settings';
+    public const FRONTEND_KATALOG = 'holzkat-frontend-katalog';
+    public const FRONTEND_HOLZARTEN = 'holzkat-frontend-holzarten';
     public const ADMIN = 'holzkat-admin-css';
+    public const FRONTEND = 'hk-frontend';
 }
 
 final class HOLZKATALOG_SCRIPT_HANDLES
@@ -82,6 +82,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const MAKINGOFPLAYER = 'makingofplayer';
     public const MAKINGOF_PLAYER = 'hk-makingof-player';
     public const MAKINGOF_EDITOR = 'hk-makingof-editor';
+    public const FRONTEND = 'hk-frontend';
 
 }
 
@@ -159,6 +160,7 @@ final class HOLZKATALOG_JS
 
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
+     public const FRONTEND = 'assets/js/hk-frontend.js';
 }
 
 final class HOLZKATALOG_CSS
@@ -170,4 +172,5 @@ final class HOLZKATALOG_CSS
     public const LEAFLET = 'assets/vendor/leaflet/leaflet.css';
     public const FRONTEND_KATALOG = 'assets/css/frontend-katalog.css';
     public const ADMIN = 'assets/css/admin.css';
+    public const FRONTEND = 'assets/css/hk-frontend.css';
 }

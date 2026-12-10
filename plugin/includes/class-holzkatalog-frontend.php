@@ -37,7 +37,7 @@ class HOLZKATALOG_Frontend
     }
     public static function remove_product_breadcrumb_and_meta()
     {
-        
+
 
         // WooCommerce-Breadcrumb
         remove_action(
@@ -85,12 +85,25 @@ class HOLZKATALOG_Frontend
             file_exists($jsfile) ? filemtime($jsfile) : HOLZKATALOG_VERSION,
             true
         );
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::FRONTEND,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::FRONTEND,
+            [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
+            HOLZKATALOG_VERSION,
+            true
+        );
     }
     public function enqueue_styles()
     {
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
+            [],
+            HOLZKATALOG_VERSION
+        );
+        wp_enqueue_style(
+            HOLZKATALOG_STYLE_HANDLES::FRONTEND,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND,
             [],
             HOLZKATALOG_VERSION
         );

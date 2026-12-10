@@ -35,7 +35,7 @@ class HOLZKATALOG_Related_Products
     public function enqueue_styles(): void
     {
         wp_enqueue_style(
-            HOLZKATALOG_STYLE_HANDLES::FRONTEND,
+            HOLZKATALOG_STYLE_HANDLES::FRONTEND_HOLZARTEN,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_HOLZARTEN,
             [],
             HOLZKATALOG_VERSION
