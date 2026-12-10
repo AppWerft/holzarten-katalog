@@ -73,6 +73,8 @@ class HOLZKATALOG_Longtext
             .hk-description-toggle span {
                 display: inline-block;
                 transform: rotate(0deg);
+                 font-weight: bold;
+                font-size:150%;
                 transition: transform 0.3s ease;
             }
             /* Ausgeklappt: Pfeil zeigt nach oben */
