@@ -49,7 +49,7 @@ class HOLZKATALOG_Longtext
 ?>
         <style>
             .hk-description {
-                max-height: 100px;
+                max-height: 3em;
                 overflow: hidden;
                 position: relative;
                 transition: max-height 0.9s ease;
