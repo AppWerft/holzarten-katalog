@@ -6,7 +6,7 @@ if (!defined('ABSPATH')) {
 
 <div class="wrap">
     <?php
-    render_admin_header('Holzfundorte – Bearbeitung','Auf dieser Seite kann ein einzelner Fundort erstellt und bearbeitet werden.')
+    render_admin_header('Holzfundorte – Bearbeitung', 'Auf dieser Seite kann ein einzelner Fundort erstellt und bearbeitet werden.')
     ?>
     <form method="post" action="">
         <?php wp_nonce_field('hk_save_fundort', 'hk_fundort_nonce'); ?>
@@ -62,11 +62,13 @@ if (!defined('ABSPATH')) {
         </table>
 
         <?php
-        echo HOLZKATALOG_Settings::render_geomap(
-            (int) ($item['zoom'] ?? 13),
-            true,
-            $item['lat'] ?? '',
-            $item['lng'] ?? ''
+        echo wp_kses_post(
+            HOLZKATALOG_Settings::render_geomap(
+                (int) ($item['zoom'] ?? 13),
+                true,
+                $item['lat'] ?? '',
+                $item['lng'] ?? ''
+            )
         );
         ?>
         <p class="submit">

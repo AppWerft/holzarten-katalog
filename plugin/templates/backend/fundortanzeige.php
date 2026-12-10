@@ -208,7 +208,7 @@ if (!defined('ABSPATH')) {
                         <input
                             type="checkbox"
                             id="hk-map-allowzoom"
-                            name="hk_map_settings[<?php echo HOLZKATALOG_OPTIONS::ALLOW_ZOOM ?>]"
+                            name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::ALLOW_ZOOM); ?>]"
                             value="1"
                             <?php checked(
                                 !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM])

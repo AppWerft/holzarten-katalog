@@ -1,5 +1,9 @@
 <?php
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 $item = wp_parse_args($item ?? [], [
     'id'          => '',
     'title'       => '',

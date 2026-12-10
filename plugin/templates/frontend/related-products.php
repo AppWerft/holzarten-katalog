@@ -1,9 +1,14 @@
-<?php if (!empty($products)) : ?>
+<?php
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+if (!empty($products)) : ?>
 
     <section class="hk-related-products">
-        
-        <?php 
-       
+
+        <?php
+
         if (!empty($settings['headline'])) : ?>
             <h2><?php echo esc_html($settings['headline']); ?></h2>
         <?php endif; ?>
@@ -16,9 +21,9 @@
 
                     <?php if (!empty($settings['image'])) : ?>
                         <?php
-                             
-                        echo $related_product->get_image(
-                            [$settings['image_size'], $settings['image_size']]
+
+                        echo wp_kses_post(
+                            $related_product->get_image([$settings['image_size'], $settings['image_size']])
                         );
                         ?>
                     <?php endif; ?>
