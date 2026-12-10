@@ -69,9 +69,13 @@ class HOLZKATALOG_Longtext
                 height: 24px;
                 margin-bottom: 20px;
             }
-
-            .hk-description-toggle.expanded span {
+            .hk-description-toggle span {
                 display: inline-block;
+                transform: rotate(0deg);
+                transition: transform 0.3s ease;
+            }
+            /* Ausgeklappt: Pfeil zeigt nach oben */
+            .hk-description-toggle.expanded span {
                 transform: rotate(180deg);
             }
         </style>
