@@ -60,6 +60,24 @@ class HOLZKATALOG_Product_Editor
             2
         );
         self::remove_product_media_button();
+        self::remove_product_rich_editor();
+    }
+    public static function remove_product_rich_editor(): void
+    {
+        add_filter('user_can_richedit', function ($can) {
+
+            global $post;
+
+            if (
+                is_admin()
+                && $post instanceof WP_Post
+                && $post->post_type === 'product'
+            ) {
+                return false;
+            }
+
+            return $can;
+        });
     }
     public static function remove_product_media_button(): void
     {
