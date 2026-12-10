@@ -37,9 +37,7 @@ class HOLZKATALOG_Frontend
     }
     public static function remove_product_breadcrumb_and_meta()
     {
-        if (!is_product()) {
-            return;
-        }
+        
 
         // WooCommerce-Breadcrumb
         remove_action(
