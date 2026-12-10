@@ -7,13 +7,15 @@ if (!defined('ABSPATH')) {
 class HOLZKATALOG_Longtext
 {
     private static $initialized = false;
+    private static $height = '';
+
     public static function render($description, $args = [])
     {
         if (trim($description) === '') {
             return;
         }
 
-         self::initialize();
+        self::initialize();
 
         $args = wp_parse_args($args, [
             'class'  => 'hk-description',
@@ -21,6 +23,8 @@ class HOLZKATALOG_Longtext
             'height' => '7em',
             'title'  => 'Weiterlesen',
         ]);
+        self::$height = $args['height'];
+
 
         echo '<div class="' . esc_attr($args['class']) . '">';
         echo wpautop(wp_kses_post($description));
@@ -41,16 +45,16 @@ class HOLZKATALOG_Longtext
 
         self::$initialized = true;
 
-        self::render_css($args['height']);
+        self::render_css();
         self::render_js();
     }
 
-    private static function render_css(string $height)
+    private static function render_css()
     {
 ?>
         <style>
             .hk-description {
-                max-height: <?php echo $height ?>;
+                max-height: <?php echo esc_attr(self::$height); ?>;
                 overflow: hidden;
                 position: relative;
                 transition: max-height 0.9s ease;
@@ -68,7 +72,7 @@ class HOLZKATALOG_Longtext
                 user-select: none;
                 height: 24px;
                 margin-bottom: 10px;
-                border:1px yellow dotted;
+                border: 1px yellow dotted;
             }
 
             .hk-description-arrow {
@@ -80,7 +84,7 @@ class HOLZKATALOG_Longtext
 
             .hk-description-toggle.ausgeklappt .hk-description-arrow {
                 transform: rotate(180deg);
-            
+
             }
         </style>
     <?php
