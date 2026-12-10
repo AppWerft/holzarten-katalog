@@ -53,7 +53,6 @@ class HOLZKATALOG_Longtext
                 overflow: hidden;
                 position: relative;
                 transition: max-height 0.3s ease;
-                border: 1px dotted red;
             }
 
             .hk-description.expanded {
