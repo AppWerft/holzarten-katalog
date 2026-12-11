@@ -56,7 +56,7 @@ L.MultiImageMarker = L.Marker.extend({
         svg.append('circle')
             .attr('cx', center)
             .attr('cy', center)
-            .attr('r', center - this.options.strokeWidth / 2)
+            .attr('r', 1.2*(center - this.options.strokeWidth / 2))
             .attr('fill', this.options.fillColor)
             .attr('fill-opacity', this.options.fillOpacity)
             .attr('stroke', this.options.strokeColor)
