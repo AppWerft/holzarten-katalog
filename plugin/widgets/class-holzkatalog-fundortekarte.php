@@ -11,10 +11,19 @@ if (!defined('ABSPATH')) {
  */
 class HOLZKATALOG_Fundortkarte
 {
+    public static function shortcode($atts)
+    {
+        $atts = shortcode_atts([
+            'height' => '500px',
+        ], $atts, 'hk_fundortkarte');
+
+        return self::render($atts['height']);
+    }
     public static function render($height = '500px')
     {
         self::enqueue_assets();
 
+        ob_start();
         $fundorte = HOLZKATALOG_Fundorte::get_all();
 
         $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
@@ -23,7 +32,7 @@ class HOLZKATALOG_Fundortkarte
         // Produkte den Fundorten zuordnen
         $fundorte = self::getProductsByFundorte($fundorte);
         $editurl = admin_url('admin.php?page=hk_settings_fundorte');
-    
+
         echo '<div
                 id="hk-fundortkarte"
                 data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
@@ -35,6 +44,7 @@ class HOLZKATALOG_Fundortkarte
             </div>
             <p>Diese Karte, mit den Links zu den an den Fundorten gefertigten Urnen kann mittels des ShortCodes <code>[hk_fundortkarte]</code>
             überall im Shop eingefügt werden.</p>';
+        return ob_get_clean();
     }
 
     private static function getProductsByFundorte($fundorte)
