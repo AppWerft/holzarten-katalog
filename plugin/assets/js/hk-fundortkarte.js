@@ -77,16 +77,15 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
         } else if (Array.isArray(fundort.products) && fundort.products.length > 0) {
-            
+
             const productsHtml = fundort.products.map(product => `
-    <a href="${product.url}" title="${product.name}">
-        <img
-            src="${product.image || urneUrl}"
-            alt="${product.name}"
-            loading="lazy"
-        >
-    </a>
-`).join('');
+                <a href="${product.url}" title="${product.name}">
+                    <img
+                        src="${product.image || urneUrl}"
+                        alt="${product.name}"
+                        loading="lazy"
+                    >
+                </a>`).join('');
 
             html = `
                 <b>${fundort.name}</b>
