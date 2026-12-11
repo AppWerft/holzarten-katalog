@@ -61,13 +61,14 @@ document.addEventListener('DOMContentLoaded', () => {
             { length: Math.min(products.length, 5) },
             () => `<img src="${urneUrl}" width="32" titel="Holzurne" class="hk-fundort-urne" alt="Urne">`
         ).join('');
+        const urnenanzahl = urneImages.length;
         if (editurl) {
             // in Abhängigkeit der Urnenanzahl (products.length)
             // images mit der src urne rendern
             html = `
                 <b>${fundort.name}</b>
                <div class="hk-fundort-urnen" style="margin:20px 0 0 0 ">
-                  ${urneImages.length?urneImages:'<i>Derweil keine Urnen von diesem Standort</i>'}
+                  ${urnenanzahl?urneImages:'<i>Derweil keine Urnen von diesem Standort</i>'}
                 
             </div>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
