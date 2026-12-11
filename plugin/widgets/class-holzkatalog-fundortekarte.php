@@ -82,7 +82,6 @@ class HOLZKATALOG_Fundortkarte
                     'woocommerce_thumbnail'
                 ),
             ];
-            error_log(print_r($produkte_nach_fundort,true));
         }
         // Produkte den Fundorten zuordnen
         foreach ($fundorte as &$fundort) {

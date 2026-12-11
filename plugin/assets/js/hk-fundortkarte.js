@@ -77,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
         } else if (Array.isArray(fundort.products) && fundort.products.length > 0) {
-
+            console.log(fundort.products)
             const productsHtml = fundort.products.map(product => `
                 <a href="${product.url}" title="${product.name}">
                     <img
