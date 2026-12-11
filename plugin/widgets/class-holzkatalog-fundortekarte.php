@@ -16,15 +16,15 @@ class HOLZKATALOG_Fundortkarte
         self::enqueue_assets();
         $fundorte = HOLZKATALOG_Fundorte::get_all();
         $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
-        echo '<div 
-            data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
-            data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
-            class="hk-fundortekarte" 
-            id="hk-fundortkarte"
-            style="height:' . esc_attr($height) . '"
+        echo '<div
+                id="hk-fundortkarte"
+                data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
+                data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
+                data-editUrl="' . esc_attr(admin_url('admin.php?page=hk_settings_fundorte')) . '"
+                style="height:' . esc_attr($height) . '"
             >
-            </div>
-            <style>.hk-tooltip-anchor {background: transparent;border: none;}</style>';
+            </div>';
+        //    <style>.hk-tooltip-anchor {background: transparent;border: none;}</style>';
     }
 
     private static function enqueue_assets()
