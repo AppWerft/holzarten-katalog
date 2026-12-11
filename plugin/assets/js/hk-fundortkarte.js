@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     pingLayer.addTo(map);
-    
+
     // Bounds aus den Fundorten bestimmen
     const bounds = L.latLngBounds([]);
     let pingLayers = [];
@@ -43,7 +43,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const position = [lat, lng];
 
         pingLayer.ping(position, 'preview');
-        
+        // Virtuellen Tooltip-Marker erzeugen
+        L.marker(position, {
+            icon: tooltipIcon,
+            interactive: true
+        })
+            .bindTooltip(fundort.name, {
+                direction: 'top',
+                offset: [0, -8],
+                opacity: 1
+            })
+            .addTo(map);
+
     });
     console.log(fundorte)
     // Karte hinschieben:   
@@ -57,5 +68,5 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-    
+
 });
