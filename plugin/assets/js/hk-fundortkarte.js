@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <b>${fundort.name}</b>
                <div class="hk-fundort-urnen">
                 ${urneImages}
-                <i>${products.length} Urnen</i>
+                
             </div>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
                 <button 
