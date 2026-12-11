@@ -66,11 +66,11 @@ document.addEventListener('DOMContentLoaded', () => {
             // images mit der src urne rendern
             html = `
                 <b>${fundort.name}</b>
-               <div class="hk-fundort-urnen">
+               <div class="hk-fundort-urnen" style="margin:20px 0 0 0 ">
                 ${urneImages}
                 
             </div>
-                <p style="max-height:5em;padding:20px 0 0 0;overflow:hidden">${fundort.description}</p>
+                <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
                 <button 
                     class="hk-fundort-edit button button-primary" 
                     data-id="${fundort.id}">
