@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
  */
 class HOLZKATALOG_Fundortkarte
 {
-    public static function shortcode($atts)
+    public static function shortcode(object $atts)
     {
         $atts = shortcode_atts([
             'height' => '500px',
