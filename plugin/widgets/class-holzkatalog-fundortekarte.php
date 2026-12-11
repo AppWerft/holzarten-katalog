@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
  */
 class HOLZKATALOG_Fundortkarte
 {
-    public static function render($height = '300px')
+    public static function render($height = '500px')
     {
         self::enqueue_assets();
         $fundorte = HOLZKATALOG_Fundorte::get_all();
