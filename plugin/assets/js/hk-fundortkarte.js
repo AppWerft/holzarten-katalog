@@ -35,15 +35,20 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         pingLayer.ping(
-            [lat,lng],
+            [lat, lng],
             'preview'
         );
     });
     if (bounds.isValid()) {
-        map.fitBounds(bounds, {
-            padding: [30, 30],
-            maxZoom: 12
-        });
+
+        if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
+            map.setView(bounds.getCenter(), 10);
+        } else {
+            map.fitBounds(bounds, {
+                padding: [30, 30],
+                maxZoom: 12
+            });
+        }
     }
-    pingLayer.addTo(map);
+   // pingLayer.addTo(map);
 });
