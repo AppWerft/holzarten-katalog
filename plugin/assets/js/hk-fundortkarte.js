@@ -1,5 +1,15 @@
 document.addEventListener('DOMContentLoaded', () => {
-
+    // Bestimmung Radius, nicht kleiner min, wächst gedämpft.
+    // Radius wächst gedämpft zwischen min und max.
+    const getCircleProps = urnenanzahl => {
+        const min = 8;
+        const max = 18;
+        const radius = min + Math.sqrt(Math.max(0, urnenanzahl - 1) * 5);
+        return {
+            radius: Math.min(radius, max),
+            fillOpacity: urnenanzahl == 0 ? 0.2 : 0.7
+        };
+    };
     const container = document.getElementById('hk-fundortkarte');
     if (!container) {
         return;
@@ -17,7 +27,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         window.location.href = editurl.toString();
     });
-
 
     const fundorte = JSON.parse(container.dataset.fundorte);
     const mapsettings = JSON.parse(container.dataset.mapsettings);
@@ -41,10 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         iconSize: [1, 1],
         iconAnchor: [0, 0]
     });
-
     pingLayer.addTo(map);
-
-    // Bounds aus den Fundorten bestimmen
     const bounds = L.latLngBounds([]);
     let pingLayers = [];
     let tooltippMarkers = [];  // als Fußpunkt für Tooltipp
@@ -63,11 +69,9 @@ document.addEventListener('DOMContentLoaded', () => {
                         src="${product.image || urneUrl}"
                         alt="${product.name}"
                         loading="lazy"
-                        
-                        
                     >
                 </a>`).join('');
-        const urnenanzahl =fundort.products.length;
+        const urnenanzahl = fundort.products.length;
         if (editurl) {
             html = `
                 <b>${fundort.name}</b>
@@ -101,11 +105,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         pingLayer.ping(position, 'preview');
         L.circleMarker(position, {
-            radius: 8,
+            ...getCircleProps(urnenanzahl),
             fillColor: mapsettings.pingcolor,
             color: "#000",
             weight: .5,
-            fillOpacity: 0.7
+           
         }).bindTooltip(fundort.name, {
             direction: 'top',
             offset: [0, -8],
@@ -124,7 +128,6 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .addTo(map);
     });
-
     // Karte hinschieben:   
     if (bounds.isValid()) {
         if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
