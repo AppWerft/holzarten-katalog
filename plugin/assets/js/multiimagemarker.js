@@ -2,7 +2,7 @@ console.log('MULTIIMAGEMARKER geladen', L.version);
 L.MultiImageMarker = L.Marker.extend({
 
     options: {
-        size: 100,
+        size: 80,
         maxImages: 30
     },
 
