@@ -63,12 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Number.isFinite(lat) && Number.isFinite(lng)) {
             bounds.extend([lat, lng]);
         }
-        if (fundort.products.length) {
-            L.multiImageMarker(
-                [fundort.lat, fundort.lng],
-                fundort.products.map(p => p.image)
-            ).addTo(map);
-        }
+
         const position = [lat, lng];
         let html = 'Inhalt des Popups';
         const productsHtml = fundort.products.map(product => `
@@ -79,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         loading="lazy"
                     >
                 </a>`).join('');
+
         const urnenanzahl = fundort.products.length;
         if (editurl) {
             html = `
@@ -95,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
             `;
 
         } else if (Array.isArray(fundort.products) && fundort.products.length > 0) {
-            console.log(fundort.products)
+
             const productsHtml = fundort.products.map(product => `
                 <a href="${product.url}" title="${product.name}">
                     <img
@@ -110,6 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 <ul>${productsHtml}</ul>
             `;
         }
+
+        if (fundort.products.length) {
+            L.multiImageMarker(
+                [fundort.lat, fundort.lng],
+                fundort.products.map(p => p.image)
+            ).bindPopup(html).addTo(map);
+        }
+
 
         pingLayer.ping(position, 'preview');
         L.circleMarker(position, {
