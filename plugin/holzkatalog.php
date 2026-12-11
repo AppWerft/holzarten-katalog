@@ -115,6 +115,7 @@ add_filter(
 );
 HOLZKATALOG_Assets::init();
 HOLZKATALOG_Settings::init();
+/*
 $reflection = new ReflectionClass(HOLZKATALOG_Settings::class);
 
 error_log('Settings-Klasse geladen aus: ' . $reflection->getFileName());
@@ -129,7 +130,7 @@ error_log(
     'delete_fundort vorhanden: '
     . (method_exists(HOLZKATALOG_Settings::class, 'delete_fundort') ? 'JA' : 'NEIN')
 );
-
+*/
 define('HOLZKATALOG_URL', set_url_scheme(plugin_dir_url(__FILE__), 'https'));
 
 add_action('woocommerce_loaded', function () {

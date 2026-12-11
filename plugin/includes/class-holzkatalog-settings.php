@@ -241,7 +241,7 @@ class HOLZKATALOG_Settings
         check_admin_referer('holzkatalog_delete_item_' . $id);
 
         // Prüfen, ob noch Produkte zugeordnet sind
-        $products = wc_get_products([
+        /*$products = wc_get_products([
             'limit'     => 1,
             'return'    => 'ids',
             'meta_key'  => '_hk_fundort_id',
@@ -252,7 +252,7 @@ class HOLZKATALOG_Settings
         if (!empty($products)) {
             wp_die('Dieser Fundort kann nicht gelöscht werden, da ihm noch Produkte zugeordnet sind.');
         }
-
+*/
         // Fundort löschen
         HOLZKATALOG_Fundorte::delete($id);
 
@@ -262,7 +262,7 @@ class HOLZKATALOG_Settings
         );
         exit;
     }
-    
+
     public static function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
     {
         $settings = wp_parse_args(
