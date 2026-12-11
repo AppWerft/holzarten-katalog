@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const html = `
             <b>${fundort.name}</b>
             <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
-            <button class="hk-fundort-edit" data-id="${fundort.id}">
+            <button class="hk-fundort-edit submit" data-id="${fundort.id}">
                 Bearbeiten
             </button>   
             `;
