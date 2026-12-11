@@ -63,7 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         src="${product.image || urneUrl}"
                         alt="${product.name}"
                         loading="lazy"
-                        width="72"
+                        style="border-radius:36px;width:72px"
+                        
                     >
                 </a>`).join('');
         const urnenanzahl =fundort.products.length;
