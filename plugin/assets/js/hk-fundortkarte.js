@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mapsettings = JSON.parse(container.dataset.mapsettings);
     const urneUrl = container.dataset.urne;
 
-    
+
 
     // Karte initialisieren
     const map = L.map(container, {
@@ -63,8 +63,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Number.isFinite(lat) && Number.isFinite(lng)) {
             bounds.extend([lat, lng]);
         }
-console.log(fundort)
-
+        if (fundort.products.length) {
+            console.log(fundort.products)
+        }
         const position = [lat, lng];
         let html = 'Inhalt des Popups';
         const productsHtml = fundort.products.map(product => `
@@ -113,7 +114,7 @@ console.log(fundort)
             fillColor: mapsettings.pingcolor,
             color: "#000",
             weight: .5,
-           
+
         }).bindTooltip(fundort.name, {
             direction: 'top',
             offset: [0, -8],
