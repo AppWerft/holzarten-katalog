@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
     // nun aus der Liste der Fundorte die Bounds bestimmen, um
     // dann über setView die Karte richtig zu positionieren
-    / Bounds aus den Fundorten bestimmen
+    // Bounds aus den Fundorten bestimmen
     const bounds = L.latLngBounds([]);
 
     fundorte.forEach(fundort => {
