@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const position = [lat, lng];
         let html ='Inhalt des Popups';
         console.log('typeof',typeof fundort.url)
-        if (typeof fundort.url === 'string') {
+        if (editurl) {
             html = `
                 <b>${fundort.name}</b>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
