@@ -52,7 +52,7 @@ $holzkatalog_update_checker->getVcsApi()->enableReleaseAssets(
 // Klassen laden
 require_once HOLZKATALOG_PLUGIN_DIR . 'widgets/class-holzkatalog-longtext.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'widgets/class-holzkatalog-adminheader.php';
-require_once HOLZKATALOG_PLUGIN_DIR . 'widgets/class-holzkatalog-fundortenkarte.php';
+require_once HOLZKATALOG_PLUGIN_DIR . 'widgets/class-holzkatalog-fundortekarte.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-fundorte.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-constants.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-storage.php';

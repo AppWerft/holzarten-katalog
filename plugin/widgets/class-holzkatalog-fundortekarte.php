@@ -7,7 +7,7 @@ if (!defined('ABSPATH')) {
 Widget zur Darstellung aller Holzfundorte
 Daten kommen aus options
 */ 
-class HOLZKATALOG_Fundortenkarte
+class HOLZKATALOG_Fundortekarte
 {
     private static $initialized = false;
 

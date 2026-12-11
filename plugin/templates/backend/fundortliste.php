@@ -84,5 +84,7 @@ if (!defined('ABSPATH')) {
             <?php endif; ?>
         </tbody>
     </table>
-
+    <?php
+    HOLZKATALOG_Fundortekarte::render(); 
+    ?>
 </div>
