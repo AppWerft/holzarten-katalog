@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (fundort.products.length) {
             console.log(fundort.products.map(p => p.image));
-            L.multiImageMarker(
+            L.MultiImageMarker(
                 [fundort.lat, fundort.lng],
                 fundort.products.map(p => p.image)
             ).addTo(map);
