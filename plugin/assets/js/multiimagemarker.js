@@ -37,10 +37,10 @@ L.MultiImageMarker = L.Marker.extend({
     },
 
     _createSVG: function () {
-        
+
         const size = this.options.size;
         const images = this._images.slice(0, this.options.maxImages);
-const count = images.length;
+        const count = images.length;
         if (!images.length) {
             return '';
         }
@@ -66,7 +66,7 @@ const count = images.length;
             .attr('stroke-width', this.options.strokeWidth);
 
         // Layout mit Einheitsradius berechnen
-
+        let ballRadius=40;
         const layout = this._calculateLayout(count, ballRadius);
 
         const positions = layout.positions;
