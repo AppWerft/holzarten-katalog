@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollWheelZoom: !!Number(mapsettings.allow_zoom),
         dragging: !!Number(mapsettings.allow_pan)
     }).setView([53, 10], 6);
-
+    console.log(L.tileLayer)
     // Kartenlayer
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
 });
