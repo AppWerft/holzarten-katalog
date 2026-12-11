@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const position = [lat, lng];
         let html ='Inhalt des Popups';
-        console.log(typeof html)
+        console.log('typeof',typeof fundort.url)
         if (typeof fundort.url === 'string') {
             html = `
                 <b>${fundort.name}</b>
