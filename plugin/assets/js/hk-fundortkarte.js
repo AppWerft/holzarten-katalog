@@ -62,6 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     Bearbeiten
                 </button>
             `;
+            console.log(html)
 
         } else if (Array.isArray(fundort.url)) {
             const products = fundort.url.map(product => `
