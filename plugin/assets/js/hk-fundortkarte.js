@@ -15,7 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
         scrollWheelZoom: !!Number(mapsettings.allow_zoom),
         dragging: !!Number(mapsettings.allow_pan)
     }).setView([53, 10], 6);
-    console.log(typeof L.tileLayer)
-    // Kartenlayer
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
+    // nun aus der Liste der Fundorte die Boundary bestimmen, um
+    // dann über setView die Karte richtig zu positionieren
+    console.log(fundorte)
+    //fundorte. 
 });
