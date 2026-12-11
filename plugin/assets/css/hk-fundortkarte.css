@@ -20,4 +20,5 @@
 .leaflet-pane .hk-produktanzeige {
     margin: 20px 0 0 0;
     overflow-x: auto;
+    background-color:#eee
 }
