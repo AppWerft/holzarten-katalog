@@ -16,7 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
         dragging: !!Number(mapsettings.allow_pan)
     }).setView([53, 10], 6);
 
-    // Kartenanbieter
+    // Kartenlayer
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
-
 });
