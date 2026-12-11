@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
             radius: 8,
             fillColor: mapsettings.pingcolor,
             color: "#000",
-            weight: 1,
+            weight: .5,
             fillOpacity: 0.7
         }).addTo(map);
         // Virtuellen Tooltip-Marker erzeugen
