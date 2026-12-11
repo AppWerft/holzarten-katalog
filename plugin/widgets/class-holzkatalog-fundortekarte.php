@@ -28,7 +28,7 @@ class HOLZKATALOG_Fundortkarte
                 id="hk-fundortkarte"
                 data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
                 data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
-                data-url="' . esc_attr($url) . '"
+                data-editurl="' . esc_attr($url) . '"
                 style="height:' . esc_attr($height) . '"
             >
             </div>';

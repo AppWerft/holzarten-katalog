@@ -5,14 +5,14 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
     console.log(container.dataset)
-    const url = new URL(container.dataset.url);
-    console.log(url)
+    const url = new URL(container.dataset.editurl);
+    console.log(editurl)
     container.addEventListener('click', event => {
         const button = event.target.closest('.hk-fundort-edit');
         if (!button) {
             return;
         }
-        url.searchParams.set('edit', button.dataset.id);
+        editurl.searchParams.set('edit', button.dataset.id);
         window.location.href = url.toString();
     });
 
