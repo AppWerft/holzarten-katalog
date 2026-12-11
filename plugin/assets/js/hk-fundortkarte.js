@@ -54,7 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 opacity: 1
             })
             .addTo(map);
-
     });
     console.log(fundorte)
     // Karte hinschieben:   
@@ -68,5 +67,4 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-
 });
