@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container) {
         return;
     }
+    console.log(container.dataset)
     const editUrl = new URL(container.dataset.editUrl);
     console.log(editUrl)
     container.addEventListener('click', event => {
