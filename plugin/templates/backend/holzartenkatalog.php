@@ -102,7 +102,7 @@ if (!defined('ABSPATH')) {
                 <img
                     style="width:200px;"
                     src="<?php echo esc_url(
-                                HOLZKATALOG_URL . 'assets/images/shortcode.png'
+                                HOLZKATALOG_PLUGIN_PATH . 'assets/images/shortcode.png'
                             ); ?>"
                     alt="Shortcode"><br>
                 Zukünftig wird es auch Parameter geben.

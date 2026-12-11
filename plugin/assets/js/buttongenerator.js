@@ -27,6 +27,38 @@ function createPlaybutton({
     const svgString = new XMLSerializer()
         .serializeToString(svg.node());
 
+
+
+    const radius = 40;
+    const scale = triangleScale ?? 0.8;
+
+    const triangleRadius = radius * scale;
+
+    const points = d3.range(3).map(i => {
+        const angle = -Math.PI / 2 + i * 2 * Math.PI / 3;
+
+        return [
+            50 + triangleRadius * Math.cos(angle),
+            50 + triangleRadius * Math.sin(angle)
+        ];
+    });
+
+    const trianglePath = d3.line()(points) + 'Z';
+
+
+
+
     return 'data:image/svg+xml;base64,' +
         btoa(unescape(encodeURIComponent(svgString)));
 }
+
+/*
+const playbuttonUrl = createPlaybutton({
+    fillColor1: 'none',
+    fillColor2: '#ffffff',
+    lineColor1: 'none',
+    lineColor2: '#333333'
+});
+
+setButtonUrl(playbuttonUrl);
+*/
