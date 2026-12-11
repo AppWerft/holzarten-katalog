@@ -15,11 +15,12 @@
 
 .leaflet-pane p.hk-fundort-description {
     max-height: 9em;
-    overflow: hidden
+    overflow-y: hidden
 }
 
 .leaflet-pane .hk-produktanzeige {
     margin: 20px 0 0 0;
     overflow-x: auto;
+    max-height: 90px;
     background-color:#eee
 }
