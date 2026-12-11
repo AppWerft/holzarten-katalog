@@ -22,6 +22,7 @@ if (!defined('ABSPATH')) {
             <tr>
                 <th>Bezeichnung</th>
                 <th>Beschreibung</th>
+                <th>Produkte</th>
                 <th>Koordinaten</th>
                 <th>Zoomlevel</th>
             </tr>
@@ -59,6 +60,11 @@ if (!defined('ABSPATH')) {
                             HOLZKATALOG_Longtext::render($item['description'] ?? '', [
                                 'height' => '6em',
                             ]);
+                            ?>
+                        </td>
+                        <td>
+                            <?php
+                            
                             ?>
                         </td>
 
