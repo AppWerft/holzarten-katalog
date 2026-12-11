@@ -4,24 +4,24 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container) {
         return;
     }
-    console.log(container.dataset)
+    
     const editurl = new URL(container.dataset.editurl);
-    console.log(editurl)
+    
     container.addEventListener('click', event => {
         const button = event.target.closest('.hk-fundort-edit');
         if (!button) {
             return;
         }
-        console.log(button.dataset.id)
+       
         editurl.searchParams.set('edit', button.dataset.id);
-        console.log(editurl.searchParams)
+        
         window.location.href = editurl.toString();
     });
 
 
     const fundorte = JSON.parse(container.dataset.fundorte);
     const mapsettings = JSON.parse(container.dataset.mapsettings);
-
+    console.log(fundorte)
     // Karte initialisieren
     const map = L.map(container, {
         zoomControl: false,
