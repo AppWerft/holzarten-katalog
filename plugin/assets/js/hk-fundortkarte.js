@@ -5,15 +5,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
     console.log(container.dataset)
-    const editUrl = new URL(container.dataset.editurl);
-    console.log(editUrl)
+    const url = new URL(container.dataset.url);
+    console.log(url)
     container.addEventListener('click', event => {
         const button = event.target.closest('.hk-fundort-edit');
         if (!button) {
             return;
         }
-        editUrl.searchParams.set('edit', button.dataset.id);
-        window.location.href = editUrl.toString();
+        url.searchParams.set('edit', button.dataset.id);
+        window.location.href = url.toString();
     });
 
 
@@ -52,13 +52,27 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         const position = [lat, lng];
-        const html = `
-            <b>${fundort.name}</b>
-            <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
-            <button class="hk-fundort-edit button button-primary" data-id="${fundort.id}">
-                Bearbeiten
-            </button>   
+        if (typeof fundort.url === 'string') {
+
+            html = `
+                <b>${fundort.name}</b>
+                <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
+                <button class="hk-fundort-edit" data-id="${fundort.id}">
+                    Bearbeiten
+                </button>
             `;
+
+        } else if (Array.isArray(fundort.url)) {
+            const products = fundort.url.map(product => `
+                <li><a href="${product.url}">${product.name}</a></li>
+            `).join('');
+
+                    html = `
+                <b>${fundort.name}</b>
+                <ul>${products}</ul>
+            `;
+        }
+
         pingLayer.ping(position, 'preview');
         L.circleMarker(position, {
             radius: 8,
