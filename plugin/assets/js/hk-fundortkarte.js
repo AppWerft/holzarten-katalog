@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${urneImages}
                 
             </div>
-                <p style="max-height:5em;margin:10px 0 0 0;overflow:hidden">${fundort.description}</p>
+                <p style="max-height:5em;margin:20px 0 0 0;overflow:hidden">${fundort.description}</p>
                 <button 
                     class="hk-fundort-edit button button-primary" 
                     data-id="${fundort.id}">
