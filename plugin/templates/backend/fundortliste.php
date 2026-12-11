@@ -42,7 +42,7 @@ if (!defined('ABSPATH')) {
             <?php else : ?>
                 <?php
                 $items = HOLZKATALOG_Fundortkarte::getProductsByFundorte($items);
-                error_log(print_r($items, true));
+                
                 ?><?php foreach ($items as $item) : ?>
 
                 <tr>
@@ -143,6 +143,6 @@ if (!defined('ABSPATH')) {
         </tbody>
     </table>
     <?php
-    echo HOLZKATALOG_Fundortkarte::render('500px');
+    echo HOLZKATALOG_Fundortkarte::render('720px');
     ?>
 </div>
