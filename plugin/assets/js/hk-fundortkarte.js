@@ -16,25 +16,34 @@ document.addEventListener('DOMContentLoaded', () => {
         dragging: !!Number(mapsettings.allow_pan)
     }).setView([53, 10], 6);
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
+    let pingLayer = L.pingLayer({
+        duration: 2500,
+        fps: 32,
+        radiusRange: [5, 130],
+        opacityRange: [0.5, 0]
+    });
     // nun aus der Liste der Fundorte die Bounds bestimmen, um
     // dann über setView die Karte richtig zu positionieren
     // Bounds aus den Fundorten bestimmen
     const bounds = L.latLngBounds([]);
-
+    let pingLayers = [];
+    let tooltippMarkers = [];  // als Fußpunkt für Tooltipp
     fundorte.forEach(fundort => {
         const lat = Number(fundort.lat);
         const lng = Number(fundort.lng);
-
         if (Number.isFinite(lat) && Number.isFinite(lng)) {
             bounds.extend([lat, lng]);
         }
+        pingLayer.ping(
+            lat,lng,
+            'preview'
+        );
     });
-
-    // Karte auf alle Fundorte ausrichten
     if (bounds.isValid()) {
         map.fitBounds(bounds, {
             padding: [30, 30],
             maxZoom: 12
         });
     }
+    pingLayer.addTo(map);
 });
