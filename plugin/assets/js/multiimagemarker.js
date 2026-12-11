@@ -95,7 +95,7 @@ L.MultiImageMarker = L.Marker.extend({
         this._images = images;
         this.setIcon(this._createIcon());
         return this;
-    }
+    },
     _getPositions: function (count, center, radius) {
 
         const positions = [];
