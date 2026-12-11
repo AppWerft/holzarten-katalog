@@ -2,7 +2,7 @@ console.log('MULTIIMAGEMARKER geladen', L.version);
 L.MultiImageMarker = L.Marker.extend({
     options: {
         size: 90,
-        fillColor: '#000000',
+        fillColor: '#ff0000',
         fillOpacity: 0.8,
         strokeWidth: 1,
         strokeColor: 'white',
