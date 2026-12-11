@@ -1,10 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
 
     const container = document.getElementById('hk-fundortkarte');
-    const editUrl = new URL(container.dataset.editUrl);
     if (!container) {
         return;
     }
+    const editUrl = new URL(container.dataset.editUrl);
+    console.log(editUrl)
     container.addEventListener('click', event => {
         const button = event.target.closest('.hk-fundort-edit');
         if (!button) {
