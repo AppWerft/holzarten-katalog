@@ -66,18 +66,19 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('stroke-width', this.options.strokeWidth);
 
         // Layout mit Einheitsradius berechnen
-        const layout = this._calculateLayout(images.length, 1);
+
+        const layout = this._calculateLayout(count, ballRadius);
+
+        const positions = layout.positions;
+        const radius = layout.radius;
+        const totalScale = layout.totalScale;
 
         // Gesamtes Layout auf den verfügbaren Platz skalieren
-        const scale = outerRadius / layout.radius;
-        const ballRadius = scale;
+        const scale = (outerRadius / radius) * totalScale;
+
+        const scaledBallRadius = ballRadius * scale;
 
         // Positionen auf den SVG-Mittelpunkt verschieben und skalieren
-        const positions = layout.positions.map(position => ({
-            x: center + position.x * scale,
-            y: center + position.y * scale
-        }));
-
         const defs = svg.append('defs');
 
         // Kreise als ClipPaths
@@ -85,9 +86,9 @@ L.MultiImageMarker = L.Marker.extend({
             defs.append('clipPath')
                 .attr('id', `${this._svgId}-${index}`)
                 .append('circle')
-                .attr('cx', position.x)
-                .attr('cy', position.y)
-                .attr('r', ballRadius);
+                .attr('cx', position.x * scale)
+                .attr('cy', position.y * scale)
+                .attr('r', scaledBallRadius);
         });
 
         // Produktbilder
@@ -96,10 +97,10 @@ L.MultiImageMarker = L.Marker.extend({
             .enter()
             .append('image')
             .attr('href', d => d)
-            .attr('x', (d, i) => positions[i].x - ballRadius)
-            .attr('y', (d, i) => positions[i].y - ballRadius)
-            .attr('width', ballRadius * 2)
-            .attr('height', ballRadius * 2)
+            .attr('x', (d, i) => positions[i].x * scale - scaledBallRadius)
+            .attr('y', (d, i) => positions[i].y * scale - scaledBallRadius)
+            .attr('width', scaledBallRadius * 2)
+            .attr('height', scaledBallRadius * 2)
             .attr('preserveAspectRatio', 'xMidYMid slice')
             .attr('clip-path', (d, i) => `url(#${this._svgId}-${i})`);
 
@@ -114,6 +115,7 @@ L.MultiImageMarker = L.Marker.extend({
     _calculateLayout: function (count, ballRadius) {
         const positions = [];
         let outerRadius = 0;
+        let scale = 1;
 
         switch (count) {
             case 1:
@@ -125,6 +127,7 @@ L.MultiImageMarker = L.Marker.extend({
                 positions.push({ x: -ballRadius, y: 0 });
                 positions.push({ x: ballRadius, y: 0 });
                 outerRadius = 2 * ballRadius;
+                scale = 0.8
                 break;
             case 3:
                 // gleichseitiges Dreieck mit Kantenlänge 2r
@@ -138,6 +141,7 @@ L.MultiImageMarker = L.Marker.extend({
                 );
 
                 outerRadius = ballRadius + 2 * h / 3;
+                scale = 0.7
                 break;
 
 
@@ -151,6 +155,7 @@ L.MultiImageMarker = L.Marker.extend({
                 );
 
                 outerRadius = ballRadius * (1 + Math.sqrt(2));
+                scale = 0.6
                 break;
             case 5: {
                 const h = Math.sqrt(3) * ballRadius;
@@ -167,12 +172,14 @@ L.MultiImageMarker = L.Marker.extend({
                 );
 
                 outerRadius = 3 * ballRadius;
+                scale = 0.5
                 break;
             }
         }
         return {
             positions: positions,
-            radius: outerRadius
+            radius: outerRadius,
+            totalScale: scale
         };
     },
 
