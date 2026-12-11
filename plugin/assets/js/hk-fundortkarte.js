@@ -4,24 +4,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container) {
         return;
     }
-    
+
     const editurl = new URL(container.dataset.editurl);
-    
+
     container.addEventListener('click', event => {
         const button = event.target.closest('.hk-fundort-edit');
         if (!button) {
             return;
         }
-       
+
         editurl.searchParams.set('edit', button.dataset.id);
-        
+
         window.location.href = editurl.toString();
     });
 
 
     const fundorte = JSON.parse(container.dataset.fundorte);
     const mapsettings = JSON.parse(container.dataset.mapsettings);
-    
+    const urne = container.dataset.urne;
+
     // Karte initialisieren
     const map = L.map(container, {
         zoomControl: false,
@@ -55,12 +56,20 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         const position = [lat, lng];
-        let html ='Inhalt des Popups';
-        
+        let html = 'Inhalt des Popups';
+        const urneImages = Array.from(
+            { length: Math.min(products.length, 5) },
+            () => `<img src="${urneUrl}" class="hk-fundort-urne" alt="Urne">`
+        ).join('');
         if (editurl) {
+            // in Abhängigkeit der Urnenanzahl (products.length)
+            // images mit der src urne rendern
             html = `
                 <b>${fundort.name}</b>
-                <div><i>${products.length} Urnen</i></div>
+               <div class="hk-fundort-urnen">
+                ${urneImages}
+                <i>${products.length} Urnen</i>
+            </div>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
                 <button 
                     class="hk-fundort-edit button button-primary" 
@@ -68,14 +77,14 @@ document.addEventListener('DOMContentLoaded', () => {
                  Fundort bearbeiten
                 </button>
             `;
-            console.log('html',html)
+
 
         } else if (Array.isArray(fundort.url)) {
             const products = fundort.url.map(product => `
                 <li><a href="${product.url}">${product.name}</a></li>
             `).join('');
 
-                    html = `
+            html = `
                 <b>${fundort.name}</b>
                 <ul>${products}</ul>
             `;
