@@ -52,28 +52,31 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('height', size);
 
         const center = size / 2;
+
+        // Äußerer Kreis
+        const outerRadius = center - this.options.strokeWidth / 2;
+
         svg.append('circle')
             .attr('cx', center)
             .attr('cy', center)
-            .attr('r', center - this.options.strokeWidth / 2)
+            .attr('r', outerRadius)
             .attr('fill', this.options.fillColor)
             .attr('fill-opacity', this.options.fillOpacity)
             .attr('stroke', this.options.strokeColor)
             .attr('stroke-width', this.options.strokeWidth);
-        // Layout zunächst mit gleich großen Kreisen
-        const outerRadius = center - this.options.strokeWidth / 2;
 
-        let radius;
+        // Layout mit Einheitsradius berechnen
+        const layout = this._calculateLayout(images.length, 1);
 
-        if (images.length === 1) {
-            radius = outerRadius;
-        } else if (images.length === 2) {
-            radius = outerRadius / 2;
-        } else {
-            // Drei oder vier Bilder
-            radius = outerRadius / (1 + Math.SQRT2);
-        }   
-        const positions = this._getPositions(images.length, center, radius);
+        // Gesamtes Layout auf den verfügbaren Platz skalieren
+        const scale = outerRadius / layout.radius;
+        const ballRadius = scale;
+
+        // Positionen auf den SVG-Mittelpunkt verschieben und skalieren
+        const positions = layout.positions.map(position => ({
+            x: center + position.x * scale,
+            y: center + position.y * scale
+        }));
 
         const defs = svg.append('defs');
 
@@ -84,7 +87,7 @@ L.MultiImageMarker = L.Marker.extend({
                 .append('circle')
                 .attr('cx', position.x)
                 .attr('cy', position.y)
-                .attr('r', radius);
+                .attr('r', ballRadius);
         });
 
         // Produktbilder
@@ -93,10 +96,10 @@ L.MultiImageMarker = L.Marker.extend({
             .enter()
             .append('image')
             .attr('href', d => d)
-            .attr('x', (d, i) => positions[i].x - radius)
-            .attr('y', (d, i) => positions[i].y - radius)
-            .attr('width', radius * 2)
-            .attr('height', radius * 2)
+            .attr('x', (d, i) => positions[i].x - ballRadius)
+            .attr('y', (d, i) => positions[i].y - ballRadius)
+            .attr('width', ballRadius * 2)
+            .attr('height', ballRadius * 2)
             .attr('preserveAspectRatio', 'xMidYMid slice')
             .attr('clip-path', (d, i) => `url(#${this._svgId}-${i})`);
 
@@ -108,45 +111,53 @@ L.MultiImageMarker = L.Marker.extend({
         this.setIcon(this._createIcon());
         return this;
     },
-    _getPositions: function (count, center, radius) {
+    _calculateLayout: function (count, ballRadius) {
         const positions = [];
-        if (count === 1) {
-            return [{ x: center, y: center }];
+        let outerRadius = 0;
+
+        switch (count) {
+            case 1:
+                positions.push({ x: 0, y: 0 });
+                outerRadius = ballRadius;
+                break;
+
+            case 2:
+                positions.push({ x: -ballRadius, y: 0 });
+                positions.push({ x: ballRadius, y: 0 });
+                outerRadius = 2 * ballRadius;
+                break;
+            case 3:
+                // gleichseitiges Dreieck mit Kantenlänge 2r
+                // R= halbe Mittelsenkrechte (was mit sqrt) 
+                const h = Math.sqrt(3) * ballRadius;
+
+                positions.push(
+                    { x: 0, y: -2 * h / 3 },
+                    { x: -ballRadius, y: h / 3 },
+                    { x: ballRadius, y: h / 3 }
+                );
+
+                outerRadius = ballRadius + 2 * h / 3;
+                break;
+
+
+            case 4:
+                // Vier Bälle im Quadrat, Seitenlänge 2r
+                positions.push(
+                    { x: -ballRadius, y: -ballRadius },
+                    { x: ballRadius, y: -ballRadius },
+                    { x: -ballRadius, y: ballRadius },
+                    { x: ballRadius, y: ballRadius }
+                );
+
+                outerRadius = ballRadius * (1 + Math.sqrt(2));
+                break;
         }
-        if (count <= 4) {
-            const offset = radius;
-            const layouts = {
-                2: [[-1, 0], [1, 0]],
-                3: [[0, -1], [-1, 1], [1, 1]],
-                4: [[-1, -1], [1, -1], [-1, 1], [1, 1]]
-            };
-            layouts[count].forEach(([x, y]) => {
-                positions.push({
-                    x: center + x * offset,
-                    y: center + y * offset
-                });
-            });
-            return positions;
-        }
-
-        // Mittelpunkt
-        positions.push({ x: center, y: center });
-
-        // Außenring
-        const outerCount = count - 1;
-        const distance = radius * 2;
-
-        for (let i = 0; i < outerCount; i++) {
-
-            const angle = (2 * Math.PI * i) / outerCount;
-
-            positions.push({
-                x: center + Math.cos(angle) * distance,
-                y: center + Math.sin(angle) * distance
-            });
-        }
-
-        return positions;
+        return {
+            positions: positions,
+            radius: outerRadius
+        };
     },
+    
 });
 L.multiImageMarker = (latlng, images, options) => new L.MultiImageMarker(latlng, images, options);
