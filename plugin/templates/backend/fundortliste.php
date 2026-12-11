@@ -85,6 +85,6 @@ if (!defined('ABSPATH')) {
         </tbody>
     </table>
     <?php
-    echo HOLZKATALOG_Fundortkarte::render('500px',true); 
+    echo HOLZKATALOG_Fundortkarte::render('500px'); 
     ?>
 </div>
