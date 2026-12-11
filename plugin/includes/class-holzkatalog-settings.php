@@ -9,7 +9,9 @@ class HOLZKATALOG_Settings
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_scripts']);
         add_action('wp_ajax_hk_preview_katalog', [self::class, 'ajax_preview_katalog']);
         add_action('admin_init', [self::class, 'save_fundort']);
-    }
+        add_action('admin_post_hk_delete_item',[self::class, 'delete_fundort']
+);
+        }
 
     public static function add_menu()
     {
