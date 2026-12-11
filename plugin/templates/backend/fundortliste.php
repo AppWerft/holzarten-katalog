@@ -104,7 +104,7 @@ if (!defined('ABSPATH')) {
                                         )
                                     ); ?>">
                             <img
-                                style="width:30px;"
+                                style="width:22px;"
                                 src="<?php echo esc_url(
                                             HOLZKATALOG_PLUGIN_PATH . 'assets/images/edit.svg'
                                         ); ?>"
@@ -126,7 +126,7 @@ if (!defined('ABSPATH')) {
                                 onclick="return confirm('Diesen Fundort wirklich löschen?');">
 
                                 <img
-                                    style="width:28px;"
+                                    style="width:24px;"
                                     src="<?php echo esc_url(
                                                 HOLZKATALOG_PLUGIN_PATH . 'assets/images/delete.svg'
                                             ); ?>"
