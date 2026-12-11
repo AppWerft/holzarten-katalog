@@ -37,10 +37,10 @@ L.MultiImageMarker = L.Marker.extend({
     },
 
     _createSVG: function () {
-const count = images.length;
+        
         const size = this.options.size;
         const images = this._images.slice(0, this.options.maxImages);
-
+const count = images.length;
         if (!images.length) {
             return '';
         }
