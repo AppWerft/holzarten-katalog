@@ -12,8 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!button) {
             return;
         }
+        console.log(button.dataset.id)
         editurl.searchParams.set('edit', button.dataset.id);
-        window.location.href = url.toString();
+        console.log(editurl.searchParams)
+        window.location.href = editurl.toString();
     });
 
 
@@ -58,8 +60,10 @@ document.addEventListener('DOMContentLoaded', () => {
             html = `
                 <b>${fundort.name}</b>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
-                <button class="hk-fundort-edit button primary-button" data-id="${fundort.id}">
-                    Bearbeiten
+                <button 
+                    class="hk-fundort-edit button primary-button" 
+                    data-id="${fundort.id}">
+                 Bearbeiten
                 </button>
             `;
             console.log('html',html)
