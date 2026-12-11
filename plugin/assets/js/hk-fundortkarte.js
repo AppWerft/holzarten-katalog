@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         src="${product.image || urneUrl}"
                         alt="${product.name}"
                         loading="lazy"
-                        style="border-radius:50px;width:100px"
+                        style="border-radius:45px;width:90px"
                         
                     >
                 </a>`).join('');
