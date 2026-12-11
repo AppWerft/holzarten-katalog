@@ -32,8 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const mapsettings = JSON.parse(container.dataset.mapsettings);
     const urneUrl = container.dataset.urne;
 
-    console.log(fundorte);
-
+    
 
     // Karte initialisieren
     const map = L.map(container, {
@@ -64,6 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Number.isFinite(lat) && Number.isFinite(lng)) {
             bounds.extend([lat, lng]);
         }
+console.log(fundort)
+
         const position = [lat, lng];
         let html = 'Inhalt des Popups';
         const productsHtml = fundort.products.map(product => `
