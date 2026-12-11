@@ -52,9 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         const position = [lat, lng];
-        let html ='';
+        let html ='Inhalt des Popups';
+        console.log(typeof html)
         if (typeof fundort.url === 'string') {
-
             html = `
                 <b>${fundort.name}</b>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
