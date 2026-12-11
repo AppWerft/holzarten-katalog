@@ -19,7 +19,7 @@ class HOLZKATALOG_Fundortkarte
 
         return self::render($atts['height']);
     }
-    
+
     public static function render($height = '500px')
     {
         self::enqueue_assets();
@@ -34,10 +34,10 @@ class HOLZKATALOG_Fundortkarte
         $editurl = is_admin()
             ? admin_url('admin.php?page=hk_settings_fundorte')
             : '';
-    
 
 
-            
+
+
         echo '<div
         id="hk-fundortkarte"
         data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
@@ -77,6 +77,10 @@ class HOLZKATALOG_Fundortkarte
                 'id'   => $produkt->get_id(),
                 'name' => $produkt->get_name(),
                 'url'  => get_permalink($produkt->get_id()),
+                'image' => wp_get_attachment_image_url(
+                    $produkt->get_image_id(),
+                    'woocommerce_thumbnail'
+                ),
             ];
         }
         // Produkte den Fundorten zuordnen
