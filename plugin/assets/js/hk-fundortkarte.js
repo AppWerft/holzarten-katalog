@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const fundorte = JSON.parse(container.dataset.fundorte);
     const mapsettings = JSON.parse(container.dataset.mapsettings);
-    console.log(fundorte)
+    
     // Karte initialisieren
     const map = L.map(container, {
         zoomControl: false,
@@ -50,6 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
     fundorte.forEach(fundort => {
         const lat = Number(fundort.lat);
         const lng = Number(fundort.lng);
+        const products = fundort.products;
         if (Number.isFinite(lat) && Number.isFinite(lng)) {
             bounds.extend([lat, lng]);
         }
@@ -59,6 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (editurl) {
             html = `
                 <b>${fundort.name}</b>
+                <div><i>${products.length} Urnen</i></div>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
                 <button 
                     class="hk-fundort-edit button button-primary" 
