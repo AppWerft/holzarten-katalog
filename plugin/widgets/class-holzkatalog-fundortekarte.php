@@ -31,7 +31,9 @@ class HOLZKATALOG_Fundortkarte
                 data-editurl="' . esc_attr($editurl) . '"
                 style="height:' . esc_attr($height) . '"
             >
-            </div>';
+            </div>
+            <p>Diese Karte, mit den Links zu den an den Fundorten gefertigten Urnen kann mittels des ShortCodes <code>[hk_fundortkarte]</code>
+            überall im Shop eingefügt werden.</p>';
     }
 
     private static function getProductsByFundorte($fundorte)
