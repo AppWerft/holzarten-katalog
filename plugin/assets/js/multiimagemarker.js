@@ -2,10 +2,10 @@ console.log('MULTIIMAGEMARKER geladen', L.version);
 L.MultiImageMarker = L.Marker.extend({
     options: {
         size: 90,
-        fillColor: '#ff0000',
+        fillColor: '#ffffff',
         fillOpacity: 0.8,
         strokeWidth: 1,
-        strokeColor: '#ff0000',
+        strokeColor: '#ffffff',
         maxImages: 30,
         className: 'multi-image-marker'
     },
@@ -152,12 +152,29 @@ L.MultiImageMarker = L.Marker.extend({
 
                 outerRadius = ballRadius * (1 + Math.sqrt(2));
                 break;
+            case 5: {
+                const h = Math.sqrt(3) * ballRadius;
+
+                positions.push(
+                    // Drei Bälle unten
+                    { x: -2 * ballRadius, y: 0 },
+                    { x: 0, y: 0 },
+                    { x: 2 * ballRadius, y: 0 },
+
+                    // Zwei Bälle oben, versetzt
+                    { x: -ballRadius, y: -h },
+                    { x: ballRadius, y: -h }
+                );
+
+                outerRadius = 3 * ballRadius;
+                break;
+            }
         }
         return {
             positions: positions,
             radius: outerRadius
         };
     },
-    
+
 });
 L.multiImageMarker = (latlng, images, options) => new L.MultiImageMarker(latlng, images, options);
