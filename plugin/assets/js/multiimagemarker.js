@@ -61,10 +61,17 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('stroke', this.options.strokeColor)
             .attr('stroke-width', this.options.strokeWidth);
         // Layout zunächst mit gleich großen Kreisen
-        let radius = center;
-        switch (true) {
-            case images.length > 1:
-                radius = size / 4;
+        const outerRadius = center - this.options.strokeWidth / 2;
+
+        let radius;
+
+        if (images.length === 1) {
+            radius = outerRadius;
+        } else if (images.length === 2) {
+            radius = outerRadius / 2;
+        } else {
+            // Drei oder vier Bilder
+            radius = outerRadius / (1 + Math.SQRT2);
         }
         const positions = this._getPositions(images.length, center, radius);
 
