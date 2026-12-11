@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         pingLayer.ping(
-            lat,lng,
+            [lat,lng],
             'preview'
         );
     });
