@@ -1,5 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
     const editUrl = new URL(container.dataset.editUrl);
+    const container = document.getElementById('hk-fundortkarte');
+
+    if (!container) {
+        return;
+    }
     container.addEventListener('click', event => {
         const button = event.target.closest('.hk-fundort-edit');
         if (!button) {
@@ -8,11 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         editUrl.searchParams.set('edit', button.dataset.id);
         window.location.href = editUrl.toString();
     });
-    const container = document.getElementById('hk-fundortkarte');
-
-    if (!container) {
-        return;
-    }
+   
 
     const fundorte = JSON.parse(container.dataset.fundorte);
     const mapsettings = JSON.parse(container.dataset.mapsettings);
