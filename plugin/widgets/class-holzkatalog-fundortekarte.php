@@ -24,26 +24,33 @@ class HOLZKATALOG_Fundortkarte
         self::enqueue_assets();
 
         ob_start();
-        $fundorte = HOLZKATALOG_Fundorte::get_all();
 
+        $fundorte = HOLZKATALOG_Fundorte::get_all();
         $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
 
-
-        // Produkte den Fundorten zuordnen
         $fundorte = self::getProductsByFundorte($fundorte);
-        $editurl = admin_url('admin.php?page=hk_settings_fundorte');
+
+        $editurl = is_admin()
+            ? admin_url('admin.php?page=hk_settings_fundorte')
+            : '';
 
         echo '<div
-                id="hk-fundortkarte"
-                data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
-                data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
-                data-editurl="' . esc_attr($editurl) . '"
-                data-urne="' . esc_url(plugins_url('assets/images/urne.webp', HOLZKATALOG_PLUGIN_FILE)) . '"
-                style="height:' . esc_attr($height) . '"
-            >
-            </div>
-            <p>Diese Karte, mit den Links zu den an den Fundorten gefertigten Urnen kann mittels des ShortCodes <code>[hk_fundortkarte]</code>
-            überall im Shop eingefügt werden.</p>';
+        id="hk-fundortkarte"
+        data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
+        data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
+        data-editurl="' . esc_attr($editurl) . '"
+        data-urne="' . esc_url(plugins_url('assets/images/urne.webp', HOLZKATALOG_PLUGIN_FILE)) . '"
+        style="height:' . esc_attr($height) . '"
+    ></div>';
+
+        if (is_admin()) {
+            echo '<p>
+            Diese Karte mit den Links zu den an den Fundorten gefertigten Urnen
+            kann mittels des Shortcodes <code>[hk_fundortkarte]</code>
+            überall im Shop eingefügt werden.
+        </p>';
+        }
+
         return ob_get_clean();
     }
 
