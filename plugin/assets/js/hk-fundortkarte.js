@@ -43,6 +43,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const position = [lat, lng];
 
         pingLayer.ping(position, 'preview');
+        L.circleMarker(position, {
+            radius: 8,
+            fillColor: "#ff7800",
+            color: "#000",
+            weight: 1,
+            fillOpacity: 0.8
+        }).addTo(map);
         // Virtuellen Tooltip-Marker erzeugen
         L.marker(position, {
             icon: tooltipIcon,
