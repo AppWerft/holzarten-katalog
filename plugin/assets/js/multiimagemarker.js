@@ -3,17 +3,17 @@ L.MultiImageMarker = L.Marker.extend({
 
     options: {
         size: 80,
+        fill: 'silver',
+        fillOpacity: 0.2,
+        strokeWidth: 0.6,
+        strokeColor: 'gray',
         maxImages: 30
     },
 
     initialize: function (latlng, images, options) {
-
         L.setOptions(this, options);
-
         this._images = images;
-
         const icon = this._createIcon();
-
         L.Marker.prototype.initialize.call(
             this,
             latlng,
@@ -58,11 +58,11 @@ L.MultiImageMarker = L.Marker.extend({
         svg.append('circle')
             .attr('cx', center)
             .attr('cy', center)
-            .attr('r', center)
-            .attr('fill', '#666')
-            .attr('fill-opacity', 0.15)
-            .attr('stroke', '#555')
-            .attr('stroke-width', .6);
+            .attr('r', center - this.options.strokeWidth / 2)
+            .attr('fill', this.options.fillColor)
+            .attr('fill-opacity', this.options.fillOpacity)
+            .attr('stroke', this.options.strokeColor)
+            .attr('stroke-width', this.options.strokeWidth);
         // Layout zunächst mit gleich großen Kreisen
         const radius = images.length === 1
             ? center
