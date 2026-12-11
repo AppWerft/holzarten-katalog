@@ -11,17 +11,16 @@ L.MultiImageMarker = L.Marker.extend({
     },
 
     initialize: function (latlng, images, options) {
+        this._svgId = 'hk-mi-' + L.stamp(this);
+
         L.setOptions(this, options);
         this._images = images;
         const icon = this._createIcon();
-        L.Marker.prototype.initialize.call(
-            this,
-            latlng,
-            {
-                ...this.options,
-                icon: icon
-            }
-        );
+
+        L.Marker.prototype.initialize.call(this, latlng, {
+            ...this.options,
+            icon: icon
+        });
     },
 
     _createIcon: function () {
@@ -63,9 +62,9 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('stroke-width', this.options.strokeWidth);
         // Layout zunächst mit gleich großen Kreisen
         let radius = center;
-        switch (true) { 
+        switch (true) {
             case images.length > 1:
-            radius = size / 4;
+                radius = size / 4;
         }
         const positions = this._getPositions(images.length, center, radius);
 
@@ -74,7 +73,7 @@ L.MultiImageMarker = L.Marker.extend({
         // Kreise als ClipPaths
         positions.forEach((position, index) => {
             defs.append('clipPath')
-                .attr('id', `hk-mi-${index}`)
+                .attr('id', `${this._svgId}-${index}`)
                 .append('circle')
                 .attr('cx', position.x)
                 .attr('cy', position.y)
@@ -92,7 +91,7 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('width', radius * 2)
             .attr('height', radius * 2)
             .attr('preserveAspectRatio', 'xMidYMid slice')
-            .attr('clip-path', (d, i) => `url(#hk-mi-${i})`);
+            .attr('clip-path', (d, i) => `url(#${this._svgId}-${i})`);
 
         return svg.node().outerHTML;
     },
