@@ -1,4 +1,4 @@
-.hk-fundort-urnen img {
+.leaflet-pane .hk-fundort-urnen img {
     border-radius: 45px;
     width: 90px;
     height: 90px;
@@ -7,17 +7,17 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.hk-fundort-urnen a:hover img {
+.leaflet-pane .hk-fundort-urnen a:hover img {
     transform: translateY(-4px);
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4 2);
 }
 
-.hk-fundort-urnen p {
+.leaflet-pane p.hk-fundort-description {
     max-height: 5em;
     overflow: hidden
 }
 
-.hk-produktanzeige {
+.leaflet-pane .hk-produktanzeige {
     margin: 20px 0 0 0;
     overflow-x: auto;
 }

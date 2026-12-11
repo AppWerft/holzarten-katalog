@@ -74,7 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
                <div class="hk-fundort-urnen hk-produktanzeige">
                   ${urnenanzahl ? productsHtml : '<i>Derweil keine Urnen von diesem Standort</i>'}   
             </div>
-                <p style="">${fundort.description}</p>
+                <p class="hk-fundort-description">${fundort.description}</p>
                 <button 
                     class="hk-fundort-edit button button-primary" 
                     data-id="${fundort.id}">
