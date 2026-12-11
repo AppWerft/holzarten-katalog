@@ -29,36 +29,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     pingLayer.addTo(map);
-
+    
     // Bounds aus den Fundorten bestimmen
     const bounds = L.latLngBounds([]);
     let pingLayers = [];
     let tooltippMarkers = [];  // als Fußpunkt für Tooltipp
     fundorte.forEach(fundort => {
-
         const lat = Number(fundort.lat);
         const lng = Number(fundort.lng);
-
-        if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-            return;
+        if (Number.isFinite(lat) && Number.isFinite(lng)) {
+            bounds.extend([lat, lng]);
         }
-
-        const position = [lat, lng];
-
-        // Ping erzeugen
-        pingLayer.ping(position, 'preview');
-
-        // Virtuellen Tooltip-Marker erzeugen
-        L.marker(position, {
-            icon: tooltipIcon,
-            interactive: true
-        })
-            .bindTooltip(fundort.text, {
-                direction: 'top',
-                offset: [0, -8],
-                opacity: 1
-            })
-            .addTo(map);
+        pingLayer.ping(
+            [lat, lng],
+            'preview'
+        );
     });
     if (bounds.isValid()) {
 
