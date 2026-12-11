@@ -1,12 +1,11 @@
 console.log('MULTIIMAGEMARKER geladen', L.version);
 L.MultiImageMarker = L.Marker.extend({
-
     options: {
-        size: 80,
+        size: 90,
         fill: 'white',
         fillOpacity: 0.4,
         strokeWidth: 0.6,
-        strokeColor: 'gray',
+        strokeColor: 'brown',
         maxImages: 30,
         className: 'multi-image-marker'
     },
