@@ -49,7 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
             color: "#000",
             weight: .5,
             fillOpacity: 0.7
-        }).addTo(map);
+        }).bindTooltip(fundort.name, {
+                direction: 'top',
+                offset: [0, -8],
+                opacity: 1
+            }).addTo(map);
         // Virtuellen Tooltip-Marker erzeugen
         L.marker(position, {
             icon: tooltipIcon,
