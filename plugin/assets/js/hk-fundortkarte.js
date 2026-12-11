@@ -63,13 +63,10 @@ document.addEventListener('DOMContentLoaded', () => {
         ).join('');
         const urnenanzahl = urneImages.length;
         if (editurl) {
-            // in Abhängigkeit der Urnenanzahl (products.length)
-            // images mit der src urne rendern
             html = `
                 <b>${fundort.name}</b>
                <div class="hk-fundort-urnen" style="margin:20px 0 0 0 ">
-                  ${urnenanzahl?urneImages:'<i>Derweil keine Urnen von diesem Standort</i>'}
-                
+                  ${urnenanzahl ? urneImages : '<i>Derweil keine Urnen von diesem Standort</i>'}   
             </div>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
                 <button 
@@ -79,15 +76,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 </button>
             `;
 
+        } else if (Array.isArray(fundort.products) && fundort.products.length > 0) {
+            const productsHtml = fundort.products.map(product => `
+                <a href="${product.url}" title="${product.name}">
+                    <img src="${urneUrl}" alt="${product.name}">
+                </a>`).join('');
 
-        } else if (Array.isArray(fundort.url)) {
-            const products = fundort.url.map(product => `
-                <li><a href="${product.url}">${product.name}</a></li>
-            `).join('');
 
             html = `
                 <b>${fundort.name}</b>
-                <ul>${products}</ul>
+                <ul>${productsHtml}</ul>
             `;
         }
 
