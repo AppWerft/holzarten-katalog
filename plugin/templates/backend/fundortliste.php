@@ -57,7 +57,7 @@ if (!defined('ABSPATH')) {
                         <td>
                             <?php
                             HOLZKATALOG_Longtext::render($item['description'] ?? '', [
-                                'height' => '10em',
+                                'height' => '6em',
                             ]);
                             ?>
                         </td>
