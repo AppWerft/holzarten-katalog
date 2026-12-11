@@ -63,6 +63,8 @@ document.addEventListener('DOMContentLoaded', () => {
             .addTo(map);
     });
     console.log(fundorte)
+    console.log(mapsettings)
+    
     // Karte hinschieben:   
     if (bounds.isValid()) {
         if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
