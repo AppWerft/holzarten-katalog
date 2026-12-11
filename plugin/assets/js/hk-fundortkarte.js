@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const editUrl = new URL(container.dataset.editUrl);
-    const container = document.getElementById('hk-fundortkarte');
 
+    const container = document.getElementById('hk-fundortkarte');
+    const editUrl = new URL(container.dataset.editUrl);
     if (!container) {
         return;
     }
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
         editUrl.searchParams.set('edit', button.dataset.id);
         window.location.href = editUrl.toString();
     });
-   
+
 
     const fundorte = JSON.parse(container.dataset.fundorte);
     const mapsettings = JSON.parse(container.dataset.mapsettings);
@@ -82,7 +82,7 @@ document.addEventListener('DOMContentLoaded', () => {
             })
             .addTo(map);
     });
-   
+
     // Karte hinschieben:   
     if (bounds.isValid()) {
         if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
