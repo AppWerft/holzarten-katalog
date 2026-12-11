@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         const position = [lat, lng];
-        const html = `<b>${fundort.name}</b><p>${fundort.description}</p><button>Bearbeiten</button>`;
+        const html = `<b>${fundort.name}</b><p style="max-height:5em;overflow:hidden">${fundort.description}</p><button>Bearbeiten</button>`;
         pingLayer.ping(position, 'preview');
         L.circleMarker(position, {
             radius: 8,
