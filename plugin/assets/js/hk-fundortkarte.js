@@ -45,8 +45,9 @@ document.addEventListener('DOMContentLoaded', () => {
         pingLayer.ping(position, 'preview');
         
     });
+    console.log(fundorte)
+    // Karte hinschieben:   
     if (bounds.isValid()) {
-
         if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
             map.setView(bounds.getCenter(), 10);
         } else {
@@ -56,5 +57,5 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-    // 
+    
 });
