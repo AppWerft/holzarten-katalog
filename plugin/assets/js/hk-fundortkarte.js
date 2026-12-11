@@ -57,16 +57,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const position = [lat, lng];
         let html = 'Inhalt des Popups';
-        const urneImages = Array.from(
-            { length: Math.min(products.length, 5) },
-            () => `<img src="${urneUrl}" width="32" titel="Holzurne" class="hk-fundort-urne" alt="Urne">`
-        ).join('');
-        const urnenanzahl = urneImages.length;
+        const productsHtml = fundort.products.map(product => `
+                <a href="${product.url}" title="${product.name}">
+                    <img
+                        src="${product.image || urneUrl}"
+                        alt="${product.name}"
+                        loading="lazy"
+                    >
+                </a>`).join('');
+        const urnenanzahl =fundort.products.length;
         if (editurl) {
             html = `
                 <b>${fundort.name}</b>
                <div class="hk-fundort-urnen" style="margin:20px 0 0 0 ">
-                  ${urnenanzahl ? urneImages : '<i>Derweil keine Urnen von diesem Standort</i>'}   
+
+               
+                  ${urnenanzahl ? productsHtml : '<i>Derweil keine Urnen von diesem Standort</i>'}   
             </div>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
                 <button 
