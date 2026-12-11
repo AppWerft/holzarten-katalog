@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
     }
     console.log(container.dataset)
-    const url = new URL(container.dataset.editurl);
+    const editurl = new URL(container.dataset.editurl);
     console.log(editurl)
     container.addEventListener('click', event => {
         const button = event.target.closest('.hk-fundort-edit');
