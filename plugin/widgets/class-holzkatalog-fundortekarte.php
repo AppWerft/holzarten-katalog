@@ -22,9 +22,8 @@ class HOLZKATALOG_Fundortkarte
             class="hk-fundortekarte" 
             id="hk-fundortkarte"
             style="height:' . esc_attr($height) . '"
-            >';
-        echo 'Fundortkarte';
-        echo '</div>';
+            >
+        </div>';
     }
 
     private static function enqueue_assets()
