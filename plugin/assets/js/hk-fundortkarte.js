@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
         radiusRange: [5, 130],
         opacityRange: [0.5, 0]
     });
+    pingLayer.addTo(map);
     // nun aus der Liste der Fundorte die Bounds bestimmen, um
     // dann über setView die Karte richtig zu positionieren
     // Bounds aus den Fundorten bestimmen
@@ -50,5 +51,5 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-   // pingLayer.addTo(map);
+   // 
 });
