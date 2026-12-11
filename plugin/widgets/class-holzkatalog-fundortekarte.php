@@ -23,7 +23,7 @@ class HOLZKATALOG_Fundortkarte
             id="hk-fundortkarte"
             style="height:' . esc_attr($height) . '"
             >
-        </div>';
+            </div>';
     }
 
     private static function enqueue_assets()
@@ -50,10 +50,16 @@ class HOLZKATALOG_Fundortkarte
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
             [],
-            '1.9.4',
+            HOLZKATALOG_VERSION,
             true
         );
-
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
+            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+            HOLZKATALOG_VERSION,
+            true
+        );
         // PingLayer
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
