@@ -53,7 +53,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 direction: 'top',
                 offset: [0, -8],
                 opacity: 1
-            }).addTo(map);
+            }).bindPopup(fundort.description)
+            .addTo(map);
         // Virtuellen Tooltip-Marker erzeugen
         L.marker(position, {
             icon: tooltipIcon,
