@@ -104,7 +104,7 @@ if (!defined('ABSPATH')) {
                                         )
                                     ); ?>">
                             <img
-                                style="width:24px;"
+                                style="width:26px;"
                                 src="<?php echo esc_url(
                                             HOLZKATALOG_PLUGIN_PATH . 'assets/images/edit.svg'
                                         ); ?>"
