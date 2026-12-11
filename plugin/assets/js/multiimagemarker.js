@@ -175,11 +175,13 @@ L.MultiImageMarker = L.Marker.extend({
                 break;
             }
         }
-        return {
+        const res = {
             positions: positions,
             radius: outerRadius,
             totalScale : scale
-        };
+        }
+        console.log(res)
+        return res;
     },
 
 });
