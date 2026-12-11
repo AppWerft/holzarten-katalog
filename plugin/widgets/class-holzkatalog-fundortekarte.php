@@ -144,13 +144,25 @@ class HOLZKATALOG_Fundortkarte
             HOLZKATALOG_VERSION,
             true
         );
+
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::D3,
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER
+                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
+                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MULTIIMAGEMARKER,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::D3,
             ],
             HOLZKATALOG_VERSION,
             true
