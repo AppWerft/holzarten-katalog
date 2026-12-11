@@ -3,7 +3,7 @@ L.MultiImageMarker = L.Marker.extend({
     options: {
         size: 90,
         fillColor: '#ffffff',
-        fillOpacity: 0.6,
+        fillOpacity: 0.8,
         strokeWidth: 1,
         strokeColor: 'white',
         maxImages: 30,
