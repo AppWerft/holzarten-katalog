@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let html = 'Inhalt des Popups';
         const urneImages = Array.from(
             { length: Math.min(products.length, 5) },
-            () => `<img src="${urneUrl}" width="24" class="hk-fundort-urne" alt="Urne">`
+            () => `<img src="${urneUrl}" width="32" titel="Holzurne" class="hk-fundort-urne" alt="Urne">`
         ).join('');
         if (editurl) {
             // in Abhängigkeit der Urnenanzahl (products.length)
