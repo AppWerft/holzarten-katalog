@@ -2,6 +2,7 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
 ?>
 
 <div class="wrap">
@@ -38,8 +39,10 @@ if (!defined('ABSPATH')) {
                 </tr>
 
             <?php else : ?>
-
-                <?php foreach ($items as $item) : ?>
+                <?php
+                $products = HOLZKATALOG_Fundortkarte::getProductsByFundorte($items);
+                error_log(print_r($items,true));
+                ?><?php foreach ($items as $item) : ?>
 
                     <tr>
                         <td>
