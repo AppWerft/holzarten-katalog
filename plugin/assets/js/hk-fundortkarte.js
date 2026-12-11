@@ -40,10 +40,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (Number.isFinite(lat) && Number.isFinite(lng)) {
             bounds.extend([lat, lng]);
         }
-        pingLayer.ping(
-            [lat, lng],
-            'preview'
-        );
+        const position = [lat, lng];
+
+        pingLayer.ping(position, 'preview');
+        
     });
     if (bounds.isValid()) {
 
