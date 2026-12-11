@@ -78,7 +78,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const WC_ENHANCED_SELECT = 'wc-enhanced-select';
     public const RELATED = 'wc-related';
     public const PRODUCT_DETAILS = 'product-details';
-
+    public const FUNDORTKARTE = 'holzkat-fundortkarte';
     public const MAKINGOFPLAYER = 'makingofplayer';
     public const MAKINGOF_PLAYER = 'hk-makingof-player';
     public const MAKINGOF_EDITOR = 'hk-makingof-editor';
@@ -157,6 +157,7 @@ final class HOLZKATALOG_JS
     public const MAKINGOFPLAYER = 'assets/js/makingofplayer.js';
     public const HK_MAKING_OF_PLAYER = 'assets/js/hk-makingof-player.js';
     public const HK_MAKING_OF_EDITOR = 'assets/js/hk-makingof-editor.js';
+public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
 
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';

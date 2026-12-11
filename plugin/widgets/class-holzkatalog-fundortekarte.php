@@ -9,13 +9,20 @@ if (!defined('ABSPATH')) {
  * Widget zur Darstellung aller Holzfundorte.
  * Die Daten kommen aus den Plugin-Options.
  */
-class HOLZKATALOG_Fundortekarte
+class HOLZKATALOG_Fundortkarte
 {
     public static function render($height = '300px')
     {
         self::enqueue_assets();
-
-        echo '<div class="hk-fundortekarte" style="height:' . esc_attr($height) . '">';
+        $fundorte = HOLZKATALOG_Fundorte::get_all();
+        $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
+        echo '<div 
+            data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
+            data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
+            class="hk-fundortekarte" 
+            id="hk-fundortkarte"
+            style="height:' . esc_attr($height) . '"
+            >';
         echo 'Fundortkarte';
         echo '</div>';
     }
@@ -55,6 +62,17 @@ class HOLZKATALOG_Fundortekarte
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::D3,
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::D3,
+                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER
             ],
             HOLZKATALOG_VERSION,
             true
