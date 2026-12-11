@@ -83,7 +83,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const MAKINGOF_PLAYER = 'hk-makingof-player';
     public const MAKINGOF_EDITOR = 'hk-makingof-editor';
     public const FRONTEND = 'hk-frontend';
-
+    public const MULTIIMAGEMARKER = 'multiimagemarker';
 }
 
 final class HOLZKATALOG_SETTINGSGROUP
@@ -162,6 +162,8 @@ public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
      public const FRONTEND = 'assets/js/hk-frontend.js';
+     public const MULTIIMAGEMARKER = 'assets/js/multiimagemarker.js';
+     
 }
 
 final class HOLZKATALOG_CSS

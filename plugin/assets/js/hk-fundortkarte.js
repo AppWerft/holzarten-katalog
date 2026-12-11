@@ -32,6 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const mapsettings = JSON.parse(container.dataset.mapsettings);
     const urneUrl = container.dataset.urne;
 
+    console.log(fundorte);
+
+
     // Karte initialisieren
     const map = L.map(container, {
         zoomControl: false,
