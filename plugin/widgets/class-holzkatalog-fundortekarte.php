@@ -14,18 +14,56 @@ class HOLZKATALOG_Fundortkarte
     public static function render($height = '500px')
     {
         self::enqueue_assets();
+
         $fundorte = HOLZKATALOG_Fundorte::get_all();
+
         $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
+
+
+        // Produkte den Fundorten zuordnen
+        $fundorte = self::getProductsByFundorte($fundorte);
+        $url = admin_url('admin.php?page=hk_settings_fundorte');
+    
         echo '<div
                 id="hk-fundortkarte"
                 data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
                 data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
-                data-editurl="' . esc_attr(admin_url('admin.php?page=hk_settings_fundorte')) . '"
+                data-url="' . esc_attr($url) . '"
                 style="height:' . esc_attr($height) . '"
             >
             </div>';
-        //    <style>.hk-tooltip-anchor {background: transparent;border: none;}</style>';
     }
+
+    private static function getProductsByFundorte($fundorte)
+    {
+        // Produkte aus WooCommerce laden
+        $produkte = wc_get_products([
+            'status' => 'publish',
+            'limit'  => -1,
+            'return' => 'objects',
+        ]);
+        // Produkte nach Fundort-ID gruppieren
+        $produkte_nach_fundort = [];
+        foreach ($produkte as $produkt) {
+            $fundort_id = $produkt->get_meta('_hk_fundort_id');
+            if (!$fundort_id) {
+                continue;
+            }
+            $produkte_nach_fundort[$fundort_id][] = [
+                'id'   => $produkt->get_id(),
+                'name' => $produkt->get_name(),
+                'url'  => get_permalink($produkt->get_id()),
+            ];
+        }
+        // Produkte den Fundorten zuordnen
+        foreach ($fundorte as &$fundort) {
+            $id = $fundort['id'];
+            $fundort['products'] = $produkte_nach_fundort[$id] ?? [];
+        }
+        unset($fundort);
+        return $fundorte;
+    }
+
 
     private static function enqueue_assets()
     {
