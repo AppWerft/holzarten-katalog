@@ -53,7 +53,9 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('viewBox', `0 0 ${size} ${size}`)
             .attr('width', size)
             .attr('height', size);
-        svg.append('circle')
+        
+        const center = size / 2;
+svg.append('circle')
             .attr('cx', center)
             .attr('cy', center)
             .attr('r', center)
@@ -61,8 +63,6 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('fill-opacity', 0.35)
             .attr('stroke', '#555')
             .attr('stroke-width', 1);
-        const center = size / 2;
-
         // Layout zunächst mit gleich großen Kreisen
         const radius = images.length === 1
             ? center
