@@ -113,25 +113,26 @@ if (!defined('ABSPATH')) {
 
                         &nbsp;
 
-                        <a href="<?php echo esc_url(
-                                        wp_nonce_url(
-                                            admin_url(
-                                                'admin-post.php?action=hk_delete_item&id='
-                                                    . rawurlencode($item['id'])
-                                            ),
-                                            'holzkatalog_delete_item_' . $item['id']
-                                        )
-                                    ); ?>"
-                            onclick="return confirm('Diese Holzart wirklich löschen?');">
-
-                            <img
-                                style="width:28px;"
-                                src="<?php echo esc_url(
-                                            HOLZKATALOG_PLUGIN_PATH . 'assets/images/delete.svg'
+                        <?php if (empty($item['products'])) : ?>
+                            <a href="<?php echo esc_url(
+                                            wp_nonce_url(
+                                                admin_url(
+                                                    'admin-post.php?action=hk_delete_item&id='
+                                                        . rawurlencode($item['id'])
+                                                ),
+                                                'holzkatalog_delete_item_' . $item['id']
+                                            )
                                         ); ?>"
-                                alt="Löschen">
+                                onclick="return confirm('Diesen Fundort wirklich löschen?');">
 
-                        </a>
+                                <img
+                                    style="width:28px;"
+                                    src="<?php echo esc_url(
+                                                HOLZKATALOG_PLUGIN_PATH . 'assets/images/delete.svg'
+                                            ); ?>"
+                                    alt="Löschen">
+                            </a>
+                        <?php endif; ?>
 
                     </td>
                 </tr>
