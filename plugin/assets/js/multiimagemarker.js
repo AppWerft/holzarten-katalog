@@ -115,13 +115,11 @@ L.MultiImageMarker = L.Marker.extend({
         const positions = [];
         let outerRadius = 0;
         let scale = 1;
-
         switch (count) {
             case 1:
                 positions.push({ x: 0, y: 0 });
                 outerRadius = ballRadius;
                 break;
-
             case 2:
                 positions.push({ x: -ballRadius, y: 0 });
                 positions.push({ x: ballRadius, y: 0 });
@@ -129,21 +127,15 @@ L.MultiImageMarker = L.Marker.extend({
                 scale = 0.8
                 break;
             case 3:
-                // gleichseitiges Dreieck mit Kantenlänge 2r
-                // R= halbe Mittelsenkrechte (was mit sqrt) 
                 const h = Math.sqrt(3) * ballRadius;
-
                 positions.push(
                     { x: 0, y: -2 * h / 3 },
                     { x: -ballRadius, y: h / 3 },
                     { x: ballRadius, y: h / 3 }
                 );
-
                 outerRadius = ballRadius + 2 * h / 3;
                 scale = 0.7
                 break;
-
-
             case 4:
                 // Vier Bälle im Quadrat, Seitenlänge 2r
                 positions.push(
@@ -152,13 +144,11 @@ L.MultiImageMarker = L.Marker.extend({
                     { x: -ballRadius, y: ballRadius },
                     { x: ballRadius, y: ballRadius }
                 );
-
                 outerRadius = ballRadius * (1 + Math.sqrt(2));
                 scale = 0.6
                 break;
             case 5: {
                 const h = Math.sqrt(3) * ballRadius;
-
                 positions.push(
                     // Drei Bälle unten
                     { x: -2 * ballRadius, y: 0 },
@@ -169,7 +159,6 @@ L.MultiImageMarker = L.Marker.extend({
                     { x: -ballRadius, y: -h },
                     { x: ballRadius, y: -h }
                 );
-
                 outerRadius = 3 * ballRadius;
                 scale = 0.5
                 break;
