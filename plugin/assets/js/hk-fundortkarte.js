@@ -52,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         const position = [lat, lng];
+        let html ='';
         if (typeof fundort.url === 'string') {
 
             html = `
