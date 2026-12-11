@@ -26,6 +26,7 @@ if (!defined('ABSPATH')) {
                 <th>Produkte</th>
                 <th>Koordinaten</th>
                 <th>Zoomlevel</th>
+                <th>Aktionen</th>
             </tr>
         </thead>
 
@@ -94,6 +95,44 @@ if (!defined('ABSPATH')) {
                             echo esc_html($item['zoom']);
                         }
                         ?>
+                    </td>
+                    <td>
+                        <a href="<?php echo esc_url(
+                                        admin_url(
+                                            'admin.php?page=hk_settings_fundorte&edit='
+                                                . rawurlencode($item['id'])
+                                        )
+                                    ); ?>">
+                            <img
+                                style="width:30px;"
+                                src="<?php echo esc_url(
+                                            HOLZKATALOG_PLUGIN_PATH . 'assets/images/edit.svg'
+                                        ); ?>"
+                                alt="Bearbeiten">
+                        </a>
+
+                        &nbsp;
+
+                        <a href="<?php echo esc_url(
+                                        wp_nonce_url(
+                                            admin_url(
+                                                'admin-post.php?action=hk_delete_item&id='
+                                                    . rawurlencode($item['id'])
+                                            ),
+                                            'holzkatalog_delete_item_' . $item['id']
+                                        )
+                                    ); ?>"
+                            onclick="return confirm('Diese Holzart wirklich löschen?');">
+
+                            <img
+                                style="width:28px;"
+                                src="<?php echo esc_url(
+                                            HOLZKATALOG_PLUGIN_PATH . 'assets/images/delete.svg'
+                                        ); ?>"
+                                alt="Löschen">
+
+                        </a>
+
                     </td>
                 </tr>
 
