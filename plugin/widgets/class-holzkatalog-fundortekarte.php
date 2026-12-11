@@ -102,6 +102,12 @@ class HOLZKATALOG_Fundortkarte
             [],
             '1.9.4'
         );
+        wp_enqueue_style(
+            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::HK_FUNDORTKARTE,
+            [],
+            '1.9.4'
+        );
 
         // D3
         wp_enqueue_script(
