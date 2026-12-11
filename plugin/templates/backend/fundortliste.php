@@ -6,9 +6,9 @@ if (!defined('ABSPATH')) {
 
 <div class="wrap">
     <?php
-    HOLZKATALOG_Adminheader::render('Liste der Holzfundorte','Auf dieser Seite kann die Liste der Fundorte bearbeitet werden.')
+    HOLZKATALOG_Adminheader::render('Liste der Holzfundorte', 'Auf dieser Seite kann die Liste der Fundorte bearbeitet werden.')
     ?>
-    
+
     <a href="<?php echo esc_url(
                     admin_url('admin.php?page=hk_settings_fundorte&new=1')
                 ); ?>" class="page-title-action">
@@ -55,7 +55,11 @@ if (!defined('ABSPATH')) {
                         </td>
 
                         <td>
-                            <?php echo esc_html($item['description'] ?? ''); ?>
+                            <?php
+                            HOLZKATALOG_Longtext::render($item['description'] ?? '', [
+                                'height' => '10em',
+                            ]);
+                            ?>
                         </td>
 
                         <td>

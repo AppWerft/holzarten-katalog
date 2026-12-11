@@ -13,24 +13,19 @@ class HOLZKATALOG_Longtext
         if (trim($description) === '') {
             return;
         }
-
         self::initialize();
-
         $args = wp_parse_args($args, [
             'class'  => 'hk-description',
             'toggle' => true,
             'height' => '7em',
             'title'  => 'Weiterlesen',
         ]);
-
         echo '<div
             class="' . esc_attr($args['class']) . '"
             data-height="' . esc_attr($args['height']) . '"
             style="max-height: ' . esc_attr($args['height']) . ';">';
-
         echo wpautop(wp_kses_post($description));
         echo '</div>';
-
         if ($args['toggle']) {
             echo '<div class="hk-description-toggle" title="'
                 . esc_attr($args['title'])
@@ -43,16 +38,12 @@ class HOLZKATALOG_Longtext
         if (self::$initialized) {
             return;
         }
-
         self::$initialized = true;
-
         self::render_css();
         self::render_js();
     }
-
     private static function render_css()
     {
-
 ?>
         <style>
             .hk-description {
@@ -96,12 +87,9 @@ class HOLZKATALOG_Longtext
             document.addEventListener('click', function(e) {
                 const toggle = e.target.closest('.hk-description-toggle');
                 if (!toggle) return;
-
                 const description = toggle.previousElementSibling;
                 if (!description) return;
-
                 const ausgeklappt = description.classList.contains('ausgeklappt');
-
                 if (ausgeklappt) {
                     // Zuklappen
                     description.style.maxHeight = description.scrollHeight + 'px';
@@ -109,13 +97,11 @@ class HOLZKATALOG_Longtext
                     requestAnimationFrame(() => {
                         description.style.maxHeight = description.dataset.height;
                     });
-
                 } else {
                     // Aufklappen
                     description.style.maxHeight = description.scrollHeight + 'px';
                 }
-
-                description.classList.toggle('ausgeklappt', !ausgeklappt);
+                 description.classList.toggle('ausgeklappt', !ausgeklappt);
                 toggle.classList.toggle('ausgeklappt', !ausgeklappt);
             });
         </script>
