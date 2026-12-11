@@ -45,10 +45,10 @@ document.addEventListener('DOMContentLoaded', () => {
         pingLayer.ping(position, 'preview');
         L.circleMarker(position, {
             radius: 8,
-            fillColor: "#ff7800",
+            fillColor: mapsettings.pingcolor,
             color: "#000",
             weight: 1,
-            fillOpacity: 0.8
+            fillOpacity: 0.7
         }).addTo(map);
         // Virtuellen Tooltip-Marker erzeugen
         L.marker(position, {
