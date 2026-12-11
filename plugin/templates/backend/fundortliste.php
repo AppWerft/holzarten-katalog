@@ -40,60 +40,69 @@ if (!defined('ABSPATH')) {
 
             <?php else : ?>
                 <?php
-                $products = HOLZKATALOG_Fundortkarte::getProductsByFundorte($items);
-                error_log(print_r($items,true));
+                $items = HOLZKATALOG_Fundortkarte::getProductsByFundorte($items);
+                error_log(print_r($items, true));
                 ?><?php foreach ($items as $item) : ?>
 
-                    <tr>
-                        <td>
-                            <strong>
-                                <a href="<?php echo esc_url(
-                                                admin_url(
-                                                    'admin.php?page=hk_settings_fundorte&edit='
-                                                        . rawurlencode($item['id'])
-                                                )
-                                            ); ?>">
-                                    <?php echo esc_html($item['name'] ?? ''); ?>
-                                </a>
-                            </strong>
-                        </td>
+                <tr>
+                    <td>
+                        <strong>
+                            <a href="<?php echo esc_url(
+                                            admin_url(
+                                                'admin.php?page=hk_settings_fundorte&edit='
+                                                    . rawurlencode($item['id'])
+                                            )
+                                        ); ?>">
+                                <?php echo esc_html($item['name'] ?? ''); ?>
+                            </a>
+                        </strong>
+                    </td>
 
-                        <td>
-                            <?php
-                            HOLZKATALOG_Longtext::render($item['description'] ?? '', [
-                                'height' => '6em',
-                            ]);
-                            ?>
-                        </td>
-                        <td>
-                            <?php
-                            
-                            ?>
-                        </td>
+                    <td>
+                        <?php
+                        HOLZKATALOG_Longtext::render($item['description'] ?? '', [
+                            'height' => '6em',
+                        ]);
+                        ?>
+                    </td>
+                    <td>
+                        <?php if (!empty($item['products'])) : ?>
+                            <?php foreach ($item['products'] as $product) : ?>
+                                <div>
+                                    <a href="<?php echo esc_url($product['url']); ?>"
+                                        target="_blank">
+                                        <?php echo esc_html($product['name']); ?>
+                                    </a>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php else : ?>
+                            <i>Keine Produkte</i>
+                        <?php endif; ?>
+                    </td>
 
-                        <td>
-                            <?php
-                            echo esc_html(
-                                ($item['lat'] ?? '') . ', '
-                                    . ($item['lng'] ?? '')
-                            );
-                            ?>
-                        </td>
-                        <td>
-                            <?php
-                            if (!empty($item['zoom'])) {
-                                echo esc_html($item['zoom']);
-                            }
-                            ?>
-                        </td>
-                    </tr>
+                    <td>
+                        <?php
+                        echo esc_html(
+                            ($item['lat'] ?? '') . ', '
+                                . ($item['lng'] ?? '')
+                        );
+                        ?>
+                    </td>
+                    <td>
+                        <?php
+                        if (!empty($item['zoom'])) {
+                            echo esc_html($item['zoom']);
+                        }
+                        ?>
+                    </td>
+                </tr>
 
-                <?php endforeach; ?>
+            <?php endforeach; ?>
 
-            <?php endif; ?>
+        <?php endif; ?>
         </tbody>
     </table>
     <?php
-    echo HOLZKATALOG_Fundortkarte::render('500px'); 
+    echo HOLZKATALOG_Fundortkarte::render('500px');
     ?>
 </div>
