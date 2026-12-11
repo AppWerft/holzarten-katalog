@@ -1,5 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
-
+    const editUrl = new URL(container.dataset.editUrl);
+    container.addEventListener('click', event => {
+        const button = event.target.closest('.hk-fundort-edit');
+        if (!button) {
+            return;
+        }
+        editUrl.searchParams.set('edit', button.dataset.id);
+        window.location.href = editUrl.toString();
+    });
     const container = document.getElementById('hk-fundortkarte');
 
     if (!container) {
@@ -41,7 +49,13 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         const position = [lat, lng];
-        const html = `<b>${fundort.name}</b><p style="max-height:5em;overflow:hidden">${fundort.description}</p><button>Bearbeiten</button>`;
+        const html = `
+            <b>${fundort.name}</b>
+            <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
+            <button class="hk-fundort-edit" data-id="${fundort.id}">
+                Bearbeiten
+            </button>   
+            `;
         pingLayer.ping(position, 'preview');
         L.circleMarker(position, {
             radius: 8,
