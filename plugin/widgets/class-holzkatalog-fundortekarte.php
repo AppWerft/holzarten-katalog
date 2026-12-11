@@ -22,13 +22,13 @@ class HOLZKATALOG_Fundortkarte
 
         // Produkte den Fundorten zuordnen
         $fundorte = self::getProductsByFundorte($fundorte);
-        $url = admin_url('admin.php?page=hk_settings_fundorte');
+        $editurl = admin_url('admin.php?page=hk_settings_fundorte');
     
         echo '<div
                 id="hk-fundortkarte"
                 data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
                 data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
-                data-editurl="' . esc_attr($url) . '"
+                data-editurl="' . esc_attr($editurl) . '"
                 style="height:' . esc_attr($height) . '"
             >
             </div>';
