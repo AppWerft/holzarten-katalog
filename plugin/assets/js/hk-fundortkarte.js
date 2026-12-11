@@ -64,7 +64,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         if (fundort.products.length) {
-            console.log(fundort.products)
+            console.log(fundort.products.map(p=>p.image))
         }
         const position = [lat, lng];
         let html = 'Inhalt des Popups';
