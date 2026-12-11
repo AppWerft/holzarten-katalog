@@ -71,8 +71,8 @@ L.MultiImageMarker = L.Marker.extend({
             radius = outerRadius / 2;
         } else {
             // Drei oder vier Bilder
-            radius = outerRadius / (1 + Math.SQRT2);
-        }
+            radius = outerRadius / (1 + Math.SQRT2)*1.2;
+        }   
         const positions = this._getPositions(images.length, center, radius);
 
         const defs = svg.append('defs');
