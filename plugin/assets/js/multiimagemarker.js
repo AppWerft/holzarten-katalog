@@ -7,7 +7,8 @@ L.MultiImageMarker = L.Marker.extend({
         fillOpacity: 0.2,
         strokeWidth: 0.6,
         strokeColor: 'gray',
-        maxImages: 30
+        maxImages: 30,
+        className: 'multi-image-marker'
     },
 
     initialize: function (latlng, images, options) {
@@ -25,12 +26,10 @@ L.MultiImageMarker = L.Marker.extend({
     },
 
     _createIcon: function () {
-
         const svg = this._createSVG();
-
         return L.divIcon({
             html: svg,
-            className: 'hk-multi-image-marker',
+            className: this.options.className,
             iconSize: [this.options.size, this.options.size],
             iconAnchor: [
                 this.options.size / 2,
