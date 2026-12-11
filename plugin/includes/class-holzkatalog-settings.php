@@ -9,9 +9,8 @@ class HOLZKATALOG_Settings
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_scripts']);
         add_action('wp_ajax_hk_preview_katalog', [self::class, 'ajax_preview_katalog']);
         add_action('admin_init', [self::class, 'save_fundort']);
-        add_action('admin_post_hk_delete_item',[self::class, 'delete_fundort']
-);
-        }
+        add_action('admin_post_hk_delete_item', [self::class, 'delete_fundort']);
+    }
 
     public static function add_menu()
     {
@@ -222,7 +221,48 @@ class HOLZKATALOG_Settings
             );
         }
     }
+    public static function delete_fundort()
+    {
+        // Berechtigung prüfen
+        if (!current_user_can('manage_options')) {
+            wp_die('Keine Berechtigung.');
+        }
 
+        // ID aus URL lesen
+        $id = isset($_GET['id'])
+            ? sanitize_text_field(wp_unslash($_GET['id']))
+            : '';
+
+        if (!$id) {
+            wp_die('Keine Fundort-ID angegeben.');
+        }
+
+        // Nonce prüfen
+        check_admin_referer('holzkatalog_delete_item_' . $id);
+
+        // Prüfen, ob noch Produkte zugeordnet sind
+        $products = wc_get_products([
+            'limit'     => 1,
+            'return'    => 'ids',
+            'meta_key'  => '_hk_fundort_id',
+            'meta_value' => $id,
+            'status'    => array_keys(wc_get_product_statuses()),
+        ]);
+
+        if (!empty($products)) {
+            wp_die('Dieser Fundort kann nicht gelöscht werden, da ihm noch Produkte zugeordnet sind.');
+        }
+
+        // Fundort löschen
+        HOLZKATALOG_Fundorte::delete($id);
+
+        // Zurück zur Fundortliste
+        wp_safe_redirect(
+            admin_url('admin.php?page=hk_settings_fundorte&deleted=1')
+        );
+        exit;
+    }
+    
     public static function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
     {
         $settings = wp_parse_args(
