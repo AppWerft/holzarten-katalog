@@ -141,7 +141,7 @@ if (!defined('ABSPATH')) {
                     for ($i = 1; $i <= 6; $i++) {
                         printf(
                             '<option value="%1$d" %2$s>%1$d</option>',
-                            $i,
+                            absint($i),
                             selected($cols, $i, false)
                         );
                     }

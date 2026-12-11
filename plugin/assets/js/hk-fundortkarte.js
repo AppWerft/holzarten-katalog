@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const fundorte = JSON.parse(container.dataset.fundorte);
-    const mapsettings = JSON.parse(container.dataset.settings);
+    const mapsettings = JSON.parse(container.dataset.mapsettings);
 
     console.log(fundorte);
     console.log(mapsettings);

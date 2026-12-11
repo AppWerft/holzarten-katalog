@@ -6,8 +6,7 @@ if (!defined('ABSPATH')) {
 
 <div class="wrap">
     <?php
-     HOLZKATALOG_Adminheader::render(
-    HOLZKATALOG_Adminheader::render('Holzfundorte – Bearbeitung', 'Auf dieser Seite kann ein einzelner Fundort erstellt und bearbeitet werden.')
+    HOLZKATALOG_Adminheader::render('Holzfundorte – Bearbeitung', 'Auf dieser Seite kann ein einzelner Fundort erstellt und bearbeitet werden.');
     ?>
     <form method="post" action="">
         <?php wp_nonce_field('hk_save_fundort', 'hk_fundort_nonce'); ?>
