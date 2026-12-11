@@ -3,7 +3,7 @@ L.MultiImageMarker = L.Marker.extend({
     options: {
         size: 90,
         fill: 'white',
-        fillOpacity: 0.1,
+        fillOpacity: 0.2,
         strokeWidth: 0.6,
         strokeColor: 'brown',
         maxImages: 30,
@@ -56,16 +56,17 @@ L.MultiImageMarker = L.Marker.extend({
         svg.append('circle')
             .attr('cx', center)
             .attr('cy', center)
-            .attr('r', 1.2*(center - this.options.strokeWidth / 2))
+            .attr('r', center - this.options.strokeWidth / 2)
             .attr('fill', this.options.fillColor)
             .attr('fill-opacity', this.options.fillOpacity)
             .attr('stroke', this.options.strokeColor)
             .attr('stroke-width', this.options.strokeWidth);
         // Layout zunächst mit gleich großen Kreisen
-        const radius = images.length === 1
-            ? center
-            : size / 4;
-
+        let radius = center;
+        switch (true) { 
+            case images.length > 1:
+            radius = size / 4;
+        }
         const positions = this._getPositions(images.length, center, radius);
 
         const defs = svg.append('defs');
@@ -102,30 +103,23 @@ L.MultiImageMarker = L.Marker.extend({
         return this;
     },
     _getPositions: function (count, center, radius) {
-
         const positions = [];
-
         if (count === 1) {
             return [{ x: center, y: center }];
         }
-
         if (count <= 4) {
-
             const offset = radius;
-
             const layouts = {
                 2: [[-1, 0], [1, 0]],
                 3: [[0, -1], [-1, 1], [1, 1]],
                 4: [[-1, -1], [1, -1], [-1, 1], [1, 1]]
             };
-
             layouts[count].forEach(([x, y]) => {
                 positions.push({
                     x: center + x * offset,
                     y: center + y * offset
                 });
             });
-
             return positions;
         }
 
