@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', () => {
             html = `
                 <b>${fundort.name}</b>
                <div class="hk-fundort-urnen" style="margin:20px 0 0 0 ">
-                ${urneImages}
+                  ${urneImages.length?urneImages:'<i>Derweil keine Urnen von diesem Standort</i>'}
                 
             </div>
                 <p style="max-height:5em;overflow:hidden">${fundort.description}</p>
