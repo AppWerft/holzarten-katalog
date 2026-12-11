@@ -9,5 +9,15 @@
 
 .hk-fundort-urnen a:hover img {
     transform: translateY(-4px);
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.42);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4 2);
+}
+
+.hk-fundort-urnen p {
+    max-height: 5em;
+    overflow: hidden
+}
+
+.hk-produktanzeige {
+    margin: 20px 0 0 0;
+    overflow-x: auto;
 }
