@@ -22,23 +22,43 @@ document.addEventListener('DOMContentLoaded', () => {
         radiusRange: [5, 130],
         opacityRange: [0.5, 0]
     });
+    const tooltipIcon = L.divIcon({
+        className: 'hk-tooltip-anchor',
+        iconSize: [1, 1],
+        iconAnchor: [0, 0]
+    });
+
     pingLayer.addTo(map);
-    // nun aus der Liste der Fundorte die Bounds bestimmen, um
-    // dann über setView die Karte richtig zu positionieren
+
     // Bounds aus den Fundorten bestimmen
     const bounds = L.latLngBounds([]);
     let pingLayers = [];
     let tooltippMarkers = [];  // als Fußpunkt für Tooltipp
     fundorte.forEach(fundort => {
+
         const lat = Number(fundort.lat);
         const lng = Number(fundort.lng);
-        if (Number.isFinite(lat) && Number.isFinite(lng)) {
-            bounds.extend([lat, lng]);
+
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+            return;
         }
-        pingLayer.ping(
-            [lat, lng],
-            'preview'
-        );
+
+        const position = [lat, lng];
+
+        // Ping erzeugen
+        pingLayer.ping(position, 'preview');
+
+        // Virtuellen Tooltip-Marker erzeugen
+        L.marker(position, {
+            icon: tooltipIcon,
+            interactive: true
+        })
+            .bindTooltip(fundort.text, {
+                direction: 'top',
+                offset: [0, -8],
+                opacity: 1
+            })
+            .addTo(map);
     });
     if (bounds.isValid()) {
 
@@ -51,5 +71,5 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     }
-   // 
+    // 
 });

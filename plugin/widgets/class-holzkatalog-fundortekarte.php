@@ -23,7 +23,8 @@ class HOLZKATALOG_Fundortkarte
             id="hk-fundortkarte"
             style="height:' . esc_attr($height) . '"
             >
-            </div>';
+            </div>
+            <style>.hk-tooltip-anchor {background: transparent;border: none;}</style>';
     }
 
     private static function enqueue_assets()
