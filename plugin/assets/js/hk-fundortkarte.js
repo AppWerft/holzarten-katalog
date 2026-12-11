@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const getCircleProps = urnenanzahl => {
         const min = 8;
         const max = 18;
-        const radius = min + Math.sqrt(Math.max(0, urnenanzahl - 1) * 5);
+        const radius = min + Math.sqrt(Math.max(0, urnenanzahl - 1) * 10);
         return {
             radius: Math.min(radius, max),
             fillOpacity: urnenanzahl == 0 ? 0.2 : 0.7
