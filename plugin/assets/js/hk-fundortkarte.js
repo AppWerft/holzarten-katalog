@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         const position = [lat, lng];
         let html ='Inhalt des Popups';
-        console.log('typeof',typeof fundort.url)
+        
         if (editurl) {
             html = `
                 <b>${fundort.name}</b>
@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <button 
                     class="hk-fundort-edit button button-primary" 
                     data-id="${fundort.id}">
-                 Bearbeiten
+                 Fundort bearbeiten
                 </button>
             `;
             console.log('html',html)
