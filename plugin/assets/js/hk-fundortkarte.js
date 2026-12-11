@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
         const position = [lat, lng];
-
+        const html = `<b>${fundort.name}</b><p>${fundort.description}</p><button>Bearbeiten</button>`;
         pingLayer.ping(position, 'preview');
         L.circleMarker(position, {
             radius: 8,
@@ -50,10 +50,10 @@ document.addEventListener('DOMContentLoaded', () => {
             weight: .5,
             fillOpacity: 0.7
         }).bindTooltip(fundort.name, {
-                direction: 'top',
-                offset: [0, -8],
-                opacity: 1
-            }).bindPopup(fundort.description)
+            direction: 'top',
+            offset: [0, -8],
+            opacity: 1
+        }).bindPopup(html)
             .addTo(map);
         // Virtuellen Tooltip-Marker erzeugen
         L.marker(position, {
@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     console.log(fundorte)
     console.log(mapsettings)
-    
+
     // Karte hinschieben:   
     if (bounds.isValid()) {
         if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
