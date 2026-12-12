@@ -36,3 +36,6 @@
     background-color: white;
     padding: 10px
 }
+.hk-mi-editor + button {
+    float: right;
+}
