@@ -33,13 +33,12 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
         L.DomEvent.disableScrollPropagation(container);
 
         this._render(container);
+
         // Änderungen unmittelbar weitergeben
         container.addEventListener('input', event => {
             const input = event.target;
 
-            if (!input.dataset.option) {
-                return;
-            }
+            if (!input.dataset.option) return;
 
             if (typeof this.options.onChange === 'function') {
                 this.options.onChange({
@@ -51,10 +50,13 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
             }
         });
 
-        // Einstellungen speichern
+        // Speichern
         container.querySelector('.save-button')
-            .addEventListener('click', () => {
+            .addEventListener('click', event => {
+                event.preventDefault();
+
                 const settings = {};
+
                 container.querySelectorAll('[data-option]')
                     .forEach(input => {
                         settings[input.dataset.option] =
@@ -62,10 +64,14 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                 ? Number(input.value)
                                 : input.value;
                     });
+
+                console.log('SAVE BUTTON geklickt', settings);
+
                 if (typeof this.options.onSave === 'function') {
                     this.options.onSave(settings);
                 }
             });
+
         return container;
     },
 
