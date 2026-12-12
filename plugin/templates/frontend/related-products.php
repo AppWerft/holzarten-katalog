@@ -23,7 +23,7 @@ if (!empty($products)) : ?>
                         <?php
 
                         echo wp_kses_post(
-                            $related_product->get_image([$settings['image_size'], $settings['image_size']])
+                            $related_product->get_image('full')
                         );
                         ?>
                     <?php endif; ?>
