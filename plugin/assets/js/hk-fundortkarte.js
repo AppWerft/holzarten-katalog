@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
    
     if (container.dataset.editurl && L.control.MultiImageMarkerEditor) {
-        L.control.multiImageMarkerEditor({
+        L.control.MultiImageMarkerEditor({
             position: 'topright'
         }).addTo(map);
     }
