@@ -1,4 +1,5 @@
 L.MultiImageMarker = L.Marker.extend({
+    
     options: {
         size: 90,
         fillColor: '#ffffff',
@@ -38,7 +39,17 @@ L.MultiImageMarker = L.Marker.extend({
     _createSVG: function () {
 
         const size = this.options.size;
-        const images = this._images.slice(0, this.options.maxImages);
+        //const images = this._images.slice(0, this.options.maxImages);
+
+const images = [
+    'https://picsum.photos/id/1011/300/300',
+    'https://picsum.photos/id/1015/300/300',
+    'https://picsum.photos/id/1016/300/300',
+    'https://picsum.photos/id/1020/300/300',
+    'https://picsum.photos/id/1024/300/300'
+];
+
+
 
         if (!images.length) {
             return '';
