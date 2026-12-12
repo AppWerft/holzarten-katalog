@@ -39,18 +39,40 @@ document.addEventListener('DOMContentLoaded', () => {
                     marker.setOption(event);
                 });
 
-                // Einstellung per AJAX speichern
+
+            },
+            onSave: settings => {
                 saveMapSettings({
-                    multiimage: {
-                        [event.option]: event.value
-                    }
+                    multiimage: settings
                 });
             }
         }).addTo(map);
     }
-    function saveMapSettings(multiimageOptions) {
-       
+    function saveMapSettings(settings) {
+
+        const formData = new FormData();
+
+        formData.append('action', 'hk_save_multiimage_settings');
+        formData.append('nonce', hkMarkerSettings.nonce);
+        formData.append('settings', JSON.stringify(settings.multiimage));
+
+        fetch(hkMarkerSettings.ajaxUrl, {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(result => {
+                if (!result.success) {
+                    throw new Error(result.data);
+                }
+
+                console.log('Map-Einstellungen gespeichert:', result.data);
+            })
+            .catch(error => {
+                console.error('Speichern fehlgeschlagen:', error);
+            });
     }
+
 
     const bounds = L.latLngBounds([]);
 
