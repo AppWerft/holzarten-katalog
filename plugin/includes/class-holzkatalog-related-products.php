@@ -69,13 +69,13 @@ class HOLZKATALOG_Related_Products
                     'headline'   => 'Weitere Produkte aus diesem Fundort',
                     'name'       => 1,
                     'image'      => 1,
-                    'image_size' => 100,
+                    'image_size' => 500,
                 ],
                 'wood' => [
                     'headline'   => 'Weitere Produkte aus dieser Holzart',
                     'name'       => 1,
                     'image'      => 1,
-                    'image_size' => 100,
+                    'image_size' => 500,
                 ],
                 'common' => [
                     'cols' => 3,
