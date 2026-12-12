@@ -40,7 +40,7 @@ L.MultiImageMarker = L.Marker.extend({
 
         const size = this.options.size;
         //const images = this._images.slice(0, this.options.maxImages);
-
+/* Mock
 const images = [
     'https://picsum.photos/id/1011/300/300',
     'https://picsum.photos/id/1012/300/300',
@@ -50,7 +50,7 @@ const images = [
     'https://picsum.photos/id/1020/300/300',
     'https://picsum.photos/id/1024/300/300'
 ];
-
+*/
 
 
         if (!images.length) {
