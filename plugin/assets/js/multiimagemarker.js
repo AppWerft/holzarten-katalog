@@ -1,6 +1,3 @@
-console.log('MULTIIMAGEMARKER geladen', L.version);
-console.log(typeof d3.pack);      // function
-console.log(typeof d3.hierarchy); // function
 L.MultiImageMarker = L.Marker.extend({
     options: {
         size: 90,
@@ -113,67 +110,32 @@ L.MultiImageMarker = L.Marker.extend({
         this.setIcon(this._createIcon());
         return this;
     },
-    _calculateLayout: function (count, ballRadius) {
-        const positions = [];
-        let outerRadius = 0;
-        let scale = 1;
-        switch (count) {
-            case 1:
-                positions.push({ x: 0, y: 0 });
-                outerRadius = ballRadius;
-                break;
-            case 2:
-                positions.push({ x: -ballRadius, y: 0 });
-                positions.push({ x: ballRadius, y: 0 });
-                outerRadius = 2 * ballRadius;
-                scale = 0.8
-                break;
-            case 3:
-                const h = Math.sqrt(3) * ballRadius;
-                positions.push(
-                    { x: 0, y: -2 * h / 3 },
-                    { x: -ballRadius, y: h / 3 },
-                    { x: ballRadius, y: h / 3 }
-                );
-                outerRadius = ballRadius + 2 * h / 3;
-                scale = 0.7
-                break;
-            case 4:
-                // Vier Bälle im Quadrat, Seitenlänge 2r
-                positions.push(
-                    { x: -ballRadius, y: -ballRadius },
-                    { x: ballRadius, y: -ballRadius },
-                    { x: -ballRadius, y: ballRadius },
-                    { x: ballRadius, y: ballRadius }
-                );
-                outerRadius = ballRadius * (1 + Math.sqrt(2));
-                scale = 0.6
-                break;
-            case 5: {
-                const h = Math.sqrt(3) * ballRadius;
-                positions.push(
-                    // Drei Bälle unten
-                    { x: -2 * ballRadius, y: 0 },
-                    { x: 0, y: 0 },
-                    { x: 2 * ballRadius, y: 0 },
 
-                    // Zwei Bälle oben, versetzt
-                    { x: -ballRadius, y: -h },
-                    { x: ballRadius, y: -h }
-                );
-                outerRadius = 3 * ballRadius;
-                scale = 0.5
-                break;
-            }
-        }
-        const res = {
-            positions: positions,
-            radius: outerRadius,
-            totalScale : scale
-        }
-        console.log(res)
-        return res;
-    },
-
+    _calculateLayout: function (count) {
+        const data = {
+            children: Array.from(
+                { length: count },
+                (_, i) => ({
+                    id: i,
+                    value: 1
+                })
+            )
+        };
+        const root = d3.hierarchy(data)
+            .sum(d => d.value);
+        const pack = d3.pack()
+            .size([100, 100])
+            .padding(2);
+        pack(root);
+        const result = {
+            positions: root.leaves().map(d => ({
+                x: d.x - root.x,
+                y: d.y - root.y,
+                r: d.r
+            })),
+            radius: root.r
+        };
+        return result;
+    }
 });
 L.multiImageMarker = (latlng, images, options) => new L.MultiImageMarker(latlng, images, options);
