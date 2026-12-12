@@ -43,6 +43,8 @@ L.MultiImageMarker = L.Marker.extend({
 
 const images = [
     'https://picsum.photos/id/1011/300/300',
+    'https://picsum.photos/id/1012/300/300',
+    'https://picsum.photos/id/1013/300/300',
     'https://picsum.photos/id/1015/300/300',
     'https://picsum.photos/id/1016/300/300',
     'https://picsum.photos/id/1020/300/300',
