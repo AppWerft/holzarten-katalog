@@ -30,7 +30,7 @@
 }
 
 .hk-mi-editor input[type=range] {width:100%} 
-.hk-mi-editor table {margin:10px 0}
+.hk-mi-editor table {margin:10px 5px}
 
 .hk-mi-editor {
     background-color: white;
