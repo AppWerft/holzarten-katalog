@@ -59,10 +59,14 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                     <td>Ringgröße</td>
                     <td><input type="range" data-option="ringSize" min="50" max="200" step="5" value="60"></td>
                 </tr>
+                <tr><td></td><td>
+    <button type="button" class="hk-mi-save">
+        Einstellungen speichern
+    </button>
+</td></tr>
+                
             </table>
-            <div class="hk-mi-editor-footer">
-                <button type="button" class="hk-mi-save">Einstellungen speichern</button>
-            </div>
+           
         `;
     }
 });
