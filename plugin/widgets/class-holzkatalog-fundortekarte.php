@@ -118,6 +118,7 @@ class HOLZKATALOG_Fundortkarte
             true
         );
 
+
         // Leaflet
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
@@ -145,24 +146,42 @@ class HOLZKATALOG_Fundortkarte
             true
         );
 
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::D3,
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
-                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
+        // MultiImageMarker
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MULTIIMAGEMARKER,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::D3,
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
+
+        // MultiImageMarker Editor
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MULTIIMAGEMARKER_EDITOR,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::D3,
+                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
+
+        // Fundortkarte
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+                HOLZKATALOG_SCRIPT_HANDLES::D3,
+                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
+                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
+                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
             ],
             HOLZKATALOG_VERSION,
             true
