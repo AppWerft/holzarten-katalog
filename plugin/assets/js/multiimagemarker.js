@@ -40,28 +40,24 @@ L.MultiImageMarker = L.Marker.extend({
     _createSVG: function () {
 
         const size = this.options.size;
-        const images = this._images.slice(0, this.options.maxImages);
+        const center = size / 2;
 
-        if (!images.length) {
-            return '';
-        }
+        const scale = (this.options.ringSize ?? 100) / 100;
+
+        // SVG-Fläche an die Skalierung anpassen
+        const svgSize = size * Math.max(1, scale);
+        const offset = (svgSize - size) / 2;
 
         const svg = d3.create('svg')
             .attr('xmlns', 'http://www.w3.org/2000/svg')
-            .attr('viewBox', `0 0 ${size} ${size}`)
-            .attr('width', size)
-            .attr('height', size);
+            .attr('viewBox', `0 0 ${svgSize} ${svgSize}`)
+            .attr('width', svgSize)
+            .attr('height', svgSize);
 
-        const center = size / 2;
-
-        // Gesamtskalierung
-        const scale = (this.options.ringSize ?? 100) / 100;
-
-        // Alle Elemente gemeinsam skalieren und zentrieren
         const group = svg.append('g')
             .attr(
                 'transform',
-                `translate(${center * (1 - scale)}, ${center * (1 - scale)}) scale(${scale})`
+                `translate(${offset + center * (1 - scale)}, ${offset + center * (1 - scale)}) scale(${scale})`
             );
 
         // Äußerer Kreis
