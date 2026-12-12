@@ -70,7 +70,12 @@ L.MultiImageMarker = L.Marker.extend({
         // Gesamtes Layout auf den verfügbaren Platz skalieren
         const scale = outerRadius / layout.radius;
         const ballRadius = scale;
-
+        // Positionen und Radien skalieren und zentrieren
+        const positions = layout.positions.map(position => ({
+            x: center + position.x * scale,
+            y: center + position.y * scale,
+            r: position.r * scale
+        }));
         // Positionen auf den SVG-Mittelpunkt verschieben und skalieren
         positions.forEach((position, index) => {
             defs.append('clipPath')
