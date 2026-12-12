@@ -39,6 +39,10 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                 <td>Ringdeckkraft</td>
                 <td><input type="range" name="strokeOpacity" min="0" max="1" step="0.05" value="1"></td>
             </tr>
+            <tr>
+                <td>Ringgröße</td>
+                <td><input type="range" name="ringSize" min="50" max="200" step="5" value="60"></td>
+            </tr>
         </table>
     `;
 }
