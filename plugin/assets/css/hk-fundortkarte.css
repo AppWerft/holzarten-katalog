@@ -35,10 +35,9 @@
 .hk-mi-editor {
     background-color: white;
     padding: 10px;
-    margin:20px
 }
 
 .hk-mi-editor + button {
-    margin-top:20px;
+    margin-top:0px;
     float: right;
 }
