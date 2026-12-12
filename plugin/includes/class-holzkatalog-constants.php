@@ -12,17 +12,17 @@ final class HOLZKATALOG_CONSTANTS
 }*/
 
 final class HOLZKATALOG_SUBMENU
-{ 
+{
     public const PRODUKTDETAIL_ANZEIGE = 2;
     public const HOLZFUNDORTE_ANZEIGE = 3;
     public const HOLZFUNDORTE_LISTE = 4;
     public const HOLZARTEN_ANZEIGE = 5;
     public const HOLZLISTEN_ANZEIGE = 6;
     public const HOLZARTERN_LISTE = 7;
-     public const TONBEWEGTBILDER = 10;
-     public const HOLZARTENKATALOG = 11;
-     public const IMPORTEXPORT =12;
-     public const ÄHNLICHEPRODUKTE=13;
+    public const TONBEWEGTBILDER = 10;
+    public const HOLZARTENKATALOG = 11;
+    public const IMPORTEXPORT = 12;
+    public const ÄHNLICHEPRODUKTE = 13;
 }
 final class HOLZKATALOG_HOOKS
 {
@@ -84,6 +84,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const MAKINGOF_EDITOR = 'hk-makingof-editor';
     public const FRONTEND = 'hk-frontend';
     public const MULTIIMAGEMARKER = 'multiimagemarker';
+    public const MULTIIMAGEMARKER_EDITOR = 'multiimagemarker-editor';
 }
 
 final class HOLZKATALOG_SETTINGSGROUP
@@ -157,13 +158,13 @@ final class HOLZKATALOG_JS
     public const MAKINGOFPLAYER = 'assets/js/makingofplayer.js';
     public const HK_MAKING_OF_PLAYER = 'assets/js/hk-makingof-player.js';
     public const HK_MAKING_OF_EDITOR = 'assets/js/hk-makingof-editor.js';
-public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
+    public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
+    public const MULTIIMAGEMARKER_EDITOR = 'assets/js/multiimagemarker-editor.js';
 
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
-     public const FRONTEND = 'assets/js/hk-frontend.js';
-     public const MULTIIMAGEMARKER = 'assets/js/multiimagemarker.js';
-     
+    public const FRONTEND = 'assets/js/hk-frontend.js';
+    public const MULTIIMAGEMARKER = 'assets/js/multiimagemarker.js';
 }
 
 final class HOLZKATALOG_CSS
