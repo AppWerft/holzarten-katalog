@@ -1,4 +1,6 @@
 console.log('MULTIIMAGEMARKER geladen', L.version);
+console.log(typeof d3.pack);      // function
+console.log(typeof d3.hierarchy); // function
 L.MultiImageMarker = L.Marker.extend({
     options: {
         size: 90,
