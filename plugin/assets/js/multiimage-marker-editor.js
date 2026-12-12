@@ -18,7 +18,9 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     },
 
     _render: function (container) {
-        container.innerHTML = '<p>Test</p>';
+        container.innerHTML = `<table>
+            <tr><td>Kreisfüllfarbe</td><td>COLORPICKER</td></tr>
+        </table>`;
     }
 });
 
