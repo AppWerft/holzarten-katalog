@@ -1,6 +1,13 @@
 L.Control.MultiImageMarkerEditor = L.Control.extend({
     options: {
-        position: 'topright'
+        position: 'topright',
+        multiimage: {
+            fillColor: '#ffffff',
+            fillOpacity: 0.8,
+            strokeColor: '#ffffff',
+            strokeOpacity: 1,
+            ringSize: 60
+        }
     },
     onSave: settings => {
         console.log(hkMarkerSettings.ajaxUrl)
@@ -76,6 +83,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     },
 
     _render: function (container) {
+        const settings = this.options.multiimage;
         container.innerHTML = `
         <form>
         <div class="hk-mi-editor">
@@ -85,23 +93,24 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                 </tr>
                 <tr>
                     <td>Kreisfüllfarbe</td>
-                    <td><input type="color" data-option="fillColor" value="#ffffff"></td>
+                    <td><input type="color" data-option="fillColor"  value="${settings.fillColor}">></td>
                 </tr>
                 <tr>
                     <td>Deckkraft</td>
-                    <td><input type="range" data-option="fillOpacity" min="0" max="1" step="0.05" value="0.8"></td>
+                    <td><input type="range" data-option="fillOpacity" min="0" max="1" step="0.05" value="${settings.fillOpacity}"></td>
                 </tr>
                 <tr>
                     <td>Ringfarbe</td>
-                    <td><input type="color" data-option="strokeColor" value="#ffffff"></td>
+                    <td><input type="color" data-option="strokeColor"  value="${settings.strokeColor}"></td>
                 </tr>
                 <tr>
                     <td>Ringdeckkraft</td>
-                    <td><input type="range" data-option="strokeOpacity" min="0" max="1" step="0.05" value="1"></td>
+                    <td><input type="range" data-option="strokeOpacity" min="0" max="1" step="0.05" value="${settings.strokeOpacity}">
+</td>
                 </tr>
                 <tr>
                     <td>Gesamtgröße</td>
-                    <td><input type="range" data-option="ringSize" min="50" max="200" step="5" value="60"></td>
+                    <td><input type="range" data-option="ringSize" min="50" max="200" step="5" value="${settings.ringSize}"></td>
                 </tr>          
             </table>
             <button type="button" class="save-button button primary-button">Einstellungen speichern</button>
