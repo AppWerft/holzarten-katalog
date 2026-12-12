@@ -2,7 +2,26 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     options: {
         position: 'topright'
     },
-
+    onSave: settings => {
+        const formData = new FormData();
+        formData.append('action', 'hk_save_multiimage_settings');
+        formData.append('nonce', hkMarkerSettings.nonce);
+        formData.append('settings', JSON.stringify(settings));
+        fetch(hkMarkerSettings.ajaxUrl, {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.json())
+            .then(result => {
+                if (!result.success) {
+                    throw new Error(result.data);
+                }
+                console.log('Marker-Einstellungen gespeichert:', result.data);
+            })
+            .catch(error => {
+                console.error('Speichern fehlgeschlagen:', error);
+            });
+    },
     onAdd: function (map) {
         const container = L.DomUtil.create(
             'div',
@@ -14,38 +33,38 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
         this._render(container);
         // Änderungen unmittelbar weitergeben
-container.addEventListener('input', event => {
-    const input = event.target;
+        container.addEventListener('input', event => {
+            const input = event.target;
 
-    if (!input.dataset.option) {
-        return;
-    }
+            if (!input.dataset.option) {
+                return;
+            }
 
-    if (typeof this.options.onChange === 'function') {
-        this.options.onChange({
-            option: input.dataset.option,
-            value: input.type === 'range'
-                ? Number(input.value)
-                : input.value
-        });
-    }
-});
-
-// Einstellungen speichern
-container.querySelector('.save-button')
-    .addEventListener('click', () => {
-        const settings = {};
-        container.querySelectorAll('[data-option]')
-            .forEach(input => {
-                settings[input.dataset.option] =
-                    input.type === 'range'
+            if (typeof this.options.onChange === 'function') {
+                this.options.onChange({
+                    option: input.dataset.option,
+                    value: input.type === 'range'
                         ? Number(input.value)
-                        : input.value;
+                        : input.value
+                });
+            }
+        });
+
+        // Einstellungen speichern
+        container.querySelector('.save-button')
+            .addEventListener('click', () => {
+                const settings = {};
+                container.querySelectorAll('[data-option]')
+                    .forEach(input => {
+                        settings[input.dataset.option] =
+                            input.type === 'range'
+                                ? Number(input.value)
+                                : input.value;
+                    });
+                if (typeof this.options.onSave === 'function') {
+                    this.options.onSave(settings);
+                }
             });
-        if (typeof this.options.onSave === 'function') {
-            this.options.onSave(settings);
-        }
-    });
         return container;
     },
 
