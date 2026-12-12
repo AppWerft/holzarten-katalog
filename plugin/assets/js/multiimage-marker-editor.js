@@ -69,7 +69,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
                 if (typeof this.options.onSave === 'function') {
                     this.options.onSave(settings);
-                }
+                } else console.error('this.options.onSave is not function');
             });
 
         return container;
