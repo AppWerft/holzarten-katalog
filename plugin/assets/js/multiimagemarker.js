@@ -65,18 +65,23 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('stroke-width', this.options.strokeWidth);
 
         // Layout mit Einheitsradius berechnen
+        // Layout berechnen
         const layout = this._calculateLayout(images.length);
 
         // Gesamtes Layout auf den verfügbaren Platz skalieren
         const scale = outerRadius / layout.radius;
-        const ballRadius = scale;
+
         // Positionen und Radien skalieren und zentrieren
         const positions = layout.positions.map(position => ({
             x: center + position.x * scale,
             y: center + position.y * scale,
             r: position.r * scale
         }));
-        // Positionen auf den SVG-Mittelpunkt verschieben und skalieren
+
+        // Definitionen
+        const defs = svg.append('defs');
+
+        // ClipPaths
         positions.forEach((position, index) => {
             defs.append('clipPath')
                 .attr('id', `${this._svgId}-${index}`)
@@ -84,18 +89,6 @@ L.MultiImageMarker = L.Marker.extend({
                 .attr('cx', position.x)
                 .attr('cy', position.y)
                 .attr('r', position.r);
-        });
-
-        const defs = svg.append('defs');
-
-        // Kreise als ClipPaths
-        positions.forEach((position, index) => {
-            defs.append('clipPath')
-                .attr('id', `${this._svgId}-${index}`)
-                .append('circle')
-                .attr('cx', position.x)
-                .attr('cy', position.y)
-                .attr('r', ballRadius);
         });
 
         // Produktbilder
@@ -110,6 +103,8 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('height', (d, i) => positions[i].r * 2)
             .attr('preserveAspectRatio', 'xMidYMid slice')
             .attr('clip-path', (d, i) => `url(#${this._svgId}-${i})`);
+
+        return svg.node().outerHTML;
     },
 
     setImages: function (images) {
