@@ -8,17 +8,14 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
             'div',
             'leaflet-control-mi-editor'
         );
-
         L.DomEvent.disableClickPropagation(container);
         L.DomEvent.disableScrollPropagation(container);
-
         this._render(container);
-
         return container;
     },
 
     _render: function (container) {
-        // Einstellungsoberfläche erzeugen
+        return '<p>Test</p>'
     }
 });
 L.multiImageMarkerEditor = () => new L.MultiImageMarkerEditor();
