@@ -10,6 +10,10 @@ class HOLZKATALOG_Settings
         add_action('wp_ajax_hk_preview_katalog', [self::class, 'ajax_preview_katalog']);
         add_action('admin_init', [self::class, 'save_fundort']);
         add_action('admin_post_hk_delete_item', [self::class, 'delete_fundort']);
+        add_action(
+            'wp_ajax_hk_save_multiimage_settings',
+            [self::class, 'save_multiimage_settings']
+        );
     }
 
     public static function add_menu()
@@ -602,6 +606,62 @@ class HOLZKATALOG_Settings
         if (file_exists($template)) {
             include $template;
         }
+    }
+    public static function save_multiimage_settings()
+    {   error_log('MULTIIMAGE: AJAX aufgerufen');
+
+    error_log('MULTIIMAGE: POST ' . print_r($_POST, true));
+
+    check_ajax_referer('hk_marker_settings', 'nonce');
+
+    error_log('MULTIIMAGE: Nonce OK');
+
+    if (!current_user_can('manage_woocommerce')) {
+        error_log('MULTIIMAGE: Keine Berechtigung');
+        wp_send_json_error('Keine Berechtigung.', 403);
+    }
+
+    error_log('MULTIIMAGE: Berechtigung OK');
+
+    $settings = isset($_POST['settings'])
+        ? json_decode(wp_unslash($_POST['settings']), true)
+        : null;
+
+    error_log('MULTIIMAGE: Settings ' . print_r($settings, true));
+        check_ajax_referer('hk_marker_settings', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_send_json_error('Keine Berechtigung.', 403);
+        }
+
+        $settings = isset($_POST['settings'])
+            ? json_decode(wp_unslash($_POST['settings']), true)
+            : null;
+
+        if (!is_array($settings)) {
+            wp_send_json_error('Ungültige Einstellungen.');
+        }
+
+        // Nur erlaubte Werte übernehmen
+        $multiimage = [
+            'fillColor'     => sanitize_hex_color($settings['fillColor'] ?? ''),
+            'fillOpacity'   => max(0, min(1, (float) ($settings['fillOpacity'] ?? 0.8))),
+            'strokeColor'   => sanitize_hex_color($settings['strokeColor'] ?? ''),
+            'strokeOpacity' => max(0, min(1, (float) ($settings['strokeOpacity'] ?? 1))),
+            'ringSize'      => max(50, min(200, (int) ($settings['ringSize'] ?? 60))),
+        ];
+
+        if (!$multiimage['fillColor'] || !$multiimage['strokeColor']) {
+            wp_send_json_error('Ungültige Farbe.');
+        }
+
+        $map_settings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
+
+        $map_settings['multiimage'] = $multiimage;
+
+        update_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, $map_settings);
+
+        wp_send_json_success($multiimage);
     }
     private static function get_map_providers(): array
     {
