@@ -577,17 +577,24 @@ class HOLZKATALOG_Settings
 
     public static function render_fundortanzeige()
     {
-        $settings = wp_parse_args(
-            get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
+        $settings = array_replace_recursive(
             [
                 'height'        => 200,
                 'width'         => 100,
                 'radius'        => 0,
+                'multiimage'    => [
+                    'fillColor'     => '#ffffff',
+                    'fillOpacity'   => 0.8,
+                    'strokeColor'   => '#ffffff',
+                    'strokeOpacity' => 1,
+                    'ringSize'      => 60,
+                ],
                 HOLZKATALOG_OPTIONS::POSITION => 'center',
                 'priority'      => 35,
                 'tile_provider' => 'OpenStreetMap.Mapnik',
                 'pingcolor'     => '#4285F4',
-            ]
+            ],
+            get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, [])
         );
         $providers = self::get_map_providers();
         $selected  = $settings[HOLZKATALOG_OPTIONS::TILE_PROVIDER];
