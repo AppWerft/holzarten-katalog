@@ -61,7 +61,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                 </tr>
                 <tr><td></td><td>
                     <button type="button" class="button primary-button">
-                            Einstellungen speichern
+                            Speichern
                     </button>
                 </td></tr>
             </table>
