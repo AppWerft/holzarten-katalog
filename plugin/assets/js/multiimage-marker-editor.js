@@ -35,7 +35,8 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
     _render: function (container) {
         container.innerHTML = `
-            <table class="hk-mi-editor">
+        <div class="hk-mi-editor">
+            <table >
                 <tr>
                     <th colspan="2">Einstellung der Urnenfundortmarker</th>
                 </tr>
@@ -61,9 +62,10 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                 </tr>
                 
             </table>
-            <div><button type="submit" class="button primary-button">
+            <button type="button" class="button primary-button">
                 Einstellungen speichern
-                    </button></div>
+                    </button>
+            </div>
            
         `;
     }
