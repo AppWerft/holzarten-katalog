@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
     const getCircleProps = urnenanzahl => {
         const min = 8;
         const max = 30;
@@ -37,19 +37,23 @@ document.addEventListener('DOMContentLoaded', () => {
         dragging: !!Number(mapsettings.allow_pan)
     }).setView([53, 10], 6);
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
-   
+
     if (container.dataset.editurl && L.control.multiImageMarkerEditor) {
+
         let editor = L.control.multiImageMarkerEditor({
             position: 'topright'
         }).addTo(map);
-        console.log(editor);
+        console.log('on:', typeof editor.on);
+        console.log('fire:', typeof editor.fire);
+        console.log('Evented:', editor instanceof L.Evented);
+
         editor.on('change', event => {
-        console.log(
-            'Marker-Option geändert:',
-            event.option,
-            event.value
-        );
-    });
+            console.log(
+                'Marker-Option geändert:',
+                event.option,
+                event.value
+            );
+        });
     }
 
 
