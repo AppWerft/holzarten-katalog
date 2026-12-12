@@ -39,7 +39,7 @@ L.MultiImageMarker = L.Marker.extend({
     _createSVG: function () {
 
         const size = this.options.size;
-        //const images = this._images.slice(0, this.options.maxImages);
+        const images = this._images.slice(0, this.options.maxImages);
 /* Mock
 const images = [
     'https://picsum.photos/id/1011/300/300',
