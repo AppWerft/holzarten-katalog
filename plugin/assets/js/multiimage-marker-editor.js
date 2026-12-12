@@ -19,7 +19,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
     _render: function (container) {
         container.innerHTML = `<table style="background-color:white">
-            <tr><td>Kreisfüllfarbe</td><td>COLORPICKER</td></tr>
+            <tr><td>Kreisfüllfarbe</td><td><input type="color">COLORPICKER</td></tr>
             <tr><td>Deckkraft</td><td><input type="range"></td></tr>
         </table>`;
     }
