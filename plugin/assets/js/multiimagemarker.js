@@ -1,5 +1,5 @@
 L.MultiImageMarker = L.Marker.extend({
-    
+
     options: {
         size: 90,
         fillColor: '#ffffff',
@@ -40,17 +40,17 @@ L.MultiImageMarker = L.Marker.extend({
 
         const size = this.options.size;
         const images = this._images.slice(0, this.options.maxImages);
-/* Mock
-const images = [
-    'https://picsum.photos/id/1011/300/300',
-    'https://picsum.photos/id/1012/300/300',
-    'https://picsum.photos/id/1013/300/300',
-    'https://picsum.photos/id/1015/300/300',
-    'https://picsum.photos/id/1016/300/300',
-    'https://picsum.photos/id/1020/300/300',
-    'https://picsum.photos/id/1024/300/300'
-];
-*/
+        /* Mock
+        const images = [
+            'https://picsum.photos/id/1011/300/300',
+            'https://picsum.photos/id/1012/300/300',
+            'https://picsum.photos/id/1013/300/300',
+            'https://picsum.photos/id/1015/300/300',
+            'https://picsum.photos/id/1016/300/300',
+            'https://picsum.photos/id/1020/300/300',
+            'https://picsum.photos/id/1024/300/300'
+        ];
+        */
 
 
         if (!images.length) {
@@ -120,7 +120,17 @@ const images = [
 
         return svg.node().outerHTML;
     },
+    setOption: function (event) {
+        return this.setOptions({
+            [event.option]: event.value
+        });
+    },
 
+    setOptions: function (options) {
+        L.setOptions(this, options);
+        this.setIcon(this._createIcon());
+        return this;
+    },
     setImages: function (images) {
         this._images = images;
         this.setIcon(this._createIcon());

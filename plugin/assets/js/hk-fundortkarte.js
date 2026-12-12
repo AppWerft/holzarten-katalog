@@ -1,19 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-    const getCircleProps = urnenanzahl => {
-        const min = 8;
-        const max = 30;
-        const radius = min + Math.sqrt(Math.max(0, urnenanzahl - 1) * 10);
-        return {
-            radius: Math.min(radius, max),
-            fillOpacity: urnenanzahl == 0 ? 0.3 : 0.7
-        };
-    };
     const container = document.getElementById('hk-fundortkarte');
     if (!container) {
         return;
     }
-
+    const multiImageMarkers = [];
     const editurl = new URL(container.dataset.editurl);
     // Admin-Editor nur bei vorhandener Bearbeitungs-URL initialisieren
 
@@ -42,12 +33,9 @@ document.addEventListener('DOMContentLoaded', () => {
         L.control.multiImageMarkerEditor({
             position: 'topright',
             onChange: event => {
-                console.log(
-                    'Marker-Option geändert:',
-                    event.option,
-                    event.value
-                );
-                // 
+                multiImageMarkers.forEach(marker => {
+                    marker.setOption(event);
+                });
             }
         }).addTo(map);
     }
@@ -62,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
 
-       // const position = [lat, lng];
+        // const position = [lat, lng];
         let html = 'Inhalt des Popups';
         const productsHtml = fundort.products.map(product => `
                 <a href="${product.url}" title="${product.name}">
@@ -106,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (fundort.products.length) {
-            L.multiImageMarker(
+            let marker = L.multiImageMarker(
                 [fundort.lat, fundort.lng],
                 fundort.products.map(p => p.image)
             ).bindTooltip(fundort.name, {
@@ -114,9 +102,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 offset: [0, -8],
                 opacity: 1
             }).bindPopup(html).addTo(map);
+            multiImageMarkers.push(marker);
         }
     });
-
 
     // Karte hinschieben:   
     if (bounds.isValid()) {
