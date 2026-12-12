@@ -21,4 +21,4 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
         // Einstellungsoberfläche erzeugen
     }
 });
-alert()
+L.multiImageMarkerEditor = () => new L.MultiImageMarkerEditor();
