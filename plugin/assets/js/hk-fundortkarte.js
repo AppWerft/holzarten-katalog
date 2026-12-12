@@ -16,23 +16,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const editurl = new URL(container.dataset.editurl);
+    // Admin-Editor nur bei vorhandener Bearbeitungs-URL initialisieren
 
     container.addEventListener('click', event => {
         const button = event.target.closest('.hk-fundort-edit');
         if (!button) {
             return;
         }
-
         editurl.searchParams.set('edit', button.dataset.id);
-
         window.location.href = editurl.toString();
     });
 
     const fundorte = JSON.parse(container.dataset.fundorte);
     const mapsettings = JSON.parse(container.dataset.mapsettings);
     const urneUrl = container.dataset.urne;
-
-
 
     // Karte initialisieren
     const map = L.map(container, {
@@ -41,21 +38,21 @@ document.addEventListener('DOMContentLoaded', () => {
         dragging: !!Number(mapsettings.allow_pan)
     }).setView([53, 10], 6);
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
-    let pingLayer = L.pingLayer({
-        duration: 2500,
-        fps: 32,
-        radiusRange: [5, 130],
-        opacityRange: [0.5, 0]
-    });
+    if (container.dataset.editurl) {
+        L.control.multiImageMarkerEditor({
+            position: 'topright'
+        }).addTo(map);
+    }
+
+
     const tooltipIcon = L.divIcon({
         className: 'hk-tooltip-anchor',
         iconSize: [1, 1],
         iconAnchor: [0, 0]
     });
-    pingLayer.addTo(map);
+
     const bounds = L.latLngBounds([]);
-    let pingLayers = [];
-    let tooltippMarkers = [];  // als Fußpunkt für Tooltipp
+
     fundorte.forEach(fundort => {
         const lat = Number(fundort.lat);
         const lng = Number(fundort.lng);
@@ -111,35 +108,15 @@ document.addEventListener('DOMContentLoaded', () => {
             L.multiImageMarker(
                 [fundort.lat, fundort.lng],
                 fundort.products.map(p => p.image)
-            ).bindPopup(html).addTo(map);
-        }
-
-
-        pingLayer.ping(position, 'preview');
-        L.circleMarker(position, {
-            ...getCircleProps(urnenanzahl),
-            fillColor: mapsettings.pingcolor,
-            color: "#000",
-            weight: .5,
-
-        }).bindTooltip(fundort.name, {
-            direction: 'top',
-            offset: [0, -8],
-            opacity: 1
-        }).bindPopup(html)
-            .addTo(map);
-        // Virtuellen Tooltip-Marker erzeugen
-        L.marker(position, {
-            icon: tooltipIcon,
-            interactive: true
-        })
-            .bindTooltip(fundort.name, {
+            ).bindTooltip(fundort.name, {
                 direction: 'top',
                 offset: [0, -8],
                 opacity: 1
-            })
-            .addTo(map);
+            }).bindPopup(html).addTo(map);
+        }
     });
+
+
     // Karte hinschieben:   
     if (bounds.isValid()) {
         if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
