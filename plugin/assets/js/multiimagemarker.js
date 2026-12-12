@@ -24,14 +24,19 @@ L.MultiImageMarker = L.Marker.extend({
     },
 
     _createIcon: function () {
+
+        const scale = (this.options.ringSize ?? 100) / 100;
+        const svgSize = this.options.size * Math.max(1, scale);
+
         const svg = this._createSVG();
+
         return L.divIcon({
             html: svg,
             className: this.options.className,
-            iconSize: [this.options.size, this.options.size],
+            iconSize: [svgSize, svgSize],
             iconAnchor: [
-                this.options.size / 2,
-                this.options.size / 2
+                svgSize / 2,
+                svgSize / 2
             ]
         });
     },
@@ -39,7 +44,7 @@ L.MultiImageMarker = L.Marker.extend({
 
     _createSVG: function () {
 
-       
+
         const images = this._images.slice(0, this.options.maxImages);
 
         const size = this.options.size;
