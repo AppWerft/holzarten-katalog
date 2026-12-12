@@ -47,16 +47,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     event.option,
                     event.value
                 );
+                // 
             }
         }).addTo(map);
     }
-
-
-    const tooltipIcon = L.divIcon({
-        className: 'hk-tooltip-anchor',
-        iconSize: [1, 1],
-        iconAnchor: [0, 0]
-    });
 
     const bounds = L.latLngBounds([]);
 
@@ -68,7 +62,7 @@ document.addEventListener('DOMContentLoaded', () => {
             bounds.extend([lat, lng]);
         }
 
-        const position = [lat, lng];
+       // const position = [lat, lng];
         let html = 'Inhalt des Popups';
         const productsHtml = fundort.products.map(product => `
                 <a href="${product.url}" title="${product.name}">
