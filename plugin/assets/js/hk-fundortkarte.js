@@ -49,23 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }).addTo(map);
     }
     function saveMapSettings(multiimageOptions) {
-        const formData = new FormData();
-        formData.append('action', 'hk_save_map_settings');
-        formData.append('multiimage', JSON.stringify(multiimageOptions));
-        fetch(container.dataset.editurl, {
-            method: 'POST',
-            body: formData,
-            credentials: 'same-origin'
-        })
-            .then(response => response.json())
-            .then(result => {
-                if (!result.success) {
-                    console.error('Speichern fehlgeschlagen:', result);
-                }
-            })
-            .catch(error => {
-                console.error('AJAX-Fehler:', error);
-            });
+       
     }
 
     const bounds = L.latLngBounds([]);
