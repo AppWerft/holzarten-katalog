@@ -56,7 +56,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                     <td><input type="range" data-option="strokeOpacity" min="0" max="1" step="0.05" value="1"></td>
                 </tr>
                 <tr>
-                    <td>Ringgröße</td>
+                    <td>Gesamtgröße</td>
                     <td><input type="range" data-option="ringSize" min="50" max="200" step="5" value="60"></td>
                 </tr>
                 <tr><td></td><td>
