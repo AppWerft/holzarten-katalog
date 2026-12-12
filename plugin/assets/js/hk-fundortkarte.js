@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Bestimmung Radius, nicht kleiner min, wächst gedämpft.
-    // Radius wächst gedämpft zwischen min und max.
+    
     const getCircleProps = urnenanzahl => {
         const min = 8;
         const max = 30;
@@ -40,9 +39,16 @@ document.addEventListener('DOMContentLoaded', () => {
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
    
     if (container.dataset.editurl && L.control.multiImageMarkerEditor) {
-        L.control.multiImageMarkerEditor({
+        let editor = L.control.multiImageMarkerEditor({
             position: 'topright'
         }).addTo(map);
+        editor.on('change', event => {
+        console.log(
+            'Marker-Option geändert:',
+            event.option,
+            event.value
+        );
+    });
     }
 
 
