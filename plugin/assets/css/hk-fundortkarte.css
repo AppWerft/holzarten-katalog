@@ -30,7 +30,7 @@
 }
 
 .leaflet-pane input[type=range] {width:100%} 
-
+.leaflet-pane table {margin:10px 0}
 
 .hk-mi-editor {
     background-color: white;
