@@ -39,21 +39,16 @@ document.addEventListener('DOMContentLoaded', () => {
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
 
     if (container.dataset.editurl && L.control.multiImageMarkerEditor) {
-
-        let editor = L.control.multiImageMarkerEditor({
-            position: 'topright'
+        L.control.multiImageMarkerEditor({
+            position: 'topright',
+            onChange: event => {
+                console.log(
+                    'Marker-Option geändert:',
+                    event.option,
+                    event.value
+                );
+            }
         }).addTo(map);
-        console.log('on:', typeof editor.on);
-        console.log('fire:', typeof editor.fire);
-        console.log('Evented:', editor instanceof L.Evented);
-
-        editor.on('change', event => {
-            console.log(
-                'Marker-Option geändert:',
-                event.option,
-                event.value
-            );
-        });
     }
 
 
