@@ -1,10 +1,12 @@
-.leaflet-pane .hk-fundort-urnen {white-space: nowrap}
+.leaflet-pane .hk-fundort-urnen {
+    white-space: nowrap
+}
 
 .leaflet-pane .hk-fundort-urnen img {
     border-radius: 45px;
     width: 90px;
     height: 90px;
-    margin-right:7px;
+    margin-right: 7px;
     object-fit: cover;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -24,7 +26,10 @@
     margin: 20px 0 0 0;
     overflow-x: auto;
     max-height: 90px;
-   
+
 }
 
-.hk-mi-editor {background-color: white;padding:5px}
+.hk-mi-editor {
+    background-color: white;
+    padding: 5px
+}

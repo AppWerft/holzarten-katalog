@@ -75,6 +75,7 @@ const images = [
             .attr('fill', this.options.fillColor)
             .attr('fill-opacity', this.options.fillOpacity)
             .attr('stroke', this.options.strokeColor)
+            .attr('stroke-opacity', this.options.strokeOpacity ?? 1)
             .attr('stroke-width', this.options.strokeWidth);
 
         // Layout mit Einheitsradius berechnen
