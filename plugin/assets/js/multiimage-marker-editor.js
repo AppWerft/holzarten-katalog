@@ -60,7 +60,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                     <td><input type="range" data-option="ringSize" min="50" max="200" step="5" value="60"></td>
                 </tr>
                 <tr><td></td><td>
-                    <button type="button" class="save-primary hk-mi-save">
+                    <button type="button" class="primary-submit hk-mi-save">
                             Einstellungen speichern
                     </button>
                 </td></tr>
