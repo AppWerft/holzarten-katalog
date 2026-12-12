@@ -29,6 +29,9 @@
 
 }
 
+.leaflet-pane input[type=range] {width:100%} 
+
+
 .hk-mi-editor {
     background-color: white;
     padding: 5px
