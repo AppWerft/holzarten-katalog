@@ -38,7 +38,8 @@ document.addEventListener('DOMContentLoaded', () => {
         dragging: !!Number(mapsettings.allow_pan)
     }).setView([53, 10], 6);
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
-    if (container.dataset.editurl) {
+   
+    if (container.dataset.editurl && L.control.MultiImageMarkerEditor) {
         L.control.multiImageMarkerEditor({
             position: 'topright'
         }).addTo(map);
