@@ -93,7 +93,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                 </tr>
                 <tr>
                     <td>Kreisfüllfarbe</td>
-                    <td><input type="color" data-option="fillColor"  value="${settings.fillColor}">></td>
+                    <td><input type="color" data-option="fillColor"  value="${settings.fillColor}"></td>
                 </tr>
                 <tr>
                     <td>Deckkraft</td>
