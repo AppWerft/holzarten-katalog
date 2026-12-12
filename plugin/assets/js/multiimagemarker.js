@@ -39,7 +39,7 @@ L.MultiImageMarker = L.Marker.extend({
                 svgSize / 2
             ]
         });
-    },
+    },  
 
 
     _createSVG: function () {
