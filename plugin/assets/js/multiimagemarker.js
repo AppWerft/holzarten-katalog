@@ -36,22 +36,11 @@ L.MultiImageMarker = L.Marker.extend({
         });
     },
 
+
     _createSVG: function () {
 
         const size = this.options.size;
         const images = this._images.slice(0, this.options.maxImages);
-        /* Mock
-        const images = [
-            'https://picsum.photos/id/1011/300/300',
-            'https://picsum.photos/id/1012/300/300',
-            'https://picsum.photos/id/1013/300/300',
-            'https://picsum.photos/id/1015/300/300',
-            'https://picsum.photos/id/1016/300/300',
-            'https://picsum.photos/id/1020/300/300',
-            'https://picsum.photos/id/1024/300/300'
-        ];
-        */
-
 
         if (!images.length) {
             return '';
@@ -65,10 +54,20 @@ L.MultiImageMarker = L.Marker.extend({
 
         const center = size / 2;
 
+        // Gesamtskalierung
+        const scale = (this.options.ringSize ?? 100) / 100;
+
+        // Alle Elemente gemeinsam skalieren und zentrieren
+        const group = svg.append('g')
+            .attr(
+                'transform',
+                `translate(${center * (1 - scale)}, ${center * (1 - scale)}) scale(${scale})`
+            );
+
         // Äußerer Kreis
         const outerRadius = center - this.options.strokeWidth / 2;
 
-        svg.append('circle')
+        group.append('circle')
             .attr('cx', center)
             .attr('cy', center)
             .attr('r', outerRadius)
@@ -78,18 +77,17 @@ L.MultiImageMarker = L.Marker.extend({
             .attr('stroke-opacity', this.options.strokeOpacity ?? 1)
             .attr('stroke-width', this.options.strokeWidth);
 
-        // Layout mit Einheitsradius berechnen
         // Layout berechnen
         const layout = this._calculateLayout(images.length);
 
         // Gesamtes Layout auf den verfügbaren Platz skalieren
-        const scale = outerRadius / layout.radius;
+        const layoutScale = outerRadius / layout.radius;
 
         // Positionen und Radien skalieren und zentrieren
         const positions = layout.positions.map(position => ({
-            x: center + position.x * scale,
-            y: center + position.y * scale,
-            r: position.r * scale
+            x: center + position.x * layoutScale,
+            y: center + position.y * layoutScale,
+            r: position.r * layoutScale
         }));
 
         // Definitionen
@@ -106,7 +104,7 @@ L.MultiImageMarker = L.Marker.extend({
         });
 
         // Produktbilder
-        svg.selectAll('image')
+        group.selectAll('image')
             .data(images)
             .enter()
             .append('image')
@@ -120,6 +118,7 @@ L.MultiImageMarker = L.Marker.extend({
 
         return svg.node().outerHTML;
     },
+
     setOption: function (event) {
         return this.setOptions({
             [event.option]: event.value
