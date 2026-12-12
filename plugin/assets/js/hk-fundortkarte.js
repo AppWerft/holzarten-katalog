@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
         let editor = L.control.multiImageMarkerEditor({
             position: 'topright'
         }).addTo(map);
+        console.log(editor);
         editor.on('change', event => {
         console.log(
             'Marker-Option geändert:',
