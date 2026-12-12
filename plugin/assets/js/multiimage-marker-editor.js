@@ -3,6 +3,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
         position: 'topright'
     },
     onSave: settings => {
+        console.log(hkMarkerSettings.ajaxUrl)
         const formData = new FormData();
         formData.append('action', 'hk_save_multiimage_settings');
         formData.append('nonce', hkMarkerSettings.nonce);
