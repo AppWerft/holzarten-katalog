@@ -172,14 +172,6 @@ class HOLZKATALOG_Fundortkarte
         );
 
         // Fundortkarte
-        wp_localize_script(
-            'HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE',
-            'hkMarkerSettings',
-            [
-                'ajaxUrl' => admin_url('admin-ajax.php'),
-                'nonce'   => wp_create_nonce('hk_marker_settings'),
-            ]
-        );
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
@@ -193,6 +185,15 @@ class HOLZKATALOG_Fundortkarte
             ],
             HOLZKATALOG_VERSION,
             true
+        );
+
+        wp_localize_script(
+            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+            'hkMarkerSettings',
+            [
+                'ajaxUrl' => admin_url('admin-ajax.php'),
+                'nonce'   => wp_create_nonce('hk_marker_settings'),
+            ]
         );
     }
 }
