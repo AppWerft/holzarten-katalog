@@ -13,28 +13,45 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
         L.DomEvent.disableScrollPropagation(container);
 
         this._render(container);
-        container.addEventListener('input', event => {
+        // Änderungen unmittelbar weitergeben
+container.addEventListener('input', event => {
+    const input = event.target;
 
-            container.addEventListener('input', event => {
-                const input = event.target;
-                if (!input.dataset.option) {
-                    return;
-                }
-                if (typeof this.options.onChange === 'function') {
-                    this.options.onChange({
-                        option: input.dataset.option,
-                        value: input.type === 'range'
-                            ? Number(input.value)
-                            : input.value
-                    });
-                }
-            });
+    if (!input.dataset.option) {
+        return;
+    }
+
+    if (typeof this.options.onChange === 'function') {
+        this.options.onChange({
+            option: input.dataset.option,
+            value: input.type === 'range'
+                ? Number(input.value)
+                : input.value
         });
+    }
+});
+
+// Einstellungen speichern
+container.querySelector('.save-button')
+    .addEventListener('click', () => {
+        const settings = {};
+        container.querySelectorAll('[data-option]')
+            .forEach(input => {
+                settings[input.dataset.option] =
+                    input.type === 'range'
+                        ? Number(input.value)
+                        : input.value;
+            });
+        if (typeof this.options.onSave === 'function') {
+            this.options.onSave(settings);
+        }
+    });
         return container;
     },
 
     _render: function (container) {
         container.innerHTML = `
+        <form>
         <div class="hk-mi-editor">
             <table >
                 <tr>
@@ -61,8 +78,9 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                     <td><input type="range" data-option="ringSize" min="50" max="200" step="5" value="60"></td>
                 </tr>          
             </table>
-            <button type="button" class="button primary-button">Einstellungen speichern</button>
+            <button type="button" class="save-button button primary-button">Einstellungen speichern</button>
         </div>
+        </form>
            
         `;
     }
