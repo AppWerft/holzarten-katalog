@@ -608,26 +608,27 @@ class HOLZKATALOG_Settings
         }
     }
     public static function save_multiimage_settings()
-    {   error_log('MULTIIMAGE: AJAX aufgerufen');
+    {
+        error_log('MULTIIMAGE: AJAX aufgerufen');
 
-    error_log('MULTIIMAGE: POST ' . print_r($_POST, true));
+        error_log('MULTIIMAGE: POST ' . print_r($_POST, true));
 
-    check_ajax_referer('hk_marker_settings', 'nonce');
+        check_ajax_referer('hk_marker_settings', 'nonce');
 
-    error_log('MULTIIMAGE: Nonce OK');
+        error_log('MULTIIMAGE: Nonce OK');
 
-    if (!current_user_can('manage_woocommerce')) {
-        error_log('MULTIIMAGE: Keine Berechtigung');
-        wp_send_json_error('Keine Berechtigung.', 403);
-    }
+        if (!current_user_can('manage_woocommerce')) {
+            error_log('MULTIIMAGE: Keine Berechtigung');
+            wp_send_json_error('Keine Berechtigung.', 403);
+        }
 
-    error_log('MULTIIMAGE: Berechtigung OK');
+        error_log('MULTIIMAGE: Berechtigung OK');
 
-    $settings = isset($_POST['settings'])
-        ? json_decode(wp_unslash($_POST['settings']), true)
-        : null;
+        $settings = isset($_POST['settings'])
+            ? json_decode(wp_unslash($_POST['settings']), true)
+            : null;
 
-    error_log('MULTIIMAGE: Settings ' . print_r($settings, true));
+        error_log('MULTIIMAGE: Settings ' . print_r($settings, true));
         check_ajax_referer('hk_marker_settings', 'nonce');
 
         if (!current_user_can('manage_woocommerce')) {
@@ -685,16 +686,23 @@ class HOLZKATALOG_Settings
 
 
 
+
     public static function sanitize_map($input)
     {
         $input = is_array($input) ? $input : [];
+
         $providers = self::get_map_providers();
+
+        // Kartenanbieter
         $provider = sanitize_text_field(
             $input[HOLZKATALOG_OPTIONS::TILE_PROVIDER] ?? ''
         );
+
         if (!array_key_exists($provider, $providers)) {
             $provider = 'OpenStreetMap.Mapnik';
         }
+
+        // API-Key-Konfiguration
         $allowed_api_keys = [
             'key',
             'apikey',
@@ -702,16 +710,15 @@ class HOLZKATALOG_Settings
             'accessToken',
             'subscriptionKey',
         ];
+
         $apikey_key = sanitize_text_field(
             $input[HOLZKATALOG_OPTIONS::APIKEY_KEY] ?? ''
         );
-        $apikey_key = in_array(
-            $apikey_key,
-            $allowed_api_keys,
-            true
-        ) ? $apikey_key : '';
 
-        // API-Key
+        $apikey_key = in_array($apikey_key, $allowed_api_keys, true)
+            ? $apikey_key
+            : '';
+
         $apikey = sanitize_text_field(
             trim($input[HOLZKATALOG_OPTIONS::APIKEY] ?? '')
         );
@@ -719,6 +726,7 @@ class HOLZKATALOG_Settings
         if (!$apikey_key) {
             $apikey = '';
         }
+
         // Reihenfolge der Produktdetails
         $allowed_order = [
             'fundortbeschreibung',
@@ -726,11 +734,18 @@ class HOLZKATALOG_Settings
             'holzbeschreibung',
         ];
 
+        $raw_order = $input[HOLZKATALOG_OPTIONS::DETAIL_ORDER] ?? [];
+
+        if (is_string($raw_order)) {
+            $raw_order = explode(',', $raw_order);
+        }
+
+        if (!is_array($raw_order)) {
+            $raw_order = [];
+        }
+
         $detail_order = array_values(array_unique(array_filter(
-            array_map(
-                'sanitize_key',
-                explode(',', $input['detail_order'] ?? '')
-            ),
+            array_map('sanitize_key', $raw_order),
             fn($key) => in_array($key, $allowed_order, true)
         )));
 
@@ -740,19 +755,68 @@ class HOLZKATALOG_Settings
                 $detail_order[] = $key;
             }
         }
+
+        // MultiImageMarker-Einstellungen
+        $multiimage = is_array($input['multiimage'] ?? null)
+            ? $input['multiimage']
+            : [];
+
+        $multiimage_settings = [
+            'fillColor' => sanitize_hex_color(
+                $multiimage['fillColor'] ?? '#ffffff'
+            ) ?: '#ffffff',
+
+            'fillOpacity' => max(0, min(
+                1,
+                (float) ($multiimage['fillOpacity'] ?? 0.8)
+            )),
+
+            'strokeColor' => sanitize_hex_color(
+                $multiimage['strokeColor'] ?? '#ffffff'
+            ) ?: '#ffffff',
+
+            'strokeOpacity' => max(0, min(
+                1,
+                (float) ($multiimage['strokeOpacity'] ?? 1)
+            )),
+
+            'ringSize' => max(50, min(
+                200,
+                absint($multiimage['ringSize'] ?? 60)
+            )),
+        ];
+
         return [
             HOLZKATALOG_OPTIONS::DETAIL_ORDER => $detail_order,
-            HOLZKATALOG_OPTIONS::HEIGHT => max(100, min(800, absint($input[HOLZKATALOG_OPTIONS::HEIGHT] ?? 200))),
-            HOLZKATALOG_OPTIONS::WIDTH => max(20, min(100, absint($input[HOLZKATALOG_OPTIONS::WIDTH] ?? 100))),
-            HOLZKATALOG_OPTIONS::RADIUS => max(0, min(50, absint($input[HOLZKATALOG_OPTIONS::RADIUS] ?? 0))),
-            HOLZKATALOG_OPTIONS::READONLY => !empty($input[HOLZKATALOG_OPTIONS::READONLY]) ? 1 : 0,
+
+            HOLZKATALOG_OPTIONS::HEIGHT => max(
+                100,
+                min(800, absint($input[HOLZKATALOG_OPTIONS::HEIGHT] ?? 200))
+            ),
+
+            HOLZKATALOG_OPTIONS::WIDTH => max(
+                20,
+                min(100, absint($input[HOLZKATALOG_OPTIONS::WIDTH] ?? 100))
+            ),
+
+            HOLZKATALOG_OPTIONS::RADIUS => max(
+                0,
+                min(50, absint($input[HOLZKATALOG_OPTIONS::RADIUS] ?? 0))
+            ),
+
+            HOLZKATALOG_OPTIONS::READONLY =>
+            !empty($input[HOLZKATALOG_OPTIONS::READONLY]) ? 1 : 0,
+
             HOLZKATALOG_OPTIONS::POSITION => in_array(
                 $input[HOLZKATALOG_OPTIONS::POSITION] ?? '',
                 ['left', 'center', 'right'],
                 true
             ) ? $input[HOLZKATALOG_OPTIONS::POSITION] : 'center',
 
-            HOLZKATALOG_OPTIONS::PRIORITY => max(1, min(100, absint($input[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35))),
+            HOLZKATALOG_OPTIONS::PRIORITY => max(
+                1,
+                min(100, absint($input[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35))
+            ),
 
             HOLZKATALOG_OPTIONS::PINGCOLOR => sanitize_hex_color(
                 $input[HOLZKATALOG_OPTIONS::PINGCOLOR] ?? '#4285F4'
@@ -761,12 +825,23 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $provider,
             HOLZKATALOG_OPTIONS::APIKEY_KEY => $apikey_key,
             HOLZKATALOG_OPTIONS::APIKEY => $apikey,
-            HOLZKATALOG_OPTIONS::ALLOW_ZOOM => !empty($input[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]) ? 1 : 0,
-            HOLZKATALOG_OPTIONS::ALLOW_PAN  => !empty($input[HOLZKATALOG_OPTIONS::ALLOW_PAN]) ? 1 : 0,
-            HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => !empty($input[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) ? 1 : 0,
-            HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT  => !empty($input[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) ? 1 : 0,
-            HOLZKATALOG_OPTIONS::ANZEIGEKARTE  => !empty($input[HOLZKATALOG_OPTIONS::ANZEIGEKARTE]) ? 1 : 0,
 
+            HOLZKATALOG_OPTIONS::ALLOW_ZOOM =>
+            !empty($input[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]) ? 1 : 0,
+
+            HOLZKATALOG_OPTIONS::ALLOW_PAN =>
+            !empty($input[HOLZKATALOG_OPTIONS::ALLOW_PAN]) ? 1 : 0,
+
+            HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT =>
+            !empty($input[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) ? 1 : 0,
+
+            HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT =>
+            !empty($input[HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT]) ? 1 : 0,
+
+            HOLZKATALOG_OPTIONS::ANZEIGEKARTE =>
+            !empty($input[HOLZKATALOG_OPTIONS::ANZEIGEKARTE]) ? 1 : 0,
+
+            'multiimage' => $multiimage_settings,
         ];
     }
 }
