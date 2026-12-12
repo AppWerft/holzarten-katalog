@@ -59,13 +59,10 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                 <tr>
                     <td>Gesamtgröße</td>
                     <td><input type="range" data-option="ringSize" min="50" max="200" step="5" value="60"></td>
-                </tr>
-                
+                </tr>          
             </table>
-            <button type="button" class="button primary-button">
-                Einstellungen speichern
-                    </button>
-            </div>
+            <button type="button" class="button primary-button">Einstellungen speichern</button>
+        </div>
            
         `;
     }
