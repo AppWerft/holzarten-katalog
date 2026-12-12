@@ -30,14 +30,15 @@
 }
 
 
-.hk-mi-editor input[type=range] {width:100%} 
-
 .hk-mi-editor {
     background-color: white;
     padding: 10px;
 }
+.hk-mi-editor input[type=range] {width:100%} 
 
-.hk-mi-editor button {
-    margin-top:0px;
-    float: right;
+
+   .hk-mi-editor button {
+    display: block;
+    margin: 10px 0 0 auto;
+
 }
