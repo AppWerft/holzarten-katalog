@@ -61,7 +61,7 @@ if (!defined('ABSPATH')) {
                         if (!isset($playbuttons[$selected])) {
                             $selected = 'wood';
                         }
-                        $playbutton = HHOLZKATALOG_PLUGIN_PATH
+                        $playbutton = HOLZKATALOG_PLUGIN_PATH
                             . 'assets/images/playbuttons/'
                             . $playbuttons[$selected];
                         foreach ($playbuttons as $value => $filename) :
