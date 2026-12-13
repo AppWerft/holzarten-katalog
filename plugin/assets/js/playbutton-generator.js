@@ -15,7 +15,7 @@ class PlaybuttonGenerator {
         this.colorInput.id = 'background-color';
         this.colorInput.setAttribute('data-jscolor', '{format:"hex"}');
         this.colorInput.value = this.options.background || '#222222';
-        this.colorInput.style.display = 'none';
+        this.colorInput.style.height = 0;
         this.container.after(this.colorInput);
         this.container.innerHTML = this.render();
         this.colorInput.jscolor = new JSColor(this.colorInput);
