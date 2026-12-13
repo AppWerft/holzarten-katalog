@@ -92,17 +92,21 @@ class HOLZKATALOG_MakingOf
         wp_add_inline_script(
             HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
             '
-            const generator = new PlaybuttonGenerator(document.querySelector("#playbutton-preview"),{
-            options: {
-                size: 100,
-                background: "#222222",
-                backgroundOpacity: 0.8,
-                iconColor: "#ffffff",
-                iconScale: 0.55,
-                cornerRadius: 5
-            }
-            });',
-                'after'
+            const preview = document.querySelector("#playbutton-preview");
+            if (preview && typeof PlaybuttonGenerator !== "undefined") {
+            const generator = new PlaybuttonGenerator(preview,{
+                options: {
+                    size: 100,
+                    background: "#222222",
+                    backgroundOpacity: 0.8,
+                    iconColor: "#ffffff",
+                    iconScale: 0.55,
+                    cornerRadius: 5
+                }
+            });
+            preview.innerHTML = generator.render();
+        }',
+            'after'
         );
         $player_settings = self::get_player_settings();
 
