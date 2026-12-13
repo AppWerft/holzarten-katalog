@@ -51,7 +51,9 @@ class PlaybuttonGenerator {
             format: 'rgba',
             width: 250
         });
-
+        this.colorInput.jscolor.on('hide', () => {
+            this.updateSelection(null);
+        });
         // SVG initialisieren
         this.container.innerHTML = this.render();
 
