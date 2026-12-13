@@ -6,6 +6,33 @@ class PlaybuttonGenerator {
             console.error('kein container!');
             return;
         }
+        const sliders = [
+            // Text, handle, min, max, default, step
+            ['Relative Dreiecksgröße', 'reltrianglesize', 0, 100, 70, 1],
+            ['Ringdicke', 'ringdicke', 0, 5, 1, 1],
+            ['Gesamtgröße', 'totalsize', 50, 200, 100, 5]
+        ];
+
+        let table = '<table>';
+
+        table += sliders.map(([text, handle, min, max, value, step]) => `
+            <tr>
+                <td>${text}</td>
+                <td>
+                    <input
+                        type="range"
+                        name="${handle}"
+                        value="${value}"
+                        min="${min}"
+                        max="${max}"
+                        step="${step}"
+                    >
+                </td>
+            </tr>
+        `).join('');
+
+        table += '</table>';
+
 
         this.container = container;
         this.options = options.options || {};
@@ -18,7 +45,10 @@ class PlaybuttonGenerator {
         this.wrapper = this.getWrapper();
         this.container.after(this.wrapper);
         this.wrapper.appendChild(this.container);
+        this.sliderContainer = document.createElement('div');
+        this.sliderContainer.innerHTML = this.getSliderTable();
 
+        this.wrapper.appendChild(this.sliderContainer);
         this.controls = document.createElement('div');
         this.controls.style.display = 'flex';
         this.controls.style.alignItems = 'flex-start';
