@@ -73,21 +73,19 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
         });
 
         // Speichern
+        // Speichern
         container.querySelector('.save-button')
             .addEventListener('click', event => {
-
                 event.preventDefault();
 
-                // Aktuellen Editorzustand speichern
                 const settings = {
                     ...this.options.multiimage
                 };
 
                 console.log('SAVE BUTTON geklickt', settings);
 
-                this.options.onSave?.(settings);
+                this.onSave(settings);
             });
-
         return container;
     },
 
