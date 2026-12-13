@@ -1,3 +1,4 @@
+alert('')
 class PlaybuttonGenerator {
     constructor(options = {}) {
         this.options = options.options || {};
