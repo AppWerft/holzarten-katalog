@@ -15,20 +15,25 @@ class PlaybuttonGenerator {
         this.colorInput.id = 'background-color';
         this.colorInput.setAttribute('data-jscolor', '{format:"hex"}');
         this.colorInput.value = this.options.background || '#222222';
-        this.colorInput.style.height = 0;
+        this.colorInput.style.position = 'absolute';
+        this.colorInput.style.width = '1px';
+        this.colorInput.style.height = '1px';
+        this.colorInput.style.opacity = '0';
+        this.colorInput.style.pointerEvents = 'none';
         this.container.after(this.colorInput);
         this.container.innerHTML = this.render();
         this.colorInput.jscolor = new JSColor(this.colorInput);
-        this.container.addEventListener('contextmenu', event => { 
+        this.container.addEventListener('contextmenu', event => {
             event.preventDefault();
-            const picker = document.querySelector('#background-color');
-            console.log('Picker-Element:', picker);
-            console.log('jscolor-Instanz:', picker?.jscolor);
-            if (picker?.jscolor) {
-                picker.jscolor.show();
+
+            const picker = this.colorInput.jscolor;
+
+            if (picker) {
+                picker.show();
+                picker.positionElement = this.container;
             }
         });
-       
+
     }
 
     async load() {
