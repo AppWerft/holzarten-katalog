@@ -145,48 +145,13 @@ class PlaybuttonGenerator {
             cornerRadius = 5,
             ringColor = '#ffffff'
         } = this.options;
-
         const center = size / 2;
         const radius = center - 2;
-
         const triangleWidth = size * iconScale;
         const triangleHeight = triangleWidth * 0.9;
-
-        // Play-Dreieck
-        const getTriangle = () => {
-            const x = center - triangleWidth * 0.35;
-            const y = center - triangleHeight / 2;
-
-            const r = Math.min(
-                cornerRadius,
-                triangleHeight / 4,
-                triangleWidth / 4
-            );
-
-            const leftTop = { x, y };
-            const right = { x: x + triangleWidth, y: center };
-            const leftBottom = { x, y: y + triangleHeight };
-
-            const point = (a, b, distance) => {
-                const length = Math.hypot(b.x - a.x, b.y - a.y);
-                const factor = distance / length;
-
-                return {
-                    x: a.x + (b.x - a.x) * factor,
-                    y: a.y + (b.y - a.y) * factor
-                };
-            };
-
-            const topStart = point(leftTop, right, r);
-            const topEnd = point(right, leftTop, r);
-            const bottomStart = point(right, leftBottom, r);
-            const bottomEnd = point(leftBottom, right, r);
-            const leftStart = point(leftBottom, leftTop, r);
-            const leftEnd = point(leftTop, leftBottom, r);
-
-            return `
+        
+        return `
             <path
-                title="Inneres Dreieck: rechte Mouse startet Farbpicker"
                 d="
                     M ${topStart.x} ${topStart.y}
                     L ${topEnd.x} ${topEnd.y}
@@ -199,9 +164,10 @@ class PlaybuttonGenerator {
                 "
                 fill="${iconColor}"
                 data-color-part="iconColor"
-            />
+            >
+                <title>Dreieck: Rechtsklick öffnet den Farbpicker</title>
+            </path>
         `;
-        };
 
         // Hintergrundkreis
         const getFüllkreis = () => `
