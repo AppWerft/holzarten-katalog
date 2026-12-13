@@ -80,7 +80,34 @@ class HOLZKATALOG_MakingOf
             HOLZKATALOG_VERSION,
             true
         );
+        wp_add_inline_script(
+    HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
+    '
+    const preview = document.querySelector("#playbutton-preview");
 
+    console.log("Playbutton Preview:", preview);
+    console.log("PlaybuttonGenerator:", typeof PlaybuttonGenerator);
+
+    if (preview && typeof PlaybuttonGenerator !== "undefined") {
+        const generator = new PlaybuttonGenerator({
+            options: {
+                size: 100,
+                background: "#222222",
+                backgroundOpacity: 0.8,
+                iconColor: "#ffffff",
+                iconScale: 0.55,
+                cornerRadius: 5
+            }
+        });
+
+        const svg = generator.render();
+
+        console.log("Generiertes SVG:", svg);
+        preview.innerHTML = svg;
+    }
+    ',
+    'after'
+);
         $player_settings = self::get_player_settings();
 
         // Gemeinsame Konfiguration
