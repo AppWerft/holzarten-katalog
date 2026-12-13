@@ -78,10 +78,9 @@ if (!defined('ABSPATH')) {
                                     <div
                                         class="hk-making-of-list-preview"
                                         data-video-url="<?php echo esc_url($this->secure_url($item['url'] ?? '')); ?>"
-                                        data-poster-url="<?php echo esc_url($this->secure_url($item['thumbnail'] ?? '')); ?>" 
                                         data-playbutton="<?php echo !empty($item['show_play_button']) ? esc_url($this->secure_url($this->playbutton)) : ''; ?>"
-                                        data-video-url="<?php echo esc_url(set_url_scheme($item['url'], 'https')); ?>"
-                                        data-poster-url="<?php echo esc_url(set_url_scheme($item['thumbnail'] ?? '', 'https')); ?>" 
+                                        data-video-url="<?php echo esc_attr(wp_make_link_relative($item['url'] ?? '')); ?>"
+                                        data-poster-url="<?php echo esc_attr(wp_make_link_relative($item['thumbnail'] ?? '')); ?>"
                                         data-playbutton="
                                         <?php
                                         echo !empty($item['show_play_button'])
