@@ -303,17 +303,19 @@ class PlaybuttonGenerator {
         <style>
             @keyframes hk-walking-ants {
                 to {
-                    stroke-dashoffset: -16;
+                    stroke-dashoffset: -20;
                 }
             }
 
-            .hk-selected {
+            .hk-selection {
+                fill: none;
                 stroke: #ffffff;
                 stroke-width: 2;
                 stroke-dasharray: 6 4;
                 animation: hk-walking-ants 0.5s linear infinite;
+                pointer-events: none;
             }
         </style>
     `;
-}
+    }
 }
