@@ -13,10 +13,9 @@ class PlaybuttonGenerator {
         this.widget = options.widget;
         this.onChange = options.onChange;
         this.container.addEventListener('contextmenu', event => {
+            console.log('contextmene click');
             event.preventDefault();
-
             const picker = document.querySelector('#background-color');
-
             if (picker?.jscolor) {
                 picker.jscolor.show();
             }
