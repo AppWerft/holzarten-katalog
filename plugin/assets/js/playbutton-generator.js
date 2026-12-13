@@ -11,13 +11,21 @@ class PlaybuttonGenerator {
         this.nonce = options.nonce;
         this.widget = options.widget;
         this.onChange = options.onChange;
+        this.wrapper = document.createElement('div');
+        this.wrapper.style.display = 'flex';
+        this.wrapper.style.alignItems = 'center';
+        this.wrapper.style.gap = '12px';
+        this.container.after(this.wrapper);
+
+        this.wrapper.appendChild(this.container);
+
         this.colorInput = this.getColorpicker();
         this.container.after(this.colorInput);
         this.container.innerHTML = this.render();
 
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
-            format:'rgba',
+            format: 'rgba',
             width: 250
         });
 
@@ -31,18 +39,23 @@ class PlaybuttonGenerator {
         });
 
     }
+    getWrapper() {
+
+    }
     getColorpicker() {
-        let colorInput = document.createElement('input');
+        const colorInput = document.createElement('input');
+
         colorInput.id = 'background-color';
         colorInput.setAttribute('data-jscolor', '{format:"hex"}');
         colorInput.value = this.options.background || '#222222';
-        colorInput.style.position = 'absolute';
+
         colorInput.style.width = '1px';
         colorInput.style.height = '1px';
         colorInput.style.opacity = '0';
-        colorInput.style.pointerEvents = 'none';
-        return colorInput;
+        colorInput.style.padding = '0';
+        colorInput.style.border = '0';
 
+        return colorInput;
     }
     async load() {
         const response = await fetch(
