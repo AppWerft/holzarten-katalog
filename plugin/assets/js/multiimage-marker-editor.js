@@ -2,15 +2,15 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     options: {
         position: 'topright',
         multiimage: {
-            fillColor: '#ffffff',
+            fillColor: '#bbbbbb',
             fillOpacity: 0.8,
             strokeColor: '#ffffff',
             strokeOpacity: 1,
-            ringSize: 60
+            ringSize: 100
         }
     },
     onSave: settings => {
-        console.log(hkMarkerSettings.ajaxUrl)
+        
         const formData = new FormData();
         formData.append('action', 'hk_save_multiimage_settings');
         formData.append('nonce', hkMarkerSettings.nonce);
