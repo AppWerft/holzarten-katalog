@@ -11,23 +11,13 @@ class PlaybuttonGenerator {
         this.nonce = options.nonce;
         this.widget = options.widget;
         this.onChange = options.onChange;
-        this.colorInput = document.createElement('input');
-        this.colorInput.id = 'background-color';
-        this.colorInput.setAttribute('data-jscolor', '{format:"hex"}');
-        this.colorInput.value = this.options.background || '#222222';
-        this.colorInput.style.position = 'absolute';
-        this.colorInput.style.width = '1px';
-        this.colorInput.style.height = '1px';
-        this.colorInput.style.opacity = '0';
-        this.colorInput.style.pointerEvents = 'none';
+        this.colorInput = this.getColorpicker();
         this.container.after(this.colorInput);
         this.container.innerHTML = this.render();
         this.colorInput.jscolor = new JSColor(this.colorInput);
         this.container.addEventListener('contextmenu', event => {
             event.preventDefault();
-
             const picker = this.colorInput.jscolor;
-
             if (picker) {
                 picker.show();
                 picker.positionElement = this.container;
@@ -35,7 +25,19 @@ class PlaybuttonGenerator {
         });
 
     }
+    getColorpicker () {
+        let colorInput = document.createElement('input');
+        colorInput.id = 'background-color';
+        colorInput.setAttribute('data-jscolor', '{format:"hex"}');
+        colorInput.value = this.options.background || '#222222';
+        colorInput.style.position = 'absolute';
+        colorInput.style.width = '1px';
+        colorInput.style.height = '1px';
+        colorInput.style.opacity = '0';
+        colorInput.style.pointerEvents = 'none';
+        return colorInput;
 
+    }
     async load() {
         const response = await fetch(
             `${this.ajaxUrl}?action=hk_widget_options&widget=${this.widget}`,
