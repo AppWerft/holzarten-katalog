@@ -1,17 +1,18 @@
 console.log('playbutton-generatur.js eingebunden')
 class PlaybuttonGenerator {
 
-    constructor(container,options = {}) {
+    constructor(container,options = {}) {    
         if (!container) {
             console.error('kein container!')
             return;
         }
+        this.container = container;
         this.options = options.options || {};
         this.ajaxUrl = options.ajaxUrl;
         this.nonce = options.nonce;
         this.widget = options.widget;
         this.onChange = options.onChange;
-        container.addEventListener('contextmenu', event => {
+        this.container.addEventListener('contextmenu', event => {
             event.preventDefault();
 
             const picker = document.querySelector('#background-color');
@@ -166,7 +167,6 @@ class PlaybuttonGenerator {
             stroke-width="2"
         />
     `;
-
         return `
         <svg
             xmlns="http://www.w3.org/2000/svg"
