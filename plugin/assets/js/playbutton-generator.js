@@ -213,6 +213,10 @@ class PlaybuttonGenerator {
     // --------------------------------------------------
 
     updateSelection(element = null) {
+        this.container.querySelector('.hk-selection')?.remove();
+        // Keine neue Markierung, wenn kein Element übergeben wurde
+        if (!element) return;
+        
         this.container
             .querySelectorAll('.hk-selection')
             .forEach(el => el.remove());
