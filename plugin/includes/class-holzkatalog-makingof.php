@@ -107,11 +107,7 @@ class HOLZKATALOG_MakingOf
                 cornerRadius: 5
             }
         });
-
-        const svg = generator.render();
-
-        console.log("Generiertes SVG:", svg);
-        preview.innerHTML = svg;
+        preview.innerHTML = generator.render();
     }
     ',
             'after'
