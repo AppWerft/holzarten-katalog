@@ -31,25 +31,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }).setView([53, 10], 6);
     L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
 
-    if (container.dataset.editurl && L.control.multiImageMarkerEditor) {
-        L.control.multiImageMarkerEditor({
-            position: 'topright',
-            onChange: event => {
+   if (container.dataset.editurl && L.control.multiImageMarkerEditor) {
+    L.control.multiImageMarkerEditor({
+        position: 'topright',
 
-                // Alle Marker aktualisieren
-                multiImageMarkers.forEach(marker => {
-                    marker.setOption(event);
-                });
+        // Gespeicherte Einstellungen übernehmen
+        multiimage: mapsettings.multiimage,
 
+        onChange: event => {
+            // Alle Marker aktualisieren
+            multiImageMarkers.forEach(marker => {
+                marker.setOption(event);
+            });
+        },
 
-            },
-            onSave: settings => {
-                saveMapSettings({
-                    multiimage: settings
-                });
-            }
-        }).addTo(map);
-    }
+        onSave: settings => {
+            saveMapSettings({
+                multiimage: settings
+            });
+        }
+    }).addTo(map);
+}
     function saveMapSettings(settings) {
 
         const formData = new FormData();
