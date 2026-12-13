@@ -32,13 +32,18 @@ class PlaybuttonGenerator {
             width: 250
         });
 
+        this.activeColorOption = null;
+
         this.container.addEventListener('contextmenu', event => {
             event.preventDefault();
-            const picker = this.colorInput.jscolor;
-            if (picker) {
-                picker.show();
-                picker.positionElement = this.container;
+            const element = event.target.closest('[data-color-part]');
+            if (!element || !this.container.contains(element)) {
+                return;
             }
+            this.activeColorOption = element.dataset.colorPart;
+            const color = this.options[this.activeColorOption];
+            this.colorInput.jscolor.fromString(color || '#ffffff');
+            this.colorInput.jscolor.show();
         });
 
     }
@@ -117,13 +122,15 @@ class PlaybuttonGenerator {
     }
 
     render() {
+
         const {
             size = 90,
             background = '#222222',
             backgroundOpacity = 0.8,
             iconColor = '#ffffff',
             iconScale = 0.55,
-            cornerRadius = 5
+            cornerRadius = 5,
+            ringColor = '#ffffff'
         } = this.options;
 
         const center = size / 2;
@@ -177,6 +184,7 @@ class PlaybuttonGenerator {
                     Z
                 "
                 fill="${iconColor}"
+                data-color-part="iconColor"
             />
         `;
         };
@@ -184,6 +192,7 @@ class PlaybuttonGenerator {
         // Hintergrundkreis
         const getFüllkreis = () => `
         <circle
+        data-color-part="background"
             cx="${center}"
             cy="${center}"
             r="${radius}"
@@ -195,6 +204,7 @@ class PlaybuttonGenerator {
         // Außenring
         const getAußenring = () => `
         <circle
+         data-color-part="ringColor"
             cx="${center}"
             cy="${center}"
             r="${radius}"
