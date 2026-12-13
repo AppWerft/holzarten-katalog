@@ -237,6 +237,7 @@ class PlaybuttonGenerator {
             const leftEnd = point(leftTop, leftBottom, r);
             return `
             <path
+                style="cursor: crosshair"
                 d="
                     M ${topStart.x} ${topStart.y}
                     L ${topEnd.x} ${topEnd.y}
@@ -258,6 +259,7 @@ class PlaybuttonGenerator {
         // Hintergrundkreis
         const getFüllkreis = () => `
             <circle
+                style="cursor: crosshair"
                 data-color-part="background"
                 cx="${center}"
                 cy="${center}"
