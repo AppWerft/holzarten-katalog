@@ -12,17 +12,26 @@ class PlaybuttonGenerator {
         this.nonce = options.nonce;
         this.widget = options.widget;
         this.onChange = options.onChange;
-        console.log('Picker-Element:', picker);
-        console.log('jscolor-Instanz:', picker?.jscolor);
+        this.colorInput = document.createElement('input');
+        this.colorInput.id = 'background-color';
+        this.colorInput.setAttribute('data-jscolor', '{format:"hex"}');
+        this.colorInput.value = this.options.background || '#222222';
 
-        this.container.addEventListener('contextmenu', event => {
-            console.log('contextmenu click');
-            event.preventDefault();
-            const picker = document.querySelector('#background-color');
-            if (picker?.jscolor) {
-                picker.jscolor.show();
-            }
-        });
+        // In den DOM einfügen
+        this.container.after(this.colorInput);
+
+        // jscolor initialisieren
+        this.colorInput.jscolor = new JSColor(this.colorInput);
+            this.container.addEventListener('contextmenu', event => {
+                console.log('contextmenu click');
+                event.preventDefault();
+                console.log('Picker-Element:', picker);
+                console.log('jscolor-Instanz:', picker?.jscolor);
+                const picker = document.querySelector('#background-color');
+                if (picker?.jscolor) {
+                    picker.jscolor.show();
+                }
+            });
         this.container.innerHTML = this.render();
     }
 
