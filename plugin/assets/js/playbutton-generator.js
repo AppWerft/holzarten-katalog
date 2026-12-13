@@ -1,30 +1,34 @@
 
 class PlaybuttonGenerator {
+
     constructor(container, options = {}) {
         if (!container) {
-            console.error('kein container!')
+            console.error('kein container!');
             return;
         }
+
         this.container = container;
         this.options = options.options || {};
         this.ajaxUrl = options.ajaxUrl;
         this.nonce = options.nonce;
         this.widget = options.widget;
         this.onChange = options.onChange;
-        this.wrapper = document.createElement('div');
-        this.wrapper.style.display = 'flex';
-        this.wrapper.style.alignItems = 'center';
-        this.wrapper.style.gap = '12px';
-        this.wrapper.style.display = 'flex';
-        this.wrapper.style.alignItems = 'flex-start';
-        this.wrapper.style.gap = '12px';
-        this.container.after(this.wrapper);
 
+        // Wrapper und Bedienbereich
+        this.wrapper = this.getWrapper();
+        this.container.after(this.wrapper);
         this.wrapper.appendChild(this.container);
 
+        this.controls = document.createElement('div');
+        this.controls.style.display = 'flex';
+        this.controls.style.alignItems = 'flex-start';
+        this.controls.style.gap = '8px';
+
+        this.wrapper.appendChild(this.controls);
+
+        // Farbpicker
         this.colorInput = this.getColorpicker();
-        this.container.after(this.colorInput);
-        this.container.innerHTML = this.render();
+        this.controls.appendChild(this.colorInput);
 
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
@@ -32,33 +36,78 @@ class PlaybuttonGenerator {
             width: 250
         });
 
+        // Größenslider
+        this.scaleInput = this.getScaleInput();
+        this.controls.appendChild(this.scaleInput);
+
         this.activeColorOption = null;
 
+        // SVG initialisieren
+        this.container.innerHTML = this.render();
+
+        // Rechtsklick auf SVG-Element
         this.container.addEventListener('contextmenu', event => {
             event.preventDefault();
+
             const element = event.target.closest('[data-color-part]');
+
             if (!element || !this.container.contains(element)) {
                 return;
             }
+
             this.activeColorOption = element.dataset.colorPart;
+
             const color = this.options[this.activeColorOption];
             this.colorInput.jscolor.fromString(color || '#ffffff');
             this.colorInput.jscolor.show();
+
+            // Slider nur beim Dreieck anzeigen
+            this.scaleInput.style.display =
+                this.activeColorOption === 'iconColor' ? 'block' : 'none';
         });
+
+        // Farbänderung
         this.colorInput.addEventListener('input', () => {
-            if (!this.activeColorOption) {
-                return;
-            }
+            if (!this.activeColorOption) return;
+
             this.setOption(
                 this.activeColorOption,
                 this.colorInput.value
             );
         });
 
+        // Größenänderung
+        this.scaleInput.addEventListener('input', () => {
+            this.setOption(
+                'iconScale',
+                Number(this.scaleInput.value) / 100
+            );
+        });
     }
-    getWrapper() {
 
+    getWrapper() {
+        const wrapper = document.createElement('div');
+        wrapper.style.display = 'flex';
+        wrapper.style.alignItems = 'flex-start';
+        wrapper.style.gap = '12px';
+        return wrapper;
     }
+    getScaleInput() {
+        const scaleInput = document.createElement('input');
+
+        scaleInput.type = 'range';
+        scaleInput.min = 30;
+        scaleInput.max = 85;
+        scaleInput.step = 1;
+        scaleInput.value = (this.options.iconScale || 0.55) * 100;
+        scaleInput.title = 'Größe des Play-Symbols';
+
+        scaleInput.style.display = 'none';
+        scaleInput.style.width = '120px';
+
+        return scaleInput;
+    }
+
     getColorpicker() {
         const colorInput = document.createElement('input');
 
@@ -114,7 +163,13 @@ class PlaybuttonGenerator {
 
     setOption(key, value) {
         this.options[key] = value;
+
+        if (key === 'iconScale') {
+            this.scaleInput.value = value * 100;
+        }
+
         this.container.innerHTML = this.render();
+
         if (typeof this.onChange === 'function') {
             this.onChange(this.getOptions());
         }
@@ -123,7 +178,10 @@ class PlaybuttonGenerator {
     setOptions(options) {
         Object.assign(this.options, options);
 
-        this.render();
+        this.scaleInput.value =
+            (this.options.iconScale || 0.55) * 100;
+
+        this.container.innerHTML = this.render();
 
         if (typeof this.onChange === 'function') {
             this.onChange(this.getOptions());
@@ -149,7 +207,7 @@ class PlaybuttonGenerator {
         const radius = center - 2;
         const triangleWidth = size * iconScale;
         const triangleHeight = triangleWidth * 0.9;
-        
+
         const getTriangle = () => {
             const x = center - triangleWidth * 0.35;
             const y = center - triangleHeight / 2;
@@ -178,7 +236,6 @@ class PlaybuttonGenerator {
             const leftEnd = point(leftTop, leftBottom, r);
             return `
             <path
-                title="Inneres Dreieck: rechte Mouse startet Farbpicker"
                 d="
                     M ${topStart.x} ${topStart.y}
                     L ${topEnd.x} ${topEnd.y}
@@ -192,6 +249,7 @@ class PlaybuttonGenerator {
                 fill="${iconColor}"
                 data-color-part="iconColor"
             >
+            <title>Rechter Mouseklick startet Farbpicker</title>
             </path>
         `;
         };
@@ -218,7 +276,7 @@ class PlaybuttonGenerator {
             cy="${center}"
             r="${radius}"
             fill="none"
-            stroke="#ffffff"
+            stroke="${ringColor}"
             stroke-width="2"
         />
     `;
