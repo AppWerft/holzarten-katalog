@@ -94,7 +94,7 @@ class HOLZKATALOG_MakingOf
             'const generator = new PlaybuttonGenerator(document.querySelector("#playbutton-preview"),{
                 options: {
                     size: 100,
-                    background: "#222222",
+                    background: "red",
                     backgroundOpacity: 0.3,
                     iconColor: "#ffffff",
                     iconScale: 0.55,
