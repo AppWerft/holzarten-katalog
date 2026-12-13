@@ -18,6 +18,7 @@ class PlaybuttonGenerator {
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             format: 'hex',
             position: 'right',
+            previewPosition: 'right',
             smartPosition: false,
             width: 250
         });
