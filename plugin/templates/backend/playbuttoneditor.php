@@ -14,7 +14,6 @@ if (!defined('ABSPATH')) {
 
 <script>
     const preview = document.querySelector('#playbutton-preview');
-
     const generator = new PlaybuttonGenerator({
         options: {
             size: 100,
@@ -31,5 +30,8 @@ if (!defined('ABSPATH')) {
     });
 
     // Initiale Darstellung
-    preview.innerHTML = generator.render();
+    svg =  generator.render();
+    console.log(svg)
+    preview.innerHTML = svg;
+
 </script>
