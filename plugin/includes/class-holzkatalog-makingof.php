@@ -128,6 +128,9 @@ class HOLZKATALOG_MakingOf
 
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
+            include HOLZKATALOG_PLUGIN_DIR .
+                'templates/backend/playbuttoneditor.php';
+                
         } else {
 
             // JavaScript für den Aufruf der Player in der Liste
@@ -564,10 +567,7 @@ class HOLZKATALOG_MakingOf
                     'Die Videodatei ist ungültig oder konnte nicht hochgeladen werden.'
                 );
             }
-            error_log('VIDEO JSON SAVE: ' . print_r([
-                'id'  => $id,
-                'url' => $items[$id]['url'] ?? 'KEINE URL',
-            ], true));
+           
             // Neue Datei oder vorhandene Datei übernehmen
             $item['url'] = $upload ?? ($existing['url'] ?? '');
 
