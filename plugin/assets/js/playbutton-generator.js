@@ -49,11 +49,12 @@ class PlaybuttonGenerator {
             smartPosition: false,
             position: 'right',
             format: 'rgba',
-            width: 250
+            width: 250,
+            onClose: () => {
+                this.updateSelection(null);
+            }
         });
-        this.colorInput.jscolor.on('hide', () => {
-            this.updateSelection(null);
-        });
+
         // SVG initialisieren
         this.container.innerHTML = this.render();
 
