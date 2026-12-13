@@ -92,9 +92,7 @@ class HOLZKATALOG_MakingOf
         wp_add_inline_script(
             HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
             '
-            const preview = document.querySelector("#playbutton-preview");
-            if (preview && typeof PlaybuttonGenerator !== "undefined") {
-            const generator = new PlaybuttonGenerator(preview,{
+            const generator = new PlaybuttonGenerator(document.querySelector("#playbutton-preview"),{
                 options: {
                     size: 100,
                     background: "#222222",
@@ -104,8 +102,7 @@ class HOLZKATALOG_MakingOf
                     cornerRadius: 5
                 }
             });
-            //preview.innerHTML = generator.render();
-        }',
+            ',
             'after'
         );
         $player_settings = self::get_player_settings();
