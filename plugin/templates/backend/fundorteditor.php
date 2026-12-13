@@ -73,7 +73,6 @@ if (!defined('ABSPATH')) {
 
         <iframe 
             style="height:300px"
-            src="<?php echo esc_url(trim($item['hk_fundortstreetview'] ?? '')); ?>"
             class="hk_fundortstreetview_preview"
             loading="lazy"
             src="https://www.google.com/maps/place/Soven,+29451+Dannenberg+(Elbe)/@53.0604464,11.1194521,16a,60y,131.09h,90t/data=!3m7!1e1!3m5!1stcVZygqx0Hn9jR6HFOfsew!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DtcVZygqx0Hn9jR6HFOfsew%26yaw%3D131.08554167922694!7i16384!8i8192!4m6!3m5!1s0x47ae4590ba8ed6ff:0x5b2091a8dd08e2a3!8m2!3d53.0593068!4d11.1192649!16s%2Fg%2F1ydxpx9y_?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
