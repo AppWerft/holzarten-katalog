@@ -336,6 +336,14 @@ class PlaybuttonGenerator {
                 animation: hk-walking-ants 0.5s linear infinite;
                 pointer-events: none;
             }
+                .hk-selection {
+    fill: none !important;
+    stroke: #ffffff !important;
+    stroke-width: 2;
+    stroke-dasharray: 6 4;
+    animation: hk-walking-ants 0.5s linear infinite;
+    pointer-events: none;
+}
         </style>
     `;
     }
