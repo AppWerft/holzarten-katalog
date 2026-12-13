@@ -104,7 +104,7 @@ class HOLZKATALOG_MakingOf
                     cornerRadius: 5
                 }
             });
-            preview.innerHTML = generator.render();
+            //preview.innerHTML = generator.render();
         }',
             'after'
         );

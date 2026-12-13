@@ -21,7 +21,7 @@ class PlaybuttonGenerator {
                 picker.jscolor.show();
             }
         });
-        this.render();
+        this.container.innerHTML = this.render();
     }
 
     async load() {
