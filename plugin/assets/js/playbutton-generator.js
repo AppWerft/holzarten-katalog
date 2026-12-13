@@ -1,6 +1,5 @@
-console.log('playbutton-generatur.js eingebunden')
-class PlaybuttonGenerator {
 
+class PlaybuttonGenerator {
     constructor(container, options = {}) {
         if (!container) {
             console.error('kein container!')
@@ -16,22 +15,21 @@ class PlaybuttonGenerator {
         this.colorInput.id = 'background-color';
         this.colorInput.setAttribute('data-jscolor', '{format:"hex"}');
         this.colorInput.value = this.options.background || '#222222';
-
-        // In den DOM einfügen
         this.container.after(this.colorInput);
-
+        console.log(this.container);
+        console.log(this.container.querySelector('svg'));
         // jscolor initialisieren
         this.colorInput.jscolor = new JSColor(this.colorInput);
-            this.container.addEventListener('contextmenu', event => {
-                console.log('contextmenu click');
-                event.preventDefault();
-                console.log('Picker-Element:', picker);
-                console.log('jscolor-Instanz:', picker?.jscolor);
-                const picker = document.querySelector('#background-color');
-                if (picker?.jscolor) {
-                    picker.jscolor.show();
-                }
-            });
+        this.container.addEventListener('contextmenu', event => {
+            console.log('contextmenu click');
+            event.preventDefault();
+            console.log('Picker-Element:', picker);
+            console.log('jscolor-Instanz:', picker?.jscolor);
+            const picker = document.querySelector('#background-color');
+            if (picker?.jscolor) {
+                picker.jscolor.show();
+            }
+        });
         this.container.innerHTML = this.render();
     }
 
