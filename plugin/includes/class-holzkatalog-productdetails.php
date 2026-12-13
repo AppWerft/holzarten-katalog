@@ -29,7 +29,7 @@ class HOLZKATALOG_Productdetails
     public function enqueue_scripts($hook)
     {
         if ($hook == 'holzartenkatalog_page_hk_settings_product_details') {
-            error_log('enqueue_script');
+           
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::PRODUCT_DETAILS,
                 HOLZKATALOG_URL . HOLZKATALOG_JS::PRODUCT_DETAILS,
