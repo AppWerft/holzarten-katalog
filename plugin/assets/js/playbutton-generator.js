@@ -45,6 +45,15 @@ class PlaybuttonGenerator {
             this.colorInput.jscolor.fromString(color || '#ffffff');
             this.colorInput.jscolor.show();
         });
+        this.colorInput.addEventListener('input', () => {
+            if (!this.activeColorOption) {
+                return;
+            }
+            this.setOption(
+                this.activeColorOption,
+                this.colorInput.value
+            );
+        });
 
     }
     getWrapper() {
