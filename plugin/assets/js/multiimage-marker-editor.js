@@ -10,7 +10,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
         }
     },
     onSave: settings => {
-        
+
         const formData = new FormData();
         formData.append('action', 'hk_save_multiimage_settings');
         formData.append('nonce', hkMarkerSettings.nonce);
@@ -47,14 +47,18 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
             if (!input.dataset.option) return;
 
-            if (typeof this.options.onChange === 'function') {
-                this.options.onChange({
-                    option: input.dataset.option,
-                    value: input.type === 'range'
-                        ? Number(input.value)
-                        : input.value
-                });
-            }
+            const eventData = {
+                option: input.dataset.option,
+                value: input.type === 'range'
+                    ? Number(input.value)
+                    : input.value
+            };
+
+            // Eigene Einstellungen aktualisieren
+            this.options.multiimage[eventData.option] = eventData.value;
+
+            // Änderung an den Marker weitergeben
+            this.options.onChange?.(eventData);
         });
 
         // Speichern
