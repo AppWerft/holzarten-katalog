@@ -609,21 +609,13 @@ class HOLZKATALOG_Settings
     }
     public static function save_multiimage_settings()
     {
-        error_log('MULTIIMAGE: AJAX aufgerufen');
-
-        error_log('MULTIIMAGE: POST ' . print_r($_POST, true));
-
         check_ajax_referer('hk_marker_settings', 'nonce');
 
-        error_log('MULTIIMAGE: Nonce OK');
-
+        
         if (!current_user_can('manage_woocommerce')) {
             error_log('MULTIIMAGE: Keine Berechtigung');
             wp_send_json_error('Keine Berechtigung.', 403);
         }
-
-        error_log('MULTIIMAGE: Berechtigung OK');
-
         $settings = isset($_POST['settings'])
             ? json_decode(wp_unslash($_POST['settings']), true)
             : null;
