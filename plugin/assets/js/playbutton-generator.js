@@ -16,7 +16,8 @@ class PlaybuttonGenerator {
         this.colorInput.setAttribute('data-jscolor', '{format:"hex"}');
         this.colorInput.value = this.options.background || '#222222';
         this.container.after(this.colorInput);
-        console.log('container',this.container);
+         this.container.innerHTML = this.render();
+       console.log('container',this.container);
         console.log('svg',this.container.querySelector('svg'));
         // jscolor initialisieren
         this.colorInput.jscolor = new JSColor(this.colorInput);
@@ -30,7 +31,7 @@ class PlaybuttonGenerator {
                 picker.jscolor.show();
             }
         });
-        this.container.innerHTML = this.render();
+       
     }
 
     async load() {
