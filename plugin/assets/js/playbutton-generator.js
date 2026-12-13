@@ -293,18 +293,23 @@ class PlaybuttonGenerator {
         `;
 
         // Außenring
-        const getAußenring = () => `
-        <circle
-         data-color-part="ringColor"
-            cx="${center}"
-            cy="${center}"
-            r="${radius}"
-            fill="none"
-            stroke="${ringColor}"
-            stroke-width="2"
-        />
-    `;
 
+
+        const getAußenring = () => `
+            <circle
+                style="cursor: crosshair"
+                data-color-part="ringColor"
+                cx="${center}"
+                cy="${center}"
+                r="${radius}"
+                fill="none"
+                stroke="${ringColor}"
+                stroke-width="2"
+                pointer-events="stroke"
+            >
+                <title>Außenring: Rechtsklick öffnet den Farbpicker</title>
+            </circle>
+        `;
         return `
         ${this.getStyles()}
         <svg
