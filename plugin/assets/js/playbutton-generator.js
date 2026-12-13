@@ -51,6 +51,7 @@ class PlaybuttonGenerator {
             format: 'rgba',
             width: 250,
             onChange: () => {
+                console.log('onClose')
                 this.updateSelection(null);
             }
         });
