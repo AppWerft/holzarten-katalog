@@ -123,7 +123,7 @@ class PlaybuttonGenerator {
             Q ${leftTop.x} ${leftTop.y} ${topStart.x} ${topStart.y}
             Z
         `;
-       return ` <svg
+        return ` <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 ${size} ${size}"
             width="${size}"
@@ -136,6 +136,14 @@ class PlaybuttonGenerator {
                 fill="${background}"
                 fill-opacity="${backgroundOpacity}"
             />
-<path d="${trianglePath}" fill="${iconColor}" /></svg>`
+            <circle
+                cx="${center}"
+                cy="${center}"
+                r="${radius}"
+                fill="none"
+                stroke="#ffffff"
+                stroke-width="2"
+            />
+            <path d="${trianglePath}" fill="${iconColor}" /></svg>`
     }
 }
