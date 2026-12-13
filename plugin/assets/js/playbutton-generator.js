@@ -55,7 +55,19 @@ class PlaybuttonGenerator {
             if (!element || !this.container.contains(element)) {
                 return;
             }
+            // Bisherige Auswahl entfernen
+            this.container
+                .querySelectorAll('.hk-selection')
+                .forEach(el => el.remove());
 
+            // Neue Auswahlkontur erzeugen
+            const selection = element.cloneNode(false);
+            selection.removeAttribute('data-color-part');
+            selection.removeAttribute('style');
+            selection.removeAttribute('fill-opacity');
+            selection.setAttribute('class', 'hk-selection');
+
+            element.parentNode.appendChild(selection);
             this.activeColorOption = element.dataset.colorPart;
 
             const color = this.options[this.activeColorOption];
@@ -194,7 +206,6 @@ class PlaybuttonGenerator {
     }
 
     render() {
-
         const {
             size = 90,
             background = '#222222',
@@ -299,7 +310,7 @@ class PlaybuttonGenerator {
     `;
     }
     getStyles() {
-    return `
+        return `
         <style>
             @keyframes hk-walking-ants {
                 to {
