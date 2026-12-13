@@ -113,7 +113,11 @@ class PlaybuttonGenerator {
     }
 
     setOption(key, value) {
-        this.setOptions({ [key]: value });
+        this.options[key] = value;
+        this.container.innerHTML = this.render();
+        if (typeof this.onChange === 'function') {
+            this.onChange(this.getOptions());
+        }
     }
 
     setOptions(options) {
