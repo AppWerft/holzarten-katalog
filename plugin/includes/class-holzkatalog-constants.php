@@ -86,7 +86,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const MULTIIMAGEMARKER = 'multiimagemarker';
     public const MULTIIMAGEMARKER_EDITOR = 'multiimagemarker-editor';
     public const PLAYBUTTONGENERATOR = 'playbuttongenerator';
-    
+    public const COLORPICKER = 'vendor-jscolor'; 
 }
 
 final class HOLZKATALOG_SETTINGSGROUP
@@ -163,6 +163,8 @@ final class HOLZKATALOG_JS
     public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
     public const MULTIIMAGEMARKER_EDITOR = 'assets/js/multiimage-marker-editor.js';
     public const PLAYBUTTONGENERATOR = 'assets/js/playbutton-generator.js';  
+    public const COLORPICKER = 'assets/vendor/jscolor.js';  
+   
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
     public const FRONTEND = 'assets/js/hk-frontend.js';

@@ -63,33 +63,41 @@ class HOLZKATALOG_MakingOf
 
     public function render()
     {
+        // Colorpicker
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::COLORPICKER,
+            [],
+            HOLZKATALOG_VERSION,
+            true
+        );
+
+        // Playbutton-Generator
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
+            [HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER],
+            HOLZKATALOG_VERSION,
+            true
+        );
+
         // Gemeinsamer Player für Liste und Editor
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
-            [],
-            HOLZKATALOG_VERSION,
-            true
-        );
-
-        // Playbutton-Generator für Liste und Editor
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
-            [],
+            [HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR],
             HOLZKATALOG_VERSION,
             true
         );
         wp_add_inline_script(
-    HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
-    '
+            HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
+            '
     const preview = document.querySelector("#playbutton-preview");
 
-    console.log("Playbutton Preview:", preview);
-    console.log("PlaybuttonGenerator:", typeof PlaybuttonGenerator);
+   
 
     if (preview && typeof PlaybuttonGenerator !== "undefined") {
-        const generator = new PlaybuttonGenerator({
+        const generator = new PlaybuttonGenerator(preview,{
             options: {
                 size: 100,
                 background: "#222222",
@@ -106,8 +114,8 @@ class HOLZKATALOG_MakingOf
         preview.innerHTML = svg;
     }
     ',
-    'after'
-);
+            'after'
+        );
         $player_settings = self::get_player_settings();
 
         // Gemeinsame Konfiguration
