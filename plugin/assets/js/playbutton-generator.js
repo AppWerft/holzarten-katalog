@@ -205,16 +205,17 @@ class PlaybuttonGenerator {
 
         // Hintergrundkreis
         const getFüllkreis = () => `
-        <circle
-            title="Füllkreis: rechte Mouse startet Farbpicker"
-            data-color-part="background"
-            cx="${center}"
-            cy="${center}"
-            r="${radius}"
-            fill="${background}"
-            fill-opacity="${backgroundOpacity}"
-        />
-    `;
+            <circle
+                data-color-part="background"
+                cx="${center}"
+                cy="${center}"
+                r="${radius}"
+                fill="${background}"
+                fill-opacity="${backgroundOpacity}"
+            >
+                <title>Füllkreis: Rechtsklick öffnet den Farbpicker</title>
+            </circle>
+        `;
 
         // Außenring
         const getAußenring = () => `
