@@ -84,6 +84,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
     _render: function (container) {
         const settings = this.options.multiimage;
+        console.log(settings);
         container.innerHTML = `
         <form>
         <div class="hk-mi-editor">

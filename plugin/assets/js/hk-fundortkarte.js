@@ -128,7 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <ul>${productsHtml}</ul>
             `;
         }
-
+<img class="hk-description-arrow" src="/wp-content/plugins/holzarten-katalog/assets/images/edd.svg"></img>
         if (fundort.products.length) {
             let marker = L.multiImageMarker(
                 [fundort.lat, fundort.lng],
