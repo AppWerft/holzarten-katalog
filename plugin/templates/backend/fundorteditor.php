@@ -64,13 +64,15 @@ if (!defined('ABSPATH')) {
     <td>
         <input
             type="url"
+            size="100%"
             id="hk_fundortstreetview"
             name="hk_fundortstreetview"
             placeholder="URL der Straßensicht"
             value="<?php echo esc_attr(trim($item['hk_fundortstreetview'] ?? '')); ?>"
         >
 
-        <iframe
+        <iframe 
+            style="height:0"
             src="<?php echo esc_url(trim($item['hk_fundortstreetview'] ?? '')); ?>"
             class="hk_fundortstreetview_preview"
             loading="lazy"
