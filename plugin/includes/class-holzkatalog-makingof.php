@@ -141,6 +141,14 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_VERSION,
                 true
             );
+            // JavaScript Generierung des PlayButtonsayer in der Liste
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
+                [],
+                HOLZKATALOG_VERSION,
+                true
+            );
 
             wp_localize_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
@@ -155,7 +163,7 @@ class HOLZKATALOG_MakingOf
 
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/player-settings.php';
-                
+
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/playbuttoneditor.php';
                 
