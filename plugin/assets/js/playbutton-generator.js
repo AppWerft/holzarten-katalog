@@ -1,4 +1,4 @@
-alert('')
+console.log('playbutton-generatur.js eingebund en')
 class PlaybuttonGenerator {
     constructor(options = {}) {
         this.options = options.options || {};
