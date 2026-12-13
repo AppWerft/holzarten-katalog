@@ -134,7 +134,7 @@ class PlaybuttonGenerator {
         return `
             <table class="hk-playbutton-sliders">
                 ${sliders.map(
-                    ([text, handle, option, min, max, value, step]) => `
+            ([text, handle, option, min, max, value, step]) => `
                     <tr>
                         <td>${text}</td>
                         <td>
@@ -153,7 +153,7 @@ class PlaybuttonGenerator {
                         </td>
                     </tr>
                 `
-                ).join('')}
+        ).join('')}
             </table>
         `;
     }
@@ -179,7 +179,9 @@ class PlaybuttonGenerator {
             );
 
             if (output) {
-                output.textContent = value;
+                output.textContent = option === 'iconScale'
+                    ? `${Math.round(Number(value))}%`
+                    : value;
             }
         });
     }
@@ -229,7 +231,7 @@ class PlaybuttonGenerator {
         selection.setAttribute('fill', 'none');
         selection.setAttribute('stroke', '#ffffff');
         selection.setAttribute('stroke-width', '2');
-        selection.setAttribute('stroke-dasharray', '6 4');
+        // selection.setAttribute('stroke-dasharray', '6 4');
 
         element.parentNode.appendChild(selection);
     }
