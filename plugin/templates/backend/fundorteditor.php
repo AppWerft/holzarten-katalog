@@ -57,7 +57,29 @@ if (!defined('ABSPATH')) {
                             Beschreibung und nähere Angaben zum Fundort.
                         </p>
                     </td>
-                </tr>
+                <tr>
+    <th scope="row">
+        <label for="hk_fundortstreetview">StreetView</label>
+    </th>
+    <td>
+        <input
+            type="url"
+            id="hk_fundortstreetview"
+            name="hk_fundortstreetview"
+            placeholder="URL der Straßensicht"
+            value="<?php echo esc_attr(trim($item['hk_fundortstreetview'] ?? '')); ?>"
+        >
+
+        <iframe
+            src="<?php echo esc_url(trim($item['hk_fundortstreetview'] ?? '')); ?>"
+            class="hk_fundortstreetview_preview"
+            loading="lazy"
+            allowfullscreen
+        ></iframe>
+    </td>
+</tr>
+
+
             </tbody>
         </table>
 
