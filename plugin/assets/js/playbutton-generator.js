@@ -283,7 +283,9 @@ class PlaybuttonGenerator {
             stroke-width="2"
         />
     `;
+
         return `
+        ${this.getStyles()}
         <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 ${size} ${size}"
@@ -296,4 +298,22 @@ class PlaybuttonGenerator {
         </svg>
     `;
     }
+    getStyles() {
+    return `
+        <style>
+            @keyframes hk-walking-ants {
+                to {
+                    stroke-dashoffset: -16;
+                }
+            }
+
+            .hk-selected {
+                stroke: #ffffff;
+                stroke-width: 2;
+                stroke-dasharray: 6 4;
+                animation: hk-walking-ants 0.5s linear infinite;
+            }
+        </style>
+    `;
+}
 }
