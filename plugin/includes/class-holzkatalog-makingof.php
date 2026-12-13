@@ -130,22 +130,23 @@ class HOLZKATALOG_MakingOf
                 'templates/backend/making-of-editor.php';
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/playbuttoneditor.php';
-                
         } else {
 
-            // JavaScript für den Aufruf der Player in der Liste
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
-                [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
-                HOLZKATALOG_VERSION,
-                true
-            );
-            // JavaScript Generierung des PlayButtonsayer in der Liste
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
                 [],
+                HOLZKATALOG_VERSION,
+                true
+            );
+
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
+                [
+                    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+                    HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR
+                ],
                 HOLZKATALOG_VERSION,
                 true
             );
@@ -166,7 +167,6 @@ class HOLZKATALOG_MakingOf
 
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/playbuttoneditor.php';
-                
         }
     }
     private function secure_url(?string $url): string
@@ -579,7 +579,7 @@ class HOLZKATALOG_MakingOf
                     'Die Videodatei ist ungültig oder konnte nicht hochgeladen werden.'
                 );
             }
-           
+
             // Neue Datei oder vorhandene Datei übernehmen
             $item['url'] = $upload ?? ($existing['url'] ?? '');
 
