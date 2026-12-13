@@ -14,7 +14,14 @@ class PlaybuttonGenerator {
         this.colorInput = this.getColorpicker();
         this.container.after(this.colorInput);
         this.container.innerHTML = this.render();
-        this.colorInput.jscolor = new JSColor(this.colorInput);
+
+        this.colorInput.jscolor = new JSColor(this.colorInput, {
+            format: 'hex',
+            position: 'right',
+            smartPosition: false,
+            width: 250
+        });
+
         this.container.addEventListener('contextmenu', event => {
             event.preventDefault();
             const picker = this.colorInput.jscolor;
@@ -25,7 +32,7 @@ class PlaybuttonGenerator {
         });
 
     }
-    getColorpicker () {
+    getColorpicker() {
         let colorInput = document.createElement('input');
         colorInput.id = 'background-color';
         colorInput.setAttribute('data-jscolor', '{format:"hex"}');
