@@ -18,7 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const fundorte = JSON.parse(container.dataset.fundorte);
-    const mapsettings = JSON.parse(container.dataset.mapsettings);
+    const mapsettings = JSON.parse(
+        container.dataset.mapsettings || '{}'
+    );
     const urneUrl = container.dataset.urne;
 
     // Karte initialisieren
@@ -130,7 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (fundort.products.length) {
             let marker = L.multiImageMarker(
                 [fundort.lat, fundort.lng],
-                fundort.products.map(p => p.image)
+                fundort.products.map(p => p.image),
+                mapsettings.multiimage
             ).bindTooltip(fundort.name, {
                 direction: 'top',
                 offset: [0, -8],
