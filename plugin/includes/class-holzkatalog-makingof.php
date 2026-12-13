@@ -95,7 +95,7 @@ class HOLZKATALOG_MakingOf
                 options: {
                     size: 100,
                     background: "red",
-                    backgroundOpacity: 0.3,
+                    backgroundOpacity: 0.8,
                     iconColor: "#ffffff",
                     iconScale: 0.55,
                     cornerRadius: 5
