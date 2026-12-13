@@ -193,6 +193,7 @@ class HOLZKATALOG_Fundortkarte
             [
                 'ajaxUrl' => admin_url('admin-ajax.php'),
                 'nonce'   => wp_create_nonce('hk_marker_settings'),
+               
             ]
         );
     }
