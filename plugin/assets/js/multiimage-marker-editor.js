@@ -56,7 +56,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
             // Eigene Einstellungen aktualisieren
             this.options.multiimage[eventData.option] = eventData.value;
-
+            console.log('this.options.multiimage',this.options.multiimage)
             // Änderung an den Marker weitergeben
             this.options.onChange?.(eventData); 
         });
