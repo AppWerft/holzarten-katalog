@@ -75,7 +75,7 @@ if (!defined('ABSPATH')) {
             style="height:300px"
             class="hk_fundortstreetview_preview"
             loading="lazy"
-            src="https://www.google.com/maps/place/Soven,+29451+Dannenberg+(Elbe)/@53.0604464,11.1194521,16a,60y,131.09h,90t/data=!3m7!1e1!3m5!1stcVZygqx0Hn9jR6HFOfsew!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D0%26panoid%3DtcVZygqx0Hn9jR6HFOfsew%26yaw%3D131.08554167922694!7i16384!8i8192!4m6!3m5!1s0x47ae4590ba8ed6ff:0x5b2091a8dd08e2a3!8m2!3d53.0593068!4d11.1192649!16s%2Fg%2F1ydxpx9y_?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D"
+             src = "https://www.google.com/maps/embed?pb=!4v1797158801489!6m8!1m7!1stcVZygqx0Hn9jR6HFOfsew!2m2!1d53.06044640341428!2d11.11945209336039!3f131.09!4f0!5f1.1924812503605782" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
         ></iframe>
     </td>
