@@ -1,101 +1,34 @@
-console.log('playbutton-generatur.js eingebunden')
-class PlaybuttonGenerator {
+render() {
+    const {
+        size = 90,
+        background = '#222222',
+        backgroundOpacity = 0.8,
+        iconColor = '#ffffff',
+        iconScale = 0.55,
+        cornerRadius = 5
+    } = this.options;
 
-    constructor(options = {}) {
-        this.options = options.options || {};
-        this.ajaxUrl = options.ajaxUrl;
-        this.nonce = options.nonce;
-        this.widget = options.widget;
-        this.onChange = options.onChange;
+    const center = size / 2;
+    const radius = center - 2;
 
-        this.render();
-    }
+    const triangleWidth = size * iconScale;
+    const triangleHeight = triangleWidth * 0.9;
 
-    async load() {
-        const response = await fetch(
-            `${this.ajaxUrl}?action=hk_widget_options&widget=${this.widget}`,
-            {
-                headers: {
-                    'X-WP-Nonce': this.nonce
-                }
-            }
-        );
-
-        const result = await response.json();
-
-        if (result.success) {
-            this.setOptions(result.data);
-        }
-
-        return result;
-    }
-
-    async save() {
-        const response = await fetch(
-            this.ajaxUrl + '?action=hk_widget_options',
-            {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-WP-Nonce': this.nonce
-                },
-                body: JSON.stringify({
-                    widget: this.widget,
-                    options: this.getOptions()
-                })
-            }
-        );
-
-        return response.json();
-    }
-
-    setOption(key, value) {
-        this.setOptions({ [key]: value });
-    }
-
-    setOptions(options) {
-        Object.assign(this.options, options);
-
-        this.render();
-
-        if (typeof this.onChange === 'function') {
-            this.onChange(this.getOptions());
-        }
-    }
-
-    getOptions() {
-        return { ...this.options };
-    }
-
-    render() {
-        const {
-            size = 90,
-            background = '#222222',
-            backgroundOpacity = 0.8,
-            iconColor = '#ffffff',
-            iconScale = 0.55,
-            cornerRadius = 5
-        } = this.options;
-
-        const center = size / 2;
-        const radius = center - 2;
-
-        const triangleWidth = size * iconScale;
-        const triangleHeight = triangleWidth * 0.9;
-
-        // Position des Dreiecks
+    // Play-Dreieck
+    const getTriangle = () => {
         const x = center - triangleWidth * 0.35;
         const y = center - triangleHeight / 2;
 
-        // Radius der Ecken
-        const r = Math.min(cornerRadius, triangleHeight / 4, triangleWidth / 4);
+        const r = Math.min(
+            cornerRadius,
+            triangleHeight / 4,
+            triangleWidth / 4
+        );
 
-        // Eckpunkte
         const leftTop = { x, y };
         const right = { x: x + triangleWidth, y: center };
         const leftBottom = { x, y: y + triangleHeight };
 
-        // Hilfsfunktion: Punkt auf der Strecke von A nach B
         const point = (a, b, distance) => {
             const length = Math.hypot(b.x - a.x, b.y - a.y);
             const factor = distance / length;
@@ -113,37 +46,56 @@ class PlaybuttonGenerator {
         const leftStart = point(leftBottom, leftTop, r);
         const leftEnd = point(leftTop, leftBottom, r);
 
-        const trianglePath = `
-            M ${topStart.x} ${topStart.y}
-            L ${topEnd.x} ${topEnd.y}
-            Q ${right.x} ${right.y} ${bottomStart.x} ${bottomStart.y}
-            L ${bottomEnd.x} ${bottomEnd.y}
-            Q ${leftBottom.x} ${leftBottom.y} ${leftStart.x} ${leftStart.y}
-            L ${leftEnd.x} ${leftEnd.y}
-            Q ${leftTop.x} ${leftTop.y} ${topStart.x} ${topStart.y}
-            Z
+        return `
+            <path
+                d="
+                    M ${topStart.x} ${topStart.y}
+                    L ${topEnd.x} ${topEnd.y}
+                    Q ${right.x} ${right.y} ${bottomStart.x} ${bottomStart.y}
+                    L ${bottomEnd.x} ${bottomEnd.y}
+                    Q ${leftBottom.x} ${leftBottom.y} ${leftStart.x} ${leftStart.y}
+                    L ${leftEnd.x} ${leftEnd.y}
+                    Q ${leftTop.x} ${leftTop.y} ${topStart.x} ${topStart.y}
+                    Z
+                "
+                fill="${iconColor}"
+            />
         `;
-        return ` <svg
+    };
+
+    // Hintergrundkreis
+    const getFüllkreis = () => `
+        <circle
+            cx="${center}"
+            cy="${center}"
+            r="${radius}"
+            fill="${background}"
+            fill-opacity="${backgroundOpacity}"
+        />
+    `;
+
+    // Außenring
+    const getAußenring = () => `
+        <circle
+            cx="${center}"
+            cy="${center}"
+            r="${radius}"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="2"
+        />
+    `;
+
+    return `
+        <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 ${size} ${size}"
             width="${size}"
             height="${size}"
         >
-            <circle
-                cx="${center}"
-                cy="${center}"
-                r="${radius}"
-                fill="${background}"
-                fill-opacity="${backgroundOpacity}"
-            />
-            <circle
-                cx="${center}"
-                cy="${center}"
-                r="${radius}"
-                fill="none"
-                stroke="#ffffff"
-                stroke-width="2"
-            />
-            <path d="${trianglePath}" fill="${iconColor}" /></svg>`
-    }
+            ${getFüllkreis()}
+            ${getAußenring()}
+            ${getTriangle()}
+        </svg>
+    `;
 }
