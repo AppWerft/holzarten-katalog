@@ -162,7 +162,7 @@ final class HOLZKATALOG_JS
     public const HK_MAKING_OF_EDITOR = 'assets/js/hk-makingof-editor.js';
     public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
     public const MULTIIMAGEMARKER_EDITOR = 'assets/js/multiimage-marker-editor.js';
-    public const PLAYBUTTONGENERATOR = 'assets/js/playbuttongenerator.js';  
+    public const PLAYBUTTONGENERATOR = 'assets/js/playbutton-generator.js';  
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
     public const FRONTEND = 'assets/js/hk-frontend.js';
