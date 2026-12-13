@@ -186,6 +186,7 @@ class PlaybuttonGenerator {
 
             return `
             <path
+                title="Inneres Dreieck: rechte Mouse startet Farbpicker"
                 d="
                     M ${topStart.x} ${topStart.y}
                     L ${topEnd.x} ${topEnd.y}
@@ -205,7 +206,8 @@ class PlaybuttonGenerator {
         // Hintergrundkreis
         const getFüllkreis = () => `
         <circle
-        data-color-part="background"
+            title="Füllkreis: rechte Mouse startet Farbpicker"
+            data-color-part="background"
             cx="${center}"
             cy="${center}"
             r="${radius}"
