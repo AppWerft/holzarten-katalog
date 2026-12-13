@@ -15,6 +15,9 @@ class PlaybuttonGenerator {
         this.wrapper.style.display = 'flex';
         this.wrapper.style.alignItems = 'center';
         this.wrapper.style.gap = '12px';
+        this.wrapper.style.display = 'flex';
+        this.wrapper.style.alignItems = 'flex-start';
+        this.wrapper.style.gap = '12px';
         this.container.after(this.wrapper);
 
         this.wrapper.appendChild(this.container);
@@ -54,7 +57,7 @@ class PlaybuttonGenerator {
         colorInput.style.opacity = '0';
         colorInput.style.padding = '0';
         colorInput.style.border = '0';
-
+        colorInput.style.alignSelf = 'flex-start';
         return colorInput;
     }
     async load() {
