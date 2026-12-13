@@ -155,6 +155,10 @@ class HOLZKATALOG_MakingOf
 
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/player-settings.php';
+                
+            include HOLZKATALOG_PLUGIN_DIR .
+                'templates/backend/playbuttoneditor.php';
+                
         }
     }
     private function secure_url(?string $url): string
