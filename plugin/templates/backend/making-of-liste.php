@@ -62,7 +62,7 @@ if (!defined('ABSPATH')) {
 
                             ?>
                             <img
-                                src="<?php echo esc_url(HOLZKATALOG_PLUGIN_PATHL . 'assets/images/' . $logo); ?>"
+                                src="<?php echo esc_url(HOLZKATALOG_PLUGIN_PATH . 'assets/images/' . $logo); ?>"
                                 alt="<?php echo esc_attr($provider); ?>"
                                 title="<?php echo esc_attr($provider); ?>"
                                 width="48"
