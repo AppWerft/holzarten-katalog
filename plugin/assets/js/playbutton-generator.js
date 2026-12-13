@@ -62,12 +62,22 @@ class PlaybuttonGenerator {
 
             // Neue Auswahlkontur erzeugen
             const selection = element.cloneNode(false);
+
             selection.removeAttribute('data-color-part');
             selection.removeAttribute('style');
             selection.removeAttribute('fill-opacity');
+
             selection.setAttribute('class', 'hk-selection');
+            selection.setAttribute('fill', 'none');
+            selection.setAttribute('stroke', '#ffffff');
+            selection.setAttribute('stroke-width', '2');
+            selection.setAttribute('stroke-dasharray', '6 4');
 
             element.parentNode.appendChild(selection);
+
+
+
+
             this.activeColorOption = element.dataset.colorPart;
 
             const color = this.options[this.activeColorOption];
