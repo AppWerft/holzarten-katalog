@@ -1,5 +1,6 @@
-console.log('playbutton-generatur.js eingebund en')
+console.log('playbutton-generatur.js eingebunden')
 class PlaybuttonGenerator {
+
     constructor(options = {}) {
         this.options = options.options || {};
         this.ajaxUrl = options.ajaxUrl;
@@ -82,37 +83,46 @@ class PlaybuttonGenerator {
         const triangleWidth = size * iconScale;
         const triangleHeight = triangleWidth * 0.9;
 
+        // Position des Dreiecks
         const x = center - triangleWidth * 0.35;
         const y = center - triangleHeight / 2;
 
-        return `
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 ${size} ${size}"
-            width="${size}"
-            height="${size}"
-        >
-            <circle
-                cx="${center}"
-                cy="${center}"
-                r="${radius}"
-                fill="${background}"
-                fill-opacity="${backgroundOpacity}"
-            />
+        // Radius der Ecken
+        const r = Math.min(cornerRadius, triangleHeight / 4, triangleWidth / 4);
 
-            <path
-                d="
-                    M ${x} ${y}
-                    Q ${x} ${y - cornerRadius} ${x + cornerRadius} ${y - cornerRadius}
-                    L ${x + triangleWidth - cornerRadius} ${center}
-                    Q ${x + triangleWidth} ${center} ${x + triangleWidth - cornerRadius} ${center + cornerRadius}
-                    L ${x + cornerRadius} ${y + triangleHeight - cornerRadius}
-                    Q ${x} ${y + triangleHeight} ${x} ${y + triangleHeight - cornerRadius}
-                    Z
-                "
-                fill="${iconColor}"
-            />
-        </svg>
-    `;
+        // Eckpunkte
+        const leftTop = { x, y };
+        const right = { x: x + triangleWidth, y: center };
+        const leftBottom = { x, y: y + triangleHeight };
+
+        // Hilfsfunktion: Punkt auf der Strecke von A nach B
+        const point = (a, b, distance) => {
+            const length = Math.hypot(b.x - a.x, b.y - a.y);
+            const factor = distance / length;
+
+            return {
+                x: a.x + (b.x - a.x) * factor,
+                y: a.y + (b.y - a.y) * factor
+            };
+        };
+
+        const topStart = point(leftTop, right, r);
+        const topEnd = point(right, leftTop, r);
+        const bottomStart = point(right, leftBottom, r);
+        const bottomEnd = point(leftBottom, right, r);
+        const leftStart = point(leftBottom, leftTop, r);
+        const leftEnd = point(leftTop, leftBottom, r);
+
+        const trianglePath = `
+            M ${topStart.x} ${topStart.y}
+            L ${topEnd.x} ${topEnd.y}
+            Q ${right.x} ${right.y} ${bottomStart.x} ${bottomStart.y}
+            L ${bottomEnd.x} ${bottomEnd.y}
+            Q ${leftBottom.x} ${leftBottom.y} ${leftStart.x} ${leftStart.y}
+            L ${leftEnd.x} ${leftEnd.y}
+            Q ${leftTop.x} ${leftTop.y} ${topStart.x} ${topStart.y}
+            Z
+        `;
+       return `<path d="${trianglePath}" fill="${iconColor}" />`
     }
 }
