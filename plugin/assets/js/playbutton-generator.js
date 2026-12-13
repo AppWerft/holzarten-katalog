@@ -16,17 +16,13 @@ class PlaybuttonGenerator {
         this.colorInput.setAttribute('data-jscolor', '{format:"hex"}');
         this.colorInput.value = this.options.background || '#222222';
         this.container.after(this.colorInput);
-         this.container.innerHTML = this.render();
-       console.log('container',this.container);
-        console.log('svg',this.container.querySelector('svg'));
-        // jscolor initialisieren
+        this.container.innerHTML = this.render();
         this.colorInput.jscolor = new JSColor(this.colorInput);
-        this.container.addEventListener('contextmenu', event => {
-            console.log('contextmenu click');
+        this.container.addEventListener('contextmenu', event => { 
             event.preventDefault();
+            const picker = document.querySelector('#background-color');
             console.log('Picker-Element:', picker);
             console.log('jscolor-Instanz:', picker?.jscolor);
-            const picker = document.querySelector('#background-color');
             if (picker?.jscolor) {
                 picker.jscolor.show();
             }
