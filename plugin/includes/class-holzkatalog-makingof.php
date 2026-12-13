@@ -101,8 +101,7 @@ class HOLZKATALOG_MakingOf
                 iconScale: 0.55,
                 cornerRadius: 5
             }
-            });
-            preview.innerHTML = generator.render();',
+            });',
                 'after'
         );
         $player_settings = self::get_player_settings();
