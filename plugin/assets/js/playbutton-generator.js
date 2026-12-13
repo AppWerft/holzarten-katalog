@@ -1,7 +1,7 @@
 console.log('playbutton-generatur.js eingebunden')
 class PlaybuttonGenerator {
 
-    constructor(container,options = {}) {    
+    constructor(container, options = {}) {
         if (!container) {
             console.error('kein container!')
             return;
@@ -12,8 +12,11 @@ class PlaybuttonGenerator {
         this.nonce = options.nonce;
         this.widget = options.widget;
         this.onChange = options.onChange;
+        console.log('Picker-Element:', picker);
+        console.log('jscolor-Instanz:', picker?.jscolor);
+
         this.container.addEventListener('contextmenu', event => {
-            console.log('contextmene click');
+            console.log('contextmenu click');
             event.preventDefault();
             const picker = document.querySelector('#background-color');
             if (picker?.jscolor) {
