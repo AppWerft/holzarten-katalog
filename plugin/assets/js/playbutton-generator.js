@@ -12,14 +12,14 @@ class PlaybuttonGenerator {
         this.container = container;
         // SVG-Einstellungen
         this.options = {
-            size: 100,
+            size: 200,
             background: '#222222',
             backgroundOpacity: 0.8,
             iconColor: '#ffffff',
             iconScale: 0.70,
             cornerRadius: 5,
-            ringColor: '#ffffff',
-            ringWidth: 1,
+            ringColor: '#000000',
+            ringWidth: 6,
             ...(config.settings || {})
         };
         this.ajaxUrl = config.ajaxUrl;
@@ -51,7 +51,7 @@ class PlaybuttonGenerator {
         this.controls.appendChild(this.colorInput);
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
-            position: 'left',
+            position: 'left ',
             closeButton : true,
             closeText: 'Schließen',
             buttonColor:'blue',
