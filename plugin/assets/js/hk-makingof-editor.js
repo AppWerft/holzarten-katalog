@@ -235,8 +235,8 @@ document.addEventListener('DOMContentLoaded', () => {
             let videoPlayer = createMakingOfPlayer(
                 videoUrl,
                 posterUrl,
-                hkMakingOf.playbuttonUrl,
-                hkMakingOf.playbuttonSize
+                hkMakingOf.svgplaybutton
+
             );
 
             playerpreviewDiv.appendChild(videoPlayer.element);
