@@ -1,9 +1,9 @@
 const createMakingOfPlayer = (
     videoUrl,
     posterUrl,
-    playbutton = null,
-    playbuttonSize = 60) => {
-
+    playbuttonsettings,
+    ) => {
+      console.log(playbuttonsettings)  
     const style = document.createElement('style');
     style.textContent = `
         .hk-video-preview {
