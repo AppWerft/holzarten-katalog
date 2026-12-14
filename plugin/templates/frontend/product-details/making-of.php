@@ -28,11 +28,7 @@ $player_config = [
     'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
 ];
 
-wp_localize_script(
-    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
-    'hkMakingOf',
-    $player_config
-);
+
 // Player
 wp_enqueue_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
@@ -49,6 +45,11 @@ wp_enqueue_script(
     [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
     HOLZKATALOG_VERSION,
     true
+);
+wp_localize_script(
+    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+    'hkMakingOf',
+    $player_config
 );
 
 ?>
