@@ -31,7 +31,7 @@ class PlaybuttonGenerator {
         this.container.after(this.wrapper);
 
         // Linker SVG-Block: feste Breite
-        this.container.style.flex = '0 0 200px';
+        this.container.style.flex = '0 0 220px';
         this.container.style.display = 'flex';
         this.container.style.alignItems = 'center';
         this.container.style.justifyContent = 'center';
