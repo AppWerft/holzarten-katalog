@@ -18,7 +18,7 @@ class PlaybuttonGenerator {
             iconColor: '#ffffff',
             iconScale: 0.70,
             cornerRadius: 5,
-            ringColor: '#000000',
+            ringColor: '#555555',
             ringWidth: 6,
             ...(config.settings || {})
         };
@@ -133,7 +133,7 @@ class PlaybuttonGenerator {
         const sliders = [
             // Text, Handle, Option, Min, Max, Default, Step
             ['Relative Dreiecksgröße', 'reltrianglesize', 'iconScale', 0, 100, 70, 1],
-            ['Ringdicke', 'ringdicke', 'ringWidth', 0, 5, 1, 1],
+            ['Ringdicke', 'ringdicke', 'ringWidth', 0, 10, 1, 1],
             ['Gesamtgröße', 'totalsize', 'size', 50, 200, 100, 5]
         ];
 
