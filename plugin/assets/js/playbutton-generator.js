@@ -109,7 +109,7 @@ class PlaybuttonGenerator {
         });
 
         this.updateSliderValues();
-
+        this.load();
     }
 
     // --------------------------------------------------
