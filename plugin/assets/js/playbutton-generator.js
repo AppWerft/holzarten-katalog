@@ -7,7 +7,7 @@ class PlaybuttonGenerator {
             return;
         }
         console.log('===constructor===')
-        console.log('config', config);
+        console.log('config', config.settings);
 
         this.container = container;
         // SVG-Einstellungen
