@@ -86,7 +86,6 @@ const createMakingOfPlayer = (
     // console.log(hkMakingOf);
 
     if (hkMakingOf) {
-        console.log('hkMakingOf:', hkMakingOf);
         console.log('Generator settings:', hkMakingOf.svgplaybutton);
         const generator = new PlaybuttonGenerator(
             button,
