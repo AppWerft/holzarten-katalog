@@ -42,6 +42,7 @@ class PlaybuttonGenerator {
             closeButton : true,
             closeText : 'Schließen',
             format: 'rgba',
+            hideOnLeave:false,
             width: 250,
             onChange: () => {
                 console.log('onClose')
