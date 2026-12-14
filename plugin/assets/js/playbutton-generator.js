@@ -20,6 +20,7 @@ class PlaybuttonGenerator {
             cornerRadius: 5,
             ringColor: '#555555',
             ringWidth: 6,
+            iconRatio : 1,
             ...(config.settings || {})
         };
         this.ajaxUrl = config.ajaxUrl;
@@ -134,6 +135,10 @@ class PlaybuttonGenerator {
             // Text, Handle, Option, Min, Max, Default, Step
             ['Relative Dreiecksgröße', 'reltrianglesize', 'iconScale', 0, 100, 70, 1],
             ['Ringdicke', 'ringdicke', 'ringWidth', 0, 10, 1, 1],
+            // Ratio des Dreiecks 
+            // (Verhältnis senkrechter Kante zu beiden anderen Kanten)
+            ['iconRatio', 'iconratio', 'iconRatio', 0.7, 1.5, 0.9, 0.1],
+            
             ['Gesamtgröße', 'totalsize', 'size', 50, 180, 100, 5]
         ];
 
@@ -169,7 +174,8 @@ class PlaybuttonGenerator {
         const values = {
             iconScale: this.options.iconScale * 100,
             ringWidth: this.options.ringWidth,
-            size: this.options.size
+            size: this.options.size,
+            iconRatio: this.options.iconRatio,
         };
 
         Object.entries(values).forEach(([option, value]) => {
@@ -373,7 +379,7 @@ class PlaybuttonGenerator {
         const radius = size / 2;
 
         const triangleWidth = size * iconScale;
-        const triangleHeight = triangleWidth * 0.9;
+       const triangleHeight = triangleWidth * iconRatio;
 
         // Dreieck
         const getTriangle = () => {

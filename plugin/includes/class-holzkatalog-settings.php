@@ -610,23 +610,10 @@ class HOLZKATALOG_Settings
     public static function save_multiimage_settings()
     {
         check_ajax_referer('hk_marker_settings', 'nonce');
-
-        
         if (!current_user_can('manage_woocommerce')) {
             error_log('MULTIIMAGE: Keine Berechtigung');
             wp_send_json_error('Keine Berechtigung.', 403);
         }
-        $settings = isset($_POST['settings'])
-            ? json_decode(wp_unslash($_POST['settings']), true)
-            : null;
-
-        error_log('MULTIIMAGE: Settings ' . print_r($settings, true));
-        check_ajax_referer('hk_marker_settings', 'nonce');
-
-        if (!current_user_can('manage_woocommerce')) {
-            wp_send_json_error('Keine Berechtigung.', 403);
-        }
-
         $settings = isset($_POST['settings'])
             ? json_decode(wp_unslash($_POST['settings']), true)
             : null;

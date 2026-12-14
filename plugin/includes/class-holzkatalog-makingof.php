@@ -109,6 +109,7 @@ class HOLZKATALOG_MakingOf
                     cornerRadius: 15,
                     ringColor: "#555555",
                     ringWidth: 6,
+                    iconRatio: 1
                 }
             });',
             'after'
