@@ -170,13 +170,18 @@ class HOLZKATALOG_MakingOf
 
             $player_config['showPlayButton'] =
                 !empty($item['show_play_button']);
-
+            // für Generator unter Liste
             wp_localize_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 'hkMakingOf',
                 $player_config
             );
-
+            // für Vorschau in Videohochlade (editor)
+            wp_localize_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+                'hkMakingOf',
+                $player_config
+            );
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
 
@@ -201,7 +206,7 @@ class HOLZKATALOG_MakingOf
                 'hkMakingOf',
                 $player_config
             );
-            error_log(print_r($player_config,true));
+            error_log(print_r($player_config, true));
             $items = self::get_all();
 
             include HOLZKATALOG_PLUGIN_DIR .
