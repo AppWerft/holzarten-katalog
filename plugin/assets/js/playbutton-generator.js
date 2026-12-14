@@ -279,18 +279,20 @@ class PlaybuttonGenerator {
     // --------------------------------------------------
 
     async load() {
-        const response = await fetch(
-            `${this.ajaxUrl}?action=hk_widget_options&widget=${this.widget}`,
-            {
-                headers: {
-                    'X-WP-Nonce': this.nonce
-                }
-            }
-        );
-       
-        console.log('LOAD URL:', `${this.ajaxUrl}?${params}`);
-        console.log('HTTP-Methode: GET');
+        const params = new URLSearchParams({
+            action: 'hk_widget_options',
+            nonce: this.nonce,
+            widget: this.widget
+        });
+
+        const url = `${this.ajaxUrl}?${params}`;
+
+        console.log('LOAD-URL:', url);
+
+        const response = await fetch(url);
         const result = await response.json();
+
+        console.log('LOAD-Antwort:', result);
 
         if (result.success) {
             this.setOptions(result.data);
