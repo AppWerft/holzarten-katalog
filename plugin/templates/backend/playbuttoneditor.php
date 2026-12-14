@@ -6,6 +6,6 @@ if (!defined('ABSPATH')) {
 
 ?>
 
-<h2>Playbutton für Videoplayer bearbeiten</h2>
+<h2>Abspielknopf für Videoplayer bearbeiten</h2>
 
 <div id="playbutton-preview"></div>
