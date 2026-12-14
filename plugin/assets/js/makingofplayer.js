@@ -3,7 +3,15 @@ const createMakingOfPlayer = (
     posterUrl,
     playbuttonsettings,
     ) => {
-      console.log(playbuttonsettings)  
+      const generator = new PlaybuttonGenerator(
+            button,
+            {
+                settings:playbuttonsettings
+            }
+        );
+        let svg = generator.render()
+        svgPlaybuttonString = generator.render(); 
+
     const style = document.createElement('style');
     style.textContent = `
         .hk-video-preview {
