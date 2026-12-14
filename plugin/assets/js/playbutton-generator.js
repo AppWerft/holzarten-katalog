@@ -39,10 +39,10 @@ class PlaybuttonGenerator {
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
             position: 'right',
-            closeButton : true,
+          //  closeButton : true,
             closeText : 'Schließen',
             format: 'rgba',
-            hideOnLeave:false,
+         //   hideOnLeave:false,
             width: 250,
             onChange: () => {
                 console.log('onClose')
