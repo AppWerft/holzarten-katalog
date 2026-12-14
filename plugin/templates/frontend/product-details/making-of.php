@@ -48,9 +48,6 @@ wp_localize_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
     'hkMakingOf',
     [
-        'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
-        'provider'       => $provider,
-        'showPlayButton' => !empty($video['show_play_button']),
         'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
     ]
 );
