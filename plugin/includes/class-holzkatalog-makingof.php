@@ -92,6 +92,9 @@ class HOLZKATALOG_MakingOf
         wp_add_inline_script(
             HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
             'const generator = new PlaybuttonGenerator(document.querySelector("#playbutton-preview"),{
+                ajaxUrl: "' . admin_url('admin-ajax.php') . '",
+                nonce: "' . wp_create_nonce('wp_rest') . '", 
+                widget: "playbutton",   
                 options: {
                     size: 100,
                     background: "red",
