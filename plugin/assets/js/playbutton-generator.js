@@ -7,7 +7,7 @@ class PlaybuttonGenerator {
             return;
         }
         this.container = container;
-        this.MAXSIZE = 180;
+        this.MAXSIZE = 150;
         // SVG-Einstellungen
         this.options = {
             size: 200,
