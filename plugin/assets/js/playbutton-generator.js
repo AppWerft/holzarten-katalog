@@ -40,16 +40,16 @@ class PlaybuttonGenerator {
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
             position: 'right',
-          //  closeButton : true,
-            closeText : 'Schließen',
+            //  closeButton : true,
+            closeText: 'Schließen',
             format: 'rgba',
-         //   hideOnLeave:false,
+            //   hideOnLeave:false,
             width: 250,
             onChange: () => {
                 console.log('onClose')
-                 // Persistierung via Ajax:
+                // Persistierung via Ajax:
                 this.save()
-               // this.updateSelection(null);
+                //this.updateSelection(null);
             }
         });
         // SVG initialisieren
@@ -272,20 +272,24 @@ class PlaybuttonGenerator {
     }
 
     async save() {
+        const body = JSON.stringify({
+            widget: this.widget,
+            options: this.getOptions()
+        }),
+            url = this.ajaxUrl + '?action=hk_widget_options';
+
         const response = await fetch(
-            this.ajaxUrl + '?action=hk_widget_options',
+            url,
             {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'X-WP-Nonce': this.nonce
                 },
-                body: JSON.stringify({
-                    widget: this.widget,
-                    options: this.getOptions()
-                })
+                body
             }
         );
+        console.log(body,url)
         console.log(response.text())
         //return response.json();
     }
