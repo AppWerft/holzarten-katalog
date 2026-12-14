@@ -106,7 +106,9 @@ class HOLZKATALOG_MakingOf
                     backgroundOpacity: 0.4,
                     iconColor: "#ffffff",
                     iconScale: 0.55,
-                    cornerRadius: 15
+                    cornerRadius: 15,
+                    ringColor: "#555555",
+                    ringWidth: 6,
                 }
             });',
             'after'
