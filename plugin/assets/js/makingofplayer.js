@@ -3,9 +3,9 @@ const createMakingOfPlayer = (
     posterUrl,
     playbuttonsettings,
     ) => {
-      const button = document.createElement('div');
+      const playbutton = document.createElement('div');
       const generator = new PlaybuttonGenerator(
-            button,
+            playbutton,
             {
                 settings:playbuttonsettings
             }
