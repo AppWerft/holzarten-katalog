@@ -6,6 +6,7 @@ class PlaybuttonGenerator {
             console.error('kein container!');
             return;
         }
+        console.log('===constructor===')
         console.log('options',options)
         this.container = container;
         this.options = {
