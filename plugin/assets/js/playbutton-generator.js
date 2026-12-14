@@ -6,9 +6,7 @@ class PlaybuttonGenerator {
             console.error('kein container!');
             return;
         }
-
         this.container = container;
-
         this.options = {
             size: 100,
             background: '#222222',
@@ -20,34 +18,29 @@ class PlaybuttonGenerator {
             ringWidth: 1,
             ...(options.options || {})
         };
-
         this.ajaxUrl = options.ajaxUrl;
         this.nonce = options.nonce;
         this.widget = options.widget;
         this.onChange = options.onChange;
-
         this.activeColorOption = null;
-
         // Wrapper
         this.wrapper = this.getWrapper();
         this.container.after(this.wrapper);
         this.wrapper.appendChild(this.container);
-
         // Slider-Tabelle
         this.sliderContainer = document.createElement('div');
         this.sliderContainer.innerHTML = this.getSliderTable();
         this.wrapper.appendChild(this.sliderContainer);
-
         // Farbpicker
         this.controls = document.createElement('div');
         this.wrapper.appendChild(this.controls);
-
         this.colorInput = this.getColorpicker();
         this.controls.appendChild(this.colorInput);
-
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
             position: 'right',
+            closeButton : true,
+            closeText : 'Schließen',
             format: 'rgba',
             width: 250,
             onChange: () => {
@@ -55,57 +48,42 @@ class PlaybuttonGenerator {
                 this.updateSelection(null);
             }
         });
-
         // SVG initialisieren
         this.container.innerHTML = this.render();
-
         // Rechtsklick auf SVG-Element
         this.container.addEventListener('contextmenu', event => {
             event.preventDefault();
-
             const element = event.target.closest('[data-color-part]');
-
             if (!element || !this.container.contains(element)) {
                 return;
             }
-
             this.activeColorOption = element.dataset.colorPart;
-
             // Walking Ants
             this.updateSelection(element);
-
             // Farbpicker
             const color = this.options[this.activeColorOption];
             this.colorInput.jscolor.fromString(color || '#ffffff');
             this.colorInput.jscolor.show();
         });
-
         // Farbänderung
         this.colorInput.addEventListener('input', () => {
             if (!this.activeColorOption) return;
-
             this.setOption(
                 this.activeColorOption,
                 this.colorInput.value
             );
         });
-
         // Slider-Änderung
         this.sliderContainer.addEventListener('input', event => {
             const input = event.target.closest('input[type="range"]');
-
             if (!input) return;
-
             const option = input.dataset.option;
             let value = Number(input.value);
-
             if (option === 'iconScale') {
                 value /= 100;
             }
-
             this.setOption(option, value);
         });
-
         this.updateSliderValues();
     }
 
@@ -216,7 +194,7 @@ class PlaybuttonGenerator {
         this.container.querySelector('.hk-selection')?.remove();
         // Keine neue Markierung, wenn kein Element übergeben wurde
         if (!element) return;
-        
+
         this.container
             .querySelectorAll('.hk-selection')
             .forEach(el => el.remove());
