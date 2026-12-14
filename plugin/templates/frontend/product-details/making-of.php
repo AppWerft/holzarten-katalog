@@ -62,10 +62,10 @@ wp_enqueue_script(
                 <div
                     class="hk-making-of"
                     data-video-url="<?php echo esc_url(
-                        $this->secure_url($video['url'])
+                        $video['url']
                     ); ?>"
                     data-poster-url="<?php echo esc_url(
-                        $this->secure_url($video['thumbnail'])
+                        $video['thumbnail']
                     ); ?>"
                     data-playbutton="<?php echo !empty($video['show_play_button']) ? '1' : '0'; ?>">
                 </div>
