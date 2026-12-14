@@ -72,7 +72,7 @@ if (!defined('ABSPATH')) {
 
                         <!-- Videovorschau -->
 
-                        <td>
+                        <td>hhhh
                             <?php if (!empty($item['url'])) : 
                                 if ($provider === 'self') : ?>
                                     <div
