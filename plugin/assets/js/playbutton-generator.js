@@ -52,9 +52,9 @@ class PlaybuttonGenerator {
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
             position: 'left ',
-            closeButton : true,
+            closeButton: true,
             closeText: 'Schließen',
-            buttonColor:'blue',
+            buttonColor: 'blue',
             format: 'rgba',
             //   hideOnLeave:false,
             width: 150,
@@ -366,8 +366,11 @@ class PlaybuttonGenerator {
             ringWidth
         } = this.options;
 
-        const center = size / 2;
-        const radius = center - 2;
+        const padding = Math.ceil(ringWidth / 2) + 1;
+        const svgSize = size + padding * 2;
+
+        const center = svgSize / 2;
+        const radius = size / 2;
 
         const triangleWidth = size * iconScale;
         const triangleHeight = triangleWidth * 0.9;
@@ -477,9 +480,9 @@ class PlaybuttonGenerator {
         return `
             <svg
                 xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 ${size+10} ${size+10}"
-                width="${size+10}"
-                height="${size+10}"
+                viewBox="0 0 ${svgSize} ${svgSize}"
+                width="${svgSize}"
+                height="${svgSize}"
             >
                 ${this.getStyles()}
 
