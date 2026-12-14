@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Bestimmung aller Videos in
+    if (!hkMakingOf) alert('hkmakingof fehlt')
     document.querySelectorAll('.hk-making-of-list-preview,.hk-making-of').forEach(element => {
 
         const videoUrl = element.dataset.videoUrl;
