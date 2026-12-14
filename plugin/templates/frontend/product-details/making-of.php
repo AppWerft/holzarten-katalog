@@ -13,6 +13,7 @@ if (!$video_id) {
 $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
 
 $provider = $video['provider'] ?? 'self';
+print_r($video);
 
 if (!$video || empty($video['url'])) {
     return;
