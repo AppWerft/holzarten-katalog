@@ -93,12 +93,11 @@ const createMakingOfPlayer = (
 
         svgPlaybutton = generator.render();
     }
-    
     button.className = 'hk-video-playbutton';
     button.innerHTML = svgPlaybutton || '';
-
+  
     wrapper.appendChild(poster);
-    wrapper.appendChild(svgPlaybutton);
+    wrapper.appendChild(button);
     container.appendChild(wrapper);
 
     wrapper.addEventListener('click', () => {
