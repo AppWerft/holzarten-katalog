@@ -3,7 +3,7 @@ const createMakingOfPlayer = (
     posterUrl,
     playbutton = null,
     playbuttonSize = 60) => {
-    
+
     const style = document.createElement('style');
     style.textContent = `
         .hk-video-preview {
@@ -83,8 +83,8 @@ const createMakingOfPlayer = (
     // Beginn Buttonarbeit:
     const button = document.createElement('div');
     let svgPlaybuttonString = '';
-   // console.log(hkMakingOf);
-    
+    // console.log(hkMakingOf);
+
     if (hkMakingOf) {
         const generator = new PlaybuttonGenerator(
             button,
@@ -95,7 +95,7 @@ const createMakingOfPlayer = (
     } else {
         console.error('kein hkMakingOf');
         return;
-    }    
+    }
     button.className = 'hk-video-playbutton';
     button.innerHTML = svgPlaybuttonString || '';
     console.log(button)
@@ -134,29 +134,13 @@ const createMakingOfPlayer = (
         }
     };
 
-    const enablePlaybutton = url => {
-        if (!url) {
-            console.error('Keine URL in enablePlaybutton!');
+    const enablePlaybutton = () => {
+        if (!button.querySelector('svg')) {
+            console.error('Kein SVG im Playbutton vorhanden!');
             return;
         }
 
-        button.style.display = 'none';
-
-        if (button.src === url && button.complete && button.naturalWidth > 0) {
-            button.style.display = 'block';
-            return;
-        }
-
-        button.onload = () => {
-            button.style.display = 'block';
-        };
-
-        button.onerror = () => {
-            button.style.display = 'none';
-            console.error('Playbutton konnte nicht geladen werden:', url);
-        };
-
-        button.src = url;
+        button.style.display = 'block';
     };
 
     const disablePlaybutton = () => {
