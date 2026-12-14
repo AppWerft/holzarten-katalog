@@ -39,8 +39,8 @@ class PlaybuttonGenerator {
         this.container.style.width = this.MAXSIZE+'px';
         this.container.style.height = this.MAXSIZE+'px';
         this.container.style.boxSizing = 'border-box';
-        this.container.style.backgroundImage =
-            `url("${config.canvasbackground}")`;
+        if (!!config.canvasbackground)
+            this.container.style.backgroundImage = `url("${config.canvasbackground}")`;
         this.wrapper.appendChild(this.container);
 
 
