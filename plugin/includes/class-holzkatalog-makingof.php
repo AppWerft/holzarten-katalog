@@ -101,7 +101,7 @@ class HOLZKATALOG_MakingOf
                 nonce: "' . wp_create_nonce('hk_widget_options') . '",
                 widget: "playbutton", 
                 editor: true,
-               canvasbackground: "' . esc_url(
+                canvasbackground: "' . esc_url(
                 wp_make_link_relative(
                     plugins_url('assets/images/playbuttons/_.png', HOLZKATALOG_PLUGIN_FILE)
                 )
@@ -128,8 +128,7 @@ class HOLZKATALOG_MakingOf
             'videoUrl'       => '',
             'posterUrl'      => '',
             'provider'       => 'self',
-            'playbuttonUrl'  => $player_settings['playbuttonUrl'],
-            'playbuttonSize' => $player_settings['playbutton_size'],
+            'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
         ];
 
@@ -202,13 +201,13 @@ class HOLZKATALOG_MakingOf
                 'hkMakingOf',
                 $player_config
             );
-
+            error_log(print_r($player_config,true));
             $items = self::get_all();
 
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-liste.php';
 
-          /*  include HOLZKATALOG_PLUGIN_DIR .
+            /*  include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/player-settings.php';
 */
             include HOLZKATALOG_PLUGIN_DIR .
@@ -251,7 +250,7 @@ class HOLZKATALOG_MakingOf
             ];
 
             $options = wp_parse_args(
-                get_option('hk_playbutton_options', []),
+                get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
                 $defaults
             );
             wp_send_json_success($options);
@@ -324,7 +323,7 @@ class HOLZKATALOG_MakingOf
             }
         }
 
-        update_option('hk_playbutton_options', $options);
+        update_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, $options);
 
         wp_send_json_success($options);
     }

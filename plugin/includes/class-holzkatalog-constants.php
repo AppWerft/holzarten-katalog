@@ -138,6 +138,7 @@ final class HOLZKATALOG_OPTIONS
     public const ALLOW_ZOOM = 'allow_zoom';
     public const DETAIL_ORDER  = 'detail_order';
     public const RELATED_SETTINGS = 'hk_related_settings';
+    public const PLAYBUTTON = 'hk_playbutton_options'
 }
 
 final class HOLZKATALOG_JS

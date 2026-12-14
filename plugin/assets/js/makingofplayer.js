@@ -55,8 +55,6 @@ const createMakingOfPlayer = (
     z-index: 11;
 }
     `;
-
-
     document.head.appendChild(style);
     const container = document.createElement('div');
     container.className = 'hk-video-preview';
