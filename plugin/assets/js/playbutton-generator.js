@@ -134,7 +134,7 @@ class PlaybuttonGenerator {
             // Text, Handle, Option, Min, Max, Default, Step
             ['Relative Dreiecksgröße', 'reltrianglesize', 'iconScale', 0, 100, 70, 1],
             ['Ringdicke', 'ringdicke', 'ringWidth', 0, 10, 1, 1],
-            ['Gesamtgröße', 'totalsize', 'size', 50, 200, 100, 5]
+            ['Gesamtgröße', 'totalsize', 'size', 50, 180, 100, 5]
         ];
 
         return `
@@ -477,9 +477,9 @@ class PlaybuttonGenerator {
         return `
             <svg
                 xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 ${size} ${size}"
-                width="${size}"
-                height="${size}"
+                viewBox="0 0 ${size+10} ${size+10}"
+                width="${size+10}"
+                height="${size+10}"
             >
                 ${this.getStyles()}
 
