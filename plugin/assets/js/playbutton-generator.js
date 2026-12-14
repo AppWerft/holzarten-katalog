@@ -137,6 +137,7 @@ class PlaybuttonGenerator {
                     </tr>
                 `
         ).join('')}
+        <tr><td colspan=2>Rechter Mausklick über Segment öffnet Farbwähler</td></tr>
             </table>
         `;
     }
