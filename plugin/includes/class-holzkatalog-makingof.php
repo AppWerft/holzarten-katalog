@@ -209,7 +209,7 @@ class HOLZKATALOG_MakingOf
                 'templates/backend/playbuttoneditor.php';
         }
     }
-    
+
     public function ajax_widget_options()
     {
         check_ajax_referer('hk_widget_options', 'nonce');
@@ -218,10 +218,46 @@ class HOLZKATALOG_MakingOf
             wp_send_json_error('Keine Berechtigung.', 403);
         }
 
-        $widget = sanitize_key($_POST['widget'] ?? '');
+        $widget = sanitize_key(
+            $_REQUEST['widget'] ?? ''
+        );
 
         if ($widget !== 'playbutton') {
             wp_send_json_error('Unbekanntes Widget.');
+        }
+
+        // -----------------------------------------
+        // GET: Einstellungen laden
+        // -----------------------------------------
+
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+
+            $defaults = [
+                'size'              => 100,
+                'background'        => '#222222',
+                'backgroundOpacity' => 0.8,
+                'iconRatio'         => 1.0,
+                'iconColor'         => '#ffffff',
+                'iconScale'         => 0.7,
+                'cornerRadius'      => 5,
+                'ringColor'         => '#ffffff',
+                'ringWidth'         => 1,
+            ];
+
+            $options = wp_parse_args(
+                get_option('hk_playbutton_options', []),
+                $defaults
+            );
+
+            wp_send_json_success($options);
+        }
+
+        // -----------------------------------------
+        // POST: Einstellungen speichern
+        // -----------------------------------------
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            wp_send_json_error('Ungültige HTTP-Methode.', 405);
         }
 
         $settings = isset($_POST['options'])
@@ -232,8 +268,6 @@ class HOLZKATALOG_MakingOf
             wp_send_json_error('Ungültige Einstellungen.');
         }
 
-        // Ab hier folgen Validierung und Speicherung.
-        // Nur erlaubte Werte übernehmen
         $options = [
             'size' => max(30, min(200, (int) ($settings['size'] ?? 100))),
 
@@ -246,13 +280,18 @@ class HOLZKATALOG_MakingOf
                 (float) ($settings['backgroundOpacity'] ?? 0.8)
             )),
 
+            'iconRatio' => max(0.7, min(
+                1.5,
+                (float) ($settings['iconRatio'] ?? 1.0)
+            )),
+
             'iconColor' => sanitize_text_field(
                 $settings['iconColor'] ?? ''
             ),
 
             'iconScale' => max(0, min(
                 1,
-                (float) ($settings['iconScale'] ?? 0.55)
+                (float) ($settings['iconScale'] ?? 0.7)
             )),
 
             'cornerRadius' => max(0, min(
@@ -272,17 +311,14 @@ class HOLZKATALOG_MakingOf
 
         // Farben prüfen
         foreach (['background', 'iconColor', 'ringColor'] as $color) {
-            if (
-                !preg_match(
-                    '/^(#[0-9a-fA-F]{3,8}|rgba?\(\s*[\d.,%\s]+\))$/',
-                    $options[$color]
-                )
-            ) {
+            if (!preg_match(
+                '/^(#[0-9a-fA-F]{3,8}|rgba?\(\s*[\d.,%\s]+\))$/',
+                $options[$color]
+            )) {
                 wp_send_json_error('Ungültige Farbe: ' . $color);
             }
         }
 
-        // Einstellungen speichern
         update_option('hk_playbutton_options', $options);
 
         wp_send_json_success($options);
