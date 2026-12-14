@@ -108,7 +108,7 @@ class HOLZKATALOG_MakingOf
                     iconScale: 0.55,
                     cornerRadius: 15,
                     ringColor: "#555555",
-                    ringWidth: 8,
+                    ringWidth: 6,
                 }
             });',
             'after'
