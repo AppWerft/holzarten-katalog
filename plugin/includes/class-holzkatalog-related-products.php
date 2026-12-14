@@ -213,7 +213,7 @@ class HOLZKATALOG_Related_Products
 ?>
 
         <section class="hk-related-products">
-
+            XXXX
             <?php if ($headline) : ?>
                 <h2><?php echo esc_html($headline); ?></h2>
             <?php endif; ?>
