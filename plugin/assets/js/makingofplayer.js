@@ -84,15 +84,16 @@ const createMakingOfPlayer = (
     const button = document.createElement('div');
     let svgPlaybutton = '';
     console.log(hkMakingOf);
-    return
-    if (playbuttonSettings) {
+    
+    if (hkMakingOf) {
         const generator = new PlaybuttonGenerator(
             button,
-            playbuttonSettings
+            hkMakingOf
         );
 
         svgPlaybutton = generator.getSVG();
     }
+    console.log(svgPlaybutton);
     button.className = 'hk-video-playbutton';
     button.innerHTML = svgPlaybutton || '';
 
