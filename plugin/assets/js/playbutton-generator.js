@@ -1,26 +1,29 @@
 
 class PlaybuttonGenerator {
-
+    static defaults = {
+        size: 100,
+        background: '#222222',
+        backgroundOpacity: 0.8,
+        iconColor: '#ffffff',
+        iconScale: 0.55,
+        cornerRadius: 5,
+        ringColor: '#ffffff',
+        ringWidth: 1,
+        iconRatio: 1
+    };
+    static MAXSIZE = 150;
+    
     constructor(container, config = {}) {
         if (!container) {
             console.error('kein container!');
             return;
         }
         this.container = container;
-        this.MAXSIZE = 150;
-        // SVG-Einstellungen
         this.options = {
-            size: 200,
-            background: '#222222',
-            backgroundOpacity: 0.8,
-            iconColor: '#ffffff',
-            iconScale: 0.70,
-            cornerRadius: 5,
-            ringColor: '#555555',
-            ringWidth: 6,
-            iconRatio: 1,
+            ...PlaybuttonGenerator.defaults,
             ...(config.settings || {})
         };
+        this.editor = config.editor === true;
         this.ajaxUrl = config.ajaxUrl;
         console.log(this.ajaxUrl)
         this.nonce = config.nonce;
@@ -32,12 +35,12 @@ class PlaybuttonGenerator {
         this.container.after(this.wrapper);
 
         // Linker SVG-Block: feste Breite
-        this.container.style.flex = `0 0 ${this.MAXSIZE}px`;
+        this.container.style.flex = `0 0 ${PlaybuttonGenerator.MAXSIZE}px`;
         this.container.style.display = 'flex';
         this.container.style.alignItems = 'center';
         this.container.style.justifyContent = 'center';
-        this.container.style.width = this.MAXSIZE+'px';
-        this.container.style.height = this.MAXSIZE+'px';
+        this.container.style.width = PlaybuttonGenerator.MAXSIZE + 'px';
+        this.container.style.height = PlaybuttonGenerator.MAXSIZE + 'px';
         this.container.style.boxSizing = 'border-box';
         if (!!config.canvasbackground)
             this.container.style.backgroundImage = `url("${config.canvasbackground}")`;
@@ -142,7 +145,7 @@ class PlaybuttonGenerator {
             // (Verhältnis senkrechter Kante zu beiden anderen Kanten)
             ['iconRatio', 'iconratio', 'iconRatio', 0.7, 1.5, 0.9, 0.1],
 
-            ['Gesamtgröße', 'totalsize', 'size', 50, this.MAXSIZE, 100, 5]
+            ['Gesamtgröße', 'totalsize', 'size', 50, PlaybuttonGenerator.MAXSIZE, 100, 5]
         ];
 
         return `

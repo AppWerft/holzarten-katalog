@@ -100,11 +100,12 @@ class HOLZKATALOG_MakingOf
                 ajaxUrl: "' . admin_url('admin-ajax.php') . '",
                 nonce: "' . wp_create_nonce('hk_widget_options') . '",
                 widget: "playbutton", 
+                editor: true,
                canvasbackground: "' . esc_url(
-    wp_make_link_relative(
-        plugins_url('assets/images/playbuttons/_.png', HOLZKATALOG_PLUGIN_FILE)
-    )
-) . '",
+                wp_make_link_relative(
+                    plugins_url('assets/images/playbuttons/_.png', HOLZKATALOG_PLUGIN_FILE)
+                )
+            ) . '",
                 settings: {
                     size: 150,
                     background: "darkgreen",
