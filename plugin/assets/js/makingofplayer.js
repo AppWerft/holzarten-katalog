@@ -91,7 +91,7 @@ const createMakingOfPlayer = (
             hkMakingOf
         );
 
-        svgPlaybutton = generator.getSVG();
+        svgPlaybutton = generator.render();
     }
     console.log(svgPlaybutton);
     button.className = 'hk-video-playbutton';
