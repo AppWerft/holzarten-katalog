@@ -32,8 +32,6 @@ const createMakingOfPlayer = (
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            width: ${playbuttonSettings?.size || 60}px;
-            height: ${playbuttonSettings?.size || 60}px;
             object-fit: contain;
             pointer-events: none;
             z-index: 11;
