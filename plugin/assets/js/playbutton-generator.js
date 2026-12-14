@@ -141,7 +141,7 @@ class PlaybuttonGenerator {
             // (Verhältnis senkrechter Kante zu beiden anderen Kanten)
             ['iconRatio', 'iconratio', 'iconRatio', 0.7, 1.5, 0.9, 0.1],
 
-            ['Gesamtgröße', 'totalsize', 'size', 50, 180, 100, 5]
+            ['Gesamtgröße', 'totalsize', 'size', 50, 200, 100, 5]
         ];
 
         return `
