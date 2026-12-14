@@ -213,7 +213,7 @@ class HOLZKATALOG_Related_Products
 ?>
 
         <section class="hk-related-products">
-            XXXX
+           
             <?php if ($headline) : ?>
                 <h2><?php echo esc_html($headline); ?></h2>
             <?php endif; ?>
@@ -235,7 +235,7 @@ class HOLZKATALOG_Related_Products
                                 <div class="hk-related-image">
                                     <?php
                                     echo wp_kses_post(
-                                        $related_product->get_image([$imageSize, $imageSize])
+                                        $related_product->get_image('full')
                                     );
                                     ?>
                                 </div>
@@ -248,10 +248,8 @@ class HOLZKATALOG_Related_Products
                         </a>
                     </article>
                 <?php endforeach; ?>
-
             </div>
         </section>
-
 <?php
     }
 }
