@@ -12,7 +12,7 @@ class PlaybuttonGenerator {
         iconRatio: 1
     };
     static MAXSIZE = 150;
-    
+
     constructor(container, config = {}) {
         if (!container) {
             console.error('kein container!');
@@ -30,6 +30,14 @@ class PlaybuttonGenerator {
         this.widget = config.widget;
         this.onChange = config.onChange;
         this.activeColorOption = null;
+        if (this.editor) {
+            this.initializeEditor(config);
+        } else {
+            this.container.innerHTML = this.render();
+        }
+
+    }
+    initializeEditor(config = {}) {
         // Wrapper
         this.wrapper = this.getWrapper();
         this.container.after(this.wrapper);
@@ -58,7 +66,7 @@ class PlaybuttonGenerator {
         this.controls.appendChild(this.colorInput);
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
-            position: 'left',
+            position: 'right',
             closeButton: true,
             closeText: 'Schließen',
             buttonColor: 'blue',
