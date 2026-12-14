@@ -287,7 +287,7 @@ class PlaybuttonGenerator {
                 }
             }
         );
-        alert('')
+       
         console.log('LOAD URL:', `${this.ajaxUrl}?${params}`);
         console.log('HTTP-Methode: GET');
         const result = await response.json();
