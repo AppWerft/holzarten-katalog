@@ -25,7 +25,6 @@ class PlaybuttonGenerator {
         };
         this.editor = config.editor === true;
         this.ajaxUrl = config.ajaxUrl;
-        console.log(this.ajaxUrl)
         this.nonce = config.nonce;
         this.widget = config.widget;
         this.onChange = config.onChange;

@@ -98,7 +98,7 @@ const createMakingOfPlayer = (
     }    
     button.className = 'hk-video-playbutton';
     button.innerHTML = svgPlaybuttonString || '';
-  
+    console.log(button)
     wrapper.appendChild(poster);
     wrapper.appendChild(button);
     container.appendChild(wrapper);
