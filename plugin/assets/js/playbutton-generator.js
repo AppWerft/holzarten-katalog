@@ -7,7 +7,8 @@ class PlaybuttonGenerator {
             return;
         }
         console.log('===constructor===')
-        console.log('options',options)
+        console.log('options',options);
+        return
         this.container = container;
         this.options = {
             size: 100,
