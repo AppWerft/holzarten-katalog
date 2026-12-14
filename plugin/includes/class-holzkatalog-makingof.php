@@ -100,7 +100,7 @@ class HOLZKATALOG_MakingOf
                 ajaxUrl: "' . admin_url('admin-ajax.php') . '",
                 nonce: "' . wp_create_nonce('hk_widget_options') . '",
                 widget: "playbutton",   
-                options: {
+                settings: {
                     size: 100,
                     background: "red",
                     backgroundOpacity: 0.8,
@@ -206,6 +206,7 @@ class HOLZKATALOG_MakingOf
                 'templates/backend/playbuttoneditor.php';
         }
     }
+    
     public function ajax_widget_options()
     {
         check_ajax_referer('hk_widget_options', 'nonce');

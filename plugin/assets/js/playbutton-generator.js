@@ -1,15 +1,16 @@
 
 class PlaybuttonGenerator {
 
-    constructor(container, options = {}) {
+    constructor(container, config = {}) {
         if (!container) {
             console.error('kein container!');
             return;
         }
         console.log('===constructor===')
-        console.log('options',options);
-        return
+        console.log('config', config);
+
         this.container = container;
+        // SVG-Einstellungen
         this.options = {
             size: 100,
             background: '#222222',
@@ -19,13 +20,17 @@ class PlaybuttonGenerator {
             cornerRadius: 5,
             ringColor: '#ffffff',
             ringWidth: 1,
-            ...(options.options || {})
+            ...(config.settings || {})
         };
-        this.ajaxUrl = options.ajaxUrl;
+        this.ajaxUrl = config.ajaxUrl;
         console.log(this.ajaxUrl)
-        this.nonce = options.nonce;
-        this.widget = options.widget;
-        this.onChange = options.onChange;
+        this.nonce = config.nonce;
+        this.widget = config.widget;
+        this.onChange = config.onChange;
+
+
+
+
         this.activeColorOption = null;
         // Wrapper
         this.wrapper = this.getWrapper();
