@@ -4,6 +4,7 @@ const createMakingOfPlayer = (
     playbuttonsettings,
     ) => {
       const playbutton = document.createElement('div');
+      playbutton.className = 'hk-video-playbutton';
       const generator = new PlaybuttonGenerator(
             playbutton,
             {
