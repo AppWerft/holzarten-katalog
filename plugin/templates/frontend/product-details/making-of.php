@@ -2,24 +2,16 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-
 $video_id = $product->get_meta('_hk_making_of_id');
-
 if (!$video_id) {
     print('keine ProduktID');
     return;
 }
-
 $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
-
 $provider = $video['provider'] ?? 'self';
-
 if (!$video || empty($video['url'])) {
     return;
 }
-
-
-
 wp_enqueue_script(
     HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
@@ -27,7 +19,6 @@ wp_enqueue_script(
     HOLZKATALOG_VERSION,
     true
 );
-// Player
 wp_enqueue_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
@@ -35,8 +26,6 @@ wp_enqueue_script(
     HOLZKATALOG_VERSION,
     true
 );
-
-// Playeraufruf
 wp_enqueue_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
@@ -49,7 +38,6 @@ wp_localize_script(
     'hkMakingOf',['svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),]
 );
 ?>
-
 <div class="hk-making-of-wrapper">
     <?php if ($provider === 'self') : ?>
         <div class="hk-video-preview" style="margin:50px 0 20px 0">
