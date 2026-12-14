@@ -66,7 +66,7 @@ class PlaybuttonGenerator {
         this.controls.appendChild(this.colorInput);
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
-            position: 'right',
+            position: 'left',
             closeButton: true,
             closeText: 'Schließen',
             buttonColor: 'blue',
