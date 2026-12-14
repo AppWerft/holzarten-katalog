@@ -99,7 +99,12 @@ class HOLZKATALOG_MakingOf
             'const generator = new PlaybuttonGenerator(document.querySelector("#playbutton-preview"),{
                 ajaxUrl: "' . admin_url('admin-ajax.php') . '",
                 nonce: "' . wp_create_nonce('hk_widget_options') . '",
-                widget: "playbutton",   
+                widget: "playbutton", 
+               canvasbackground: "' . esc_url(
+    wp_make_link_relative(
+        plugins_url('assets/images/playbuttons/_.png', HOLZKATALOG_PLUGIN_FILE)
+    )
+) . '",
                 settings: {
                     size: 150,
                     background: "darkgreen",
@@ -248,7 +253,6 @@ class HOLZKATALOG_MakingOf
                 get_option('hk_playbutton_options', []),
                 $defaults
             );
-            error_log('HK GET: ' . print_r($options, true));
             wp_send_json_success($options);
         }
 
@@ -335,7 +339,6 @@ class HOLZKATALOG_MakingOf
     public static function get_embed_url(string $provider, string $url): string
     {
         $parts = wp_parse_url($url);
-
         if (!$parts || empty($parts['host'])) {
             return '';
         }

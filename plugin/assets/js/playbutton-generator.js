@@ -6,9 +6,6 @@ class PlaybuttonGenerator {
             console.error('kein container!');
             return;
         }
-        console.log('===constructor===')
-        console.log('config', config.settings);
-
         this.container = container;
         // SVG-Einstellungen
         this.options = {
@@ -37,7 +34,8 @@ class PlaybuttonGenerator {
         this.container.style.flex = '0 0 200px';
         this.container.style.width = '200px';
         this.container.style.boxSizing = 'border-box';
-
+        this.container.style.backgroundImage =
+            `url("${config.canvasbackground}")`;
         this.wrapper.appendChild(this.container);
 
 
@@ -284,20 +282,12 @@ class PlaybuttonGenerator {
             nonce: this.nonce,
             widget: this.widget
         });
-
         const url = `${this.ajaxUrl}?${params}`;
-
-        console.log('LOAD-URL:', url);
-
         const response = await fetch(url);
         const result = await response.json();
-
-        console.log('LOAD-Antwort:', result);
-
         if (result.success) {
             this.setOptions(result.data);
         }
-
         return result;
     }
 
