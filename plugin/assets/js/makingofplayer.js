@@ -82,8 +82,8 @@ const createMakingOfPlayer = (
 
     // Beginn Buttonarbeit:
     const button = document.createElement('div');
-    let svgPlaybutton = '';
-    console.log(hkMakingOf);
+    let svgPlaybuttonString = '';
+   // console.log(hkMakingOf);
     
     if (hkMakingOf) {
         const generator = new PlaybuttonGenerator(
@@ -91,10 +91,13 @@ const createMakingOfPlayer = (
             hkMakingOf
         );
 
-        svgPlaybutton = generator.render();
-    }
+        svgPlaybuttonString = generator.render();
+    } else {
+        console.error('kein hkMakingOf');
+        return;
+    }    
     button.className = 'hk-video-playbutton';
-    button.innerHTML = svgPlaybutton || '';
+    button.innerHTML = svgPlaybuttonString || '';
   
     wrapper.appendChild(poster);
     wrapper.appendChild(button);
