@@ -85,10 +85,17 @@ const createMakingOfPlayer = (
     let svgPlaybuttonString = '';
     // console.log(hkMakingOf);
 
-    if (hkMakingOf?.svgplaybutton) {
-        new PlaybuttonGenerator(button, {
-            settings: hkMakingOf.svgplaybutton
-        });
+    if (hkMakingOf) {
+        const generator = new PlaybuttonGenerator(
+            button,
+            {
+                settings:hkMakingOf.svgplaybutton
+            }
+        );
+        svgPlaybuttonString = generator.render();
+    } else {
+        console.error('kein hkMakingOf');
+        return;
     }
     button.className = 'hk-video-playbutton';
     button.innerHTML = svgPlaybuttonString || '';
