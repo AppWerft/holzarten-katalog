@@ -54,13 +54,9 @@ wp_enqueue_script(
 ?>
 
 <div class="hk-making-of-wrapper">
-
     <?php if ($provider === 'self') : ?>
-
         <div class="hk-video-preview" style="margin:50px 0 20px 0">
-
             <?php if (!empty($video['thumbnail'])) : ?>
-
                 <div
                     class="hk-making-of"
                     data-video-url="<?php echo esc_url(
