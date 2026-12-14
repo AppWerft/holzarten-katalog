@@ -52,8 +52,9 @@ class PlaybuttonGenerator {
         this.colorInput.jscolor = new JSColor(this.colorInput, {
             smartPosition: false,
             position: 'left',
-            //  closeButton : true,
+            closeButton : true,
             closeText: 'Schließen',
+            buttonColor:'blue',
             format: 'rgba',
             //   hideOnLeave:false,
             width: 150,
