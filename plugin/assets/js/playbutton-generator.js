@@ -56,7 +56,7 @@ class PlaybuttonGenerator {
             closeText: 'Schließen',
             format: 'rgba',
             //   hideOnLeave:false,
-            width: 250,
+            width: 150,
             onChange: () => {
                 console.log('onClose')
                 // Persistierung via Ajax:
