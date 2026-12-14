@@ -96,7 +96,14 @@ class PlaybuttonGenerator {
             }
             this.setOption(option, value);
         });
+        // Slider losgelassen: Speichern
+        this.sliderContainer.addEventListener('change', event => {
+            const input = event.target.closest('input[type="range"]');
+            if (input) this.save();
+        });
+
         this.updateSliderValues();
+
     }
 
     // --------------------------------------------------
