@@ -19,6 +19,7 @@ class PlaybuttonGenerator {
             ...(options.options || {})
         };
         this.ajaxUrl = options.ajaxUrl;
+        console.log(this.ajaxUrl)
         this.nonce = options.nonce;
         this.widget = options.widget;
         this.onChange = options.onChange;
