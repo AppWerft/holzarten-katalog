@@ -101,12 +101,12 @@ class HOLZKATALOG_MakingOf
                 nonce: "' . wp_create_nonce('hk_widget_options') . '",
                 widget: "playbutton",   
                 settings: {
-                    size: 100,
-                    background: "red",
-                    backgroundOpacity: 0.8,
+                    size: 200,
+                    background: "darkgreen",
+                    backgroundOpacity: 0.4,
                     iconColor: "#ffffff",
                     iconScale: 0.55,
-                    cornerRadius: 5
+                    cornerRadius: 15
                 }
             });',
             'after'

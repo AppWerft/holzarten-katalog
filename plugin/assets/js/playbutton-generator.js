@@ -17,7 +17,7 @@ class PlaybuttonGenerator {
             backgroundOpacity: 0.8,
             iconColor: '#ffffff',
             iconScale: 0.70,
-            cornerRadius: 15,
+            cornerRadius: 5,
             ringColor: '#000000',
             ringWidth: 6,
             ...(config.settings || {})
