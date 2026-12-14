@@ -20,7 +20,7 @@ class PlaybuttonGenerator {
             cornerRadius: 5,
             ringColor: '#555555',
             ringWidth: 6,
-            iconRatio : 1,
+            iconRatio: 1,
             ...(config.settings || {})
         };
         this.ajaxUrl = config.ajaxUrl;
@@ -138,7 +138,7 @@ class PlaybuttonGenerator {
             // Ratio des Dreiecks 
             // (Verhältnis senkrechter Kante zu beiden anderen Kanten)
             ['iconRatio', 'iconratio', 'iconRatio', 0.7, 1.5, 0.9, 0.1],
-            
+
             ['Gesamtgröße', 'totalsize', 'size', 50, 180, 100, 5]
         ];
 
@@ -304,10 +304,9 @@ class PlaybuttonGenerator {
         data.append('nonce', this.nonce);
         data.append('widget', this.widget);
         data.append('options', JSON.stringify(this.getOptions()));
-
-        console.log('Nonce:', this.nonce);
-        console.log('POST-Daten:', data.toString());
-
+        console.log('SAVE – this.options:', this.options);
+        console.log('SAVE – getOptions():', this.getOptions());
+        console.log('SAVE – JSON:', JSON.stringify(this.getOptions()));
         const response = await fetch(this.ajaxUrl, {
             method: 'POST',
             headers: {
@@ -380,7 +379,7 @@ class PlaybuttonGenerator {
         const radius = size / 2;
 
         const triangleWidth = size * iconScale;
-       const triangleHeight = triangleWidth * iconRatio;
+        const triangleHeight = triangleWidth * iconRatio;
 
         // Dreieck
         const getTriangle = () => {
