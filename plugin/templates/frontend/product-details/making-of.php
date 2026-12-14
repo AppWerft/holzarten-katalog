@@ -28,7 +28,13 @@ $player_config = [
     'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
 ];
 
-
+ wp_enqueue_script(
+    HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
+    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
+    [],
+    HOLZKATALOG_VERSION,
+    true
+);   
 // Player
 wp_enqueue_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
