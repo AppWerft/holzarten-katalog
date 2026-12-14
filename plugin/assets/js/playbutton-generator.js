@@ -46,7 +46,9 @@ class PlaybuttonGenerator {
             width: 250,
             onChange: () => {
                 console.log('onClose')
-                this.updateSelection(null);
+                 // Persistierung via Ajax:
+                this.save()
+               // this.updateSelection(null);
             }
         });
         // SVG initialisieren
