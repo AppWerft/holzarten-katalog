@@ -64,28 +64,19 @@ wp_localize_script(
                                         ); ?>"
                     data-playbutton="<?php echo !empty($video['show_play_button']) ? '1' : '0'; ?>">
                 </div>
-
             <?php else : ?>
-
                 <button type="button" class="button hk-video-play">
                     Video abspielen
                 </button>
-
             <?php endif; ?>
-
         </div>
-
     <?php elseif ($provider === 'youtube' || $provider === 'odysee') : ?>
-
         <?php
         $embed_url = HOLZKATALOG_MakingOf::get_embed_url(
             $provider,
             $video['url']
         );
-        ?>
-
-        <?php if ($embed_url) : ?>
-
+        if ($embed_url) : ?>
             <iframe
                 src="<?php echo esc_url($embed_url); ?>"
                 width="560"
@@ -95,9 +86,6 @@ wp_localize_script(
                 allowfullscreen
                 style="width:100%; max-width:100%; aspect-ratio:16/9; border:0;">
             </iframe>
-
-        <?php endif; ?>
-
-    <?php endif; ?>
-
+        <?php endif; 
+    endif; ?>
 </div>
