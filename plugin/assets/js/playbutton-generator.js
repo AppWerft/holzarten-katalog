@@ -32,8 +32,11 @@ class PlaybuttonGenerator {
 
         // Linker SVG-Block: feste Breite
         this.container.style.flex = '0 0 200px';
+        this.container.style.display = 'flex';
+        this.container.style.alignItems = 'center';
+        this.container.style.justifyContent = 'center';
         this.container.style.width = '220px';
-         this.container.style.height = '220px';
+        this.container.style.height = '220px';
         this.container.style.boxSizing = 'border-box';
         this.container.style.backgroundImage =
             `url("${config.canvasbackground}")`;
