@@ -21,10 +21,8 @@ if (!empty($products)) : ?>
 
                     <?php if (!empty($settings['image'])) : ?>
                         <?php
-                        error_log($settings['image_size']);
                         echo wp_kses_post(
                             $related_product->get_image('full')
-                           // $related_product->get_image([$settings['image_size'], $settings['image_size']])
                         );
                         ?>
                     <?php endif; ?>
