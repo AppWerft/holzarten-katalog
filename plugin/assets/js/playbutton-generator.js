@@ -285,7 +285,7 @@ class PlaybuttonGenerator {
                 })
             }
         );
-
+        console.log(response.text())
         return response.json();
     }
 
