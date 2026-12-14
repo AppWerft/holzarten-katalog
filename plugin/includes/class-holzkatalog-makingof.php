@@ -21,6 +21,11 @@ class HOLZKATALOG_MakingOf
         add_action('admin_init', [$this, 'save']);
         add_action('admin_init', [$this, 'save_player_settings']);
         add_action('admin_post_hk_delete_making_of', [$this, 'handle_delete']);
+        // Endpunkt für Playbuttongenerator:
+        add_action(
+            'wp_ajax_hk_widget_options',
+            [$this, 'ajax_widget_options']
+        );
     }
 
     public function handle_delete()
@@ -93,7 +98,7 @@ class HOLZKATALOG_MakingOf
             HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
             'const generator = new PlaybuttonGenerator(document.querySelector("#playbutton-preview"),{
                 ajaxUrl: "' . admin_url('admin-ajax.php') . '",
-                nonce: "' . wp_create_nonce('wp_rest') . '", 
+                nonce: "' . wp_create_nonce('hk_widget_options') . '",
                 widget: "playbutton",   
                 options: {
                     size: 100,
@@ -201,6 +206,84 @@ class HOLZKATALOG_MakingOf
                 'templates/backend/playbuttoneditor.php';
         }
     }
+    public function ajax_widget_options()
+    {
+        check_ajax_referer('hk_widget_options', 'nonce');
+
+        if (!current_user_can('manage_woocommerce')) {
+            wp_send_json_error('Keine Berechtigung.', 403);
+        }
+
+        $widget = sanitize_key($_POST['widget'] ?? '');
+
+        if ($widget !== 'playbutton') {
+            wp_send_json_error('Unbekanntes Widget.');
+        }
+
+        $settings = isset($_POST['options'])
+            ? json_decode(wp_unslash($_POST['options']), true)
+            : null;
+
+        if (!is_array($settings)) {
+            wp_send_json_error('Ungültige Einstellungen.');
+        }
+
+        // Ab hier folgen Validierung und Speicherung.
+        // Nur erlaubte Werte übernehmen
+        $options = [
+            'size' => max(30, min(200, (int) ($settings['size'] ?? 100))),
+
+            'background' => sanitize_text_field(
+                $settings['background'] ?? ''
+            ),
+
+            'backgroundOpacity' => max(0, min(
+                1,
+                (float) ($settings['backgroundOpacity'] ?? 0.8)
+            )),
+
+            'iconColor' => sanitize_text_field(
+                $settings['iconColor'] ?? ''
+            ),
+
+            'iconScale' => max(0, min(
+                1,
+                (float) ($settings['iconScale'] ?? 0.55)
+            )),
+
+            'cornerRadius' => max(0, min(
+                100,
+                (int) ($settings['cornerRadius'] ?? 5)
+            )),
+
+            'ringColor' => sanitize_text_field(
+                $settings['ringColor'] ?? '#ffffff'
+            ),
+
+            'ringWidth' => max(0, min(
+                20,
+                (int) ($settings['ringWidth'] ?? 1)
+            )),
+        ];
+
+        // Farben prüfen
+        foreach (['background', 'iconColor', 'ringColor'] as $color) {
+            if (
+                !preg_match(
+                    '/^(#[0-9a-fA-F]{3,8}|rgba?\(\s*[\d.,%\s]+\))$/',
+                    $options[$color]
+                )
+            ) {
+                wp_send_json_error('Ungültige Farbe: ' . $color);
+            }
+        }
+
+        // Einstellungen speichern
+        update_option('hk_playbutton_options', $options);
+
+        wp_send_json_success($options);
+    }
+
 
     private function secure_url(?string $url): string
     {
