@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Bestimmung aller Videos in
-    
+    alert('')
     if (hkMakingOf == undefined) alert('hkmakingof fehlt')
     document.querySelectorAll('.hk-making-of-list-preview,.hk-making-of').forEach(element => {
 
