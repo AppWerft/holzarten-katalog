@@ -1,10 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
-
+    // Bestimmung aller Videos in
     document.querySelectorAll('.hk-making-of-list-preview').forEach(element => {
 
         const videoUrl = element.dataset.videoUrl;
         const posterUrl = element.dataset.posterUrl;
-
 
         if (!videoUrl || !posterUrl) {
             element.textContent = 'Noch keine Videovorschau verfügbar.';
@@ -14,8 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
         let videoPlayer = createMakingOfPlayer(
             videoUrl,
             posterUrl,
-            hkMakingOf.playbuttonUrl,
-            hkMakingOf.playbuttonSize,
+            hkMakingOf.svgplaybutton
+            
         );
 
         element.appendChild(videoPlayer.element);
