@@ -272,26 +272,26 @@ class PlaybuttonGenerator {
     }
 
     async save() {
-        const body = JSON.stringify({
-            widget: this.widget,
-            options: this.getOptions()
-        });
+        const data = new URLSearchParams();
 
-        const url = this.ajaxUrl + '?action=hk_widget_options';
+        data.append('action', 'hk_widget_options');
+        data.append('nonce', this.nonce);
+        data.append('widget', this.widget);
+        data.append('options', JSON.stringify(this.getOptions()));
 
-        const response = await fetch(url, {
+        console.log('Nonce:', this.nonce);
+        console.log('POST-Daten:', data.toString());
+
+        const response = await fetch(this.ajaxUrl, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
-                'X-WP-Nonce': this.nonce
+                'Content-Type': 'application/x-www-form-urlencoded',
             },
-            body
+            body: data
         });
 
-        const result = await response.text();
-
-        console.log('HTTP-Status:', response.status);
-        console.log('Server-Antwort:', result);
+        const result = await response.json();
+        console.log(result);
 
         return result;
     }
