@@ -369,7 +369,8 @@ class PlaybuttonGenerator {
             iconScale,
             cornerRadius,
             ringColor,
-            ringWidth
+            ringWidth,
+            iconRatio
         } = this.options;
 
         const padding = Math.ceil(ringWidth / 2) + 1;
