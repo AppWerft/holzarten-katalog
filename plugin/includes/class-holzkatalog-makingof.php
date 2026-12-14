@@ -263,7 +263,7 @@ class HOLZKATALOG_MakingOf
         $settings = isset($_POST['options'])
             ? json_decode(wp_unslash($_POST['options']), true)
             : null;
-
+        error_log('HK DECODED: ' . print_r($settings, true));
         if (!is_array($settings)) {
             wp_send_json_error('Ungültige Einstellungen.');
         }
