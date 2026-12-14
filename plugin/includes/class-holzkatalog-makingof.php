@@ -101,7 +101,7 @@ class HOLZKATALOG_MakingOf
                 nonce: "' . wp_create_nonce('hk_widget_options') . '",
                 widget: "playbutton",   
                 settings: {
-                    size: 200,
+                    size: 150,
                     background: "darkgreen",
                     backgroundOpacity: 0.4,
                     iconColor: "#ffffff",
