@@ -208,9 +208,9 @@ class HOLZKATALOG_MakingOf
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-liste.php';
 
-            include HOLZKATALOG_PLUGIN_DIR .
+          /*  include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/player-settings.php';
-
+*/
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/playbuttoneditor.php';
         }
