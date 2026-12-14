@@ -27,15 +27,19 @@ class PlaybuttonGenerator {
         this.nonce = config.nonce;
         this.widget = config.widget;
         this.onChange = config.onChange;
-
-
-
-
         this.activeColorOption = null;
         // Wrapper
         this.wrapper = this.getWrapper();
         this.container.after(this.wrapper);
+
+        // Linker SVG-Block: feste Breite
+        this.container.style.flex = '0 0 200px';
+        this.container.style.width = '200px';
+        this.container.style.boxSizing = 'border-box';
+
         this.wrapper.appendChild(this.container);
+
+
         // Slider-Tabelle
         this.sliderContainer = document.createElement('div');
         this.sliderContainer.innerHTML = this.getSliderTable();
