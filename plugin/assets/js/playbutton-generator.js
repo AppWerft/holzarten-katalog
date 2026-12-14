@@ -7,6 +7,7 @@ class PlaybuttonGenerator {
             return;
         }
         this.container = container;
+        this.MAXSIZE = 180;
         // SVG-Einstellungen
         this.options = {
             size: 200,
@@ -35,8 +36,8 @@ class PlaybuttonGenerator {
         this.container.style.display = 'flex';
         this.container.style.alignItems = 'center';
         this.container.style.justifyContent = 'center';
-        this.container.style.width = '220px';
-        this.container.style.height = '220px';
+        this.container.style.width = this.MAXSIZE+'px';
+        this.container.style.height = this.MAXSIZE+'px';
         this.container.style.boxSizing = 'border-box';
         this.container.style.backgroundImage =
             `url("${config.canvasbackground}")`;
@@ -141,7 +142,7 @@ class PlaybuttonGenerator {
             // (Verhältnis senkrechter Kante zu beiden anderen Kanten)
             ['iconRatio', 'iconratio', 'iconRatio', 0.7, 1.5, 0.9, 0.1],
 
-            ['Gesamtgröße', 'totalsize', 'size', 50, 200, 100, 5]
+            ['Gesamtgröße', 'totalsize', 'size', 50, this.MAXSIZE, 100, 5]
         ];
 
         return `
