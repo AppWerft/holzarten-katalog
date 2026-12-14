@@ -19,8 +19,8 @@ if (!$video || empty($video['url'])) {
 
 $player_config = [
     'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
-    'videoUrl'       => $this->secure_url($video['url']),
-    'posterUrl'      => $this->secure_url($video['thumbnail'] ?? ''),
+    'videoUrl'       => $video['url'],
+    'posterUrl'      => $video['thumbnail'] ?? '',
     'provider'       => $provider,
     'showPlayButton' => !empty($video['show_play_button']),
     'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
