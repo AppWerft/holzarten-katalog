@@ -3,6 +3,7 @@ const createMakingOfPlayer = (
     posterUrl,
     playbuttonsettings,
     ) => {
+      const button = document.createElement('div');
       const generator = new PlaybuttonGenerator(
             button,
             {
@@ -89,7 +90,7 @@ const createMakingOfPlayer = (
 
 
     // Beginn Buttonarbeit:
-    const button = document.createElement('div');
+   
     let svgPlaybuttonString = '';
     // console.log(hkMakingOf);
 
