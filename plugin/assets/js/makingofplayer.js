@@ -131,16 +131,16 @@ const createMakingOfPlayer = (
     };
 
     const enablePlaybutton = () => {
-        if (!button.querySelector('svg')) {
+        if (!playbutton.querySelector('svg')) {
             console.error('Kein SVG im Playbutton vorhanden!');
             return;
         }
 
-        button.style.display = 'block';
+        playbutton.style.display = 'block';
     };
 
     const disablePlaybutton = () => {
-        button.style.display = 'none';
+        playbutton.style.display = 'none';
     };
 
     setVideourl(videoUrl);
