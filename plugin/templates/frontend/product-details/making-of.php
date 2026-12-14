@@ -11,9 +11,26 @@ if (!$video_id) {
 
 $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
 
+$provider = $video['provider'] ?? 'self';
+
 if (!$video || empty($video['url'])) {
     return;
 }
+
+$player_config = [
+    'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
+    'videoUrl'       => $this->secure_url($video['url']),
+    'posterUrl'      => $this->secure_url($video['thumbnail'] ?? ''),
+    'provider'       => $provider,
+    'showPlayButton' => !empty($video['show_play_button']),
+    'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
+];
+
+wp_localize_script(
+    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+    'hkMakingOf',
+    $player_config
+);
 // Player
 wp_enqueue_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
@@ -22,6 +39,7 @@ wp_enqueue_script(
     HOLZKATALOG_VERSION,
     true
 );
+
 // Playeraufruf
 wp_enqueue_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
@@ -31,56 +49,25 @@ wp_enqueue_script(
     true
 );
 
-$provider = $video['provider'] ?? 'self';
 ?>
 
-<div class="hk-making-of">
+<div class="hk-making-of-wrapper">
 
     <?php if ($provider === 'self') : ?>
 
         <div class="hk-video-preview" style="margin:50px 0 20px 0">
 
-            <video
-                controls
-                preload="none"
-                poster="<?php echo esc_url($video['thumbnail'] ?? ''); ?>"
-                style="display:none; width:100%; height:auto;">
-                <source src="<?php echo esc_url($video['url']); ?>">
-            </video>
-
             <?php if (!empty($video['thumbnail'])) : ?>
 
-                <div class="hk-video-poster-wrapper"
-                    style="position:relative; cursor:pointer;">
-
-                    <img
-                        class="hk-video-poster"
-                        src="<?php echo esc_url($video['thumbnail']); ?>"
-                        alt="<?php echo esc_attr($video['title'] ?? 'Video'); ?>"
-                        title="Video abspielen"
-                        style="display:block; width:100%; height:auto;">
-
-                    <?php if (!empty($video['show_play_button'])) : ?>
-
-                        <img
-                            class="hk-video-playbutton"
-                            src="<?php echo esc_url(
-                                        HOLZKATALOG_PLUGIN_URL .
-                                            'assets/images/holz-playbutton.svg'
-                                    ); ?>"
-                            alt="Video abspielen"
-                            style="
-                                position:absolute;
-                                top:50%;
-                                left:50%;
-                                transform:translate(-50%,-50%);
-                                width:80px;
-                                height:80px;
-                                pointer-events:none;
-                            ">
-
-                    <?php endif; ?>
-
+                <div
+                    class="hk-making-of"
+                    data-video-url="<?php echo esc_url(
+                        $this->secure_url($video['url'])
+                    ); ?>"
+                    data-poster-url="<?php echo esc_url(
+                        $this->secure_url($video['thumbnail'])
+                    ); ?>"
+                    data-playbutton="<?php echo !empty($video['show_play_button']) ? '1' : '0'; ?>">
                 </div>
 
             <?php else : ?>
