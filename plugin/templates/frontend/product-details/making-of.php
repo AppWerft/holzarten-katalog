@@ -18,14 +18,7 @@ if (!$video || empty($video['url'])) {
     return;
 }
 
-$player_config = [
-    'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
-    'videoUrl'       => wp_make_link_relative($video['url']),
-    'posterUrl'      => wp_make_link_relative($video['thumbnail']) ?? '',
-    'provider'       => $provider,
-    'showPlayButton' => !empty($video['show_play_button']),
-    'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
-];
+
 
 wp_enqueue_script(
     HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
@@ -54,7 +47,14 @@ wp_enqueue_script(
 wp_localize_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
     'hkMakingOf',
-    $player_config
+    [
+        'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
+        'videoUrl'       => wp_make_link_relative($video['url']),
+        'posterUrl'      => wp_make_link_relative($video['thumbnail']) ?? '',
+        'provider'       => $provider,
+        'showPlayButton' => !empty($video['show_play_button']),
+        'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
+    ]
 );
 
 ?>
@@ -65,13 +65,7 @@ wp_localize_script(
             <?php if (!empty($video['thumbnail'])) : ?>
                 <div
                     class="hk-making-of"
-                    data-video-url="<?php echo esc_url(
-                                        wp_make_link_relative($video['url'])
-                                    ); ?>"
-                    data-poster-url="<?php echo esc_url(
-                                            wp_make_link_relative($video['thumbnail'])
-                                        ); ?>"
-                    data-playbutton="<?php echo !empty($video['show_play_button']) ? '1' : '0'; ?>">
+                   data-playbutton="<?php echo !empty($video['show_play_button']) ? '1' : '0'; ?>">
                 </div>
 
             <?php else : ?>
