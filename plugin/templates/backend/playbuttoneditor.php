@@ -4,8 +4,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+
+
+HOLZKATALOG_Adminheader::render(
+        'Abspielknopf für Videoplayer bearbeiten',
+        'Hier kann insbesondere der PLAY-Button gestaltet werden.'
+    );
 ?>
-
-<h2>Abspielknopf für Videoplayer bearbeiten</h2>
-
 <div id="playbutton-preview"></div>
