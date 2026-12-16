@@ -440,29 +440,29 @@ class HOLZKATALOG_WooCommerce
      * Synchronisierung über Admin-Aktion starten.
      */
     public function handle_sync()
-    {public function handle_sync()
-{
-    error_log('HK: handle_sync() gestartet');
 
-    if (!current_user_can('manage_options')) {
-        wp_die('Keine Berechtigung.');
-    }
+    {
+        error_log('HK: handle_sync() gestartet');
 
-    check_admin_referer(
-        'hk_sync_woocommerce',
-        'hk_sync_nonce'
-    );
+        if (!current_user_can('manage_options')) {
+            wp_die('Keine Berechtigung.');
+        }
 
-    $result = $this->sync_attributes();
+        check_admin_referer(
+            'hk_sync_woocommerce',
+            'hk_sync_nonce'
+        );
 
-    error_log('HK: sync_attributes Ergebnis: ' . print_r($result, true));
+        $result = $this->sync_attributes();
 
-    if (is_wp_error($result)) {
-        error_log('HK: Synchronisierungsfehler: ' . $result->get_error_message());
-        wp_die(esc_html($result->get_error_message()));
-    }
+        error_log('HK: sync_attributes Ergebnis: ' . print_r($result, true));
 
-    // Rest unverändert
+        if (is_wp_error($result)) {
+            error_log('HK: Synchronisierungsfehler: ' . $result->get_error_message());
+            wp_die(esc_html($result->get_error_message()));
+        }
+
+        // Rest unverändert
         if (!current_user_can('manage_options')) {
             wp_die('Keine Berechtigung.');
         }
