@@ -10,16 +10,17 @@ class HOLZKATALOG_Dashboard
      * Initialisierung
      */
     public static function init(): void
-    {
-        add_filter('screen_layout_columns', function ($columns) {
-            $columns['dashboard'] = 3;
-            return $columns;
-        });
-        add_action(
-            'wp_dashboard_setup',
-            [self::class, 'register_dashboard_widget']
-        );
-    }
+{
+    add_filter('screen_layout_columns', function ($columns) {
+        $columns['dashboard'] = 3;
+        return $columns;
+    });
+
+    add_action(
+        'wp_dashboard_setup',
+        [self::class, 'register_dashboard_widget']
+    );
+}
 
     /**
      * Dashboard-Widget registrieren
