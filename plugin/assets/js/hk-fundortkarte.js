@@ -159,6 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Karte hinschieben:
   if (bounds.isValid()) {
     if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
+      console.log('equals');
       map.setView(bounds.getCenter(), 14);
     } else {
       map.fitBounds(bounds, {
@@ -166,5 +167,5 @@ document.addEventListener("DOMContentLoaded", () => {
         maxZoom: 14,
       });
     }
-  }
+  } else console.log('bounds invalid')
 });
