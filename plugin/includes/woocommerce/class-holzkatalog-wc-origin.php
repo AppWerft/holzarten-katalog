@@ -66,7 +66,7 @@ class HOLZKATALOG_WC_Origin
         }
     }
 
-    public static function register_zoomlevel_attribute()
+    /*public static function register_zoomlevel_attribute()
     {
         if (!function_exists('wc_create_attribute')) {
             return;
@@ -96,7 +96,7 @@ class HOLZKATALOG_WC_Origin
                 wp_insert_term((string) $zoom, 'pa_zoomlevel');
             }
         }
-    }
+    }*/
     public static function register_zoomlevel_terms()
     {
         if (!taxonomy_exists('pa_zoomlevel')) {

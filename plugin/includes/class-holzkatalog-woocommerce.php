@@ -58,7 +58,7 @@ class HOLZKATALOG_WooCommerce
             3
         );
         add_action(
-            'admin_init',
+            'woocommerce_after_register_taxonomy',
             [$this, 'maybe_sync_pending'],
             20
         );
@@ -104,13 +104,6 @@ class HOLZKATALOG_WooCommerce
             return;
         }
 
-        // Sicherstellen, dass das globale Attribut existiert.
-        //   $this->register_attribute();
-
-
-
-
-
 
         // WooCommerce muss die Taxonomie bereits registriert haben.
         if (!taxonomy_exists('pa_holzart')) {
@@ -129,8 +122,8 @@ class HOLZKATALOG_WooCommerce
      * Globales Produktattribut anlegen.
      */
     public function register_attribute()
-    {
-        error_log('HK: register_attribute() aufgerufen');
+    {   error_log('HK: register_attribute() BACKTRACE: ' . wp_debug_backtrace_summary());
+       
 
         if (!function_exists('wc_create_attribute')) {
             error_log('HK: wc_create_attribute() nicht verfügbar');
@@ -180,14 +173,6 @@ class HOLZKATALOG_WooCommerce
         if (function_exists('wc_get_attribute_taxonomies')) {
             wc_get_attribute_taxonomies();
         }
-
-        error_log(
-            'HK: Taxonomie pa_' . self::ATTRIBUTE_SLUG .
-                ' registriert: ' .
-                (taxonomy_exists(wc_attribute_taxonomy_name(self::ATTRIBUTE_SLUG))
-                    ? 'JA'
-                    : 'NEIN')
-        );
     }
 
 
