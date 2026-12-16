@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 set -euo pipefail
@@ -77,11 +78,24 @@ if [[ "$RELEASE" == true ]]; then
         exit 1
     fi
 
+    echo "Remote-Tags aktualisieren ..."
+
+    git fetch origin --tags
+
+    # Lokalen Tag prüfen
     if git rev-parse "$TAG" >/dev/null 2>&1; then
         echo "FEHLER: Git-Tag $TAG existiert bereits."
         exit 1
     fi
 
+    # Remote-Tag prüfen
+    if git ls-remote --exit-code --tags origin "refs/tags/$TAG" \
+        >/dev/null 2>&1; then
+        echo "FEHLER: Git-Tag $TAG existiert bereits auf GitHub."
+        exit 1
+    fi
+
+    # GitHub-Release prüfen
     if gh release view "$TAG" >/dev/null 2>&1; then
         echo "FEHLER: GitHub-Release $TAG existiert bereits."
         exit 1
@@ -152,6 +166,7 @@ git ls-files -z | while IFS= read -r -d '' FILE; do
     fi
 
 done
+
 # --------------------------------------------------
 # Commit erstellen
 # --------------------------------------------------
@@ -192,7 +207,6 @@ echo "5. GitHub- und WordPress-Pakete erstellen ..."
 
 TEMP=$(mktemp -d)
 trap 'rm -rf "$TEMP"' EXIT
-
 
 # --------------------------------------------------
 # Lokales LocalWP-Plugin aktualisieren
@@ -262,4 +276,41 @@ echo "Pakete erstellt:"
 echo "  GitHub:    $ZIP"
 echo "  WordPress: $WP_ZIP"
 
-echo "Deployment abgeschlossen."
+# --------------------------------------------------
+# GitHub Release erstellen
+# --------------------------------------------------
+
+if [[ "$RELEASE" == true ]]; then
+
+    echo "7. Git-Tag $TAG erstellen ..."
+
+    git tag -a "$TAG" -m "Release $TAG"
+    git push origin "$TAG"
+
+    echo "8. GitHub-Release veröffentlichen ..."
+
+    gh release create "$TAG" "$ZIP" \
+        --title "$TAG" \
+        --generate-notes
+
+    echo "GitHub-Release $TAG erfolgreich erstellt."
+
+fi
+
+# --------------------------------------------------
+# Abschluss
+# --------------------------------------------------
+
+echo
+echo "----------------------------------------"
+
+if [[ "$RELEASE" == true ]]; then
+    echo "Release $TAG erfolgreich erstellt."
+else
+    echo "Entwicklungs-Deployment erfolgreich."
+fi
+
+echo "GitHub-ZIP:    $ZIP"
+echo "WordPress-ZIP: $WP_ZIP"
+echo "LocalWP:       $TARGET"
+echo "----------------------------------------"
