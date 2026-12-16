@@ -134,6 +134,18 @@ class HOLZKATALOG_WooCommerce
 
         error_log('HK: Vorhandene Attribut-ID: ' . $attribute_id);
 
+error_log(
+    'HK: WooCommerce Attribute: ' .
+    print_r(wc_get_attribute_taxonomies(), true)
+);
+
+error_log(
+    'HK: pa_holzart exists: ' .
+    (taxonomy_exists('pa_holzart') ? 'JA' : 'NEIN')
+);
+
+        error_log('HK: Vorhandene Attribut-ID: ' . $attribute_id);
+
         if (!$attribute_id) {
             $result = wc_create_attribute([
                 'name'         => self::ATTRIBUTE_NAME,
