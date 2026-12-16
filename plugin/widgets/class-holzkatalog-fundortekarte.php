@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
  */
 class HOLZKATALOG_Fundortkarte
 {
-    public static function shortcode(array $atts):string
+    public static function shortcode(array $atts): string
     {
         $atts = shortcode_atts([
             'height' => '500px',
@@ -158,18 +158,20 @@ class HOLZKATALOG_Fundortkarte
             true
         );
 
-        // MultiImageMarker Editor
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MULTIIMAGEMARKER_EDITOR,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::D3,
-                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
+        // MultiImageMarker Editor nur im Backend
+        if (is_admin()) {
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MULTIIMAGEMARKER_EDITOR,
+                [
+                    HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                    HOLZKATALOG_SCRIPT_HANDLES::D3,
+                    HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
+                ],
+                HOLZKATALOG_VERSION,
+                true
+            );
+        }
 
         // Fundortkarte
         wp_enqueue_script(
@@ -187,14 +189,15 @@ class HOLZKATALOG_Fundortkarte
             true
         );
 
-        wp_localize_script(
-            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
-            'hkMarkerSettings',
-            [
-                'ajaxUrl' => admin_url('admin-ajax.php'),
-                'nonce'   => wp_create_nonce('hk_marker_settings'),
-               
-            ]
-        );
+        if (is_admin()) {
+            wp_localize_script(
+                HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+                'hkMarkerSettings',
+                [
+                    'ajaxUrl' => admin_url('admin-ajax.php'),
+                    'nonce'   => wp_create_nonce('hk_marker_settings'),
+                ]
+            );
+        }
     }
 }
