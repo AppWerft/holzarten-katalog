@@ -4,8 +4,12 @@ set -euo pipefail
 
 PROJECT="$HOME/Projekte/holzarten-katalog"
 SOURCE="$PROJECT/plugin"
+MAIN_FILE="$SOURCE/holzkatalog.php"
+README_FILE="$SOURCE/readme.txt"
+
 ZIP="$PROJECT/holzarten-katalog-plugin.zip"
 WP_ZIP="$PROJECT/holzarten-katalog-wordpress.zip"
+
 TARGET="$HOME/Local Sites/Holzurne/app/public/wp-content/plugins/holzarten-katalog"
 
 VERSION="${1:-}"
@@ -18,21 +22,43 @@ RELEASE=false
 if [[ $# -gt 1 ]]; then
     echo "Aufruf:"
     echo "  ./deploy.sh"
-    echo "  ./deploy.sh 0.1.2"
+    echo "  ./deploy.sh 0.6.6"
     exit 1
 fi
 
 if [[ -n "$VERSION" ]]; then
+
     if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-        echo "Ungültige Versionsnummer: $VERSION"
+        echo "FEHLER: Ungültige Versionsnummer: $VERSION"
         exit 1
     fi
 
     RELEASE=true
     TAG="v$VERSION"
+
 fi
 
-cd "$PROJECT" || exit 1
+cd "$PROJECT"
+
+# --------------------------------------------------
+# Projekt prüfen
+# --------------------------------------------------
+
+if [[ ! -f "$MAIN_FILE" ]]; then
+    echo "FEHLER: Plugin-Hauptdatei nicht gefunden:"
+    echo "$MAIN_FILE"
+    exit 1
+fi
+
+if [[ ! -f "$README_FILE" ]]; then
+    echo "FEHLER: readme.txt nicht gefunden."
+    exit 1
+fi
+
+if [[ ! -d "$SOURCE/plugin-update-checker" ]]; then
+    echo "FEHLER: Plugin Update Checker fehlt."
+    exit 1
+fi
 
 # Nur auf main arbeiten
 if [[ "$(git branch --show-current)" != "main" ]]; then
@@ -63,56 +89,98 @@ if [[ "$RELEASE" == true ]]; then
 
     echo "1. Versionsnummer auf $VERSION setzen ..."
 
+    # Plugin-Header und Versionskonstante aktualisieren
     VERSION="$VERSION" perl -i -pe '
         s/^ \* Version: .*/ * Version: $ENV{VERSION}/;
         s/define\('\''HOLZKATALOG_VERSION'\'', '\''[^'\'']+'\''\);/define('\''HOLZKATALOG_VERSION'\'', '\''$ENV{VERSION}'\'');/
-    ' "$SOURCE/holzkatalog.php"
+    ' "$MAIN_FILE"
 
-    grep -q "Version: $VERSION" "$SOURCE/holzkatalog.php"
-    grep -q "HOLZKATALOG_VERSION', '$VERSION'" "$SOURCE/holzkatalog.php"
+    # Stable tag in readme.txt aktualisieren
+    VERSION="$VERSION" perl -i -pe '
+        s/^Stable tag: .*/Stable tag: $ENV{VERSION}/;
+    ' "$README_FILE"
+
+    # Änderungen überprüfen
+    if ! grep -q "Version: $VERSION" "$MAIN_FILE"; then
+        echo "FEHLER: Plugin-Header konnte nicht aktualisiert werden."
+        exit 1
+    fi
+
+    if ! grep -q "HOLZKATALOG_VERSION', '$VERSION'" "$MAIN_FILE"; then
+        echo "FEHLER: HOLZKATALOG_VERSION konnte nicht aktualisiert werden."
+        exit 1
+    fi
+
+    if ! grep -q "^Stable tag: $VERSION$" "$README_FILE"; then
+        echo "FEHLER: Stable tag konnte nicht aktualisiert werden."
+        exit 1
+    fi
+
+    echo "Versionsangaben aktualisiert:"
+    echo "  Plugin:      $VERSION"
+    echo "  Stable tag:  $VERSION"
 
 else
+
     echo "Entwicklungs-Deployment ohne Release."
+
 fi
 
 # --------------------------------------------------
-# ZIP aus Git-Tracking entfernen
+# .gitignore aktualisieren
 # --------------------------------------------------
 
-if git ls-files --error-unmatch holzarten-katalog-plugin.zip >/dev/null 2>&1; then
-    echo "ZIP aus Git-Tracking entfernen ..."
-    git rm --cached -f holzarten-katalog-plugin.zip
-fi
+echo "2. Gitignore prüfen ..."
 
-if ! grep -qxF "holzarten-katalog-plugin.zip" .gitignore 2>/dev/null; then
-    echo "holzarten-katalog-plugin.zip" >> .gitignore
-fi
+for ENTRY in \
+    ".DS_Store" \
+    "**/.DS_Store" \
+    "holzarten-katalog-plugin.zip" \
+    "holzarten-katalog-wordpress.zip"
+do
+    if ! grep -qxF "$ENTRY" .gitignore 2>/dev/null; then
+        echo "$ENTRY" >> .gitignore
+    fi
+done
 
+# Bereits von Git erfasste DS_Store-Dateien aus dem Index entfernen
+git ls-files -z | while IFS= read -r -d '' FILE; do
+
+    if [[ "$FILE" == ".DS_Store" || "$FILE" == */.DS_Store ]]; then
+        echo "Entferne aus Git-Tracking: $FILE"
+        git rm --cached -f -- "$FILE"
+    fi
+
+done
 # --------------------------------------------------
 # Commit erstellen
 # --------------------------------------------------
 
-echo "2. Git-Änderungen übernehmen ..."
+echo "3. Git-Änderungen übernehmen ..."
 
 git add -A
 
 if ! git diff --cached --quiet; then
+
     if [[ "$RELEASE" == true ]]; then
-        COMMIT_MESSAGE="Release $TAG: h1 gestylt"
+        COMMIT_MESSAGE="Release $TAG"
     else
-        COMMIT_MESSAGE="Menü sortiert"
+        COMMIT_MESSAGE="Development deployment"
     fi
 
     git commit -m "$COMMIT_MESSAGE"
+
 else
+
     echo "Keine Änderungen zum Committen."
+
 fi
 
 # --------------------------------------------------
 # Zu GitHub übertragen
 # --------------------------------------------------
 
-echo "3. Zu GitHub übertragen ..."
+echo "4. Zu GitHub übertragen ..."
 
 git push origin main
 
@@ -120,16 +188,15 @@ git push origin main
 # ZIP-Dateien erstellen
 # --------------------------------------------------
 
-# --------------------------------------------------
-# ZIP-Dateien erstellen
-# --------------------------------------------------
-
-echo "4. GitHub- und WordPress.org-Pakete erstellen ..."
+echo "5. GitHub- und WordPress-Pakete erstellen ..."
 
 TEMP=$(mktemp -d)
 trap 'rm -rf "$TEMP"' EXIT
 
+# ..................................................
 # GitHub-Paket: vollständiges Plugin
+# ..................................................
+
 mkdir -p "$TEMP/github/holzarten-katalog"
 
 rsync -a \
@@ -139,82 +206,17 @@ rsync -a \
     "$TEMP/github/holzarten-katalog/"
 
 rm -f "$ZIP"
-(cd "$TEMP/github" && zip -qr "$ZIP" holzarten-katalog)
 
-# WordPress.org-Paket: ohne GitHub-Updater
+(
+    cd "$TEMP/github"
+    zip -qr "$ZIP" holzarten-katalog
+)
+
+# ..................................................
+# WordPress-Paket: ohne GitHub-Updater
+# ..................................................
+
 mkdir -p "$TEMP/wordpress/holzarten-katalog"
 
 rsync -a \
-    --exclude=".DS_Store" \
-    --exclude=".git" \
-    --exclude="plugin-update-checker/" \
-    "$SOURCE/" \
-    "$TEMP/wordpress/holzarten-katalog/"
-
-# GitHub-Update-Code entfernen
-awk '
-    /BEGIN GITHUB UPDATE/ { skip=1; next }
-    /END GITHUB UPDATE/   { skip=0; next }
-    !skip { print }
-' "$TEMP/wordpress/holzarten-katalog/holzkatalog.php" \
-  > "$TEMP/wordpress/holzarten-katalog/holzkatalog.php.tmp"
-
-mv \
-  "$TEMP/wordpress/holzarten-katalog/holzkatalog.php.tmp" \
-  "$TEMP/wordpress/holzarten-katalog/holzkatalog.php"
-
-rm -f "$WP_ZIP"
-(cd "$TEMP/wordpress" && zip -qr "$WP_ZIP" holzarten-katalog)
-
-echo "GitHub-ZIP:     $ZIP"
-echo "WordPress-ZIP:  $WP_ZIP"
-
-
-
-# --------------------------------------------------
-# GitHub Release
-# --------------------------------------------------
-
-if [[ "$RELEASE" == true ]]; then
-
-    echo "5. Git-Tag $TAG erstellen ..."
-
-    git tag -a "$TAG" -m "Release $TAG"
-    git push origin "$TAG"
-
-    echo "6. GitHub-Release veröffentlichen ..."
-
-    gh release create "$TAG" "$ZIP" \
-        --title "$TAG" \
-        --generate-notes
-    # Version in readme.txt aktualisieren
-    VERSION="$VERSION" perl -i -pe '
-        s/^Stable tag: .*/Stable tag: $ENV{VERSION}/;
-        ' "$SOURCE/readme.txt"
-
-    grep -q "^Stable tag: $VERSION$" "$SOURCE/readme.txt"
-
-fi
-
-# --------------------------------------------------
-# LocalWP aktualisieren
-# --------------------------------------------------
-
-echo "7. LocalWP aktualisieren ..."
-
-mkdir -p "$TARGET"
-
-rsync -av --delete --exclude=".DS_Store" --exclude="*.zip" "$SOURCE/" "$TARGET/"
-
-echo
-echo "----------------------------------------"
-
-if [[ "$RELEASE" == true ]]; then
-    echo "Release $TAG erfolgreich erstellt."
-else
-    echo "Entwicklungs-Deployment erfolgreich."
-fi
-
-echo "ZIP: $ZIP"
-echo "LocalWP: $TARGET"
-echo "----------------------------------------"
+    --exclude=".DS

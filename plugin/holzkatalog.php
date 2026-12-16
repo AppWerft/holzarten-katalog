@@ -38,6 +38,12 @@ $holzkatalog_update_checker =
         'holzarten-katalog'
     );
 
+
+
+
+
+
+    
 $holzkatalog_update_checker->setBranch('main');
 
 // GitHub Release-Assets verwenden
