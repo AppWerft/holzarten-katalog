@@ -164,18 +164,12 @@ console.log('Kartenoptimierer');
 
 if (bounds.isValid()) {
 
-    // DEBUG: Bounds anzeigen
-    L.rectangle(bounds, {
-        color: 'red',
-        weight: 2,
-        fill: false,
-        dashArray: '5, 5'
-    }).addTo(map);
+   
 
-    console.log('Bounds:', bounds.toBBoxString());
+   
 
     map.fitBounds(bounds, {
-        padding: [10, 10],
+        padding: [60, 60],
         maxZoom: 18
     });
 
