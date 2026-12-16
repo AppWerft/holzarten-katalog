@@ -159,7 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Karte hinschieben:
   if (bounds.isValid()) {
     if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
-      map.setView(bounds.getCenter(), 10);
+      map.setView(bounds.getCenter(), 14);
     } else {
       map.fitBounds(bounds, {
         padding: [30, 30],
