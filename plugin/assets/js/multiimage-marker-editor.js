@@ -163,6 +163,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                             </td>
                         </tr>
                          </table>
+                        <br>
                          <table>
                          <tr>
                             <th colspan="2">
