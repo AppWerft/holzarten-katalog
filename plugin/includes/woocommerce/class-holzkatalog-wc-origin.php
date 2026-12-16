@@ -371,52 +371,48 @@ class HOLZKATALOG_WC_Origin
     }
 
     public function enqueue_geosuche_assets($hook)
-    {
-
-        if (!in_array($hook, ['post.php', 'post-new.php'], true)) {
-            return;
-        }
-
-        $screen = get_current_screen();
-
-        if (!$screen || $screen->post_type !== 'product') {
-            return;
-        }
-
-        wp_enqueue_style(
-            HOLZKATALOG_STYLE_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
-            [],
-            '1.9.4'
-        );
-
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
-            [],
-            '1.9.4',
-            true
-        );
-
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-            HOLZKATALOG_VERSION,
-            true
-        );
-        $handle = HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP;
-        wp_enqueue_script(
-            $handle,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
+{
+    if (
+        !in_array($hook, ['post.php', 'post-new.php'], true) ||
+        get_post_type() !== 'product'
+    ) {
+        return;
     }
+
+    wp_enqueue_style(
+        HOLZKATALOG_STYLE_HANDLES::LEAFLET,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
+        [],
+        '1.9.4'
+    );
+
+    wp_enqueue_script(
+        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
+        [],
+        '1.9.4',
+        true
+    );
+
+    wp_enqueue_script(
+        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
+        [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+        HOLZKATALOG_VERSION,
+        true
+    );
+
+    wp_enqueue_script(
+        HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
+        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
+        [
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+        ],
+        HOLZKATALOG_VERSION,
+        true
+    );
+}
 
     public function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
     {

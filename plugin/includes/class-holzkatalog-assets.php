@@ -61,7 +61,8 @@ class HOLZKATALOG_Assets
      * Backend.
      */
     public static function enqueue_admin($hook)
-    { // Katalog-CSS für die Admin-Vorschau
+    {
+        // Katalog-CSS für die Admin-Vorschau
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND_HOLZARTEN,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_HOLZARTEN,
@@ -69,12 +70,10 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION
         );
 
-        $screen = get_current_screen();
-
+        // Leaflet nur im Produkteditor laden
         if (
-            !$screen ||
-            $screen->post_type !== 'product' ||
-            !in_array($hook, ['post.php', 'post-new.php'], true)
+            !in_array($hook, ['post.php', 'post-new.php'], true) ||
+            get_post_type() !== 'product'
         ) {
             return;
         }
@@ -84,7 +83,10 @@ class HOLZKATALOG_Assets
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET, HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER],
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER
+            ],
             HOLZKATALOG_VERSION,
             true
         );
@@ -107,8 +109,7 @@ class HOLZKATALOG_Assets
             function_exists('is_product')
             && is_product()
         ) {
-             self::enqueue_leaflet();
-        }       
-
+            self::enqueue_leaflet();
+        }
     }
 }

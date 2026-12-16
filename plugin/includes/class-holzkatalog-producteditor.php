@@ -76,7 +76,7 @@ class HOLZKATALOG_Product_Editor
             remove_meta_box('postdivrich', 'product', 'normal');
             remove_meta_box('postexcerpt', 'product', 'normal');
         }, 999);
-    }   
+    }
     public static function remove_product_gallery(): void
     {
         add_action('add_meta_boxes_product', function () {
@@ -113,9 +113,17 @@ class HOLZKATALOG_Product_Editor
         }, 999, 2);
 
         add_action('admin_head', function () {
+
+            if (!function_exists('get_current_screen')) {
+                return;
+            }
+
             $screen = get_current_screen();
 
-            if (!$screen || $screen->post_type !== 'product') {
+            if (
+                !$screen ||
+                $screen->post_type !== 'product'
+            ) {
                 return;
             }
 
