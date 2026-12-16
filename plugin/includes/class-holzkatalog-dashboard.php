@@ -35,7 +35,7 @@ class HOLZKATALOG_Dashboard
         null,
         'column3'
     );
-}
+}   
 
     /**
      * Dashboard-Inhalt
@@ -43,5 +43,10 @@ class HOLZKATALOG_Dashboard
     public static function render_dashboard_widget(): void
     {
         echo '<p>Willkommen beim Holzarten-Katalog!</p>';
-    }
+       
+        echo do_shortcode(
+        '[hk_fundortkarte height="400px"]'
+    );
 }
+    
+
