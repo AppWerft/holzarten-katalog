@@ -328,6 +328,10 @@ class HOLZKATALOG_WooCommerce
                 );
 
                 if (is_wp_error($result)) {
+                    error_log(
+                        'HK: Fehler beim Anlegen von "' . $name . '": ' .
+                            $result->get_error_message()
+                    );
                     continue;
                 }
 
