@@ -240,4 +240,26 @@ rm -f "$ZIP"
 mkdir -p "$TEMP/wordpress/holzarten-katalog"
 
 rsync -a \
-    --exclude=".DS
+    --exclude=".DS_Store" \
+    --exclude=".git" \
+    --exclude="plugin-update-checker" \
+    "$SOURCE/" \
+    "$TEMP/wordpress/holzarten-katalog/"
+
+# GitHub-Update-Code aus der Hauptdatei entfernen
+perl -0777 -i -pe '
+    s/\/\/ BEGIN GITHUB UPDATE.*?\/\/ END GITHUB UPDATE//s;
+' "$TEMP/wordpress/holzarten-katalog/holzkatalog.php"
+
+rm -f "$WP_ZIP"
+
+(
+    cd "$TEMP/wordpress"
+    zip -qr "$WP_ZIP" holzarten-katalog
+)
+
+echo "Pakete erstellt:"
+echo "  GitHub:    $ZIP"
+echo "  WordPress: $WP_ZIP"
+
+echo "Deployment abgeschlossen."
