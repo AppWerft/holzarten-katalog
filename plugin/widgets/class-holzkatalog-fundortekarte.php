@@ -40,7 +40,9 @@ class HOLZKATALOG_Fundortkarte
             ? admin_url('admin.php?page=hk_settings_fundorte')
             : '';
 
-        error_log('editurl'.$editurl);
+        error_log('editurl='.$editurl);
+        error_log('isadmin='.is_admin());
+        error_log('screen='.print_r($screen,true));
 
         echo '<div
                 id="hk-fundortkarte"
