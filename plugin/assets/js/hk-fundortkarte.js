@@ -191,8 +191,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (bounds.isValid()) {
     map.fitBounds(bounds, {
-      padding: [250, 260],
-      maxZoom: 18,
+      padding: [150, 160],
+      maxZoom: 14,
     });
 
     console.log("Zoom:", map.getZoom());
