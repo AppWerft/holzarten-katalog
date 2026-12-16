@@ -161,6 +161,17 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                 >
                             </td>
                         </tr>
+                         <tr>
+                            <td>Farbe Nichtfundorte</td>
+                            <td>
+                                <input
+                                    type="color"
+                                    data-option="nichtfundorte"
+                                   
+                                    value="${settings.nichtfundorte}"
+                                >
+                            </td>
+                        </tr>
                     </table>
 
                     <button
