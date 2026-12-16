@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");
   if (!container) {
+    console.error('kein kartencontainer');
     return;
   }
   const multiImageMarkers = [];
@@ -22,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href = editurl.toString();
     });
   }
-
+  console.log('Daten einlesen:')
   const fundorte = JSON.parse(container.dataset.fundorte);
   const mapsettings = JSON.parse(container.dataset.mapsettings || "{}");
   const urneUrl = container.dataset.urne;
