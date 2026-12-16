@@ -122,58 +122,50 @@ class HOLZKATALOG_WooCommerce
      * Globales Produktattribut anlegen.
      */
     public function register_attribute()
-    {   error_log('HK: register_attribute() BACKTRACE: ' . wp_debug_backtrace_summary());
-       
+{
+    error_log(
+        'HK: register_attribute() BACKTRACE: ' .
+        wp_debug_backtrace_summary()
+    );
 
-        if (!function_exists('wc_create_attribute')) {
-            error_log('HK: wc_create_attribute() nicht verfügbar');
+    if (!function_exists('wc_create_attribute')) {
+        error_log('HK: wc_create_attribute() nicht verfügbar');
+        return;
+    }
+
+    $attributes = wc_get_attribute_taxonomies();
+
+    error_log(
+        'HK: Attribute vor Registrierung: ' .
+        print_r($attributes, true)
+    );
+
+    $attribute_id = wc_attribute_taxonomy_id_by_name(
+        self::ATTRIBUTE_SLUG
+    );
+
+    if (!$attribute_id) {
+        $result = wc_create_attribute([
+            'name'         => self::ATTRIBUTE_NAME,
+            'slug'         => self::ATTRIBUTE_SLUG,
+            'type'         => 'select',
+            'order_by'     => 'menu_order',
+            'has_archives' => false,
+        ]);
+
+        if (is_wp_error($result)) {
+            error_log(
+                'HK: Attributfehler: ' .
+                $result->get_error_message()
+            );
             return;
         }
 
-        $attribute_id = wc_attribute_taxonomy_id_by_name(
-            self::ATTRIBUTE_SLUG
-        );
+        error_log('HK: Attribut angelegt, ID: ' . $result);
 
-        error_log('HK: Vorhandene Attribut-ID: ' . $attribute_id);
-
-        error_log(
-            'HK: WooCommerce Attribute: ' .
-                print_r(wc_get_attribute_taxonomies(), true)
-        );
-
-        error_log(
-            'HK: pa_holzart exists: ' .
-                (taxonomy_exists('pa_holzart') ? 'JA' : 'NEIN')
-        );
-
-        error_log('HK: Vorhandene Attribut-ID: ' . $attribute_id);
-
-        if (!$attribute_id) {
-            $result = wc_create_attribute([
-                'name'         => self::ATTRIBUTE_NAME,
-                'slug'         => self::ATTRIBUTE_SLUG,
-                'type'         => 'select',
-                'order_by'     => 'menu_order',
-                'has_archives' => false,
-            ]);
-
-            if (is_wp_error($result)) {
-                error_log('HK: Attributfehler: ' . $result->get_error_message());
-                return;
-            }
-
-            $attribute_id = $result;
-
-            error_log('HK: Attribut angelegt, ID: ' . $attribute_id);
-
-            delete_transient('wc_attribute_taxonomies');
-        }
-
-        // WooCommerce-Attributtaxonomien neu einlesen
-        if (function_exists('wc_get_attribute_taxonomies')) {
-            wc_get_attribute_taxonomies();
-        }
+        delete_transient('wc_attribute_taxonomies');
     }
+}
 
 
     /**
