@@ -35,7 +35,7 @@ class HOLZKATALOG_Fundortkarte
         $editurl = (
             is_admin() &&
             $screen &&
-            $screen->id === 'toplevel_page_hk_settings'
+            $screen->id === 'hk_settings_page_hk_settings_fundorte'
         )
             ? admin_url('admin.php?page=hk_settings_fundorte')
             : '';
