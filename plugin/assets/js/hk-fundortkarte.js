@@ -101,7 +101,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const bounds = L.latLngBounds([]);
 
   fundorte.forEach((fundort) => {
-   
     const lat = Number(fundort.lat);
     const lng = Number(fundort.lng);
     const products = fundort.products;
@@ -109,7 +108,6 @@ document.addEventListener("DOMContentLoaded", () => {
       console.log('bounds.extend',lat,lng);
       bounds.extend([lat, lng]);
     }
-
     // const position = [lat, lng];
     let html = "Inhalt des Popups";
     const productsHtml = fundort.products
@@ -198,5 +196,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     console.log("Zoom:", map.getZoom());
-  }
+  } else error.warn('bounds not valid')
 });
