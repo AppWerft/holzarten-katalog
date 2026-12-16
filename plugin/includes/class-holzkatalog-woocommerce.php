@@ -11,7 +11,7 @@ class HOLZKATALOG_WooCommerce
      */
     private const ATTRIBUTE_NAME = 'Holzart';
     private const ATTRIBUTE_SLUG = 'holzart';
-
+   
     /**
      * Singleton.
      */
@@ -27,7 +27,7 @@ class HOLZKATALOG_WooCommerce
     }
 
     private function __construct()
-    {
+    {    error_log('HOLZKATALOG_WooCommerce::construct');
         // Erst nach Initialisierung von WooCommerce starten.
         add_action(
             'woocommerce_init',
