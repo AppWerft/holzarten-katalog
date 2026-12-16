@@ -102,7 +102,7 @@ HOLZKATALOG_Dashboard::init();
 add_filter(
     'plugin_action_links_' . plugin_basename(__FILE__),
     function ($links) {
-      $settings_url = admin_url(
+        $settings_url = admin_url(
             'admin.php?page=holzarten-katalog'
         );
 
@@ -120,6 +120,12 @@ HOLZKATALOG_Settings::init();
 error_log('init fertch!');
 define('HOLZKATALOG_URL', set_url_scheme(plugin_dir_url(__FILE__), 'https'));
 
+// Aktivierung: WooCommerce-Synchronisierung vormerken.
+register_activation_hook(__FILE__, function () {
+    HOLZKATALOG_WooCommerce::schedule_sync();
+});
+
+// WooCommerce-Komponenten initialisieren.
 add_action('woocommerce_loaded', function () {
 
     remove_action(
@@ -133,8 +139,5 @@ add_action('woocommerce_loaded', function () {
     HOLZKATALOG_WooCommerce::instance();
     HOLZKATALOG_WC_Origin::instance();
     HOLZKATALOG_MakingOf::instance();
-    HOLZKATALOG_Productdetails::instance();
 
 }, 20);
-
-
