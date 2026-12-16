@@ -158,41 +158,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Karte hinschieben:
   console.log("Kartenoptimierer");
-  if (bounds.isValid()) {
-    console.log(bounds);
-    if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
-      console.log("equals");
-      map.setView(bounds.getCenter(), 14);
-    } else {
-      console.log("FITBOUNDS");
-      console.log("Bounds:", bounds.toBBoxString());
-      console.log("Kartengröße:", map.getSize());
-      console.log("Zoom vorher:", map.getZoom());
+  // Karte ausrichten
+console.log('Kartenoptimierer');
 
-      map.invalidateSize();
-      map.fitBounds(bounds, {
+if (bounds.isValid()) {
+
+    // DEBUG: Bounds anzeigen
+    L.rectangle(bounds, {
+        color: 'red',
+        weight: 2,
+        fill: false,
+        dashArray: '5, 5'
+    }).addTo(map);
+
+    console.log('Bounds:', bounds.toBBoxString());
+
+    map.fitBounds(bounds, {
         padding: [10, 10],
-        maxZoom: 18,
-      });
+        maxZoom: 18
+    });
 
-      console.log("Zoom nachher:", map.getZoom());
-      console.log("Berechneter Zoom:", map.getBoundsZoom(bounds));
-      map.fitBounds(bounds, {
-        padding: [10, 10],
-        maxZoom: 18,
-      });
-      console.log("Bounds:", bounds.toBBoxString());
-      console.log("Kartengröße:", map.getSize());
-      console.log("Zoom vorher:", map.getZoom());
-
-      map.invalidateSize();
-      map.fitBounds(bounds, {
-        padding: [10, 10],
-        maxZoom: 18,
-      });
-
-      console.log("Zoom nachher:", map.getZoom());
-      console.log("Berechneter Zoom:", map.getBoundsZoom(bounds));
-    }
-  } else console.log("bounds invalid");
+    console.log('Zoom:', map.getZoom());
+}
 });
