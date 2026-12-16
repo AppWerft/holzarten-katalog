@@ -166,8 +166,8 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       console.log('FITBOUNDS')
       map.fitBounds(bounds, {
-        padding: [30, 30],
-        maxZoom: 14,
+        padding: [10, 10],
+        maxZoom: 18,
       });
     }
   } else console.log('bounds invalid')
