@@ -136,4 +136,5 @@ add_action('woocommerce_loaded', function () {
     HOLZKATALOG_Productdetails::instance();
 
 }, 20);
+error_log('init fertch!');
 
