@@ -24,10 +24,11 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href = editurl.toString();
     });
   }
-  console.log('Daten einlesen:')
+  
   const fundorte = JSON.parse(container.dataset.fundorte);
   const mapsettings = JSON.parse(container.dataset.mapsettings || "{}");
   const urneUrl = container.dataset.urne;
+  
   console.log('fundorte',fundorte)
   // Karte initialisieren
   const map = L.map(container, {
@@ -61,7 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
             if (event.option === "radius") {
               options.radius = event.value;
             }
-            console.log(options);
             marker.setStyle(options);
           });
         },
@@ -101,6 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const bounds = L.latLngBounds([]);
 
   fundorte.forEach((fundort) => {
+    console.log(fundort)
     const lat = Number(fundort.lat);
     const lng = Number(fundort.lng);
     const products = fundort.products;
