@@ -50,6 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
           });
           circleMarkers.forEach((marker) => {
             const options = {};
+            console.log(options)
             if (event.option === "farbe") {
               options.color = event.value;
               options.fillColor = event.value;
