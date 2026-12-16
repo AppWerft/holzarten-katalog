@@ -50,6 +50,7 @@ $holzkatalog_update_checker->getVcsApi()->enableReleaseAssets(
 // --------------------------------------------------
 
 // Klassen laden
+require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-dashboard.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'widgets/class-holzkatalog-longtext.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'widgets/class-holzkatalog-adminheader.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'widgets/class-holzkatalog-fundortekarte.php';
@@ -92,6 +93,7 @@ register_activation_hook(HOLZKATALOG_PLUGIN_FILE, function () {
 
 HOLZKATALOG_Plugin::instance();
 HOLZKATALOG_Product_Editor::instance();
+HOLZKATALOG_Dashboard::init();
 
 // --------------------------------------------------
 // Einstellungen-Link in der Pluginübersicht
