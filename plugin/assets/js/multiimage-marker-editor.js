@@ -7,7 +7,8 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
             fillOpacity: 0.8,
             strokeColor: '#ffffff',
             strokeOpacity: 1,
-            ringSize: 100
+            ringSize: 100,
+            nichtfundorte:'#55f'
         }
     },
 
@@ -167,7 +168,6 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                 <input
                                     type="color"
                                     data-option="nichtfundorte"
-                                    color="#5555FF"
                                     value="${settings.nichtfundorte}"
                                 >
                             </td>
