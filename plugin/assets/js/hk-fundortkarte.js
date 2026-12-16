@@ -11,8 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
     ? new URL(container.dataset.editurl)
     : null;
   // Admin-Editor nur bei vorhandener Bearbeitungs-URL initialisieren
-
+  let padding=40;
   if (editurl) {
+    padding=250; // damit editor platz hat
     container.addEventListener("click", (event) => {
       const button = event.target.closest(".hk-fundort-edit");
       if (!button) {
@@ -191,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (bounds.isValid()) {
     map.fitBounds(bounds, {
-      padding: [150, 160],
+      padding: [padding, padding],
       maxZoom: 14,
     });
 
