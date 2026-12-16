@@ -87,7 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const lat = Number(fundort.lat);
     const lng = Number(fundort.lng);
     const products = fundort.products;
-    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+    if (Number.isFinite(lat) && Number.isFinite(lng)&& products.length > 0) {
+
       bounds.extend([lat, lng]);
     }
 
