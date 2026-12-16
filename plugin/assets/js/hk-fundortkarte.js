@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       map.fitBounds(bounds, {
         padding: [30, 30],
-        maxZoom: 12,
+        maxZoom: 14,
       });
     }
   }
