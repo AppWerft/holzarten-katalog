@@ -186,7 +186,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                         </tr>
                     </table>
 
-                    <button
+                    <button hidden
                         type="button"
                         class="save-button button primary-button"
                     >
