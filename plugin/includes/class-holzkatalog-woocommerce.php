@@ -96,6 +96,15 @@ class HOLZKATALOG_WooCommerce
      */
     public function maybe_sync_pending()
     {
+
+        error_log(
+            'HK: maybe_sync_pending aufgerufen; pending=' .
+                (get_option('hk_wc_sync_pending') ? 'JA' : 'NEIN')
+        );
+
+        if (!get_option('hk_wc_sync_pending')) {
+            return;
+        }
         if (!get_option('hk_wc_sync_pending')) {
             return;
         }
