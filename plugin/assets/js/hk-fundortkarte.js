@@ -164,6 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
       console.log('equals');
       map.setView(bounds.getCenter(), 14);
     } else {
+      console.log('FITBOUNDS')
       map.fitBounds(bounds, {
         padding: [30, 30],
         maxZoom: 14,
