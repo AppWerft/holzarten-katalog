@@ -24,19 +24,7 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_HOOKS::WC_ADMIN_PROCESS_PRODUCT_OBJECT,
             [$this, 'save_fields']
         );
-
-        /*$settings = wp_parse_args(
-            get_option('hk_map_settings', []),
-            ['priority' => 35]
-        );
-
-        // Frontend: Read-only-Karte
-        add_action(
-            HOLZKATALOG_HOOKS::WC_SINGLE_PRODUCT_SUMMARY,
-            [$this, 'render_productdetails'],
-            absint($settings[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35)
-        );
-*/
+        
         add_action(
             HOLZKATALOG_HOOKS::WC_ADMIN_PROCESS_PRODUCT_OBJECT, // Hook
             [$this, 'limit_wood_attribute'],
