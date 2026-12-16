@@ -29,6 +29,15 @@ class HOLZKATALOG_WooCommerce
     private function __construct()
     {
         error_log('HOLZKATALOG_WooCommerce::construct');
+        add_action(
+            'woocommerce_after_register_taxonomy',
+            function () {
+                error_log(
+                    'HK: Nach Taxonomie-Registrierung: ' .
+                        (taxonomy_exists('pa_holzart') ? 'JA' : 'NEIN')
+                );
+            }
+        );
         // Erst nach Initialisierung von WooCommerce starten.
         add_action(
             'woocommerce_init',
@@ -134,15 +143,15 @@ class HOLZKATALOG_WooCommerce
 
         error_log('HK: Vorhandene Attribut-ID: ' . $attribute_id);
 
-error_log(
-    'HK: WooCommerce Attribute: ' .
-    print_r(wc_get_attribute_taxonomies(), true)
-);
+        error_log(
+            'HK: WooCommerce Attribute: ' .
+                print_r(wc_get_attribute_taxonomies(), true)
+        );
 
-error_log(
-    'HK: pa_holzart exists: ' .
-    (taxonomy_exists('pa_holzart') ? 'JA' : 'NEIN')
-);
+        error_log(
+            'HK: pa_holzart exists: ' .
+                (taxonomy_exists('pa_holzart') ? 'JA' : 'NEIN')
+        );
 
         error_log('HK: Vorhandene Attribut-ID: ' . $attribute_id);
 
