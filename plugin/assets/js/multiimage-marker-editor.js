@@ -11,7 +11,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     },
 
     nichtfundort: {
-      farbe: "#55f",
+      farbe: "#5555ff",
       radius: 10
     },
 },
@@ -87,7 +87,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
     container.innerHTML = `
             <form>
-                <div class="hk-mi-editor" style="opacity:.8">
+                <div class="hk-mi-editor" style="opacity:.8 ">
                     <table>
                         <tr>
                             <th colspan="2">
