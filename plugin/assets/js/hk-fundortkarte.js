@@ -157,18 +157,42 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Karte hinschieben:
-  console.log('Kartenoptimierer');
+  console.log("Kartenoptimierer");
   if (bounds.isValid()) {
-    console.log(bounds)
+    console.log(bounds);
     if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
-      console.log('equals');
+      console.log("equals");
       map.setView(bounds.getCenter(), 14);
     } else {
-      console.log('FITBOUNDS')
+      console.log("FITBOUNDS");
+      console.log("Bounds:", bounds.toBBoxString());
+      console.log("Kartengröße:", map.getSize());
+      console.log("Zoom vorher:", map.getZoom());
+
+      map.invalidateSize();
       map.fitBounds(bounds, {
         padding: [10, 10],
         maxZoom: 18,
       });
+
+      console.log("Zoom nachher:", map.getZoom());
+      console.log("Berechneter Zoom:", map.getBoundsZoom(bounds));
+      map.fitBounds(bounds, {
+        padding: [10, 10],
+        maxZoom: 18,
+      });
+      console.log("Bounds:", bounds.toBBoxString());
+      console.log("Kartengröße:", map.getSize());
+      console.log("Zoom vorher:", map.getZoom());
+
+      map.invalidateSize();
+      map.fitBounds(bounds, {
+        padding: [10, 10],
+        maxZoom: 18,
+      });
+
+      console.log("Zoom nachher:", map.getZoom());
+      console.log("Berechneter Zoom:", map.getBoundsZoom(bounds));
     }
-  } else console.log('bounds invalid')
+  } else console.log("bounds invalid");
 });
