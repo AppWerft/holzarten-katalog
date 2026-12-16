@@ -28,7 +28,6 @@ class HOLZKATALOG_WooCommerce
 
     private function __construct()
     {
-        error_log('HOLZKATALOG_WooCommerce::construct');
         add_action(
             'woocommerce_after_register_taxonomy',
             function () {
@@ -97,14 +96,8 @@ class HOLZKATALOG_WooCommerce
     public function maybe_sync_pending()
     {
 
-        error_log(
-            'HK: maybe_sync_pending aufgerufen; pending=' .
-                (get_option('hk_wc_sync_pending') ? 'JA' : 'NEIN')
-        );
-
-        if (!get_option('hk_wc_sync_pending')) {
-            return;
-        }
+       
+       
         if (!get_option('hk_wc_sync_pending')) {
             return;
         }
@@ -132,28 +125,15 @@ class HOLZKATALOG_WooCommerce
      */
     public function register_attribute()
     {
-        error_log(
-            'HK: register_attribute() BACKTRACE: ' .
-                wp_debug_backtrace_summary()
-        );
+       
 
-        if (!function_exists('wc_create_attribute')) {
-            error_log('HK: wc_create_attribute() nicht verfügbar');
-            return;
-        }
-
+       
         $attributes = wc_get_attribute_taxonomies();
 
-        error_log(
-            'HK: Attribute vor Registrierung: ' .
-                print_r($attributes, true)
-        );
-
+       
         $attribute_id = wc_attribute_taxonomy_id_by_name(
             self::ATTRIBUTE_SLUG
         );
-        error_log('HK: Attribut-ID: ' . $attribute_id);
-        error_log('HK: Anzahl gefundener Attribute: ' . count(wc_get_attribute_taxonomies()));
         if (!$attribute_id) {
             $result = wc_create_attribute([
                 'name'         => self::ATTRIBUTE_NAME,
@@ -171,8 +151,7 @@ class HOLZKATALOG_WooCommerce
                 return;
             }
 
-            error_log('HK: Attribut angelegt, ID: ' . $result);
-
+         
             delete_transient('wc_attribute_taxonomies');
         }
     }
@@ -442,8 +421,7 @@ class HOLZKATALOG_WooCommerce
     public function handle_sync()
 
     {
-        error_log('HK: handle_sync() gestartet');
-
+      
         if (!current_user_can('manage_options')) {
             wp_die('Keine Berechtigung.');
         }
@@ -455,8 +433,7 @@ class HOLZKATALOG_WooCommerce
 
         $result = $this->sync_attributes();
 
-        error_log('HK: sync_attributes Ergebnis: ' . print_r($result, true));
-
+     
         if (is_wp_error($result)) {
             error_log('HK: Synchronisierungsfehler: ' . $result->get_error_message());
             wp_die(esc_html($result->get_error_message()));
