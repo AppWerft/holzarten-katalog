@@ -26,13 +26,16 @@ class HOLZKATALOG_Dashboard
      * Dashboard-Widget registrieren
      */
     public static function register_dashboard_widget(): void
-    {
-        wp_add_dashboard_widget(
-            'hk_dashboard_widget',
-            'Holzarten-Katalog',
-            [self::class, 'render_dashboard_widget']
-        );
-    }
+{
+    wp_add_dashboard_widget(
+        'hk_dashboard_widget',
+        'Holzarten-Katalog',
+        [self::class, 'render_dashboard_widget'],
+        null,
+        null,
+        'column3'
+    );
+}
 
     /**
      * Dashboard-Inhalt
