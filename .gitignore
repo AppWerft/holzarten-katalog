@@ -1,2 +1,5 @@
 holzarten-katalog-plugin.zip
 plugin/vendor/*
+# macOS
+.DS_Store
+**/.DS_Store
