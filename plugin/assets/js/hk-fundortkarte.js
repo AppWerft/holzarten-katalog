@@ -101,7 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const bounds = L.latLngBounds([]);
 
   fundorte.forEach((fundort) => {
-    console.log(fundort)
+   
     const lat = Number(fundort.lat);
     const lng = Number(fundort.lng);
     const products = fundort.products;
@@ -126,6 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const urnenanzahl = fundort.products.length;
     if (editurl) {
+      console.log('EDIT')
       html = `
                 <b>${fundort.name}</b>
                <div class="hk-fundort-urnen hk-produktanzeige">
@@ -184,7 +185,8 @@ document.addEventListener("DOMContentLoaded", () => {
       circleMarkers.push(marker);
     }
   });
-
+  console.log(circleMarkers)
+  console.log(multiImageMarkers)
   // Karte hinschieben:
 
 
