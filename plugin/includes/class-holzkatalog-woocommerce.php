@@ -95,7 +95,12 @@ class HOLZKATALOG_WooCommerce
         }
 
         // Sicherstellen, dass das globale Attribut existiert.
-        $this->register_attribute();
+     //   $this->register_attribute();
+
+
+
+     
+
 
         // WooCommerce muss die Taxonomie bereits registriert haben.
         if (!taxonomy_exists('pa_holzart')) {
@@ -113,28 +118,41 @@ class HOLZKATALOG_WooCommerce
      * Globales Produktattribut anlegen.
      */
     public function register_attribute()
-    {
-        if (!function_exists('wc_create_attribute')) {
-            return;
-        }
+{
+    error_log('HK: register_attribute() aufgerufen');
 
-        $attribute_id = wc_attribute_taxonomy_id_by_name(
-            self::ATTRIBUTE_SLUG
-        );
-
-        if ($attribute_id) {
-            return;
-        }
-
-        $result = wc_create_attribute([
-            'name'         => self::ATTRIBUTE_NAME,
-            'slug'         => self::ATTRIBUTE_SLUG,
-            'type'         => 'select',
-            'order_by'     => 'menu_order',
-            'has_archives' => false,
-        ]);
-        delete_transient('wc_attribute_taxonomies');
+    if (!function_exists('wc_create_attribute')) {
+        error_log('HK: wc_create_attribute() nicht verfügbar');
+        return;
     }
+
+    $attribute_id = wc_attribute_taxonomy_id_by_name(
+        self::ATTRIBUTE_SLUG
+    );
+
+    error_log('HK: Vorhandene Attribut-ID: ' . $attribute_id);
+
+    if ($attribute_id) {
+        return;
+    }
+
+    $result = wc_create_attribute([
+        'name'         => self::ATTRIBUTE_NAME,
+        'slug'         => self::ATTRIBUTE_SLUG,
+        'type'         => 'select',
+        'order_by'     => 'menu_order',
+        'has_archives' => false,
+    ]);
+
+    if (is_wp_error($result)) {
+        error_log('HK: Attributfehler: ' . $result->get_error_message());
+        return;
+    }
+
+    error_log('HK: Attribut angelegt, ID: ' . $result);
+
+    delete_transient('wc_attribute_taxonomies');
+}
 
     /**
      * Holzarten-Bild in die Mediathek übernehmen
