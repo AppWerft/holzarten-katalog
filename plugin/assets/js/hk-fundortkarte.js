@@ -157,6 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Karte hinschieben:
+  console.log('Kartenoptimierer');
   if (bounds.isValid()) {
     if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
       console.log('equals');
