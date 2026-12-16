@@ -169,7 +169,7 @@ if (bounds.isValid()) {
    
 
     map.fitBounds(bounds, {
-        padding: [60, 60],
+        padding: [150, 160],
         maxZoom: 18
     });
 
