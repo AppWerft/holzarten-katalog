@@ -8,8 +8,8 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
             strokeColor: '#ffffff',
             strokeOpacity: 1,
             ringSize: 100,
-            nichtfundorteFarbe:'#55f',
-            nichtfundorteRadius: 10,
+            nichtfundortFarbe:'#55f',
+            nichtfundortRadius: 10,
         }
     },
 
@@ -176,8 +176,8 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                             <td>
                                 <input
                                     type="color"
-                                    data-option="nichtfundorteFarbe"
-                                    value="${settings.nichtfundorteFarbe}"
+                                    data-option="nichtfundortFarbe"
+                                    value="${settings.nichtfundortFarbe}"
                                 >
                             </td>
                         </tr>
@@ -189,8 +189,8 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                     min="5"
                                     max="50"
                                     step="3"
-                                    data-option="nichtfundorteRadius"
-                                    value="${settings.nichtfundorteRadius}"
+                                    data-option="nichtfundortRadius"
+                                    value="${settings.nichtfundortRadius}"
                                 >
                             </td>
                         </tr>
