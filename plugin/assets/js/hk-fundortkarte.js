@@ -154,6 +154,10 @@ document.addEventListener("DOMContentLoaded", () => {
         .bindPopup(html)
         .addTo(map);
       multiImageMarkers.push(marker);
+    } else { // schlichte circlemarker 
+      let marker = L.circleMarker([fundort.lat, fundort.lng]);
+      marker.addTo(map);
+
     }
   });
 
