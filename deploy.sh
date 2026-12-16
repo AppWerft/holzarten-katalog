@@ -6,7 +6,7 @@ PROJECT="$HOME/Projekte/holzarten-katalog"
 SOURCE="$PROJECT/plugin"
 ZIP="$PROJECT/holzarten-katalog-plugin.zip"
 WP_ZIP="$PROJECT/holzarten-katalog-wordpress.zip"
-TARGET="$HOME/Local Sites/Holzurne/app/public/wp-content/plugins/holzarten-katalog"
+TARGET="$HOME/Local Sites/Urne2/app/public/wp-content/plugins/holzarten-katalog"
 
 VERSION="${1:-}"
 RELEASE=false
