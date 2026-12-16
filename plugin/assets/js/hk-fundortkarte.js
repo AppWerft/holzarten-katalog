@@ -159,6 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Karte hinschieben:
   console.log('Kartenoptimierer');
   if (bounds.isValid()) {
+    console.log(bounds)
     if (bounds.getNorthEast().equals(bounds.getSouthWest())) {
       console.log('equals');
       map.setView(bounds.getCenter(), 14);
