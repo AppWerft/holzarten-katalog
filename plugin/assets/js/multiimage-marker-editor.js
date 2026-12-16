@@ -1,101 +1,91 @@
 L.Control.MultiImageMarkerEditor = L.Control.extend({
+  options: {
+    position: "topright",
+    multiimage: {
+      fillColor: "#bbbbbb",
+      fillOpacity: 0.8,
+      strokeColor: "#ffffff",
+      strokeOpacity: 1,
+      ringSize: 100
+    },
+      
+    nichtfundort: {
+        farbe: "#55f",
+        radius: 10,
+      },
+    },
+  },
 
-    options: {
-        position: 'topright',
-        multiimage: {
-            fillColor: '#bbbbbb',
-            fillOpacity: 0.8,
-            strokeColor: '#ffffff',
-            strokeOpacity: 1,
-            ringSize: 100,
-            nichtfundortFarbe:'#55f',
-            nichtfundortRadius: 10,
+  onSave: function (settings) {
+    const formData = new FormData();
+    formData.append("action", "hk_save_multiimage_settings");
+    formData.append("nonce", hkMarkerSettings.nonce);
+    formData.append("settings", JSON.stringify(settings));
+
+    fetch(hkMarkerSettings.ajaxUrl, {
+      method: "POST",
+      body: formData,
+    })
+      .then((response) => response.json())
+      .then((result) => {
+        if (!result.success) {
+          throw new Error(result.data);
         }
-    },
 
-    onSave: function (settings) {
+        console.log("Marker-Einstellungen gespeichert:", result.data);
+      })
+      .catch((error) => {
+        console.error("Speichern fehlgeschlagen:", error);
+      });
+  },
 
-        const formData = new FormData();
-        formData.append('action', 'hk_save_multiimage_settings');
-        formData.append('nonce', hkMarkerSettings.nonce);
-        formData.append('settings', JSON.stringify(settings));
+  onAdd: function (map) {
+    const container = L.DomUtil.create("div", "leaflet-control-mi-editor");
 
-        fetch(hkMarkerSettings.ajaxUrl, {
-            method: 'POST',
-            body: formData
-        })
-            .then(response => response.json())
-            .then(result => {
-                if (!result.success) {
-                    throw new Error(result.data);
-                }
+    L.DomEvent.disableClickPropagation(container);
+    L.DomEvent.disableScrollPropagation(container);
 
-                console.log(
-                    'Marker-Einstellungen gespeichert:',
-                    result.data
-                );
-            })
-            .catch(error => {
-                console.error('Speichern fehlgeschlagen:', error);
-            });
-    },
+    this._render(container);
 
-    onAdd: function (map) {
+    // Änderungen unmittelbar weitergeben
+    container.addEventListener("input", (event) => {
+      const input = event.target;
+      const option = input.dataset.option;
 
-        const container = L.DomUtil.create(
-            'div',
-            'leaflet-control-mi-editor'
-        );
+      if (!option) return;
 
-        L.DomEvent.disableClickPropagation(container);
-        L.DomEvent.disableScrollPropagation(container);
+      const value = input.type === "range" ? Number(input.value) : input.value;
 
-        this._render(container);
+      // Editorzustand aktualisieren
+      this.options.multiimage[option] = value;
 
-        // Änderungen unmittelbar weitergeben
-        container.addEventListener('input', event => {
+      // Änderung an den Marker weitergeben
+      this.options.onChange?.({
+        option,
+        value,
+      });
+    });
 
-            const input = event.target;
-            const option = input.dataset.option;
+    // Speichern
+    container
+      .querySelector(".save-button")
+      .addEventListener("click", (event) => {
+        event.preventDefault();
 
-            if (!option) return;
+        const settings = {
+          ...this.options.multiimage,
+        };
+        console.log(">>>SAVE BUTTON geklickt", settings);
 
-            const value = input.type === 'range'
-                ? Number(input.value)
-                : input.value;
+        this.onSave(settings);
+      });
+    return container;
+  },
 
-            // Editorzustand aktualisieren
-            this.options.multiimage[option] = value;
+  _render: function (container) {
+    const settings = this.options.multiimage;
 
-            // Änderung an den Marker weitergeben
-            this.options.onChange?.({
-                option,
-                value
-            });
-        });
-
-       
-        // Speichern
-        container.querySelector('.save-button')
-            .addEventListener('click', event => {
-               
-                event.preventDefault();
-
-                const settings = {
-                    ...this.options.multiimage
-                };
-                console.log('>>>SAVE BUTTON geklickt', settings);
-
-                this.onSave(settings);
-            });
-        return container;
-    },
-
-    _render: function (container) {
-
-        const settings = this.options.multiimage;
-
-        container.innerHTML = `
+    container.innerHTML = `
             <form>
                 <div class="hk-mi-editor">
                     <table>
@@ -205,9 +195,9 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                 </div>
             </form>
         `;
-    }
+  },
 });
 
 L.control.multiImageMarkerEditor = function (options) {
-    return new L.Control.MultiImageMarkerEditor(options);
+  return new L.Control.MultiImageMarkerEditor(options);
 };
