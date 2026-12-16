@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");
   if (!container) {
-    console.error('kein kartencontainer');
+    console.warn('kein Kartencontainer');
     return;
   }
   const multiImageMarkers = [];
@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     container.addEventListener("click", (event) => {
       const button = event.target.closest(".hk-fundort-edit");
       if (!button) {
+        console.warn('kein button');
         return;
       }
 
@@ -184,9 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Karte hinschieben:
-  console.log("Kartenoptimierer");
-  // Karte ausrichten
-  console.log("Kartenoptimierer");
+
 
   if (bounds.isValid()) {
     map.fitBounds(bounds, {
