@@ -30,11 +30,15 @@ class HOLZKATALOG_Fundortkarte
         $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
 
         $fundorte = self::getProductsByFundorte($fundorte);
+        $screen = get_current_screen();
 
-        $editurl = is_admin()
+        $editurl = (
+            is_admin() &&
+            $screen &&
+            $screen->id === 'toplevel_page_hk_settings'
+        )
             ? admin_url('admin.php?page=hk_settings_fundorte')
             : '';
-
 
 
 
@@ -173,18 +177,24 @@ class HOLZKATALOG_Fundortkarte
             );
         }
 
+
+        $dependencies = [
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+            HOLZKATALOG_SCRIPT_HANDLES::D3,
+            HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
+            HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
+        ];
+
+        if (is_admin()) {
+            $dependencies[] =
+                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR;
+        }
         // Fundortkarte
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-                HOLZKATALOG_SCRIPT_HANDLES::D3,
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
-                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
-                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
-            ],
+            $dependencies,
             HOLZKATALOG_VERSION,
             true
         );
