@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
   const multiImageMarkers = [];
+  const circleMarkers = [];
 
   const editurl = container.dataset.editurl
     ? new URL(container.dataset.editurl)
@@ -47,6 +48,19 @@ document.addEventListener("DOMContentLoaded", () => {
           multiImageMarkers.forEach((marker) => {
             marker.setOption(event);
           });
+          circleMarkers.forEach((marker) => {
+            const options = {};
+            if (event.option === "farbe") {
+              options.color = event.value;
+              options.fillColor = event.value;
+            }
+
+            if (event.option === "radius") {
+              options.radius = event.value;
+            }
+
+            marker.setStyle(options);
+          });
         },
 
         onSave: (settings) => {
@@ -87,8 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const lat = Number(fundort.lat);
     const lng = Number(fundort.lng);
     const products = fundort.products;
-    if (Number.isFinite(lat) && Number.isFinite(lng)&& products.length > 0) {
-
+    if (Number.isFinite(lat) && Number.isFinite(lng) && products.length > 0) {
       bounds.extend([lat, lng]);
     }
 
@@ -154,33 +167,31 @@ document.addEventListener("DOMContentLoaded", () => {
         .bindPopup(html)
         .addTo(map);
       multiImageMarkers.push(marker);
-    } else { // schlichte circlemarker 
+    } else {
+      // schlichte circlemarker
       let marker = L.circleMarker([fundort.lat, fundort.lng]);
-      marker.bindTooltip(fundort.name, {
+      marker
+        .bindTooltip(fundort.name, {
           direction: "top",
           offset: [0, -8],
           opacity: 1,
-        }).addTo(map);
-
+        })
+        .addTo(map);
+      circleMarkers.push(marker);
     }
   });
 
   // Karte hinschieben:
   console.log("Kartenoptimierer");
   // Karte ausrichten
-console.log('Kartenoptimierer');
+  console.log("Kartenoptimierer");
 
-if (bounds.isValid()) {
-
-   
-
-   
-
+  if (bounds.isValid()) {
     map.fitBounds(bounds, {
-        padding: [250, 260],
-        maxZoom: 18
+      padding: [250, 260],
+      maxZoom: 18,
     });
 
-    console.log('Zoom:', map.getZoom());
-}
+    console.log("Zoom:", map.getZoom());
+  }
 });
