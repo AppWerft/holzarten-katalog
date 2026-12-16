@@ -11,7 +11,7 @@ class HOLZKATALOG_WooCommerce
      */
     private const ATTRIBUTE_NAME = 'Holzart';
     private const ATTRIBUTE_SLUG = 'holzart';
-   
+
     /**
      * Singleton.
      */
@@ -27,7 +27,8 @@ class HOLZKATALOG_WooCommerce
     }
 
     private function __construct()
-    {    error_log('HOLZKATALOG_WooCommerce::construct');
+    {
+        error_log('HOLZKATALOG_WooCommerce::construct');
         // Erst nach Initialisierung von WooCommerce starten.
         add_action(
             'woocommerce_init',
@@ -95,11 +96,11 @@ class HOLZKATALOG_WooCommerce
         }
 
         // Sicherstellen, dass das globale Attribut existiert.
-     //   $this->register_attribute();
+        //   $this->register_attribute();
 
 
 
-     
+
 
 
         // WooCommerce muss die Taxonomie bereits registriert haben.
@@ -114,45 +115,60 @@ class HOLZKATALOG_WooCommerce
             delete_option('hk_wc_sync_pending');
         }
     }
+
     /**
      * Globales Produktattribut anlegen.
      */
     public function register_attribute()
-{
-    error_log('HK: register_attribute() aufgerufen');
+    {
+        error_log('HK: register_attribute() aufgerufen');
 
-    if (!function_exists('wc_create_attribute')) {
-        error_log('HK: wc_create_attribute() nicht verfügbar');
-        return;
+        if (!function_exists('wc_create_attribute')) {
+            error_log('HK: wc_create_attribute() nicht verfügbar');
+            return;
+        }
+
+        $attribute_id = wc_attribute_taxonomy_id_by_name(
+            self::ATTRIBUTE_SLUG
+        );
+
+        error_log('HK: Vorhandene Attribut-ID: ' . $attribute_id);
+
+        if (!$attribute_id) {
+            $result = wc_create_attribute([
+                'name'         => self::ATTRIBUTE_NAME,
+                'slug'         => self::ATTRIBUTE_SLUG,
+                'type'         => 'select',
+                'order_by'     => 'menu_order',
+                'has_archives' => false,
+            ]);
+
+            if (is_wp_error($result)) {
+                error_log('HK: Attributfehler: ' . $result->get_error_message());
+                return;
+            }
+
+            $attribute_id = $result;
+
+            error_log('HK: Attribut angelegt, ID: ' . $attribute_id);
+
+            delete_transient('wc_attribute_taxonomies');
+        }
+
+        // WooCommerce-Attributtaxonomien neu einlesen
+        if (function_exists('wc_get_attribute_taxonomies')) {
+            wc_get_attribute_taxonomies();
+        }
+
+        error_log(
+            'HK: Taxonomie pa_' . self::ATTRIBUTE_SLUG .
+                ' registriert: ' .
+                (taxonomy_exists(wc_attribute_taxonomy_name(self::ATTRIBUTE_SLUG))
+                    ? 'JA'
+                    : 'NEIN')
+        );
     }
 
-    $attribute_id = wc_attribute_taxonomy_id_by_name(
-        self::ATTRIBUTE_SLUG
-    );
-
-    error_log('HK: Vorhandene Attribut-ID: ' . $attribute_id);
-
-    if ($attribute_id) {
-        return;
-    }
-
-    $result = wc_create_attribute([
-        'name'         => self::ATTRIBUTE_NAME,
-        'slug'         => self::ATTRIBUTE_SLUG,
-        'type'         => 'select',
-        'order_by'     => 'menu_order',
-        'has_archives' => false,
-    ]);
-
-    if (is_wp_error($result)) {
-        error_log('HK: Attributfehler: ' . $result->get_error_message());
-        return;
-    }
-
-    error_log('HK: Attribut angelegt, ID: ' . $result);
-
-    delete_transient('wc_attribute_taxonomies');
-}
 
     /**
      * Holzarten-Bild in die Mediathek übernehmen
