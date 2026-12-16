@@ -50,9 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
           });
           circleMarkers.forEach((marker) => {
             const options = {};
-console.log("CircleMarker Event:", event);
-console.log("Option:", event.option);
-console.log("Gruppe:", event.group);
+
             if (event.option === "farbe") {
               options.color = event.value;
               options.fillColor = event.value;
@@ -61,7 +59,7 @@ console.log("Gruppe:", event.group);
             if (event.option === "radius") {
               options.radius = event.value;
             }
-            //console.log(options);
+            console.log(options);
             marker.setStyle(options);
           });
         },

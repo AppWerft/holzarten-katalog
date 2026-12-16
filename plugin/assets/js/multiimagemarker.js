@@ -43,8 +43,6 @@ L.MultiImageMarker = L.Marker.extend({
 
 
     _createSVG: function () {
-
-
         const images = this._images.slice(0, this.options.maxImages);
 
         const size = this.options.size;

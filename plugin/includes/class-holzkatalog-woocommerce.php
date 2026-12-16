@@ -223,8 +223,6 @@ class HOLZKATALOG_WooCommerce
         );
     }
 
-
-
     /**
      * Holzarten aus dem Katalog synchronisieren.
      */
