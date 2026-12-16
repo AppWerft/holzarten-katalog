@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const fundorte = JSON.parse(container.dataset.fundorte);
   const mapsettings = JSON.parse(container.dataset.mapsettings || "{}");
   const urneUrl = container.dataset.urne;
-
+  console.log('fundorte',fundorte)
   // Karte initialisieren
   const map = L.map(container, {
     zoomControl: false,
