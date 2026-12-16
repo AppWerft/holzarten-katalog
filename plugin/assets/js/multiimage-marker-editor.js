@@ -87,7 +87,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
     container.innerHTML = `
             <form>
-                <div class="hk-mi-editor">
+                <div class="hk-mi-editor" style="opacity:.7">
                     <table>
                         <tr>
                             <th colspan="2">
