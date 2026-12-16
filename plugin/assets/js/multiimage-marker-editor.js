@@ -105,7 +105,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                             </th>
                         </tr>
                         <tr>
-                            <td width="50%">Kreisfüllfarbe</td>
+                            <td width="40%">Kreisfüllfarbe</td>
                             <td>
                                 <input
                                     type="color"
@@ -172,7 +172,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                             </th>
                         </tr>
                         <tr>
-                            <td width="50%">Farbe</td>
+                            <td width="40%">Farbe</td>
                             <td>
                                 <input
                                     type="color"
