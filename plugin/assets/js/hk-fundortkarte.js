@@ -1,4 +1,3 @@
-alert()
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");
   if (!container) {

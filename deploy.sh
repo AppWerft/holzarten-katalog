@@ -193,6 +193,27 @@ echo "5. GitHub- und WordPress-Pakete erstellen ..."
 TEMP=$(mktemp -d)
 trap 'rm -rf "$TEMP"' EXIT
 
+
+# --------------------------------------------------
+# Lokales LocalWP-Plugin aktualisieren
+# --------------------------------------------------
+
+echo "6. Plugin nach LocalWP kopieren ..."
+
+if [[ ! -d "$TARGET" ]]; then
+    echo "FEHLER: LocalWP-Zielverzeichnis nicht gefunden:"
+    echo "$TARGET"
+    exit 1
+fi
+
+rsync -a --delete \
+    --exclude=".DS_Store" \
+    "$SOURCE/" \
+    "$TARGET/"
+
+echo "LocalWP aktualisiert:"
+echo "  $TARGET"
+
 # ..................................................
 # GitHub-Paket: vollständiges Plugin
 # ..................................................
