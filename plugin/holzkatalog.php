@@ -117,7 +117,7 @@ add_filter(
 );
 HOLZKATALOG_Assets::init();
 HOLZKATALOG_Settings::init();
-
+error_log('init fertch!');
 define('HOLZKATALOG_URL', set_url_scheme(plugin_dir_url(__FILE__), 'https'));
 
 add_action('woocommerce_loaded', function () {
@@ -136,5 +136,5 @@ add_action('woocommerce_loaded', function () {
     HOLZKATALOG_Productdetails::instance();
 
 }, 20);
-error_log('init fertch!');
+
 
