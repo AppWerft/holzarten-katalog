@@ -67,7 +67,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     });
 
     // Speichern
-    container
+    /*container
       .querySelector(".save-button")
       .addEventListener("click", (event) => {
         event.preventDefault();
@@ -78,7 +78,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
         console.log(">>>SAVE BUTTON geklickt", settings);
 
         this.onSave(settings);
-      });
+      });*/
     return container;
   },
 
