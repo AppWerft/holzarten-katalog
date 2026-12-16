@@ -83,7 +83,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
   },
 
   _render: function (container) {
-    const settings = this.options.multiimage;
+    const settings = this.options;
 
     container.innerHTML = `
             <form>
@@ -100,7 +100,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                 <input
                                     type="color"
                                     data-option="fillColor"
-                                    value="${settings.fillColor}"
+                                    value="${settings.multiimage.fillColor}"
                                 >
                             </td>
                         </tr>
@@ -113,7 +113,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                     min="0"
                                     max="1"
                                     step="0.05"
-                                    value="${settings.fillOpacity}"
+                                    value="${settings.multiimage.fillOpacity}"
                                 >
                             </td>
                         </tr>
@@ -123,7 +123,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                 <input
                                     type="color"
                                     data-option="strokeColor"
-                                    value="${settings.strokeColor}"
+                                    value="${settings.multiimage.strokeColor}"
                                 >
                             </td>
                         </tr>
@@ -136,7 +136,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                     min="0"
                                     max="1"
                                     step="0.05"
-                                    value="${settings.strokeOpacity}"
+                                    value="${settings.multiimage.strokeOpacity}"
                                 >
                             </td>
                         </tr>
@@ -149,7 +149,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                     min="50"
                                     max="200"
                                     step="5"
-                                    value="${settings.ringSize}"
+                                    value="${settings.multiimage.ringSize}"
                                 >
                             </td>
                         </tr>
@@ -167,7 +167,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                 <input
                                     type="color"
                                     data-option="nichtfundortFarbe"
-                                    value="${settings.nichtfundortFarbe}"
+                                    value="${settings.nichtfundort.farbe}"
                                 >
                             </td>
                         </tr>
@@ -180,7 +180,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                     max="50"
                                     step="3"
                                     data-option="nichtfundortRadius"
-                                    value="${settings.nichtfundortRadius}"
+                                    value="${settings.nichtfundort.radius}"
                                 >
                             </td>
                         </tr>
