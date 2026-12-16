@@ -61,7 +61,7 @@ console.log("Gruppe:", event.group);
             if (event.option === "radius") {
               options.radius = event.value;
             }
-            console.log(options);
+            //console.log(options);
             marker.setStyle(options);
           });
         },
