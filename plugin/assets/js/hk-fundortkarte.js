@@ -156,7 +156,11 @@ document.addEventListener("DOMContentLoaded", () => {
       multiImageMarkers.push(marker);
     } else { // schlichte circlemarker 
       let marker = L.circleMarker([fundort.lat, fundort.lng]);
-      marker.addTo(map);
+      marker.bindTooltip(fundort.name, {
+          direction: "top",
+          offset: [0, -8],
+          opacity: 1,
+        }).addTo(map);
 
     }
   });
