@@ -162,7 +162,14 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                 >
                             </td>
                         </tr>
+                         </table>
+                         <table>
                          <tr>
+                            <th colspan="2">
+                                Einstellung der „blinden“ Fundorte
+                            </th>
+                        </tr>
+                        <tr>
                             <td>Farbe Nichtfundorte</td>
                             <td>
                                 <input
