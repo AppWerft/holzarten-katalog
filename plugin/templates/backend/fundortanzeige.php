@@ -391,3 +391,6 @@ if (!defined('ABSPATH')) {
     Die Karte wird automatisch in den Beschreibungsblock des Produkte eingefügt, wobei die Position den Bezug zum Fundort hergestellt wird.
     Ist kein Fundort angegeben, entfällt die Karte.
 </div>
+<style>.leaflet-tile {
+    filter: contrast(1.25) saturate(1.15);
+}</style>
