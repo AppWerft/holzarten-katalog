@@ -13,7 +13,8 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     nichtfundort: {
       fillColor: "#5555ff",
       radius: 10,
-      weight:1
+      weight: 1,
+      opacity:0.7
     },
   },
 
@@ -41,23 +42,9 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
   },
 
   onAdd: function (map) {
-    const container = L.DomUtil.create("div", "leaflet-control-mi-editor");
-
-    L.DomEvent.disableClickPropagation(container);
-    L.DomEvent.disableScrollPropagation(container);
-
-    this._render(container);
-
-    // Änderungen unmittelbar weitergeben
-    container.addEventListener("change", (event) => {
-        console.log('change')
-    });
-    container.addEventListener("input", (event) => {
-        console.log('input')
-      const input = event.target;
+    const getOptionData = (input) => {
       const option = input.dataset.option;
-
-      if (!option) return;
+      if (!option) return null;
 
       const value = input.type === "range" ? Number(input.value) : input.value;
 
@@ -73,14 +60,31 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
         key = option;
       }
 
-      // Editorzustand aktualisieren
-      this.options[group][key] = value;
+      return { group, option: key, value };
+    };
+    const container = L.DomUtil.create("div", "leaflet-control-mi-editor");
 
-      // Änderung an die Karte weitergeben
-      this.options.onChange?.({
-        group,
-        option: key,
-        value,
+    L.DomEvent.disableClickPropagation(container);
+    L.DomEvent.disableScrollPropagation(container);
+
+    this._render(container);
+
+    // Live-Aktualisierung
+    container.addEventListener("input", (event) => {
+      const data = getOptionData(event.target);
+      if (!data) return;
+      this.options[data.group][data.option] = data.value;
+      this.options.onChange?.(data);
+    });
+
+    // Persistieren nach Abschluss der Eingabe
+    container.addEventListener("change", (event) => {
+      const data = getOptionData(event.target);
+      if (!data) return;
+      this.options[data.group][data.option] = data.value;
+      this.onSave({
+        multiimage: { ...this.options.multiimage },
+        nichtfundort: { ...this.options.nichtfundort },
       });
     });
 
@@ -184,7 +188,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                             <td>
                                 <input
                                     type="color"
-                                    data-option="nichtfundortfillColor"
+                                    data-option="nichtfundortFillColor"
                                     value="${settings.nichtfundort.fillColor}"
                                 >
                             </td>
@@ -198,7 +202,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                     max="1"
                                     step="0.1"
 
-                                    data-option="nichtfundortopacity"
+                                    data-option="nichtfundortOpacity"
                                     value="${settings.nichtfundort.opacity}"
                                 >
                             </td>
@@ -224,7 +228,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                     min="0"
                                     max="5"
                                     step="1"
-                                    data-option="nichtfundortweight"
+                                    data-option="nichtfundortWeight"
                                     value="${settings.nichtfundort.weight}"
                                 >
                             </td>
