@@ -101,7 +101,10 @@ class HOLZKATALOG_Tree_Carousel
                             ?>
 
                             <div class="hk-tree-carousel-item"
-                                data-treeid="<?php echo esc_attr($tree['id']); ?>">
+                                data-treeid="<?php echo esc_attr($tree['id']); ?>"
+                                data-treecode="<?php echo esc_attr($tree['code']); ?>"
+                                
+                                >
 
                                 <img
                                     src="<?php echo esc_url($image_url); ?>"
