@@ -50,7 +50,10 @@ document.addEventListener("DOMContentLoaded", () => {
         onChange: (event) => {
           if (event.group === "multiimage") {
             multiImageMarkers.forEach((marker) => {
-              marker.setOption(event);
+              marker.setOption({
+                option: event.option,
+                value: event.value,
+              });
             });
           }
 
