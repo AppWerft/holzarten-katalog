@@ -6,6 +6,8 @@ if (!defined('ABSPATH')) {
 
 class HOLZKATALOG_Storage
 {
+    private const WOOD_IMAGE_DIR = 'holzbilder/';
+    private const TREE_IMAGE_DIR = 'baumbilder/';
     public static function directory()
     {
         $upload = wp_upload_dir();
@@ -74,7 +76,14 @@ class HOLZKATALOG_Storage
     {
         $base = self::directory();
 
-        wp_mkdir_p($base . 'images/');
+        // Bildverzeichnisse innerhalb von data/
+        wp_mkdir_p($base . 'data/' . self::WOOD_IMAGE_DIR);
+        wp_mkdir_p($base . 'data/' . self::TREE_IMAGE_DIR);
+        error_log('HK Storage base: ' . $base);
+        error_log('HK Holzbild-Verzeichnis: ' . $base . 'data/' . self::WOOD_IMAGE_DIR);
+        error_log('HK Holzbild angelegt: ' . (is_dir($base . 'data/' . self::WOOD_IMAGE_DIR) ? 'ja' : 'nein'));
+        error_log('HK Baumbild angelegt: ' . (is_dir($base . 'data/' . self::TREE_IMAGE_DIR) ? 'ja' : 'nein'));
+        // Backup-Verzeichnis
         wp_mkdir_p($base . 'backups/');
 
         // Vorhandenen Katalog prüfen.
