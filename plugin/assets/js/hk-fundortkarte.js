@@ -36,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Gespeicherte Einstellungen übernehmen
         multiimage: mapsettings.multiimage,
-
+        nichtfundort: mapsettings.nichtfundort,
         onChange: (event) => {
           if (event.group === "multiimage") {
             multiImageMarkers.forEach((marker) => {

@@ -14,7 +14,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
       fillColor: "#5555ff",
       radius: 10,
       weight: 1,
-      opacity:0.7
+      opacity: 0.7,
     },
   },
 
@@ -82,7 +82,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
       const data = getOptionData(event.target);
       if (!data) return;
       this.options[data.group][data.option] = data.value;
-      this.onSave({
+      this.options.onSave?.({
         multiimage: { ...this.options.multiimage },
         nichtfundort: { ...this.options.nichtfundort },
       });
