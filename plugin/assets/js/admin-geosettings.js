@@ -239,7 +239,9 @@ document.addEventListener("DOMContentLoaded", function () {
       input?.addEventListener("change", updateContentPreview);
     },
   );
-
+  // Farbänderung unmittelbar übernehmen
+  maskenfarbeInput?.addEventListener("input", updateContentPreview);
+  maskenfarbeInput?.addEventListener("change", updateContentPreview);
   // Anfangszustand übernehmen
   updateContentPreview();
   // --------------------------------------------------
