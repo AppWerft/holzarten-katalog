@@ -70,6 +70,7 @@ require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-woocommerce.ph
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-settings.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-related-products.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-frontend.php';
+require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-tree-carousel.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/woocommerce/class-holzkatalog-wc-origin.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-assets.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-productdetails.php';
@@ -100,6 +101,7 @@ register_activation_hook(HOLZKATALOG_PLUGIN_FILE, function () {
 HOLZKATALOG_Plugin::instance();
 HOLZKATALOG_Product_Editor::instance();
 HOLZKATALOG_Dashboard::init();
+HOLZKATALOG_Tree_Carousel::instance();
 
 // --------------------------------------------------
 // Einstellungen-Link in der Pluginübersicht
