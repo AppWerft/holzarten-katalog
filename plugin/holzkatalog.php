@@ -70,7 +70,7 @@ require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-woocommerce.ph
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-settings.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-related-products.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-frontend.php';
-require_once HOLZKATALOG_PLUGIN_DIR . 'widgets/class-tree-carousel.php';
+require_once HOLZKATALOG_PLUGIN_DIR . 'widgets/class-holzkatalog-treecarousel.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/woocommerce/class-holzkatalog-wc-origin.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-assets.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-productdetails.php';
