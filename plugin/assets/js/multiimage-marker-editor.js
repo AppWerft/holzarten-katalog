@@ -49,6 +49,9 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     this._render(container);
 
     // Änderungen unmittelbar weitergeben
+    container.addEventListener("change", (event) => {
+        console.log('change')
+    });
     container.addEventListener("input", (event) => {
         console.log('input')
       const input = event.target;
