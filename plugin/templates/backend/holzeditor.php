@@ -113,10 +113,10 @@ if (!defined('ABSPATH')) {
             </td>
         </tr>
 
-        <!-- Bilderhochladen -->
+        <!-- HolzBilderhochladen -->
         <tr>
             <th>
-                <label>Bilddatei</label>
+                <label>Holzbilddatei</label>
             </th>
 
             <td>
@@ -181,8 +181,76 @@ if (!defined('ABSPATH')) {
 
             </td>
         </tr>
-        <!-- /Bilderhochladen -->
+        <!-- /HolzBilderhochladen -->
+<!-- BaumBilderhochladen -->
+        <tr>
+            <th>
+                <label>Baumbild</label>
+            </th>
 
+            <td>
+                <div style="display:flex; gap:20px; align-items:flex-start;">
+
+                    <!-- Zwischenablage -->
+                    <div style="flex:1;">
+
+                        <div id="hk-image-paste"
+                            tabindex="0"
+                            style="min-height:100px; padding:12px; border:2px dashed #aaa;">
+
+                            <?php if ($baum_image_url): ?>
+
+                                <img src="<?php echo esc_url($baum_image_url); ?>"
+                                    alt="<?php echo esc_attr($item['name_de'] ?? ''); ?>"
+                                    style="max-width:180px;height:auto;">
+
+                                <p class="description">
+                                    Aktuelles Bild:
+                                    <?php echo esc_html($baum_image_file); ?>
+                                </p>
+
+                            <?php else: ?>
+
+                                Bild hier einfügen (⌘ V / Strg+V)
+
+                            <?php endif; ?>
+
+                            <div id="hk-image-preview"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Datei-Upload -->
+                    <div style="flex:1;">
+
+                        <input type="file"
+                            id="baum_image_file"
+                            name="baum_image_file"
+                            accept=".jpg,.jpeg,.png,.webp">
+
+                        <p class="description">
+                            JPG, PNG oder WebP auswählen.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <input type="hidden"
+                    id="hk-delete-baumimage"
+                    name="delete_baumimage"
+                    value="0">
+
+                <button type="button"
+                    id="hk-delete-baumimage-button"
+                    class="button">
+                    Bild löschen
+                </button>
+
+            </td>
+        </tr>
+        <!-- /BaumBilderhochladen -->
         <tr>
             <th>Status</th>
             <td>
