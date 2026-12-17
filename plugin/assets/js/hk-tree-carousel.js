@@ -28,28 +28,32 @@ function initTreeCarousels(scope = document) {
 
     // Urnen filtern
     const filterUrns = (treeCode) => {
-      console.log("treecode in fu=", treeCode);
-      document.querySelectorAll(".hk-urn-product").forEach((urne) => {
-        console.log(urne.dataset.treecode,treeCode)
-        urne.hidden = treeCode !== null && urne.dataset.treecode !== treeCode;
+      const urnen = document.querySelectorAll(".hk-urn-product");
+
+      console.log("Filtercode:", treeCode);
+      console.log("Anzahl Urnen:", urnen.length);
+
+      urnen.forEach((urne) => {
+        const urnCode = urne.dataset.treecode;
+
+        console.log({
+          urnCode,
+          treeCode,
+          match: urnCode === treeCode,
+        });
+
+        urne.hidden = treeCode !== null && urnCode !== treeCode;
       });
     };
 
-   
     // Holzarten auswählen
     items.forEach((item) => {
       item.addEventListener("click", () => {
         const treeId = item.dataset.treeid;
         const treeCode = item.dataset.treecode;
-        console.log(item)
-       console.log("Element:", item);
-console.log("treeId:", treeId);
-console.log("treeCode:", treeCode);
-
 
         // Erneuter Klick hebt die Auswahl auf
         selectedTree = selectedTree === treeId ? null : treeId;
-        console.log('selectedTree=',selectedTree)
         // Holzarten markieren
         items.forEach((otherItem) => {
           otherItem.classList.toggle(
