@@ -631,25 +631,40 @@ class HOLZKATALOG_Settings
         }
 
         // Nur erlaubte Werte übernehmen
+        $multi = $settings['multiimage'] ?? [];
+        $blind = $settings['nichtfundort'] ?? [];
+
         $multiimage = [
-            'fillColor'     => sanitize_hex_color($settings['fillColor'] ?? ''),
-            'fillOpacity'   => max(0, min(1, (float) ($settings['fillOpacity'] ?? 0.8))),
-            'strokeColor'   => sanitize_hex_color($settings['strokeColor'] ?? ''),
-            'strokeOpacity' => max(0, min(1, (float) ($settings['strokeOpacity'] ?? 1))),
-            'ringSize'      => max(50, min(200, (int) ($settings['ringSize'] ?? 60))),
+            'fillColor'     => sanitize_hex_color($multi['fillColor'] ?? ''),
+            'fillOpacity'   => max(0, min(1, (float) ($multi['fillOpacity'] ?? 0.8))),
+            'strokeColor'   => sanitize_hex_color($multi['strokeColor'] ?? ''),
+            'strokeOpacity' => max(0, min(1, (float) ($multi['strokeOpacity'] ?? 1))),
+            'ringSize'      => max(50, min(200, (int) ($multi['ringSize'] ?? 100))),
         ];
 
-        if (!$multiimage['fillColor'] || !$multiimage['strokeColor']) {
+        $nichtfundort = [
+            'fillColor' => sanitize_hex_color($blind['fillColor'] ?? ''),
+            'opacity'   => max(0, min(1, (float) ($blind['opacity'] ?? 1))),
+            'radius'    => max(5, min(50, (int) ($blind['radius'] ?? 10))),
+            'weight'    => max(0, min(5, (int) ($blind['weight'] ?? 1))),
+        ];
+
+        if (
+            !$multiimage['fillColor'] ||
+            !$multiimage['strokeColor'] ||
+            !$nichtfundort['fillColor']
+        ) {
             wp_send_json_error('Ungültige Farbe.');
         }
 
         $map_settings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
 
         $map_settings['multiimage'] = $multiimage;
+        $map_settings['nichtfundort'] = $nichtfundort;
 
         update_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, $map_settings);
 
-        wp_send_json_success($multiimage);
+        wp_send_json_success($map_settings);
     }
     private static function get_map_providers(): array
     {
