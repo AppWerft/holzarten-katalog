@@ -692,7 +692,7 @@ class HOLZKATALOG_Settings
             'OpenStreetMap.DE'     => 'OpenStreetMap – Deutsch',
             'OpenStreetMap.HOT'    => 'OpenStreetMap – Humanitarian',
             'OpenStreetMap.France'    => 'OpenStreetMap – France',
-             'OpenStreetMap.Cat'    => 'OpenStreetMap – Cat',
+           
             'OpenTopoMap'          => 'OpenTopoMap – Gelände',
             'Esri.WorldTopoMap'    => 'Esri – Topografisch',
             'Esri.WorldImagery'    => 'Esri – Satellit',
