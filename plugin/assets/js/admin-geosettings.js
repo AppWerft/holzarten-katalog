@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
             console.log("GeoJSON erfolgreich geladen");
 
             kreisGeoJSON = geojson;
-
+            
             const point = turf.point([
                 STANDARDPOSITION[1],
                 STANDARDPOSITION[0],
@@ -151,6 +151,9 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             console.log("Polygon:", polygon.properties.GEN);
+console.log("Erstes Feature:", feature.properties);
+    console.log("Geometrietyp:", feature.geometry.type);
+    console.log("Erste Koordinaten:", feature.geometry.coordinates[0][0]);
 
             const mask = createMask(polygon);
 
