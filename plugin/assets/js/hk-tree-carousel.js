@@ -30,6 +30,7 @@ function initTreeCarousels(scope = document) {
     const filterUrns = (treeCode) => {
       console.log("treecode in fu=", treeCode);
       document.querySelectorAll(".hk-urn-product").forEach((urne) => {
+        console.log(urne.dataset.treecode,treeCode)
         urne.hidden = treeCode !== null && urne.dataset.treecode !== treeCode;
       });
     };
