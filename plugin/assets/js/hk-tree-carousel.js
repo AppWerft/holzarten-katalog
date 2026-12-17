@@ -31,13 +31,14 @@ function initTreeCarousels(scope = document) {
 
     // Urnen filtern
     const filterUrns = (treeCode) => {
-      console.log('treecode',treeCode);
+      console.log("treecode", treeCode);
       document.querySelectorAll(".hk-urn-product").forEach((urne) => {
-        console.log('urne',urne)
+        console.log("urne", urne);
         urne.hidden = treeCode !== null && urne.dataset.treecode !== treeCode;
       });
     };
 
+    // Holzarten auswählen
     // Holzarten auswählen
     items.forEach((item) => {
       item.addEventListener("click", () => {
@@ -49,11 +50,11 @@ function initTreeCarousels(scope = document) {
         // Erneuter Klick hebt die Auswahl auf
         selectedTree = selectedTree === treeId ? null : treeId;
 
-        // Holzarten abdunkeln
+        // Holzarten markieren
         items.forEach((otherItem) => {
           otherItem.classList.toggle(
             "is-dimmed",
-            selectedTree !== null && otherItem.dataset.treeId !== selectedTree,
+            selectedTree !== null && otherItem.dataset.treeid !== selectedTree,
           );
         });
 
@@ -63,7 +64,6 @@ function initTreeCarousels(scope = document) {
         // Ausgewählten Baum in die Mitte scrollen
         if (selectedTree !== null) {
           const itemCenter = item.offsetLeft + item.offsetWidth / 2;
-
           const viewportCenter = viewport.clientWidth / 2;
 
           viewport.scrollTo({
