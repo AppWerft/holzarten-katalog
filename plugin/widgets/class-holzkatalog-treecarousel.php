@@ -66,7 +66,7 @@ class HOLZKATALOG_Tree_Carousel
         wp_enqueue_script(
             'hk-tree-carousel',
             HOLZKATALOG_PLUGIN_URL . 'assets/js/hk-tree-carousel.js',
-            [],
+            [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
             HOLZKATALOG_VERSION,
             true
         );
