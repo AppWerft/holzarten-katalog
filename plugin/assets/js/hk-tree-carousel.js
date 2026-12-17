@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
-    document.querySelectorAll('.hk-tree-carousel').forEach(carousel => {
 
+    document.querySelectorAll('.hk-tree-carousel').forEach(carousel => {
+        console.log('querySelectorAll')
         const track = carousel.querySelector('.hk-tree-carousel-track');
         const viewport = carousel.querySelector('.hk-tree-carousel-viewport');
         const items = [...track.children];
@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function update() {
+            console.log('update')
             const visible = getVisibleItems();
             const maxIndex = Math.max(0, items.length - visible);
 
