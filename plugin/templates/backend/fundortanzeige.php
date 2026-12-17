@@ -232,6 +232,23 @@ if (!defined('ABSPATH')) {
                             ); ?>>
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-allowzoom">
+                            Nur Bereich anzeigen
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="checkbox"
+                            id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>"
+                            name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>]"
+                            value="1"
+                            <?php checked(
+                                !empty($settings[HOLZKATALOG_OPTIONS::ONLYAREA])
+                            ); ?>>
+                    </td>
+                </tr>
             </table>
         </fieldset>
         <fieldset class="hk-settings-section">
