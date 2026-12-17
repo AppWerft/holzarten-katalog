@@ -78,7 +78,7 @@ if (!defined('ABSPATH')) {
                             name="hk_map_settings[height]"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::HEIGHT]); ?>"
                             min="80"
-                            max="400"
+                            max="600"
                             step="10">
                         <span class="description">
                             Pixel (80–400)
