@@ -2,9 +2,6 @@ console.log("HK Tree Carousel: Script geladen");
 
 function initTreeCarousels(scope = document) {
   const carousels = scope.querySelectorAll(".hk-tree-carousel");
-
-  console.log("Anzahl Karussells:", carousels.length);
-
   carousels.forEach((carousel, carouselIndex) => {
     // Mehrfache Initialisierung verhindern
     if (carousel.dataset.initialized === "true") {
@@ -33,7 +30,6 @@ function initTreeCarousels(scope = document) {
     const filterUrns = (treeCode) => {
       console.log("treecode", treeCode);
       document.querySelectorAll(".hk-urn-product").forEach((urne) => {
-        console.log("urne", urne);
         urne.hidden = treeCode !== null && urne.dataset.treecode !== treeCode;
       });
     };
@@ -45,7 +41,7 @@ function initTreeCarousels(scope = document) {
         const treeId = item.dataset.treeid;
         const treeCode = item.dataset.treecode;
         console.log(item)
-        console.log("Holzart:", treeId, treeCode);
+        console.log("treeid,treecode:", treeId, treeCode);
 
         // Erneuter Klick hebt die Auswahl auf
         selectedTree = selectedTree === treeId ? null : treeId;
