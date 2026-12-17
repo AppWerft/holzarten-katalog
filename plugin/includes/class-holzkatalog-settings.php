@@ -661,7 +661,7 @@ class HOLZKATALOG_Settings
 
         $map_settings['multiimage'] = $multiimage;
         $map_settings['nichtfundort'] = $nichtfundort;
-
+        error_log(print_r($map_settings,true));
         update_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, $map_settings);
 
         wp_send_json_success($map_settings);
