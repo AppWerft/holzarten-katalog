@@ -154,8 +154,9 @@ class HOLZKATALOG_Storage
         }
 
         // Bilder übernehmen.
+        // Mitgelieferte Holzbilder übernehmen.
         $source_images = $source . 'images/';
-        $target_images = $target . 'images/';
+        $target_images = $target . 'data/' . self::WOOD_IMAGE_DIR;
 
         if (is_dir($source_images)) {
             wp_mkdir_p($target_images);
