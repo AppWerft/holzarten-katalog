@@ -98,6 +98,7 @@ class HOLZKATALOG_Catalog
         return null;
     }
 
+
     /**
      * Holzart neu anlegen oder manuell bearbeiten.
      */
@@ -129,16 +130,35 @@ class HOLZKATALOG_Catalog
             'active' => !empty($data['active']),
         ];
 
-        // Vorhandene Bildzuordnung erhalten, wenn kein neues Bild übergeben wird.
+        // Vorhandenen Datensatz ermitteln.
         $current_item = self::get($id);
-        $existing = $overrides['items'][$id]['image_file']
+
+        // Holzbild: vorhandene Zuordnung erhalten.
+        $existing_image = $overrides['items'][$id]['image_file']
             ?? ($current_item['image_file'] ?? '');
 
+        if (array_key_exists('image_file', $data)) {
+            if ($data['image_file'] !== '') {
+                $item['image_file'] = sanitize_file_name($data['image_file']);
+            } elseif ($existing_image !== '') {
+                $item['image_file'] = $existing_image;
+            }
+        } elseif ($existing_image !== '') {
+            $item['image_file'] = $existing_image;
+        }
 
-        if (!empty($data['image_file'])) {
-            $item['image_file'] = sanitize_file_name($data['image_file']);
-        } elseif ($existing !== '') {
-            $item['image_file'] = $existing;
+        // Baumbild: vorhandene Zuordnung erhalten.
+        $existing_treeimage = $overrides['items'][$id]['baumimage_file']
+            ?? ($current_item['baumimage_file'] ?? '');
+
+        if (array_key_exists('baumimage_file', $data)) {
+            if ($data['baumimage_file'] !== '') {
+                $item['baumimage_file'] = sanitize_file_name($data['baumimage_file']);
+            } elseif ($existing_treeimage !== '') {
+                $item['baumimage_file'] = $existing_treeimage;
+            }
+        } elseif ($existing_treeimage !== '') {
+            $item['baumimage_file'] = $existing_treeimage;
         }
 
         if ($item['name_de'] === '') {
@@ -178,6 +198,7 @@ class HOLZKATALOG_Catalog
 
         return $id;
     }
+
 
     /**
      * Holzart löschen.

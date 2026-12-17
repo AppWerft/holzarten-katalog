@@ -74,6 +74,11 @@ class HOLZKATALOG_Actions
      */
     public function handle_save()
     {
+
+
+
+
+
         if (!current_user_can('manage_options')) {
             wp_die('Keine Berechtigung.');
         }
@@ -114,6 +119,13 @@ class HOLZKATALOG_Actions
         /**
          * Upload verarbeiten und als WebP speichern.
          */
+
+error_log('HK TREE DEBUG: handle_save gestartet');
+error_log('HK TREE DEBUG: POST id = ' . ($id ?: '(neu)'));
+error_log('HK TREE DEBUG: FILES keys = ' . implode(', ', array_keys($_FILES)));
+error_log('HK TREE DEBUG: baumimage_file vorhanden = '
+    . (isset($_FILES['baumimage_file']) ? 'ja' : 'nein'));
+
         $process_image_upload = function ($field, $directory, $name) {
 
             if (
