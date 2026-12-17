@@ -242,8 +242,7 @@ class HOLZKATALOG_Actions
         // Holzbild verarbeiten.
         $wood_upload = $process_image_upload(
             'image_file',
-            trailingslashit(HOLZKATALOG_Storage::directory())
-                . 'data/' . HOLZKATALOG_Storage::WOOD_IMAGE_DIR,
+            HOLZKATALOG_Storage::wood_image_directory(),
             wp_unslash($_POST['name_de'] ?? 'holzart')
         );
 
@@ -257,8 +256,7 @@ class HOLZKATALOG_Actions
         // Baumbild verarbeiten.
         $tree_upload = $process_image_upload(
             'baumimage_file',
-            trailingslashit(HOLZKATALOG_Storage::directory())
-                . 'data/' . HOLZKATALOG_Storage::TREE_IMAGE_DIR,
+            HOLZKATALOG_Storage::tree_image_directory(),
             wp_unslash($_POST['name_de'] ?? 'holzart') . '-baum'
         );
 
