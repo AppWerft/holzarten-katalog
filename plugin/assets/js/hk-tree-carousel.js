@@ -36,7 +36,7 @@ function initTreeCarousels(scope = document) {
 
     items.forEach((item) => {
       item.addEventListener("click", () => {
-        console.log(item)
+        console.log(item);
         const treeId = item.dataset.treeId;
         console.log(item.dataset.treeId);
         // Erneuter Klick hebt die Auswahl auf
@@ -48,7 +48,17 @@ function initTreeCarousels(scope = document) {
             selectedTree !== null && otherItem.dataset.treeId !== selectedTree,
           );
         });
+        // Ausgewählten Baum in die Mitte scrollen
+        if (selectedTree !== null) {
+          const itemCenter = item.offsetLeft + item.offsetWidth / 2;
 
+          const viewportCenter = viewport.clientWidth / 2;
+
+          viewport.scrollTo({
+            left: itemCenter - viewportCenter,
+            behavior: "smooth",
+          });
+        }
         // Hier anschließend die Urnen filtern
         // filterUrns && filterUrns(selectedTree);
       });
