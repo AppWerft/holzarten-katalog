@@ -158,6 +158,25 @@ class HOLZKATALOG_Tree_Carousel
                                 ' | Holz-ID: ' . $tree_id .
                                 ' | Holzcode: ' . $tree_code
                         );
+                        $taxonomy_terms = wp_get_object_terms(
+                            $product->get_id(),
+                            'pa_holzart',
+                            ['fields' => 'ids']
+                        );
+
+                        error_log(
+                            sprintf(
+                                'Urne %s: Meta-ID=%s, Taxonomie-ID=%s, Code=%s',
+                                $product->get_name(),
+                                $tree_id,
+                                !is_wp_error($taxonomy_terms) && !empty($taxonomy_terms)
+                                    ? $taxonomy_terms[0]
+                                    : 'keine',
+                                $tree_code
+                            )
+                        );
+
+
                         ?>
 
                         <div
