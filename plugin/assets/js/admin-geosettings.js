@@ -123,7 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const onlyarea = onlyareaInput.checked;
 
   if (onlyarea) {
-    const endpoint = previewFundortMap.dataset.geojson;
+    const endpoint = previewFundortMap.dataset.geojson+ '?1';
 
     console.log("GeoJSON-URL:", endpoint);
 
