@@ -36,9 +36,9 @@ function initTreeCarousels(scope = document) {
 
     items.forEach((item) => {
       item.addEventListener("click", () => {
-       
+        console.log(item.dataset)
         const treeId = item.dataset.treeId;
- console.log(item.dataset.treeId)
+        console.log(item.dataset.treeId);
         // Erneuter Klick hebt die Auswahl auf
         selectedTree = selectedTree === treeId ? null : treeId;
 
@@ -50,7 +50,7 @@ function initTreeCarousels(scope = document) {
         });
 
         // Hier anschließend die Urnen filtern
-       // filterUrns && filterUrns(selectedTree);
+        // filterUrns && filterUrns(selectedTree);
       });
     });
     let index = 0;
