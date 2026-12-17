@@ -2,6 +2,12 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('#1 DOMContentLoaded')
     document.querySelectorAll('.hk-tree-carousel').forEach(carousel => {
         console.log('#2 '+carousel)
+         setTimeout(() => {
+        console.log(
+            '#3 Anzahl nach 1 Sekunde:',
+            document.querySelectorAll('.hk-tree-carousel').length
+        );
+    }, 1000);
         const track = carousel.querySelector('.hk-tree-carousel-track');
         const viewport = carousel.querySelector('.hk-tree-carousel-viewport');
         const items = [...track.children];
