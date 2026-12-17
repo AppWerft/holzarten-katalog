@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-
+    console.log('DOMContentLoaded')
     document.querySelectorAll('.hk-tree-carousel').forEach(carousel => {
         console.log(carousel)
         const track = carousel.querySelector('.hk-tree-carousel-track');
