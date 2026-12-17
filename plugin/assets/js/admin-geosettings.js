@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   //const STANDARDPOSITION = [51.3406751, 12.4256434];
-  const STANDARDPOSITION = [53.0592573,11.1169];
+  const STANDARDPOSITION = [53.0592573, 11.1169];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
   const heightInput = document.getElementById("hk-map-height");
@@ -156,33 +156,19 @@ document.addEventListener("DOMContentLoaded", function () {
           ),
         );
 
-        console.log(
-          "Features, deren Bounding-Box den Punkt enthält:",
-          kandidaten.map((f) => ({
-            name: f.properties.GEN,
-            ags: f.properties.AGS,
-          })),
-        );
-
         const polygon = geojson.features.find((feature) =>
           turf.booleanPointInPolygon(point, feature),
-        );
-
-        console.log(
-          "Tatsächlich enthaltenes Polygon:",
-          polygon?.properties.GEN,
         );
 
         if (!polygon) {
           console.warn("Kein Polygon gefunden für:", STANDARDPOSITION);
           return;
         }
-
-        console.log("Polygon:", polygon.properties.GEN);
-        console.log("Erstes Feature:", polygon.properties);
-        console.log("Geometrietyp:", polygon.geometry.type);
-        console.log("Erste Koordinaten:", polygon.geometry.coordinates[0][0]);
-
+        const bounds = L.geoJSON(polygon).getBounds();
+        map.fitBounds(bounds, {
+          padding: [10, 10],
+          maxZoom: 13,
+        });
         const mask = createMask(polygon);
 
         maskLayer = L.geoJSON(mask, {
