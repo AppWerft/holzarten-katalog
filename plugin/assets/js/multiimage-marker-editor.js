@@ -186,6 +186,19 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                             </td>
                         </tr>
                         <tr>
+                            <td width="40%">Deckkraft</td>
+                            <td>
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="1"
+                                    value=".7"
+                                    data-option="nichtfundortopacity"
+                                    value="${settings.nichtfundort.opacity}"
+                                >
+                            </td>
+                        </tr>
+                        <tr>
                             <td>Radius</td>
                             <td>
                                 <input

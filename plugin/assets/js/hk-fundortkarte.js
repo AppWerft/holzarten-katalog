@@ -62,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
               fillColor: ["color", "fillColor"],
               radius: ["radius"],
               weight: ["weight"],
+              opacity: ["opacity","fillOpacity"]
             };
 
             const options = {};
