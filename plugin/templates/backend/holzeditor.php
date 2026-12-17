@@ -116,7 +116,7 @@ if (!defined('ABSPATH')) {
         <!-- HolzBilderhochladen -->
         <tr>
             <th>
-                <label>Holzbilddatei</label>
+                <label>Holzbild</label>
             </th>
 
             <td>
