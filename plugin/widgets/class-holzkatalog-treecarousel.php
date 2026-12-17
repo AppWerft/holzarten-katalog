@@ -19,12 +19,11 @@ class HOLZKATALOG_Tree_Carousel
 
     private function __construct()
     {
-       
+
         add_shortcode(
             'hk_baumkarussell',
             [$this, 'render']
         );
-        
     }
 
     /**
@@ -160,7 +159,19 @@ class HOLZKATALOG_Tree_Carousel
                             'pa_holzart',
                             ['fields' => 'ids']
                         );
+                        $tree_terms = wp_get_object_terms(
+                            $product->get_id(),
+                            'pa_holzart',
+                            ['fields' => 'ids']
+                        );
 
+                        $tree_id = (
+                            !is_wp_error($tree_terms) && !empty($tree_terms)
+                        ) ? absint($tree_terms[0]) : 0;
+
+                        $tree_code = $tree_id
+                            ? get_term_meta($tree_id, 'hk_code', true)
+                            : '';
                         error_log(
                             sprintf(
                                 'Urne %s: Meta-ID=%s, Taxonomie-ID=%s, Code=%s',
