@@ -61,27 +61,26 @@ if (!defined('ABSPATH')) {
                         <?php else: ?>
 
                             <div>
-                                    <img
-                                        class="hk-image-placeholder"
-                                        src="<?php echo esc_url(   
-                                                    HOLZKATALOG_PLUGIN_PATH . 'assets/images/holz.png'
-                                                ); ?>"
-                                        alt="[Kein Bild verfügbar]">
+                                <img
+                                    class="hk-image-placeholder"
+                                    src="<?php echo esc_url(
+                                                HOLZKATALOG_PLUGIN_PATH . 'assets/images/holz.png'
+                                            ); ?>"
+                                    alt="[Kein Bild verfügbar]">
                             </div>
 
                         <?php endif; ?>
 
                     </td>
-<td>
+                    <td>
                         <?php
                         $baumimage_file = $item['baumimage_file'] ?? '';
-                        $baumimage_url = HOLZKATALOG_Storage::image_url(
+                        $baumimage_url = HOLZKATALOG_Storage::tree_image_url(
                             $baumimage_file
                         );
 
-                        $baumimage_path = trailingslashit(
-                            HOLZKATALOG_Storage::directory()
-                        ) . 'images/' . basename($baumimage_file);
+                        $baumimage_path = HOLZKATALOG_Storage::tree_image_directory()
+                            . basename($baumimage_file);
                         ?>
 
                         <?php if ($baumimage_url && is_file($baumimage_path)): ?>
@@ -95,12 +94,12 @@ if (!defined('ABSPATH')) {
                         <?php else: ?>
 
                             <div>
-                                    <img
-                                        class="hk-image-placeholder"
-                                        src="<?php echo esc_url(   
-                                                    HOLZKATALOG_PLUGIN_PATH . 'assets/images/holz.png'
-                                                ); ?>"
-                                        alt="[Kein Bild verfügbar]">
+                                <img
+                                    class="hk-image-placeholder"
+                                    src="<?php echo esc_url(
+                                                HOLZKATALOG_PLUGIN_PATH . 'assets/images/holz.png'
+                                            ); ?>"
+                                    alt="[Kein Bild verfügbar]">
                             </div>
 
                         <?php endif; ?>
