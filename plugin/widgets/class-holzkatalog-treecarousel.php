@@ -101,8 +101,7 @@ class HOLZKATALOG_Tree_Carousel
                             ?>
 
                             <div class="hk-tree-carousel-item"
-                                data-treeid="<?php echo esc_attr($tree['id']); ?>"
-                                data-treecode="<?php echo esc_attr($tree['code']); ?>"
+                                data-treecode="<?php echo esc_attr($tree['code  ']); ?>"
                                 
                                 >
 
@@ -161,7 +160,6 @@ class HOLZKATALOG_Tree_Carousel
 
                         <div
                             class="hk-urn-product"
-                            data-treeid="<?php echo esc_attr($tree_id); ?>"
                             data-treecode="<?php echo esc_attr($tree_code); ?>">
 
                             <a href="<?php echo esc_url($product->get_permalink()); ?>">
