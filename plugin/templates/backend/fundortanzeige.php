@@ -392,5 +392,5 @@ if (!defined('ABSPATH')) {
     Ist kein Fundort angegeben, entfällt die Karte.
 </div>
 <style>.leaflet-tile {
-    filter: contrast(1.25) saturate(1.15);
+    filter: contrast(1.55) saturate(1.45);
 }</style>
