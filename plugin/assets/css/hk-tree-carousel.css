@@ -10,7 +10,7 @@
 
 .hk-tree-carousel-viewport {
     width: 100%;
-    overflow: hidden;
+   
 }
 
 .hk-tree-carousel-track {
@@ -62,4 +62,15 @@
         width: 120px;
         height: 120px;
     }
+}
+.hk-tree-carousel-viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.hk-tree-carousel-viewport::-webkit-scrollbar {
+    display: none;
 }

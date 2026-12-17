@@ -27,8 +27,6 @@ function initTreeCarousels(scope = document) {
 
     const items = [...track.children];
 
-    
-
     // Unvollständiges HTML abfangen
     if (!track || !viewport || !prev || !next || !items.length) {
       console.warn("HK Tree Carousel: Unvollständiger Aufbau");
@@ -52,7 +50,10 @@ function initTreeCarousels(scope = document) {
       const itemWidth = items[0].getBoundingClientRect().width;
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
 
-      track.style.transform = `translateX(-${index * (itemWidth + gap)}px)`;
+      viewport.scrollTo({
+        left: index * (itemWidth + gap),
+        behavior: "smooth",
+      });
 
       prev.disabled = index === 0;
       next.disabled = index >= maxIndex;
