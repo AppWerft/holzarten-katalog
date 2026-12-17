@@ -124,7 +124,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (onlyarea) {
     let endpoint = previewFundortMap.dataset.geojson;
-    d3.json(previewFundortMap.dataset.geojson)
+    console.log(endpoint)
+    d3.json(endpoint)
       .then((geojson) => {
         kreisGeoJSON = geojson;
         const point = turf.point([STANDARDPOSITION[1], STANDARDPOSITION[0]]);
