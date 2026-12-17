@@ -1,3 +1,23 @@
+console.log('HK Tree Carousel: Script geladen');
+
+function testTreeCarousel() {
+
+    const carousels = document.querySelectorAll('.hk-tree-carousel');
+
+    console.log('Anzahl Karussells:', carousels.length);
+
+    carousels.forEach((carousel, index) => {
+        console.log('Karussell ' + index, carousel);
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', testTreeCarousel);
+} else {
+    testTreeCarousel();
+}
+
+
 document.addEventListener('DOMContentLoaded', () => {
     console.log('#1 DOMContentLoaded')
     document.querySelectorAll('.hk-tree-carousel').forEach(carousel => {
