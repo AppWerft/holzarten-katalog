@@ -260,7 +260,7 @@ if (!defined('ABSPATH')) {
                             type="color"
                             id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>]"
-                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::ONLYAREA]);?>"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::MASKENFARBE]);?>"
                             >
                     </td>
                 </tr>
