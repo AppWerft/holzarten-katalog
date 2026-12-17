@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const STANDARDPOSITION = [51.3406751, 12.4256434];
-  //  const STANDARDPOSITION = [51.69037,12.5825];
+  //const STANDARDPOSITION = [51.3406751, 12.4256434];
+    const STANDARDPOSITION = [51.69037, 12.5825];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
   const heightInput = document.getElementById("hk-map-height");
@@ -132,7 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
           geojson.features.find((feature) =>
             turf.booleanPointInPolygon(point, feature),
           ) || null;
-        alert(polygon)
+        console.log(polygon)
         let kreis = polygon.properties.GEN;
         const mask = createMask(polygon);
 
