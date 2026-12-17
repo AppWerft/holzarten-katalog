@@ -19,6 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const urneUrl = container.dataset.urne;
 
   console.log("fundorte", fundorte);
+  console.log("mapsettings", mapsettings);
+  
   // Karte initialisieren
   const map = L.map(container, {
     zoomControl: false,
