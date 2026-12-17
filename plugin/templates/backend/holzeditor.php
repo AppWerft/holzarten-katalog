@@ -226,7 +226,7 @@ if (!defined('ABSPATH')) {
 
                         <input type="file"
                             id="baumimage_file"
-                            name="baum_image_file"
+                            name="baumimage_file"
                             accept=".jpg,.jpeg,.png,.webp">
 
                         <p class="description">
