@@ -1,3 +1,4 @@
+
 console.log("HK Tree Carousel: Script geladen");
 
 function initTreeCarousels(scope = document) {
@@ -6,6 +7,7 @@ function initTreeCarousels(scope = document) {
   console.log("Anzahl Karussells:", carousels.length);
 
   carousels.forEach((carousel, carouselIndex) => {
+
     // Mehrfache Initialisierung verhindern
     if (carousel.dataset.initialized === "true") {
       return;
@@ -27,30 +29,45 @@ function initTreeCarousels(scope = document) {
 
     const items = [...track.children];
 
-    // Unvollständiges HTML abfangen
-    if (!track || !viewport || !prev || !next || !items.length) {
-      console.warn("HK Tree Carousel: Unvollständiger Aufbau");
-      return;
-    }
     let selectedTree = null;
 
+    // Urnen filtern
+    function filterUrns(treeCode) {
+      document.querySelectorAll(".hk-urn-product").forEach((urne) => {
+        urne.hidden =
+          treeCode !== null &&
+          urne.dataset.treeCode !== treeCode;
+      });
+    }
+
+    // Holzarten auswählen
     items.forEach((item) => {
       item.addEventListener("click", () => {
-        console.log(item);
+
         const treeId = item.dataset.treeId;
-        console.log(item.dataset.treeId);
+        const treeCode = item.dataset.treeCode;
+
+        console.log("Holzart:", treeId, treeCode);
+
         // Erneuter Klick hebt die Auswahl auf
         selectedTree = selectedTree === treeId ? null : treeId;
 
+        // Holzarten abdunkeln
         items.forEach((otherItem) => {
           otherItem.classList.toggle(
             "is-dimmed",
-            selectedTree !== null && otherItem.dataset.treeId !== selectedTree,
+            selectedTree !== null &&
+            otherItem.dataset.treeId !== selectedTree
           );
         });
+
+        // Urnen filtern
+        filterUrns(selectedTree !== null ? treeCode : null);
+
         // Ausgewählten Baum in die Mitte scrollen
         if (selectedTree !== null) {
-          const itemCenter = item.offsetLeft + item.offsetWidth / 2;
+          const itemCenter =
+            item.offsetLeft + item.offsetWidth / 2;
 
           const viewportCenter = viewport.clientWidth / 2;
 
@@ -59,10 +76,9 @@ function initTreeCarousels(scope = document) {
             behavior: "smooth",
           });
         }
-        // Hier anschließend die Urnen filtern
-        // filterUrns && filterUrns(selectedTree);
       });
     });
+
     let index = 0;
 
     function getVisibleItems() {
@@ -127,7 +143,9 @@ function initTreeCarousels(scope = document) {
       const maxIndex = Math.max(0, items.length - getVisibleItems());
 
       index =
-        diffX < 0 ? Math.min(maxIndex, index + 1) : Math.max(0, index - 1);
+        diffX < 0
+          ? Math.min(maxIndex, index + 1)
+          : Math.max(0, index - 1);
 
       update();
     });

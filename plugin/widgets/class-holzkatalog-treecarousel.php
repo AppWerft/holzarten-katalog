@@ -148,11 +148,18 @@ class HOLZKATALOG_Tree_Carousel
                                 true
                             )
                         );
+
+                        $tree_code = get_term_meta(
+                            $tree_id,
+                            'hk_code',
+                            true
+                        );
                         ?>
 
                         <div
                             class="hk-urn-product"
-                            data-tree-id="<?php echo esc_attr($tree_id); ?>">
+                            data-tree-id="<?php echo esc_attr($tree_id); ?>"
+                            data-tree-code="<?php echo esc_attr($tree_code); ?>">
 
                             <a href="<?php echo esc_url($product->get_permalink()); ?>">
                                 <?php echo $product->get_image('woocommerce_thumbnail'); ?>
