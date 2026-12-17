@@ -132,6 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
           geojson.features.find((feature) =>
             turf.booleanPointInPolygon(point, feature),
           ) || null;
+        alert(polygon)
         let kreis = polygon.properties.GEN;
         const mask = createMask(polygon);
 
