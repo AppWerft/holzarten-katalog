@@ -32,6 +32,35 @@ document.addEventListener("DOMContentLoaded", function () {
   previewWrapper.style.display = "flex";
   previewWrapper.style.margin = "10px 0";
 
+  const createMask = (feature) => {
+    const outerRing = [
+      [-180, -90],
+      [180, -90],
+      [180, 90],
+      [-180, 90],
+      [-180, -90],
+    ];
+
+    const geometry = feature.geometry;
+
+    let holes = [];
+
+    if (geometry.type === "Polygon") {
+      holes = geometry.coordinates;
+    } else if (geometry.type === "MultiPolygon") {
+      holes = geometry.coordinates.flat();
+    }
+
+    return {
+      type: "Feature",
+      properties: {},
+      geometry: {
+        type: "Polygon",
+        coordinates: [outerRing, ...holes],
+      },
+    };
+  };
+
   // --------------------------------------------------
   // Vorschaugröße und Position
   // --------------------------------------------------
@@ -95,25 +124,22 @@ document.addEventListener("DOMContentLoaded", function () {
     d3.json(previewFundortMap.dataset.geojson)
       .then((geojson) => {
         kreisGeoJSON = geojson;
-        const point = turf.point([
-          STANDARDPOSITION[1],
-          STANDARDPOSITION[0],
-        ]);
+        const point = turf.point([STANDARDPOSITION[1], STANDARDPOSITION[0]]);
         let polygon =
           geojson.features.find((feature) =>
             turf.booleanPointInPolygon(point, feature),
           ) || null;
-          let kreis = (polygon.properties.GEN);
-          const areaLayer = L.geoJSON(polygon, {
-                style: {
-                    color: "#3388ff",
-                    weight: 2,
-                    opacity: 1,
-                    fillColor: "#3388ff",
-                    fillOpacity: 0.2,
-                },
-            }).addTo(map);
+        let kreis = polygon.properties.GEN;
+        const mask = createMask(polygon);
 
+        const maskLayer = L.geoJSON(mask, {
+          style: {
+            color: "#ffffff",
+            weight: 0,
+            fillColor: "#ffffff",
+            fillOpacity: 1,
+          },
+        }).addTo(map);
       })
       .catch((error) => {
         console.error("Fehler beim Laden der GeoJSON:", error);
