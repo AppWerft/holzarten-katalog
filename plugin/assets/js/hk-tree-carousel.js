@@ -1,4 +1,3 @@
-
 console.log("HK Tree Carousel: Script geladen");
 
 function initTreeCarousels(scope = document) {
@@ -7,7 +6,6 @@ function initTreeCarousels(scope = document) {
   console.log("Anzahl Karussells:", carousels.length);
 
   carousels.forEach((carousel, carouselIndex) => {
-
     // Mehrfache Initialisierung verhindern
     if (carousel.dataset.initialized === "true") {
       return;
@@ -32,18 +30,17 @@ function initTreeCarousels(scope = document) {
     let selectedTree = null;
 
     // Urnen filtern
-    function filterUrns(treeCode) {
+    const filterUrns = (treeCode) => {
+      console.log(treeCode);
       document.querySelectorAll(".hk-urn-product").forEach((urne) => {
-        urne.hidden =
-          treeCode !== null &&
-          urne.dataset.treeCode !== treeCode;
+        console.log(urne)
+        urne.hidden = treeCode !== null && urne.dataset.treeCode !== treeCode;
       });
-    }
+    };
 
     // Holzarten auswählen
     items.forEach((item) => {
       item.addEventListener("click", () => {
-
         const treeId = item.dataset.treeId;
         const treeCode = item.dataset.treeCode;
 
@@ -56,8 +53,7 @@ function initTreeCarousels(scope = document) {
         items.forEach((otherItem) => {
           otherItem.classList.toggle(
             "is-dimmed",
-            selectedTree !== null &&
-            otherItem.dataset.treeId !== selectedTree
+            selectedTree !== null && otherItem.dataset.treeId !== selectedTree,
           );
         });
 
@@ -66,8 +62,7 @@ function initTreeCarousels(scope = document) {
 
         // Ausgewählten Baum in die Mitte scrollen
         if (selectedTree !== null) {
-          const itemCenter =
-            item.offsetLeft + item.offsetWidth / 2;
+          const itemCenter = item.offsetLeft + item.offsetWidth / 2;
 
           const viewportCenter = viewport.clientWidth / 2;
 
@@ -143,9 +138,7 @@ function initTreeCarousels(scope = document) {
       const maxIndex = Math.max(0, items.length - getVisibleItems());
 
       index =
-        diffX < 0
-          ? Math.min(maxIndex, index + 1)
-          : Math.max(0, index - 1);
+        diffX < 0 ? Math.min(maxIndex, index + 1) : Math.max(0, index - 1);
 
       update();
     });
@@ -170,11 +163,9 @@ if (document.readyState === "loading") {
 }
 
 // Elementor
-jQuery(window).on("elementor/frontend/init", function () {
+jQuery(window).on("elementor/frontend/init", () =>
   elementorFrontend.hooks.addAction(
     "frontend/element_ready/shortcode.default",
-    function ($element) {
-      initTreeCarousels($element[0]);
-    },
-  );
-});
+    ($e) => initTreeCarousels($e[0]),
+  ),
+);
