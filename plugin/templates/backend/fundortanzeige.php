@@ -224,7 +224,7 @@ if (!defined('ABSPATH')) {
                     <td>
                         <input
                             type="checkbox"
-                            id="hk-map-allowpan"
+                            id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ALLOW_PAN) ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::ALLOW_PAN) ?>]"
                             value="1"
                             <?php checked(
@@ -234,7 +234,7 @@ if (!defined('ABSPATH')) {
                 </tr>
                 <tr>
                     <th scope="row">
-                        <label for="hk-map-allowzoom">
+                        <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>">
                             Nur Bereich anzeigen
                         </label>
                     </th>
@@ -360,7 +360,9 @@ if (!defined('ABSPATH')) {
             Platzhalter für Fundortbeschreibungstext aus Fundortliste. Der Text kann sicher auch mehrzeilig sein.
         </div>
 
-        <div id="preview-fundort-map">
+        <div id="preview-fundort-map"
+                data-geojson="<?php echo HOLZKATALOG_PLUGIN_PATH . 'data/gemeinden.json'; ?>">
+
             <div id="settings-preview-wrapper">
                 <div id="settings-preview-map"></div>
             </div>
