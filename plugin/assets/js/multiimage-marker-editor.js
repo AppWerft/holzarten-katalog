@@ -192,7 +192,8 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                     type="range"
                                     min="0"
                                     max="1"
-                                    value=".7"
+                                    step="0.1"
+
                                     data-option="nichtfundortopacity"
                                     value="${settings.nichtfundort.opacity}"
                                 >
