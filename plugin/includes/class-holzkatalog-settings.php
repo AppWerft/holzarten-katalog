@@ -278,6 +278,7 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_OPTIONS::POSITION => 'left',
                 HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
                 HOLZKATALOG_OPTIONS::ALLOW_PAN => 1,
+                 HOLZKATALOG_OPTIONS::ONLYAREA => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEKARTE => 1,
@@ -294,6 +295,8 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::RADIUS => (int) $settings[HOLZKATALOG_OPTIONS::RADIUS],
             HOLZKATALOG_OPTIONS::POSITION  => $settings[HOLZKATALOG_OPTIONS::POSITION],
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
+            HOLZKATALOG_OPTIONS::ONLYAREA  => $settings[HOLZKATALOG_OPTIONS::ONLYAREA],
+           
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
@@ -832,6 +835,9 @@ class HOLZKATALOG_Settings
 
             HOLZKATALOG_OPTIONS::ALLOW_PAN =>
             !empty($input[HOLZKATALOG_OPTIONS::ALLOW_PAN]) ? 1 : 0,
+
+            HOLZKATALOG_OPTIONS::ONLYAREA =>
+            !empty($input[HOLZKATALOG_OPTIONS::ONLYAREA]) ? 1 : 0,
 
             HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT =>
             !empty($input[HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT]) ? 1 : 0,
