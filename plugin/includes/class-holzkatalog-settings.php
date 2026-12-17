@@ -277,6 +277,8 @@ class HOLZKATALOG_Settings
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
                 HOLZKATALOG_OPTIONS::PINGCOLOR    => '#4285F4',
+                  HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeee',
+           
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,
                 HOLZKATALOG_OPTIONS::WIDTH  => 100,
@@ -285,7 +287,6 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
                 HOLZKATALOG_OPTIONS::ALLOW_PAN => 1,
                  HOLZKATALOG_OPTIONS::ONLYAREA => 1,
-                  HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeee',
                 HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEKARTE => 1,
@@ -303,6 +304,7 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::POSITION  => $settings[HOLZKATALOG_OPTIONS::POSITION],
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
             HOLZKATALOG_OPTIONS::ONLYAREA  => $settings[HOLZKATALOG_OPTIONS::ONLYAREA],
+            HOLZKATALOG_OPTIONS::MASKENFARBE  => $settings[HOLZKATALOG_OPTIONS::MASKENFARBE],
            
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
@@ -832,7 +834,9 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::PINGCOLOR => sanitize_hex_color(
                 $input[HOLZKATALOG_OPTIONS::PINGCOLOR] ?? '#4285F4'
             ) ?: '#4285F4',
-
+            HOLZKATALOG_OPTIONS::MASKENFARBE => sanitize_hex_color(
+                $input[HOLZKATALOG_OPTIONS::MASKENFARBE] ?? '#eeeeee'
+            ) ?: '#4285F4',
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $provider,
             HOLZKATALOG_OPTIONS::APIKEY_KEY => $apikey_key,
             HOLZKATALOG_OPTIONS::APIKEY => $apikey,
