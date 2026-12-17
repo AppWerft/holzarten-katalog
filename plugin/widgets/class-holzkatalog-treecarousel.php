@@ -77,7 +77,7 @@ class HOLZKATALOG_Tree_Carousel
 
         ob_start();
 ?>
-
+    <div class="hk-tree-carousel-wrapper">
         <div
             class="hk-tree-carousel hk-tree-carousel-<?php echo esc_attr($style); ?>"
             data-style="<?php echo esc_attr($style); ?>">
@@ -155,6 +155,7 @@ class HOLZKATALOG_Tree_Carousel
             <?php endforeach; ?>
 
         </div>
+            </div>
 
 <?php
 
