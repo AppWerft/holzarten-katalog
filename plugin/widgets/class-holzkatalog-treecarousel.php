@@ -102,7 +102,7 @@ class HOLZKATALOG_Tree_Carousel
 
                             <div class="hk-tree-carousel-item"
                                 data-treeid="<?php echo esc_attr($tree['id']); ?>"
-                                data-treecode="<?php echo esc_attr($tree['code  ']); ?>"
+                                data-treecode="<?php echo esc_attr($tree['code']); ?>"
                                 
                                 >
 
@@ -132,9 +132,7 @@ class HOLZKATALOG_Tree_Carousel
             </div>
 
         </div><!-- hk-tree-carousel -->
-
         <div class="hk-urn-carousel">
-
             <button type="button" class="hk-urn-prev">
                 &#10094;
             </button>
