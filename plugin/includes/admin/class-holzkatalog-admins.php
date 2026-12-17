@@ -291,7 +291,11 @@ class HOLZKATALOG_Admins
         $is_edit = is_array($item);
         $image_file = $item['image_file'] ?? '';
         $image_url = HOLZKATALOG_Storage::image_url($image_file);
+        $baumimage_file = $item['baumimage_file'] ?? '';
 
+        $baumimage_url = $baumimage_file !== ''
+            ? HOLZKATALOG_Storage::tree_image_url($baumimage_file)
+            : '';
         // EN-13556-Autocomplete vorbereiten
         $json_file = HOLZKATALOG_PLUGIN_DIR . 'data/en13556.json';
         $suggestions = $this->get_en13556_suggestions(
