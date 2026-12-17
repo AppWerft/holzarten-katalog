@@ -91,13 +91,20 @@ document.addEventListener("DOMContentLoaded", function () {
   const onlyarea = onlyareaInput.checked;
 
   if (onlyarea) {
-    console.log(previewFundortMap.dataset)
     let endpoint = previewFundortMap.dataset.geojson;
-    console.log(endpoint)
     d3.json(previewFundortMap.dataset.geojson)
       .then((geojson) => {
         kreisGeoJSON = geojson;
-        console.log(kreisGeoJSON);
+        const point = turf.point([
+          STANDARDPOSITION[1],
+          STANDARDPOSITION[0],
+          lat,
+        ]);
+        let polygon =
+          geojson.features.find((feature) =>
+            turf.booleanPointInPolygon(point, feature),
+          ) || null;
+        console.log(polygon);
       })
       .catch((error) => {
         console.error("Fehler beim Laden der GeoJSON:", error);
