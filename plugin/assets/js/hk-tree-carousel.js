@@ -49,7 +49,7 @@ function initTreeCarousels(scope = document) {
         });
 
         // Hier anschließend die Urnen filtern
-        filterUrns(selectedTree);
+        filterUrns && filterUrns(selectedTree);
       });
     });
     let index = 0;
