@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
-  const STANDARDPOSITION = [51.69037,12.5825];
+  const STANDARDPOSITION = [51.3406751, 12.4256434];
+  //  const STANDARDPOSITION = [51.69037,12.5825];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
   const heightInput = document.getElementById("hk-map-height");
@@ -26,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!previewMap || !previewWrapper || !heightInput || !widthInput) {
     return;
   }
-  let maskLayer = null;
+  let maskLayer=null;
   let pingLayer = null;
   let pingTimer = null;
   let tileLayer = null;
@@ -210,10 +211,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const updateContentPreview = () => {
     // Hintergrund des Lochpolygons einfärben mit
     // maskenfarbeInput.value
-    if (maskLayer) {
-      maskLayer.setStyle({
-        fillColor: maskenfarbeInput.value,
-      });
+if (maskLayer) {
+        maskLayer.setStyle({
+            fillColor: maskenfarbeInput.value,
+        });
     }
     if (previewFundortText && showFundortInput) {
       previewFundortText.style.display = showFundortInput.checked ? "" : "none";
@@ -239,9 +240,7 @@ document.addEventListener("DOMContentLoaded", function () {
       input?.addEventListener("change", updateContentPreview);
     },
   );
-  // Farbänderung unmittelbar übernehmen
-  maskenfarbeInput?.addEventListener("input", updateContentPreview);
-  maskenfarbeInput?.addEventListener("change", updateContentPreview);
+
   // Anfangszustand übernehmen
   updateContentPreview();
   // --------------------------------------------------
