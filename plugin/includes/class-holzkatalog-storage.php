@@ -8,6 +8,15 @@ class HOLZKATALOG_Storage
 {
     private const WOOD_IMAGE_DIR = 'holzbilder/';
     private const TREE_IMAGE_DIR = 'baumbilder/';
+    public static function wood_image_directory()
+    {
+        return self::directory() . 'data/' . self::WOOD_IMAGE_DIR;
+    }
+
+    public static function tree_image_directory()
+    {
+        return self::directory() . 'data/' . self::TREE_IMAGE_DIR;
+    }
     public static function directory()
     {
         $upload = wp_upload_dir();
@@ -648,44 +657,44 @@ class HOLZKATALOG_Storage
 
 
     /**
- * Prüft Bildreferenzen in allen importierten JSON-Daten.
- */
-private static function validate_import_image_references($data)
-{
-    if (!is_array($data)) {
-        return true;
-    }
+     * Prüft Bildreferenzen in allen importierten JSON-Daten.
+     */
+    private static function validate_import_image_references($data)
+    {
+        if (!is_array($data)) {
+            return true;
+        }
 
-    foreach ($data as $key => $value) {
-        if (
-            in_array($key, ['image_file', 'baumimage_file'], true)
-            && $value !== ''
-            && $value !== null
-        ) {
+        foreach ($data as $key => $value) {
             if (
-                !is_string($value)
-                || basename($value) !== $value
-                || !preg_match(
-                    '/^[A-Za-z0-9][A-Za-z0-9._-]{0,179}\.(?:jpe?g|png|webp)$/i',
-                    $value
-                )
+                in_array($key, ['image_file', 'baumimage_file'], true)
+                && $value !== ''
+                && $value !== null
             ) {
-                return new WP_Error(
-                    'catalog_image_reference',
-                    'Der Katalog enthält einen ungültigen Bilddateinamen.'
-                );
+                if (
+                    !is_string($value)
+                    || basename($value) !== $value
+                    || !preg_match(
+                        '/^[A-Za-z0-9][A-Za-z0-9._-]{0,179}\.(?:jpe?g|png|webp)$/i',
+                        $value
+                    )
+                ) {
+                    return new WP_Error(
+                        'catalog_image_reference',
+                        'Der Katalog enthält einen ungültigen Bilddateinamen.'
+                    );
+                }
+            }
+
+            $result = self::validate_import_image_references($value);
+
+            if (is_wp_error($result)) {
+                return $result;
             }
         }
 
-        $result = self::validate_import_image_references($value);
-
-        if (is_wp_error($result)) {
-            return $result;
-        }
+        return true;
     }
-
-    return true;
-}
 
     /**
      * Bereinigt rekursiv alle Textwerte aus importierten JSON-Dateien.
