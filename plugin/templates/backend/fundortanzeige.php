@@ -252,7 +252,7 @@ if (!defined('ABSPATH')) {
                 <tr>
                     <th scope="row">
                         <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>">
-                            Farbe hinter der Karte
+                            Karte maskieren
                         </label>
                     </th>
                     <td>
