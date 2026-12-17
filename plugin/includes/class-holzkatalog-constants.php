@@ -88,6 +88,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const PLAYBUTTONGENERATOR = 'playbuttongenerator';
     public const COLORPICKER = 'vendor-jscolor'; 
     public const TURF = 'vendor-turf'; 
+     public const ZIP = 'vendor-jszip';  
     
 }
 
@@ -171,6 +172,7 @@ final class HOLZKATALOG_JS
     public const PLAYBUTTONGENERATOR = 'assets/js/playbutton-generator.js';  
     public const COLORPICKER = 'assets/vendor/jscolor.js';  
    public const TURF = 'assets/vendor/turf.min.js';  
+   public const ZIP = 'assets/vendor/jszip.min.js';  
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
     public const FRONTEND = 'assets/js/hk-frontend.js';

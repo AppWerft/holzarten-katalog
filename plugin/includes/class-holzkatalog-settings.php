@@ -158,7 +158,14 @@ class HOLZKATALOG_Settings
                 [],
                 HOLZKATALOG_VERSION,
             );
-
+            // Leaflet ZIP
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::ZIP,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ZIP,
+                [],
+                HOLZKATALOG_VERSION,
+                true
+            );
             // Leaflet Turf
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::TURF,
@@ -277,8 +284,8 @@ class HOLZKATALOG_Settings
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
                 HOLZKATALOG_OPTIONS::PINGCOLOR    => '#4285F4',
-                  HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeee',
-           
+                HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeee',
+
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,
                 HOLZKATALOG_OPTIONS::WIDTH  => 100,
@@ -286,7 +293,7 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_OPTIONS::POSITION => 'left',
                 HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
                 HOLZKATALOG_OPTIONS::ALLOW_PAN => 1,
-                 HOLZKATALOG_OPTIONS::ONLYAREA => 1,
+                HOLZKATALOG_OPTIONS::ONLYAREA => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEFUNDORT => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEHOLZTEXT => 1,
                 HOLZKATALOG_OPTIONS::ANZEIGEKARTE => 1,
@@ -296,6 +303,8 @@ class HOLZKATALOG_Settings
         $options = [
             HOLZKATALOG_OPTIONS::ADMIN => $admin ? 1 : 0,
             HOLZKATALOG_OPTIONS::PINGCOLOR    => $settings[HOLZKATALOG_OPTIONS::PINGCOLOR],
+            HOLZKATALOG_OPTIONS::MASKENFARBE  => $settings[HOLZKATALOG_OPTIONS::MASKENFARBE],
+
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $settings[HOLZKATALOG_OPTIONS::TILE_PROVIDER],
             HOLZKATALOG_OPTIONS::ZOOM  => $zoom,
             HOLZKATALOG_OPTIONS::HEIGHT  => (int) $settings[HOLZKATALOG_OPTIONS::HEIGHT],
@@ -304,8 +313,7 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::POSITION  => $settings[HOLZKATALOG_OPTIONS::POSITION],
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
             HOLZKATALOG_OPTIONS::ONLYAREA  => $settings[HOLZKATALOG_OPTIONS::ONLYAREA],
-            HOLZKATALOG_OPTIONS::MASKENFARBE  => $settings[HOLZKATALOG_OPTIONS::MASKENFARBE],
-           
+
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
@@ -672,7 +680,7 @@ class HOLZKATALOG_Settings
 
         $map_settings['multiimage'] = $multiimage;
         $map_settings['nichtfundort'] = $nichtfundort;
-        error_log(print_r($map_settings,true));
+        error_log(print_r($map_settings, true));
         update_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, $map_settings);
 
         wp_send_json_success($map_settings);
@@ -834,9 +842,11 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::PINGCOLOR => sanitize_hex_color(
                 $input[HOLZKATALOG_OPTIONS::PINGCOLOR] ?? '#4285F4'
             ) ?: '#4285F4',
+
             HOLZKATALOG_OPTIONS::MASKENFARBE => sanitize_hex_color(
                 $input[HOLZKATALOG_OPTIONS::MASKENFARBE] ?? '#eeeeee'
             ) ?: '#4285F4',
+
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $provider,
             HOLZKATALOG_OPTIONS::APIKEY_KEY => $apikey_key,
             HOLZKATALOG_OPTIONS::APIKEY => $apikey,

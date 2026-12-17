@@ -34,7 +34,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
   previewWrapper.style.display = "flex";
   previewWrapper.style.margin = "10px 0";
+  async function loadGeoJSON(zipUrl) {
 
+    const response = await fetch(zipUrl);
+
+    if (!response.ok) {
+        throw new Error(`ZIP-Ladefehler: ${response.status}`);
+    }
+
+    const zip = await JSZip.loadAsync(
+        await response.arrayBuffer()
+    );
+
+    const file = Object.values(zip.files).find(
+        file => file.name.endsWith(".json") && !file.dir
+    );
+
+    if (!file) {
+        throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
+    }
+
+    return JSON.parse(await file.async("string"));
+}
   const createMask = (feature) => {
     const outerRing = [
       [-180, -90],
@@ -123,11 +144,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const onlyarea = onlyareaInput.checked;
 
   if (onlyarea) {
-    const endpoint = previewFundortMap.dataset.geojson+ '?1';
-
-    console.log("GeoJSON-URL:", endpoint);
-
-    d3.json(endpoint)
+    const endpoint = previewFundortMap.dataset.geojson + ".zip";
+    loadGeoJSON(endpoint)
       .then((geojson) => {
         console.log("GeoJSON erfolgreich geladen");
 
@@ -157,7 +175,6 @@ document.addEventListener("DOMContentLoaded", function () {
           "Tatsächlich enthaltenes Polygon:",
           polygon?.properties.GEN,
         );
-        
 
         if (!polygon) {
           console.warn("Kein Polygon gefunden für:", STANDARDPOSITION);
