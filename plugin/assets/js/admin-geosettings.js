@@ -10,6 +10,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const providerSelect = document.getElementById("hk-tile-provider");
   const pingcolorInput = document.getElementById("hk-map-pingcolor");
   const onlyareaInput = document.getElementById("hk-map-onlyarea");
+  const maskenfarbeInput = document.getElementById("hk-map-maskenfarbe");
+
   // Formularschalter
   const showFundortInput = document.getElementById("hk-anzeigefundort");
   const showMapInput = document.getElementById("hk-anzeigekarte");
@@ -24,7 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!previewMap || !previewWrapper || !heightInput || !widthInput) {
     return;
   }
-
+  let maskLayer = null;
   let pingLayer = null;
   let pingTimer = null;
   let tileLayer = null;
@@ -132,11 +134,11 @@ document.addEventListener("DOMContentLoaded", function () {
         let kreis = polygon.properties.GEN;
         const mask = createMask(polygon);
 
-        const maskLayer = L.geoJSON(mask, {
+        maskLayer = L.geoJSON(mask, {
           style: {
-            color: "#ffffff",
+            color: maskenfarbeInput.value,
             weight: 0,
-            fillColor: "#ffffff",
+            fillColor: maskenfarbeInput.value,
             fillOpacity: 1,
           },
         }).addTo(map);
@@ -206,6 +208,13 @@ document.addEventListener("DOMContentLoaded", function () {
   // --------------------------------------------------
 
   const updateContentPreview = () => {
+    // Hintergrund des Lochpolygons einfärben mit
+    // maskenfarbeInput.value
+    if (maskLayer) {
+      maskLayer.setStyle({
+        fillColor: maskenfarbeInput.value,
+      });
+    }
     if (previewFundortText && showFundortInput) {
       previewFundortText.style.display = showFundortInput.checked ? "" : "none";
     }
@@ -225,9 +234,11 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   // Auf Änderungen reagieren
-  [showFundortInput, showHolztextInput, showMapInput].forEach((input) => {
-    input?.addEventListener("change", updateContentPreview);
-  });
+  [showFundortInput, maskenfarbeInput, showHolztextInput, showMapInput].forEach(
+    (input) => {
+      input?.addEventListener("change", updateContentPreview);
+    },
+  );
 
   // Anfangszustand übernehmen
   updateContentPreview();
