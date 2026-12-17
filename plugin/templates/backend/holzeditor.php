@@ -194,19 +194,19 @@ if (!defined('ABSPATH')) {
                     <!-- Zwischenablage -->
                     <div style="flex:1;">
 
-                        <div id="hk-image-paste"
+                        <div id="hk-baumimage-paste"
                             tabindex="0"
                             style="min-height:100px; padding:12px; border:2px dashed #aaa;">
 
-                            <?php if ($baum_image_url): ?>
+                            <?php if ($baumimage_url): ?>
 
-                                <img src="<?php echo esc_url($baum_image_url); ?>"
+                                <img src="<?php echo esc_url($baumimage_url); ?>"
                                     alt="<?php echo esc_attr($item['name_de'] ?? ''); ?>"
                                     style="max-width:180px;height:auto;">
 
                                 <p class="description">
                                     Aktuelles Bild:
-                                    <?php echo esc_html($baum_image_file); ?>
+                                    <?php echo esc_html($baumimage_file); ?>
                                 </p>
 
                             <?php else: ?>
@@ -215,7 +215,7 @@ if (!defined('ABSPATH')) {
 
                             <?php endif; ?>
 
-                            <div id="hk-image-preview"></div>
+                            <div id="hk-baumimage-preview"></div>
 
                         </div>
 
@@ -225,7 +225,7 @@ if (!defined('ABSPATH')) {
                     <div style="flex:1;">
 
                         <input type="file"
-                            id="baum_image_file"
+                            id="baumimage_file"
                             name="baum_image_file"
                             accept=".jpg,.jpeg,.png,.webp">
 
