@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   console.log("fundorte", fundorte);
   console.log("mapsettings", mapsettings);
-  
+
   // Karte initialisieren
   const map = L.map(container, {
     zoomControl: false,
@@ -52,23 +52,19 @@ document.addEventListener("DOMContentLoaded", () => {
               fillColor: ["color", "fillColor"],
               radius: ["radius"],
               weight: ["weight"],
-              opacity: ["opacity","fillOpacity"]
+              opacity: ["opacity", "fillOpacity"],
             };
 
-            const options = {};
-
-            (optionMap[event.option] || []).forEach((key) => {
-              options[key] = event.value;
-            });
+            const options = Object.fromEntries(
+              (optionMap[event.option] || []).map((key) => [key, event.value]),
+            );
 
             circleMarkers.forEach((marker) => marker.setStyle(options));
           }
         },
 
         onSave: (settings) => {
-          saveMapSettings({
-            multiimage: settings,
-          });
+          saveMapSettings(settings);
         },
       })
       .addTo(map);
@@ -78,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     formData.append("action", "hk_save_multiimage_settings");
     formData.append("nonce", hkMarkerSettings.nonce);
-    formData.append("settings", JSON.stringify(settings.multiimage));
+    formData.append("settings", JSON.stringify(settings));
 
     fetch(hkMarkerSettings.ajaxUrl, {
       method: "POST",
