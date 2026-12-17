@@ -91,8 +91,6 @@ class HOLZKATALOG_Settings
         }
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
-
-
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
@@ -158,15 +156,23 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_STYLE_HANDLES::LEAFLET,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
                 [],
-                '1.9.4'
+                HOLZKATALOG_VERSION,
             );
 
-            // Leaflet JavaScript
+            // Leaflet Turf
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::TURF,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::TURF,
+                [],
+                HOLZKATALOG_VERSION,
+                true
+            );
+            // leaflet
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
                 [],
-                '1.9.4',
+                HOLZKATALOG_VERSION,
                 true
             );
 
