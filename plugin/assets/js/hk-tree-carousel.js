@@ -48,7 +48,7 @@ console.log("treeCode:", treeCode);
 
         // Erneuter Klick hebt die Auswahl auf
         selectedTree = selectedTree === treeId ? null : treeId;
-        console.log(selectedTree)
+        console.log('selectedTree=',selectedTree)
         // Holzarten markieren
         items.forEach((otherItem) => {
           otherItem.classList.toggle(
