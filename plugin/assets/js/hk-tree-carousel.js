@@ -5,7 +5,7 @@ function initTreeCarousels(scope = document) {
 
   console.log("Anzahl Karussells:", carousels.length);
 
-  carousels.forEach((carousel, index) => {
+  carousels.forEach((carousel, carouselIndex) => {
     // Mehrfache Initialisierung verhindern
     if (carousel.dataset.initialized === "true") {
       return;
@@ -13,7 +13,7 @@ function initTreeCarousels(scope = document) {
 
     carousel.dataset.initialized = "true";
 
-    console.log("Karussell " + index, carousel);
+    console.log("Karussell " + carouselIndex, carousel);
 
     const track = carousel.querySelector(".hk-tree-carousel-track");
     const viewport = carousel.querySelector(".hk-tree-carousel-viewport");
