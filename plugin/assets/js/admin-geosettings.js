@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!previewMap || !previewWrapper || !heightInput || !widthInput) {
     return;
   }
-  let maskLayer=null;
+  let maskLayer = null;
   let pingLayer = null;
   let pingTimer = null;
   let tileLayer = null;
@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (onlyarea) {
     let endpoint = previewFundortMap.dataset.geojson;
-    console.log(endpoint)
+    console.log("endpoint=", endpoint);
     d3.json(endpoint)
       .then((geojson) => {
         kreisGeoJSON = geojson;
@@ -133,18 +133,20 @@ document.addEventListener("DOMContentLoaded", function () {
           geojson.features.find((feature) =>
             turf.booleanPointInPolygon(point, feature),
           ) || null;
-        console.log(polygon)
-        let kreis = polygon.properties.GEN;
-        const mask = createMask(polygon);
+        if (!!polygon) {
+          console.log(polygon);
+          let kreis = polygon.properties.GEN;
+          const mask = createMask(polygon);
 
-        maskLayer = L.geoJSON(mask, {
-          style: {
-            color: maskenfarbeInput.value,
-            weight: 0,
-            fillColor: maskenfarbeInput.value,
-            fillOpacity: 1,
-          },
-        }).addTo(map);
+          maskLayer = L.geoJSON(mask, {
+            style: {
+              color: maskenfarbeInput.value,
+              weight: 0,
+              fillColor: maskenfarbeInput.value,
+              fillOpacity: 1,
+            },
+          }).addTo(map);
+        }
       })
       .catch((error) => {
         console.error("Fehler beim Laden der GeoJSON:", error);
@@ -213,10 +215,10 @@ document.addEventListener("DOMContentLoaded", function () {
   const updateContentPreview = () => {
     // Hintergrund des Lochpolygons einfärben mit
     // maskenfarbeInput.value
-if (maskLayer) {
-        maskLayer.setStyle({
-            fillColor: maskenfarbeInput.value,
-        });
+    if (maskLayer) {
+      maskLayer.setStyle({
+        fillColor: maskenfarbeInput.value,
+      });
     }
     if (previewFundortText && showFundortInput) {
       previewFundortText.style.display = showFundortInput.checked ? "" : "none";
