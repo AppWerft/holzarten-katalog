@@ -50,6 +50,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
     // Änderungen unmittelbar weitergeben
     container.addEventListener("input", (event) => {
+        console.log('input')
       const input = event.target;
       const option = input.dataset.option;
 
