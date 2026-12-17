@@ -77,85 +77,107 @@ class HOLZKATALOG_Tree_Carousel
 
         ob_start();
 ?>
-    <div class="hk-tree-carousel-wrapper">
-        <div
-            class="hk-tree-carousel hk-tree-carousel-<?php echo esc_attr($style); ?>"
-            data-style="<?php echo esc_attr($style); ?>">
+        <div class="hk-tree-carousel-wrapper">
+            <div
+                class="hk-tree-carousel hk-tree-carousel-<?php echo esc_attr($style); ?>"
+                data-style="<?php echo esc_attr($style); ?>">
 
-            <button
-                type="button"
-                class="hk-tree-carousel-button hk-tree-prev"
-                aria-label="Vorheriger Baum">
+                <button
+                    type="button"
+                    class="hk-tree-carousel-button hk-tree-prev"
+                    aria-label="Vorheriger Baum">
+                    &#10094;
+                </button>
+
+                <div class="hk-tree-carousel-viewport">
+                    <div class="hk-tree-carousel-track">
+
+                        <?php foreach ($trees as $tree): ?>
+
+                            <?php
+                            $image_url = HOLZKATALOG_Storage::tree_image_url(
+                                $tree['baumimage_file']
+                            );
+                            ?>
+
+                            <div class="hk-tree-carousel-item"
+                                data-tree-id="<?php echo esc_attr($tree['id']); ?>">
+
+                                <img
+                                    src="<?php echo esc_url($image_url); ?>"
+                                    alt="<?php echo esc_attr($tree['name_de']); ?>"
+                                    loading="lazy">
+
+                                <div class="hk-tree-carousel-name">
+                                    <?php echo esc_html($tree['name_de']); ?>
+                                </div>
+
+                            </div>
+
+                        <?php endforeach; ?>
+
+                    </div>
+                </div>
+
+                <button
+                    type="button"
+                    class="hk-tree-carousel-button hk-tree-next"
+                    aria-label="Nächster Baum">
+                    &#10095;
+                </button>
+
+            </div>
+
+        </div><!-- hk-tree-carousel -->
+
+        <div class="hk-urn-carousel">
+
+            <button type="button" class="hk-urn-prev">
                 &#10094;
             </button>
 
-            <div class="hk-tree-carousel-viewport">
-                <div class="hk-tree-carousel-track">
+            <div class="hk-urn-viewport">
+                <div class="hk-urn-track">
 
-                    <?php foreach ($trees as $tree): ?>
-
+                    <?php foreach ($products as $product): ?>
                         <?php
-                        $image_url = HOLZKATALOG_Storage::tree_image_url(
-                            $tree['baumimage_file']
+                        $tree_id = absint(
+                            get_post_meta(
+                                $product->get_id(),
+                                '_hk_holzart_id',
+                                true
+                            )
                         );
                         ?>
 
-                        <div class="hk-tree-carousel-item"
-                            data-tree-id="<?php echo esc_attr($tree['id']); ?>">
+                        <div
+                            class="hk-urn-product"
+                            data-tree-id="<?php echo esc_attr($tree_id); ?>">
 
-                            <img
-                                src="<?php echo esc_url($image_url); ?>"
-                                alt="<?php echo esc_attr($tree['name_de']); ?>"
-                                loading="lazy">
+                            <a href="<?php echo esc_url($product->get_permalink()); ?>">
+                                <?php echo $product->get_image('woocommerce_thumbnail'); ?>
 
-                            <div class="hk-tree-carousel-name">
-                                <?php echo esc_html($tree['name_de']); ?>
-                            </div>
+                                <div class="hk-urn-name">
+                                    <?php echo esc_html($product->get_name()); ?>
+                                </div>
+
+                                <div class="hk-urn-price">
+                                    <?php echo wp_kses_post($product->get_price_html()); ?>
+                                </div>
+                            </a>
 
                         </div>
-
                     <?php endforeach; ?>
 
                 </div>
             </div>
 
-            <button
-                type="button"
-                class="hk-tree-carousel-button hk-tree-next"
-                aria-label="Nächster Baum">
+            <button type="button" class="hk-urn-next">
                 &#10095;
             </button>
 
         </div>
-
-        </div><!-- hk-tree-carousel -->
-
-        <div class="hk-urn-grid">
-
-            <?php foreach ($products as $product): ?>
-
-                <div
-                    class="hk-urn-product"
-                    data-tree-id="<?php echo esc_attr($tree_id); ?>">
-                    <a href="<?php echo esc_url($product->get_permalink()); ?>">
-
-                        <?php echo $product->get_image('woocommerce_thumbnail'); ?>
-
-                        <div class="hk-urn-name">
-                            <?php echo esc_html($product->get_name()); ?>
-                        </div>
-
-                        <div class="hk-urn-price">
-                            <?php echo wp_kses_post($product->get_price_html()); ?>
-                        </div>
-
-                    </a>
-                </div>
-
-            <?php endforeach; ?>
-
         </div>
-            </div>
 
 <?php
 
