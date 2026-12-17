@@ -19,15 +19,12 @@ class HOLZKATALOG_Tree_Carousel
 
     private function __construct()
     {
-        error_log('HK Tree Carousel: Klasse initialisiert');
+       
         add_shortcode(
             'hk_baumkarussell',
             [$this, 'render']
         );
-        error_log(
-            'HK Tree Carousel: Shortcode registriert = '
-                . (shortcode_exists('hk_baumkarussell') ? 'JA' : 'NEIN')
-        );
+        
     }
 
     /**
