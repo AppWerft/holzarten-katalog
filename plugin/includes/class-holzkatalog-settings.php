@@ -691,6 +691,8 @@ class HOLZKATALOG_Settings
             'OpenStreetMap.Mapnik' => 'OpenStreetMap – Standard',
             'OpenStreetMap.DE'     => 'OpenStreetMap – Deutsch',
             'OpenStreetMap.HOT'    => 'OpenStreetMap – Humanitarian',
+            'OpenStreetMap.France'    => 'OpenStreetMap – France',
+            
             'OpenTopoMap'          => 'OpenTopoMap – Gelände',
             'Esri.WorldTopoMap'    => 'Esri – Topografisch',
             'Esri.WorldImagery'    => 'Esri – Satellit',
