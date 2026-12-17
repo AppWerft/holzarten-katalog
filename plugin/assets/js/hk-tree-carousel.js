@@ -38,13 +38,13 @@ function initTreeCarousels(scope = document) {
       });
     };
 
-    // Holzarten auswählen
+   
     // Holzarten auswählen
     items.forEach((item) => {
       item.addEventListener("click", () => {
         const treeId = item.dataset.treeid;
         const treeCode = item.dataset.treecode;
-
+        console.log(item)
         console.log("Holzart:", treeId, treeCode);
 
         // Erneuter Klick hebt die Auswahl auf
