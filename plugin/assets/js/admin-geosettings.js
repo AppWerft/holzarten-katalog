@@ -91,6 +91,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const onlyarea = onlyareaInput.checked;
 
   if (onlyarea) {
+    console.log(previewFundortMap)
     let endpoint = previewFundortMap.dataset.geojson;
     console.log(endpoint)
     d3.json(previewFundortMap.dataset.geojson)
