@@ -18,15 +18,16 @@ class HOLZKATALOG_Tree_Carousel
     }
 
     private function __construct()
-    {    error_log('HK Tree Carousel: Klasse initialisiert');
+    {
+        error_log('HK Tree Carousel: Klasse initialisiert');
         add_shortcode(
             'hk_baumkarussell',
             [$this, 'render']
         );
         error_log(
-        'HK Tree Carousel: Shortcode registriert = '
-        . (shortcode_exists('hk_baumkarussell') ? 'JA' : 'NEIN')
-    );
+            'HK Tree Carousel: Shortcode registriert = '
+                . (shortcode_exists('hk_baumkarussell') ? 'JA' : 'NEIN')
+        );
     }
 
     /**
@@ -35,6 +36,13 @@ class HOLZKATALOG_Tree_Carousel
     public function render($atts = [])
     {
         $items = HOLZKATALOG_Catalog::get_all();
+
+        $atts = shortcode_atts([
+            'style' => 'default',
+        ], $atts, 'hk_baumkarussell');
+
+        $style = sanitize_html_class($atts['style']);
+
 
         // Nur aktive Holzarten mit Baumbild berücksichtigen.
         $trees = array_filter($items, function ($item) {
@@ -64,15 +72,18 @@ class HOLZKATALOG_Tree_Carousel
         );
 
         ob_start();
-        ?>
+?>
 
-        <div class="hk-tree-carousel">
+        <div class="hk-tree-carousel"
+            class="hk-tree-carousel hk-tree-carousel-<?php echo esc_attr($style); ?>
+            data-style="<?php echo esc_attr($atts['style']); ?>"
+            data-items="<?php echo esc_attr($atts['items']); ?>"
+            data-arrows="<?php echo esc_attr($atts['arrows']); ?>">>
 
             <button
                 type="button"
                 class="hk-tree-carousel-button hk-tree-prev"
-                aria-label="Vorheriger Baum"
-            >
+                aria-label="Vorheriger Baum">
                 &#10094;
             </button>
 
@@ -92,8 +103,7 @@ class HOLZKATALOG_Tree_Carousel
                             <img
                                 src="<?php echo esc_url($image_url); ?>"
                                 alt="<?php echo esc_attr($tree['name_de']); ?>"
-                                loading="lazy"
-                            >
+                                loading="lazy">
 
                             <div class="hk-tree-carousel-name">
                                 <?php echo esc_html($tree['name_de']); ?>
@@ -109,14 +119,13 @@ class HOLZKATALOG_Tree_Carousel
             <button
                 type="button"
                 class="hk-tree-carousel-button hk-tree-next"
-                aria-label="Nächster Baum"
-            >
+                aria-label="Nächster Baum">
                 &#10095;
             </button>
 
         </div>
 
-        <?php
+<?php
 
         return ob_get_clean();
     }
