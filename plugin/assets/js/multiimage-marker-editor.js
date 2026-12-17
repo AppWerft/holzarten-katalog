@@ -66,7 +66,16 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
     L.DomEvent.disableClickPropagation(container);
     L.DomEvent.disableScrollPropagation(container);
+    // Standardwerte und gespeicherte Einstellungen zusammenführen
+    this.options.multiimage = {
+      ...L.Control.MultiImageMarkerEditor.prototype.options.multiimage,
+      ...(this.options.multiimage || {}),
+    };
 
+    this.options.nichtfundort = {
+      ...L.Control.MultiImageMarkerEditor.prototype.options.nichtfundort,
+      ...(this.options.nichtfundort || {}),
+    };
     this._render(container);
 
     // Live-Aktualisierung
