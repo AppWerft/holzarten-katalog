@@ -249,6 +249,21 @@ if (!defined('ABSPATH')) {
                             ); ?>>
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>">
+                            Farbe hinter der Karte
+                        </label>
+                    </th>
+                    <td>
+                        <input
+                            type="color"
+                            id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>"
+                            name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>]"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::ONLYAREA]);?>"
+                            >
+                    </td>
+                </tr>
             </table>
         </fieldset>
         <fieldset class="hk-settings-section">

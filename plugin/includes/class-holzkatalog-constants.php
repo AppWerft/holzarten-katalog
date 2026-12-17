@@ -142,6 +142,8 @@ final class HOLZKATALOG_OPTIONS
     public const RELATED_SETTINGS = 'hk_related_settings';
     public const PLAYBUTTON = 'hk_playbutton_options';
     public const ONLYAREA  = 'hk-map-onlyarea';
+    public const MASKENFARBE  = 'hk-map-maskenfarbe';
+    
 }
 
 final class HOLZKATALOG_JS
