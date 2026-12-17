@@ -41,7 +41,10 @@ function initTreeCarousels(scope = document) {
           treeCode,
           match: urnCode === treeCode,
         });
-
+        urne.style.display =
+  treeCode === null || urnCode === treeCode
+    ? ""
+    : "none";
         urne.hidden = treeCode !== null && urnCode !== treeCode;
       });
     };
