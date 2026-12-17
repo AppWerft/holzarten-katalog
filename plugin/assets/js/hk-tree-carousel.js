@@ -28,25 +28,10 @@ function initTreeCarousels(scope = document) {
 
     // Urnen filtern
     const filterUrns = (treeCode) => {
-      const urnen = document.querySelectorAll(".hk-urn-product");
-
-      console.log("Filtercode:", treeCode);
-      console.log("Anzahl Urnen:", urnen.length);
-
-      urnen.forEach((urne) => {
-        const urnCode = urne.dataset.treecode;
-
-        console.log({
-          urnCode,
-          treeCode,
-          match: urnCode === treeCode,
-        });
+      document.querySelectorAll(".hk-urn-product").forEach(urne => 
         urne.style.display =
-  treeCode === null || urnCode === treeCode
-    ? ""
-    : "none";
-        urne.hidden = treeCode !== null && urnCode !== treeCode;
-      });
+          treeCode === null || urne.dataset.treecode === treeCode ? "" : "none"       
+      );
     };
 
     // Holzarten auswählen
