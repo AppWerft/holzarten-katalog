@@ -7,8 +7,8 @@ from shapely.ops import transform
 INPUT = Path("gemeinden.json")
 OUTPUT = Path("gemeinden_simplified.json")
 
-TOLERANCE = 0.001
-PRECISION = 4
+TOLERANCE = 0.0001
+PRECISION = 6
 
 def round_coordinates(x, y, z=None):
     if z is None:
