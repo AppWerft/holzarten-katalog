@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         const bounds = L.geoJSON(polygon).getBounds();
         map.fitBounds(bounds, {
-          padding: [100, 10],
+          padding: [100, 20],
           maxZoom: 13,
         });
         const mask = createMask(polygon);
