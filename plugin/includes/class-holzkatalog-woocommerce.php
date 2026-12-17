@@ -28,15 +28,7 @@ class HOLZKATALOG_WooCommerce
 
     private function __construct()
     {
-        add_action(
-            'woocommerce_after_register_taxonomy',
-            function () {
-                error_log(
-                    'HK: Nach Taxonomie-Registrierung: ' .
-                        (taxonomy_exists('pa_holzart') ? 'JA' : 'NEIN')
-                );
-            }
-        );
+        
         // Erst nach Initialisierung von WooCommerce starten.
         add_action(
             'woocommerce_init',
