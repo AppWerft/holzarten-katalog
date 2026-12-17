@@ -75,7 +75,6 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
-        error_log('HK ADMIN SCREEN: ' . $hook);
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED) {
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::SETTING,
