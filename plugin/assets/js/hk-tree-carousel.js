@@ -32,7 +32,26 @@ function initTreeCarousels(scope = document) {
       console.warn("HK Tree Carousel: Unvollständiger Aufbau");
       return;
     }
+    let selectedTree = null;
 
+    items.forEach((item) => {
+      item.addEventListener("click", () => {
+        const treeId = item.dataset.treeId;
+
+        // Erneuter Klick hebt die Auswahl auf
+        selectedTree = selectedTree === treeId ? null : treeId;
+
+        items.forEach((otherItem) => {
+          otherItem.classList.toggle(
+            "is-dimmed",
+            selectedTree !== null && otherItem.dataset.treeId !== selectedTree,
+          );
+        });
+
+        // Hier anschließend die Urnen filtern
+        filterUrns(selectedTree);
+      });
+    });
     let index = 0;
 
     function getVisibleItems() {

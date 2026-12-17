@@ -74,3 +74,12 @@
 .hk-tree-carousel-viewport::-webkit-scrollbar {
     display: none;
 }
+.hk-tree-carousel-item {
+    opacity: 1;
+    transition: opacity 0.3s ease;
+    cursor: pointer;
+}
+
+.hk-tree-carousel-item.is-dimmed {
+    opacity: 0.35;
+}
