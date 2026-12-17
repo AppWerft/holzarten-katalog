@@ -203,9 +203,22 @@ class HOLZKATALOG_Storage
         $upload = wp_upload_dir();
 
         return trailingslashit($upload['baseurl'])
-            . 'holzarten-daten/images/'
+            . 'holzarten-daten/data/' . self::WOOD_IMAGE_DIR
             . rawurlencode($filename);
     }
+    public static function tree_image_url($filename)
+    {
+        if (empty($filename)) {
+            return '';
+        }
+
+        $upload = wp_upload_dir();
+
+        return trailingslashit($upload['baseurl'])
+            . 'holzarten-daten/data/' . self::TREE_IMAGE_DIR
+            . rawurlencode($filename);
+    }
+
 
     public static function import_archive(
         $archive_path,
@@ -257,13 +270,19 @@ class HOLZKATALOG_Storage
         }
 
         /*
-         * Zuerst das komplette Archiv prüfen und alle erlaubten Inhalte
-         * einlesen. Vor Abschluss dieser Prüfung wird nichts gespeichert.
-         */
+     * Zuerst das komplette Archiv prüfen und alle erlaubten Inhalte
+     * einlesen. Vor Abschluss dieser Prüfung wird nichts gespeichert.
+     */
         $allowed_json = [
             'catalog.json',
             'overrides.json',
             'images.json',
+        ];
+
+        $image_directories = [
+            'images/'     => self::WOOD_IMAGE_DIR,
+            'holzbilder/' => self::WOOD_IMAGE_DIR,
+            'baumbilder/' => self::TREE_IMAGE_DIR,
         ];
 
         $json_data = [];
@@ -301,6 +320,7 @@ class HOLZKATALOG_Storage
                     'Das ZIP-Archiv enthält doppelte Dateinamen.'
                 );
             }
+
             $seen_names[$normalized_name] = true;
 
             // Symlinks im ZIP-Archiv grundsätzlich ablehnen.
@@ -340,9 +360,9 @@ class HOLZKATALOG_Storage
                 );
             }
 
-            // Verzeichnis-Einträge sind nur für images/ erlaubt.
+            // Verzeichnis-Einträge nur für erlaubte Bildverzeichnisse.
             if (substr($filename, -1) === '/') {
-                if ($filename !== 'images/') {
+                if (!isset($image_directories[$filename])) {
                     $zip->close();
 
                     return new WP_Error(
@@ -350,9 +370,11 @@ class HOLZKATALOG_Storage
                         'Das ZIP-Archiv enthält einen nicht erlaubten Verzeichnispfad.'
                     );
                 }
+
                 continue;
             }
 
+            // JSON-Dateien prüfen und einlesen.
             if (in_array($filename, $allowed_json, true)) {
                 if ($stat['size'] > $max_json_size) {
                     $zip->close();
@@ -392,8 +414,14 @@ class HOLZKATALOG_Storage
                 continue;
             }
 
-            // Bilder ausschließlich direkt unter images/ erlauben.
-            if (strpos($filename, 'images/') !== 0) {
+            // Bilder ausschließlich direkt in erlaubten Verzeichnissen erlauben.
+            if (
+                !preg_match(
+                    '#^(images|holzbilder|baumbilder)/([^/]+)$#',
+                    $filename,
+                    $matches
+                )
+            ) {
                 $zip->close();
 
                 return new WP_Error(
@@ -402,13 +430,15 @@ class HOLZKATALOG_Storage
                 );
             }
 
-            $image_name = substr($filename, 7);
+            $archive_dir = $matches[1] . '/';
+            $image_name = $matches[2];
+            $target_dir = $image_directories[$archive_dir];
 
             if (
                 $image_name === ''
                 || basename($image_name) !== $image_name
                 || !preg_match(
-                    '/^[A-Za-z0-9][A-Za-z0-9._-]{0,179}\\.(?:jpe?g|png|webp)$/i',
+                    '/^[A-Za-z0-9][A-Za-z0-9._-]{0,179}\.(?:jpe?g|png|webp)$/i',
                     $image_name
                 )
             ) {
@@ -451,6 +481,7 @@ class HOLZKATALOG_Storage
 
             $image_info = getimagesizefromstring($content);
             $extension = strtolower(pathinfo($image_name, PATHINFO_EXTENSION));
+
             $allowed_mimes = [
                 'jpg'  => 'image/jpeg',
                 'jpeg' => 'image/jpeg',
@@ -476,7 +507,8 @@ class HOLZKATALOG_Storage
                 );
             }
 
-            $images[$image_name] = $content;
+            // Nach Bildverzeichnis getrennt sammeln.
+            $images[$target_dir][$image_name] = $content;
         }
 
         $zip->close();
@@ -495,7 +527,7 @@ class HOLZKATALOG_Storage
 
         $catalog = $json_data['catalog.json'];
 
-        // Alle Einträge müssen Arrays sein. Bildreferenzen dürfen keine Pfade enthalten.
+        // Alle Einträge müssen Arrays sein.
         foreach ($catalog['items'] as $item) {
             if (!is_array($item)) {
                 return new WP_Error(
@@ -505,6 +537,7 @@ class HOLZKATALOG_Storage
             }
         }
 
+        // Bildreferenzen aller JSON-Dateien prüfen.
         foreach ($json_data as $json_file => $data) {
             $reference_error = self::validate_import_image_references($data);
 
@@ -535,7 +568,7 @@ class HOLZKATALOG_Storage
                 $old = $existing_by_id[$item['id']];
 
                 foreach (
-                    ['image_file', 'description', 'active']
+                    ['image_file', 'baumimage_file', 'description', 'active']
                     as $field
                 ) {
                     if (array_key_exists($field, $old)) {
@@ -543,6 +576,7 @@ class HOLZKATALOG_Storage
                     }
                 }
             }
+
             unset($item);
 
             // Beim manuellen Import werden Zusatzdateien nicht überschrieben.
@@ -553,8 +587,10 @@ class HOLZKATALOG_Storage
 
         $base = self::directory();
 
+        // Zielverzeichnisse sicherstellen.
         if (
-            !wp_mkdir_p($base . 'images/')
+            !wp_mkdir_p($base . 'data/' . self::WOOD_IMAGE_DIR)
+            || !wp_mkdir_p($base . 'data/' . self::TREE_IMAGE_DIR)
             || !wp_mkdir_p($base . 'backups/')
         ) {
             return new WP_Error(
@@ -588,24 +624,28 @@ class HOLZKATALOG_Storage
             }
         }
 
-        foreach ($images as $image_name => $content) {
-            $image_path = $base . 'images/' . $image_name;
+        // Bilder getrennt in den jeweiligen Verzeichnissen speichern.
+        foreach ($images as $image_dir => $image_files) {
+            foreach ($image_files as $image_name => $content) {
+                $image_path = $base . 'data/' . $image_dir . $image_name;
 
-            if (!$filesystem->put_contents(
-                $image_path,
-                $content,
-                FS_CHMOD_FILE
-            )) {
-                return new WP_Error(
-                    'image_write',
-                    'Ein geprüftes Bild konnte nicht gespeichert werden: '
-                        . $image_name
-                );
+                if (!$filesystem->put_contents(
+                    $image_path,
+                    $content,
+                    FS_CHMOD_FILE
+                )) {
+                    return new WP_Error(
+                        'image_write',
+                        'Ein geprüftes Bild konnte nicht gespeichert werden: '
+                            . $image_name
+                    );
+                }
             }
         }
 
         return true;
     }
+
 
     /**
      * Prüft Bildreferenzen in allen importierten JSON-Daten.
