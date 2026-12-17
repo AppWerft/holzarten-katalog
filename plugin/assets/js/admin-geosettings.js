@@ -294,7 +294,12 @@ document.addEventListener("DOMContentLoaded", function () {
       input?.addEventListener("change", updateContentPreview);
     },
   );
-
+[ maskenfarbeInput].forEach(
+    (input) => {
+        console.log(input)
+      input?.addEventListener("input", updateContentPreview);
+    },
+  );
   // Anfangszustand übernehmen
   updateContentPreview();
   // --------------------------------------------------
