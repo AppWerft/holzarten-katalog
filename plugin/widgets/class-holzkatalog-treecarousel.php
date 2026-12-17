@@ -74,11 +74,9 @@ class HOLZKATALOG_Tree_Carousel
         ob_start();
 ?>
 
-        <div class="hk-tree-carousel"
-            class="hk-tree-carousel hk-tree-carousel-<?php echo esc_attr($style); ?>
-            data-style="<?php echo esc_attr($atts['style']); ?>"
-            data-items="<?php echo esc_attr($atts['items']); ?>"
-            data-arrows="<?php echo esc_attr($atts['arrows']); ?>">>
+        <div
+            class="hk-tree-carousel hk-tree-carousel-<?php echo esc_attr($style); ?>"
+            data-style="<?php echo esc_attr($style); ?>">
 
             <button
                 type="button"
