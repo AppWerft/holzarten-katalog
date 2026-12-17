@@ -13,6 +13,7 @@ if (!defined('ABSPATH')) {
             data-latin="<?php echo esc_attr($item['name_latin'] ?? ''); ?>"
             data-active="<?php echo !empty($item['active']) ? '1' : '0'; ?>">>
             <th style="width:70px;">Holzbild</th>
+            <th style="width:70px;">Baumbild</th>
             <th>Deutscher Name</th>
             <th>Botanischer Name</th>
             <th>EN13556 - Code</th>
@@ -40,7 +41,6 @@ if (!defined('ABSPATH')) {
                     <td>
                         <?php
                         $image_file = $item['image_file'] ?? '';
-
                         $image_url = HOLZKATALOG_Storage::image_url(
                             $image_file
                         );
@@ -72,7 +72,40 @@ if (!defined('ABSPATH')) {
                         <?php endif; ?>
 
                     </td>
+<td>
+                        <?php
+                        $baumimage_file = $item['baumimage_file'] ?? '';
+                        $baumimage_url = HOLZKATALOG_Storage::image_url(
+                            $baumimage_file
+                        );
 
+                        $baumimage_path = trailingslashit(
+                            HOLZKATALOG_Storage::directory()
+                        ) . 'images/' . basename($baumimage_file);
+                        ?>
+
+                        <?php if ($baumimage_url && is_file($baumimage_path)): ?>
+
+                            <span class="hk-image-zoom">
+                                <img src="<?php echo esc_url($baumimage_url); ?>"
+                                    alt="<?php echo esc_attr($item['name_de'] ?? ''); ?>"
+                                    class="hk-wood-image">
+                            </span>
+
+                        <?php else: ?>
+
+                            <div>
+                                    <img
+                                        class="hk-image-placeholder"
+                                        src="<?php echo esc_url(   
+                                                    HOLZKATALOG_PLUGIN_PATH . 'assets/images/holz.png'
+                                                ); ?>"
+                                        alt="[Kein Bild verfügbar]">
+                            </div>
+
+                        <?php endif; ?>
+
+                    </td>
                     <td>
                         <strong>
                             <?php echo esc_html(
