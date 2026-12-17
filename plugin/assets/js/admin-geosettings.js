@@ -98,7 +98,6 @@ document.addEventListener("DOMContentLoaded", function () {
         const point = turf.point([
           STANDARDPOSITION[1],
           STANDARDPOSITION[0],
-          lat,
         ]);
         let polygon =
           geojson.features.find((feature) =>
