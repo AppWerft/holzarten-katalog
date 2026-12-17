@@ -103,7 +103,17 @@ document.addEventListener("DOMContentLoaded", function () {
           geojson.features.find((feature) =>
             turf.booleanPointInPolygon(point, feature),
           ) || null;
-        console.log(polygon);
+          let kreis = (polygon.properties.GEN);
+          const areaLayer = L.geoJSON(polygon, {
+                style: {
+                    color: "#3388ff",
+                    weight: 2,
+                    opacity: 1,
+                    fillColor: "#3388ff",
+                    fillOpacity: 0.2,
+                },
+            }).addTo(map);
+
       })
       .catch((error) => {
         console.error("Fehler beim Laden der GeoJSON:", error);
