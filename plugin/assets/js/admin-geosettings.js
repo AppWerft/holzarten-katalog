@@ -151,9 +151,9 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             console.log("Polygon:", polygon.properties.GEN);
-console.log("Erstes Feature:", feature.properties);
-    console.log("Geometrietyp:", feature.geometry.type);
-    console.log("Erste Koordinaten:", feature.geometry.coordinates[0][0]);
+console.log("Erstes Feature:", polygon.properties);
+    console.log("Geometrietyp:", polygon.geometry.type);
+    console.log("Erste Koordinaten:", polygon.geometry.coordinates[0][0]);
 
             const mask = createMask(polygon);
 
