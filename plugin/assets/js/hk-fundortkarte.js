@@ -58,20 +58,19 @@ document.addEventListener("DOMContentLoaded", () => {
           }
 
           if (event.group === "nichtfundort") {
-            circleMarkers.forEach((marker) => {
-              const options = {};
+            const optionMap = {
+              fillColor: ["color", "fillColor"],
+              radius: ["radius"],
+              weight: ["weight"],
+            };
 
-              if (event.option === "farbe") {
-                options.color = event.value;
-                options.fillColor = event.value;
-              }
+            const options = {};
 
-              if (event.option === "radius") {
-                options.radius = event.value;
-              }
-
-              marker.setStyle(options);
+            (optionMap[event.option] || []).forEach((key) => {
+              options[key] = event.value;
             });
+
+            circleMarkers.forEach((marker) => marker.setStyle(options));
           }
         },
 
