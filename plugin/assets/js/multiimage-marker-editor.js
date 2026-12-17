@@ -11,8 +11,9 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     },
 
     nichtfundort: {
-      farbe: "#5555ff",
+      fillColor: "#5555ff",
       radius: 10,
+      weight:1
     },
   },
 
@@ -179,8 +180,8 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                             <td>
                                 <input
                                     type="color"
-                                    data-option="nichtfundortFarbe"
-                                    value="${settings.nichtfundort.farbe}"
+                                    data-option="nichtfundortfillColor"
+                                    value="${settings.nichtfundort.fillColor}"
                                 >
                             </td>
                         </tr>
@@ -194,6 +195,19 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                                     step="3"
                                     data-option="nichtfundortRadius"
                                     value="${settings.nichtfundort.radius}"
+                                >
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Randdicke</td>
+                            <td>
+                                <input
+                                    type="range"
+                                    min="0"
+                                    max="5"
+                                    step="1"
+                                    data-option="nichtfundortweight"
+                                    value="${settings.nichtfundort.weight}"
                                 >
                             </td>
                         </tr>
