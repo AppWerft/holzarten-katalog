@@ -54,7 +54,11 @@ class HOLZKATALOG_Tree_Carousel
         if (empty($trees)) {
             return '';
         }
-
+        $products = wc_get_products([
+            'status' => 'publish',
+            'limit'  => -1,
+            'return' => 'objects',
+        ]);
         // Assets laden.
         wp_enqueue_style(
             'hk-tree-carousel',
@@ -121,6 +125,34 @@ class HOLZKATALOG_Tree_Carousel
                 aria-label="Nächster Baum">
                 &#10095;
             </button>
+
+        </div>
+
+        </div><!-- hk-tree-carousel -->
+
+        <div class="hk-urn-grid">
+
+            <?php foreach ($products as $product): ?>
+
+                <div
+                    class="hk-urn-product"
+                    data-tree-id="<?php echo esc_attr($tree_id); ?>">
+                    <a href="<?php echo esc_url($product->get_permalink()); ?>">
+
+                        <?php echo $product->get_image('woocommerce_thumbnail'); ?>
+
+                        <div class="hk-urn-name">
+                            <?php echo esc_html($product->get_name()); ?>
+                        </div>
+
+                        <div class="hk-urn-price">
+                            <?php echo wp_kses_post($product->get_price_html()); ?>
+                        </div>
+
+                    </a>
+                </div>
+
+            <?php endforeach; ?>
 
         </div>
 
