@@ -290,6 +290,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Auf Änderungen reagieren
   [showFundortInput, maskenfarbeInput, showHolztextInput, showMapInput].forEach(
     (input) => {
+        console.log(input)
       input?.addEventListener("change", updateContentPreview);
     },
   );
