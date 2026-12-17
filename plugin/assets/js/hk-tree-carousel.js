@@ -36,7 +36,7 @@ function initTreeCarousels(scope = document) {
 
     items.forEach((item) => {
       item.addEventListener("click", () => {
-        console.log(item.dataset)
+        console.log(item)
         const treeId = item.dataset.treeId;
         console.log(item.dataset.treeId);
         // Erneuter Klick hebt die Auswahl auf
