@@ -123,35 +123,50 @@ document.addEventListener("DOMContentLoaded", function () {
   const onlyarea = onlyareaInput.checked;
 
   if (onlyarea) {
-    let endpoint = previewFundortMap.dataset.geojson;
-    console.log("endpoint=", endpoint);
-    d3.json(endpoint)
-      .then((geojson) => {
-        kreisGeoJSON = geojson;
-        const point = turf.point([STANDARDPOSITION[1], STANDARDPOSITION[0]]);
-        let polygon =
-          geojson.features.find((feature) =>
-            turf.booleanPointInPolygon(point, feature),
-          ) || null;
-        if (!!polygon) {
-          console.log(polygon);
-          let kreis = polygon.properties.GEN;
-          const mask = createMask(polygon);
+    const endpoint = previewFundortMap.dataset.geojson;
 
-          maskLayer = L.geoJSON(mask, {
-            style: {
-              color: maskenfarbeInput.value,
-              weight: 0,
-              fillColor: maskenfarbeInput.value,
-              fillOpacity: 1,
-            },
-          }).addTo(map);
-        }
-      })
-      .catch((error) => {
-        console.error("Fehler beim Laden der GeoJSON:", error);
-      });
-  }
+    console.log("GeoJSON-URL:", endpoint);
+
+    d3.json(endpoint)
+        .then((geojson) => {
+            console.log("GeoJSON erfolgreich geladen");
+
+            kreisGeoJSON = geojson;
+
+            const point = turf.point([
+                STANDARDPOSITION[1],
+                STANDARDPOSITION[0],
+            ]);
+
+            const polygon = geojson.features.find((feature) =>
+                turf.booleanPointInPolygon(point, feature),
+            );
+
+            if (!polygon) {
+                console.warn(
+                    "Kein Polygon gefunden für:",
+                    STANDARDPOSITION,
+                );
+                return;
+            }
+
+            console.log("Polygon:", polygon.properties.GEN);
+
+            const mask = createMask(polygon);
+
+            maskLayer = L.geoJSON(mask, {
+                style: {
+                    color: maskenfarbeInput.value,
+                    weight: 0,
+                    fillColor: maskenfarbeInput.value,
+                    fillOpacity: 1,
+                },
+            }).addTo(map);
+        })
+        .catch((error) => {
+            console.error("GeoJSON-Ladefehler:", error);
+        });
+}
 
   // --------------------------------------------------
   // PingLayer
