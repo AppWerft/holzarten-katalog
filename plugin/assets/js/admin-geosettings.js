@@ -128,48 +128,62 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("GeoJSON-URL:", endpoint);
 
     d3.json(endpoint)
-        .then((geojson) => {
-            console.log("GeoJSON erfolgreich geladen");
+      .then((geojson) => {
+        console.log("GeoJSON erfolgreich geladen");
 
-            kreisGeoJSON = geojson;
-            
-            const point = turf.point([
-                STANDARDPOSITION[1],
-                STANDARDPOSITION[0],
-            ]);
+        kreisGeoJSON = geojson;
 
-            const polygon = geojson.features.find((feature) =>
-                turf.booleanPointInPolygon(point, feature),
-            );
+        const point = turf.point([STANDARDPOSITION[1], STANDARDPOSITION[0]]);
+        const kandidaten = geojson.features.filter((feature) =>
+          turf.booleanPointInPolygon(
+            point,
+            turf.bboxPolygon(turf.bbox(feature)),
+          ),
+        );
 
-            if (!polygon) {
-                console.warn(
-                    "Kein Polygon gefunden für:",
-                    STANDARDPOSITION,
-                );
-                return;
-            }
+        console.log(
+          "Features, deren Bounding-Box den Punkt enthält:",
+          kandidaten.map((f) => ({
+            name: f.properties.GEN,
+            ags: f.properties.AGS,
+          })),
+        );
 
-            console.log("Polygon:", polygon.properties.GEN);
-console.log("Erstes Feature:", polygon.properties);
-    console.log("Geometrietyp:", polygon.geometry.type);
-    console.log("Erste Koordinaten:", polygon.geometry.coordinates[0][0]);
+        const polygon = geojson.features.find((feature) =>
+          turf.booleanPointInPolygon(point, feature),
+        );
 
-            const mask = createMask(polygon);
+        console.log(
+          "Tatsächlich enthaltenes Polygon:",
+          polygon?.properties.GEN,
+        );
+        
 
-            maskLayer = L.geoJSON(mask, {
-                style: {
-                    color: maskenfarbeInput.value,
-                    weight: 0,
-                    fillColor: maskenfarbeInput.value,
-                    fillOpacity: 1,
-                },
-            }).addTo(map);
-        })
-        .catch((error) => {
-            console.error("GeoJSON-Ladefehler:", error);
-        });
-}
+        if (!polygon) {
+          console.warn("Kein Polygon gefunden für:", STANDARDPOSITION);
+          return;
+        }
+
+        console.log("Polygon:", polygon.properties.GEN);
+        console.log("Erstes Feature:", polygon.properties);
+        console.log("Geometrietyp:", polygon.geometry.type);
+        console.log("Erste Koordinaten:", polygon.geometry.coordinates[0][0]);
+
+        const mask = createMask(polygon);
+
+        maskLayer = L.geoJSON(mask, {
+          style: {
+            color: maskenfarbeInput.value,
+            weight: 0,
+            fillColor: maskenfarbeInput.value,
+            fillOpacity: 1,
+          },
+        }).addTo(map);
+      })
+      .catch((error) => {
+        console.error("GeoJSON-Ladefehler:", error);
+      });
+  }
 
   // --------------------------------------------------
   // PingLayer
