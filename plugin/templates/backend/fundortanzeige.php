@@ -256,6 +256,21 @@ if (!defined('ABSPATH')) {
                         </label>
                     </th>
                     <td>
+                        <select>
+                            <option value="">Ohne Maske</option>
+                            <option value="">Kreisgrenzen</option>
+                            <option value="">Wenn möglich Naturschutzgebietgrenze</option>
+
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>">
+                            Farbe hinter der Karte
+                        </label>
+                    </th>
+                    <td>
                         <input
                             type="color"
                             id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>"
