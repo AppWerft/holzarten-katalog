@@ -41,11 +41,14 @@ function initTreeCarousels(scope = document) {
         const treeId = item.dataset.treeid;
         const treeCode = item.dataset.treecode;
         console.log(item)
-        console.log("treeid,treecode:", treeId, treeCode);
+       console.log("Element:", item);
+console.log("treeId:", treeId);
+console.log("treeCode:", treeCode);
+
 
         // Erneuter Klick hebt die Auswahl auf
         selectedTree = selectedTree === treeId ? null : treeId;
-
+        console.log(selectedTree)
         // Holzarten markieren
         items.forEach((otherItem) => {
           otherItem.classList.toggle(
