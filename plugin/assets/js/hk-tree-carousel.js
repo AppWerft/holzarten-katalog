@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('DOMContentLoaded')
+    console.log('#1 DOMContentLoaded')
     document.querySelectorAll('.hk-tree-carousel').forEach(carousel => {
-        console.log(carousel)
+        console.log('#2 '+carousel)
         const track = carousel.querySelector('.hk-tree-carousel-track');
         const viewport = carousel.querySelector('.hk-tree-carousel-viewport');
         const items = [...track.children];
