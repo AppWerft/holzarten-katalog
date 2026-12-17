@@ -648,40 +648,44 @@ class HOLZKATALOG_Storage
 
 
     /**
-     * Prüft Bildreferenzen in allen importierten JSON-Daten.
-     */
-    private static function validate_import_image_references($data)
-    {
-        if (!is_array($data)) {
-            return true;
-        }
-
-        foreach ($data as $key => $value) {
-            if ($key === 'image_file' && $value !== '' && $value !== null) {
-                if (
-                    !is_string($value)
-                    || basename($value) !== $value
-                    || !preg_match(
-                        '/^[A-Za-z0-9][A-Za-z0-9._-]{0,179}\\.(?:jpe?g|png|webp)$/i',
-                        $value
-                    )
-                ) {
-                    return new WP_Error(
-                        'catalog_image_reference',
-                        'Der Katalog enthält einen ungültigen Bilddateinamen.'
-                    );
-                }
-            }
-
-            $result = self::validate_import_image_references($value);
-
-            if (is_wp_error($result)) {
-                return $result;
-            }
-        }
-
+ * Prüft Bildreferenzen in allen importierten JSON-Daten.
+ */
+private static function validate_import_image_references($data)
+{
+    if (!is_array($data)) {
         return true;
     }
+
+    foreach ($data as $key => $value) {
+        if (
+            in_array($key, ['image_file', 'baumimage_file'], true)
+            && $value !== ''
+            && $value !== null
+        ) {
+            if (
+                !is_string($value)
+                || basename($value) !== $value
+                || !preg_match(
+                    '/^[A-Za-z0-9][A-Za-z0-9._-]{0,179}\.(?:jpe?g|png|webp)$/i',
+                    $value
+                )
+            ) {
+                return new WP_Error(
+                    'catalog_image_reference',
+                    'Der Katalog enthält einen ungültigen Bilddateinamen.'
+                );
+            }
+        }
+
+        $result = self::validate_import_image_references($value);
+
+        if (is_wp_error($result)) {
+            return $result;
+        }
+    }
+
+    return true;
+}
 
     /**
      * Bereinigt rekursiv alle Textwerte aus importierten JSON-Dateien.
@@ -729,6 +733,7 @@ class HOLZKATALOG_Storage
     }
 
 
+
     /**
      * Sichert die vorhandenen Katalogdateien und Bilder.
      */
@@ -773,16 +778,26 @@ class HOLZKATALOG_Storage
             }
         }
 
-        // Vorhandene Bilder sichern.
-        $image_dir = $base . 'images/';
+        // Beide Bildverzeichnisse sichern.
+        $image_directories = [
+            self::WOOD_IMAGE_DIR,
+            self::TREE_IMAGE_DIR,
+        ];
 
-        if (is_dir($image_dir)) {
-            $backup_images = $backup_dir . 'images/';
+        foreach ($image_directories as $directory) {
+            $image_dir = $base . 'data/' . $directory;
+
+            if (!is_dir($image_dir)) {
+                continue;
+            }
+
+            $backup_images = $backup_dir . 'data/' . $directory;
 
             if (!wp_mkdir_p($backup_images)) {
                 return new WP_Error(
                     'backup_images',
-                    'Das Backup-Verzeichnis für Bilder konnte nicht angelegt werden.'
+                    'Das Backup-Verzeichnis für Bilder konnte nicht angelegt werden: '
+                        . $directory
                 );
             }
 
@@ -791,7 +806,8 @@ class HOLZKATALOG_Storage
             if ($files === false) {
                 return new WP_Error(
                     'backup_scan',
-                    'Das Bilderverzeichnis konnte nicht gelesen werden.'
+                    'Das Bilderverzeichnis konnte nicht gelesen werden: '
+                        . $directory
                 );
             }
 
@@ -817,6 +833,7 @@ class HOLZKATALOG_Storage
 
         return true;
     }
+
 
     public static function read_json($filename)
     {

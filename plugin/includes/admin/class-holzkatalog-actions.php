@@ -68,8 +68,9 @@ class HOLZKATALOG_Actions
             wp_delete_file($path);
         }
     }
+
     /**
-     * Holzart speichern und Bilddatei verarbeiten.
+     * Holzart speichern und Holz- sowie Baumbilddateien verarbeiten.
      */
     public function handle_save()
     {
@@ -91,22 +92,42 @@ class HOLZKATALOG_Actions
             ? ($existing['image_file'] ?? '')
             : '';
 
-        // Vorhandenes Bild zunächst beibehalten.
-        $image_file = $old_image_file;
-        $new_image_path = '';
+        $old_baumimage_file = is_array($existing)
+            ? ($existing['baumimage_file'] ?? '')
+            : '';
 
-        // Löschanforderung prüfen.
+        // Vorhandene Bilder zunächst beibehalten.
+        $image_file = $old_image_file;
+        $baumimage_file = $old_baumimage_file;
+
+        // Neu angelegte Bilddateien für eventuelle Bereinigung merken.
+        $new_image_path = '';
+        $new_baumimage_path = '';
+
+        // Löschanforderungen prüfen.
         $delete_image = isset($_POST['delete_image'])
             && $_POST['delete_image'] === '1';
 
-        // Bild-Upload.
-        $has_upload = isset($_FILES['image_file']['error'])
-            && $_FILES['image_file']['error'] !== UPLOAD_ERR_NO_FILE;
+        $delete_baumimage = isset($_POST['delete_baumimage'])
+            && $_POST['delete_baumimage'] === '1';
 
-        if ($has_upload) {
+        /**
+         * Upload verarbeiten und als WebP speichern.
+         */
+        $process_image_upload = function ($field, $directory, $name) {
 
-            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Upload-Array wird anschließend strukturell validiert und der Dateityp geprüft.
-            $file = isset($_FILES['image_file']) && is_array($_FILES['image_file']) ? $_FILES['image_file'] : [];
+            if (
+                !isset($_FILES[$field]['error'])
+                || $_FILES[$field]['error'] === UPLOAD_ERR_NO_FILE
+            ) {
+                return '';
+            }
+
+            // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Upload-Array wird strukturell validiert und der Dateityp geprüft.
+            $file = isset($_FILES[$field]) && is_array($_FILES[$field])
+                ? $_FILES[$field]
+                : [];
+
             if (
                 !isset(
                     $file['error'],
@@ -124,12 +145,6 @@ class HOLZKATALOG_Actions
             }
 
             $file['name'] = sanitize_file_name($file['name']);
-
-            if ($file['error'] !== UPLOAD_ERR_OK) {
-                wp_die(
-                    'Beim Hochladen der Bilddatei ist ein Fehler aufgetreten.'
-                );
-            }
 
             $allowed_types = [
                 'jpg|jpeg' => 'image/jpeg',
@@ -149,30 +164,23 @@ class HOLZKATALOG_Actions
                 );
             }
 
-            $directory = trailingslashit(HOLZKATALOG_Storage::directory())
-                . 'images/';
-
             if (!wp_mkdir_p($directory)) {
                 wp_die('Das Bildverzeichnis konnte nicht angelegt werden.');
             }
 
-            $base_name = sanitize_title(
-                wp_unslash($_POST['name_de'] ?? 'holzart')
-            );
+            $base_name = sanitize_title($name);
 
             if ($base_name === '') {
                 $base_name = 'holzart';
             }
 
-            // Immer WebP verwenden.
             $filename = wp_unique_filename(
                 $directory,
                 $base_name . '.webp'
             );
 
-            $new_image_path = $directory . $filename;
+            $image_path = $directory . $filename;
 
-            // WordPress-Bildeditor laden.
             $editor = wp_get_image_editor($file['tmp_name']);
 
             if (is_wp_error($editor)) {
@@ -184,41 +192,35 @@ class HOLZKATALOG_Actions
                 );
             }
 
-            // Originalgröße ermitteln.
             $size = $editor->get_size();
 
-            $width  = $size['width'];
+            $width = $size['width'];
             $height = $size['height'];
 
-            // Kleinere Dimension auf maximal 512 Pixel begrenzen.
             $min_dimension = min($width, $height);
 
             if ($min_dimension > 512) {
 
                 $factor = 512 / $min_dimension;
 
-                $new_width = (int) round($width * $factor);
-                $new_height = (int) round($height * $factor);
-
                 $result = $editor->resize(
-                    $new_width,
-                    $new_height,
+                    (int) round($width * $factor),
+                    (int) round($height * $factor),
                     false
                 );
 
                 if (is_wp_error($result)) {
                     wp_die(
                         esc_html(
-                            'Das Bild konnte nicht als WebP gespeichert werden: '
+                            'Das Bild konnte nicht verkleinert werden: '
                                 . $result->get_error_message()
                         )
                     );
                 }
             }
 
-            // Als WebP speichern.
             $result = $editor->save(
-                $new_image_path,
+                $image_path,
                 'image/webp'
             );
 
@@ -231,11 +233,40 @@ class HOLZKATALOG_Actions
                 );
             }
 
-            $image_file = $filename;
-        } elseif ($delete_image) {
+            return [
+                'filename' => $filename,
+                'path'     => $image_path,
+            ];
+        };
 
-            // Nur löschen, wenn kein neues Bild hochgeladen wurde.
+        // Holzbild verarbeiten.
+        $wood_upload = $process_image_upload(
+            'image_file',
+            trailingslashit(HOLZKATALOG_Storage::directory())
+                . 'data/' . HOLZKATALOG_Storage::WOOD_IMAGE_DIR,
+            wp_unslash($_POST['name_de'] ?? 'holzart')
+        );
+
+        if (is_array($wood_upload)) {
+            $image_file = $wood_upload['filename'];
+            $new_image_path = $wood_upload['path'];
+        } elseif ($delete_image) {
             $image_file = '';
+        }
+
+        // Baumbild verarbeiten.
+        $tree_upload = $process_image_upload(
+            'baumimage_file',
+            trailingslashit(HOLZKATALOG_Storage::directory())
+                . 'data/' . HOLZKATALOG_Storage::TREE_IMAGE_DIR,
+            wp_unslash($_POST['name_de'] ?? 'holzart') . '-baum'
+        );
+
+        if (is_array($tree_upload)) {
+            $baumimage_file = $tree_upload['filename'];
+            $new_baumimage_path = $tree_upload['path'];
+        } elseif ($delete_baumimage) {
+            $baumimage_file = '';
         }
 
         // Katalogdaten zusammenstellen.
@@ -258,6 +289,8 @@ class HOLZKATALOG_Actions
 
             'image_file' => $image_file,
 
+            'baumimage_file' => $baumimage_file,
+
             'active' => !empty($_POST['active']),
         ];
 
@@ -270,12 +303,11 @@ class HOLZKATALOG_Actions
 
         if (is_wp_error($result) || $result === false) {
 
-            // Neu hochgeladenes Bild bei fehlgeschlagenem Speichern entfernen.
-            if (
-                $new_image_path !== ''
-                && is_file($new_image_path)
-            ) {
-                wp_delete_file($new_image_path);
+            // Neu hochgeladene Bilder bei fehlgeschlagenem Speichern entfernen.
+            foreach ([$new_image_path, $new_baumimage_path] as $path) {
+                if ($path !== '' && is_file($path)) {
+                    wp_delete_file($path);
+                }
             }
 
             wp_safe_redirect(
@@ -284,7 +316,7 @@ class HOLZKATALOG_Actions
             exit;
         }
 
-        // Altes Bild nur löschen, wenn es nicht mehr verwendet wird.
+        // Alte Bilder nur löschen, wenn sie nicht mehr verwendet werden.
         if (
             $old_image_file !== ''
             && $old_image_file !== $image_file
@@ -292,16 +324,19 @@ class HOLZKATALOG_Actions
             $this->delete_image_if_unused($old_image_file);
         }
 
-        /*
-         * Die WooCommerce-Synchronisierung wird bereits zentral
-         * in HOLZKATALOG_Catalog::save() vorgemerkt.
-         */
+        if (
+            $old_baumimage_file !== ''
+            && $old_baumimage_file !== $baumimage_file
+        ) {
+            $this->delete_treeimage_if_unused($old_baumimage_file);
+        }
 
         wp_safe_redirect(
             add_query_arg('saved', '1', $url)
         );
         exit;
     }
+
     /**
      * Gesamten Holzartenkatalog als ZIP exportieren.
      */
