@@ -69,7 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
     touchZoom: false,
     boxZoom: false,
     keyboard: false,
-  }).setView(STANDARDPOSITION, 12);
+  }).setView(STANDARDPOSITION, 10);
 
   // --------------------------------------------------
   // Kartenanbieter
