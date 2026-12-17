@@ -41,8 +41,8 @@ function initTreeCarousels(scope = document) {
     // Holzarten auswählen
     items.forEach((item) => {
       item.addEventListener("click", () => {
-        const treeId = item.dataset.treeId;
-        const treeCode = item.dataset.treeCode;
+        const treeId = item.dataset.treeid;
+        const treeCode = item.dataset.treecode;
 
         console.log("Holzart:", treeId, treeCode);
 
