@@ -12,19 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     : null;
   // Admin-Editor nur bei vorhandener Bearbeitungs-URL initialisieren
   let padding = 40;
-  if (editurl) {
-    padding = 250; // damit editor platz hat
-    container.addEventListener("click", (event) => {
-      const button = event.target.closest(".hk-fundort-edit");
-      if (!button) {
-        console.warn("kein button");
-        return;
-      }
-
-      editurl.searchParams.set("edit", button.dataset.id);
-      window.location.href = editurl.toString();
-    });
-  }
+  if (editurl) padding = 250; // damit editor platz hat
 
   const fundorte = JSON.parse(container.dataset.fundorte);
   const mapsettings = JSON.parse(container.dataset.mapsettings || "{}");
