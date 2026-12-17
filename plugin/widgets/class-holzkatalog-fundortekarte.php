@@ -44,12 +44,12 @@ class HOLZKATALOG_Fundortkarte
         }
 
         echo '<div
-        id="hk-fundortkarte"
-        data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
-        data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
-        data-editurl="' . esc_attr($editurl) . '"
-        data-urne="' . esc_url(plugins_url('assets/images/urne.webp', HOLZKATALOG_PLUGIN_FILE)) . '"
-        style="height:' . esc_attr($height) . '"
+                id="hk-fundortkarte"
+                data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
+                data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
+                data-editurl="' . esc_attr($editurl) . '"
+                data-urne="' . esc_url(plugins_url('assets/images/urne.webp', HOLZKATALOG_PLUGIN_FILE)) . '"
+                style="height:' . esc_attr($height) . '"
             ></div>';
         if (is_admin()) {
             echo '<p>

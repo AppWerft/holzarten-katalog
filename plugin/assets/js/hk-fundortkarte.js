@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");
   if (!container) {
-    console.warn('kein Kartencontainer');
+    console.warn("kein Kartencontainer");
     return;
   }
   const multiImageMarkers = [];
@@ -11,13 +11,13 @@ document.addEventListener("DOMContentLoaded", () => {
     ? new URL(container.dataset.editurl)
     : null;
   // Admin-Editor nur bei vorhandener Bearbeitungs-URL initialisieren
-  let padding=40;
+  let padding = 40;
   if (editurl) {
-    padding=250; // damit editor platz hat
+    padding = 250; // damit editor platz hat
     container.addEventListener("click", (event) => {
       const button = event.target.closest(".hk-fundort-edit");
       if (!button) {
-        console.warn('kein button');
+        console.warn("kein button");
         return;
       }
 
@@ -25,12 +25,12 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href = editurl.toString();
     });
   }
-  
+
   const fundorte = JSON.parse(container.dataset.fundorte);
   const mapsettings = JSON.parse(container.dataset.mapsettings || "{}");
   const urneUrl = container.dataset.urne;
-  
-  console.log('fundorte',fundorte)
+
+  console.log("fundorte", fundorte);
   // Karte initialisieren
   const map = L.map(container, {
     zoomControl: false,
@@ -48,23 +48,28 @@ document.addEventListener("DOMContentLoaded", () => {
         multiimage: mapsettings.multiimage,
 
         onChange: (event) => {
-          // Alle Marker aktualisieren
-          multiImageMarkers.forEach((marker) => {
-            marker.setOption(event);
-          });
-          circleMarkers.forEach((marker) => {
-            const options = {};
+          if (event.group === "multiimage") {
+            multiImageMarkers.forEach((marker) => {
+              marker.setOption(event);
+            });
+          }
 
-            if (event.option === "farbe") {
-              options.color = event.value;
-              options.fillColor = event.value;
-            }
+          if (event.group === "nichtfundort") {
+            circleMarkers.forEach((marker) => {
+              const options = {};
 
-            if (event.option === "radius") {
-              options.radius = event.value;
-            }
-            marker.setStyle(options);
-          });
+              if (event.option === "farbe") {
+                options.color = event.value;
+                options.fillColor = event.value;
+              }
+
+              if (event.option === "radius") {
+                options.radius = event.value;
+              }
+
+              marker.setStyle(options);
+            });
+          }
         },
 
         onSave: (settings) => {
@@ -106,7 +111,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const lng = Number(fundort.lng);
     const products = fundort.products;
     if (Number.isFinite(lat) && Number.isFinite(lng) && products.length > 0) {
-      console.log('bounds.extend',lat,lng);
       bounds.extend([lat, lng]);
     }
     // const position = [lat, lng];
@@ -126,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const urnenanzahl = fundort.products.length;
     if (editurl) {
-      console.log('EDIT')
+      console.log("EDIT");
       html = `
                 <b>${fundort.name}</b>
                <div class="hk-fundort-urnen hk-produktanzeige">
@@ -185,10 +189,9 @@ document.addEventListener("DOMContentLoaded", () => {
       circleMarkers.push(marker);
     }
   });
-  console.log(circleMarkers)
-  console.log(multiImageMarkers)
+  console.log(circleMarkers);
+  console.log(multiImageMarkers);
   // Karte hinschieben:
-
 
   if (bounds.isValid()) {
     map.fitBounds(bounds, {
@@ -197,5 +200,5 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     console.log("Zoom:", map.getZoom());
-  } else error.warn('bounds not valid')
+  } else error.warn("bounds not valid");
 });

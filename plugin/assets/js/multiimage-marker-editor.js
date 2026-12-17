@@ -12,9 +12,9 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
     nichtfundort: {
       farbe: "#5555ff",
-      radius: 10
+      radius: 10,
     },
-},
+  },
 
   onSave: function (settings) {
     const formData = new FormData();
@@ -56,12 +56,25 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
       const value = input.type === "range" ? Number(input.value) : input.value;
 
-      // Editorzustand aktualisieren
-      this.options.multiimage[option] = value;
+      let group;
+      let key;
 
-      // Änderung an den Marker weitergeben
+      if (option.startsWith("nichtfundort")) {
+        group = "nichtfundort";
+        key = option.replace("nichtfundort", "");
+        key = key.charAt(0).toLowerCase() + key.slice(1);
+      } else {
+        group = "multiimage";
+        key = option;
+      }
+
+      // Editorzustand aktualisieren
+      this.options[group][key] = value;
+
+      // Änderung an die Karte weitergeben
       this.options.onChange?.({
-        option,
+        group,
+        option: key,
         value,
       });
     });

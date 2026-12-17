@@ -7,12 +7,12 @@ if (!defined('ABSPATH')) {
 <div class="wrap">
     <?php
     HOLZKATALOG_Adminheader::render(
-            'Holzfundortkarten – Darstellungseinstellungen',
-            'Den Produkten kann ein Fundort zugeordnet werden der wiederum ein geoposition haben kann.
+        'Holzfundortkarten – Darstellungseinstellungen',
+        'Den Produkten kann ein Fundort zugeordnet werden der wiederum ein geoposition haben kann.
         In diesem Formular kann die Darstellung für alle Produkte
         konfiguriert werden.'
-        );
-   ?>
+    );
+    ?>
     <form method="post" action="options.php">
         <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::FUNDORTE); ?>
         <fieldset class="hk-settings-section">
@@ -304,15 +304,15 @@ if (!defined('ABSPATH')) {
                             name="hk_map_settings[detail_order]"
                             value="<?php echo esc_attr(implode(',', $detail_order)); ?>">
 
-                        
+
 
                     </td>
                 </tr>
             </table>
             <p class="description">
-                            Reihenfolge durch Ziehen der Elemente verändern.
-                            Die Checkboxen steuern die Sichtbarkeit.
-                        </p>
+                Reihenfolge durch Ziehen der Elemente verändern.
+                Die Checkboxen steuern die Sichtbarkeit.
+            </p>
         </fieldset>
 
         <p class="description">

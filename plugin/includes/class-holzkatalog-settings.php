@@ -89,7 +89,6 @@ class HOLZKATALOG_Settings
                 [],
                 HOLZKATALOG_VERSION
             );
-        
         }
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
@@ -594,8 +593,8 @@ class HOLZKATALOG_Settings
                     'ringSize'      => 60,
                 ],
                 HOLZKATALOG_OPTIONS::POSITION => 'center',
-                'priority'      => 35,
-                'tile_provider' => 'OpenStreetMap.Mapnik',
+                HOLZKATALOG_OPTIONS::PRIORITY      => 35,
+                HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 'pingcolor'     => '#4285F4',
             ],
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, [])
@@ -605,6 +604,15 @@ class HOLZKATALOG_Settings
         $template =  HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortanzeige.php';
         if (file_exists($template)) {
             include $template;
+        }
+    }
+    public static function activate()
+    {
+        if (get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS) === false) {
+            add_option(
+                HOLZKATALOG_OPTIONS::MAP_SETTINGS,
+                self::sanitize_map([])
+            );
         }
     }
     public static function save_multiimage_settings()

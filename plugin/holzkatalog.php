@@ -130,7 +130,7 @@ define('HOLZKATALOG_URL', set_url_scheme(plugin_dir_url(__FILE__), 'https'));
 register_activation_hook(
     HOLZKATALOG_PLUGIN_FILE,
     [HOLZKATALOG_Settings::class, 'activate']
-);
+);  
 
 // Aktivierung: WooCommerce-Synchronisierung vormerken.
 register_activation_hook(__FILE__, function () {
