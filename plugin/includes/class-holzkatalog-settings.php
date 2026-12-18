@@ -858,7 +858,7 @@ class HOLZKATALOG_Settings
                 $input[HOLZKATALOG_OPTIONS::MASKENFARBE] ?? ''
             )
                 ? $input[HOLZKATALOG_OPTIONS::MASKENFARBE]
-                : '#eeeeee',
+                : '#ffffffaa',
 
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $provider,
             HOLZKATALOG_OPTIONS::APIKEY_KEY => $apikey_key,
