@@ -53,7 +53,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     return JSON.parse(await file.async("string"));
   }
-  const createMask = (feature) => {
+
+  const createMask = (geojson) => {
     const outerRing = [
       [-180, -90],
       [180, -90],
@@ -62,15 +63,24 @@ document.addEventListener("DOMContentLoaded", function () {
       [-180, -90],
     ];
 
-    const geometry = feature.geometry;
+    const holes = [];
 
-    let holes = [];
+    const features =
+      geojson.type === "FeatureCollection" ? geojson.features : [geojson];
 
-    if (geometry.type === "Polygon") {
-      holes = geometry.coordinates;
-    } else if (geometry.type === "MultiPolygon") {
-      holes = geometry.coordinates.flat();
-    }
+    features.forEach((feature) => {
+      const geometry = feature.geometry;
+
+      if (!geometry) return;
+
+      if (geometry.type === "Polygon") {
+        holes.push(...geometry.coordinates);
+      } else if (geometry.type === "MultiPolygon") {
+        geometry.coordinates.forEach((polygon) => {
+          holes.push(...polygon);
+        });
+      }
+    });
 
     return {
       type: "Feature",
@@ -142,38 +152,47 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (onlyarea) {
     const endpoint = previewFundortMap.dataset.geojson + ".zip";
+
     loadGeoJSON(endpoint)
       .then((geojson) => {
-        console.log("GeoJSON erfolgreich geladen");
-
         kreisGeoJSON = geojson;
 
         const point = turf.point([STANDARDPOSITION[1], STANDARDPOSITION[0]]);
 
-        // 10-km-Kreis um den Punkt
         const kreis = turf.circle(point, 50, {
           units: "kilometers",
           steps: 64,
         });
-          // Polygon schneidet den Kreis
+
+        // Alle Polygone im Umkreis oder mit enthaltenem Standort
+        const polygons = geojson.features.filter((feature) => {
+          const enthaeltPunkt = turf.booleanPointInPolygon(point, feature);
+
           const schneidetKreis = turf.booleanIntersects(feature, kreis);
+
           return enthaeltPunkt || schneidetKreis;
         });
 
-        const polygons = geojson.features.find((feature) =>
-          turf.booleanPointInPolygon(point, feature),
-        );
-        console.log(polygons);
-        if (!polygons) {
+        console.log("Gefundene Polygone:", polygons);
+
+        if (!polygons.length) {
           console.warn("Kein Polygon gefunden für:", STANDARDPOSITION);
           return;
         }
-        const bounds = L.geoJSON(polygon).getBounds();
+
+        const polygonCollection = {
+          type: "FeatureCollection",
+          features: polygons,
+        };
+
+        const bounds = L.geoJSON(polygonCollection).getBounds();
+
         map.fitBounds(bounds, {
           padding: [100, 15],
           maxZoom: 13,
         });
-        const mask = createMask(polygons);
+
+        const mask = createMask(polygonCollection);
 
         maskLayer = L.geoJSON(mask, {
           style: {
