@@ -695,12 +695,13 @@ class HOLZKATALOG_Settings
     private static function get_map_providers(): array
     {
         return [
+            'OpenTopoMap'          => 'OpenTopoMap – Gelände',
             'OpenStreetMap.Mapnik' => 'OpenStreetMap – Standard',
             'OpenStreetMap.DE'     => 'OpenStreetMap – Deutsch',
             'OpenStreetMap.HOT'    => 'OpenStreetMap – Humanitarian',
             'OpenStreetMap.France'    => 'OpenStreetMap – France',
 
-            'OpenTopoMap'          => 'OpenTopoMap – Gelände',
+           
             'Esri.WorldTopoMap'    => 'Esri – Topografisch',
             'Esri.WorldImagery'    => 'Esri – Satellit',
             'Esri.WorldStreetMap'  => 'Esri – Straßenkarte',
@@ -730,7 +731,7 @@ class HOLZKATALOG_Settings
         );
 
         if (!array_key_exists($provider, $providers)) {
-            $provider = 'OpenStreetMap.Mapnik';
+            $provider = 'OpenTopoMap';
         }
 
         // API-Key-Konfiguration
