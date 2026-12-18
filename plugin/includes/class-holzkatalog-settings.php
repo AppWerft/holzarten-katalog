@@ -189,7 +189,17 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_VERSION,
                 true
             );
-
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAPMASKE,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPMASKE,
+                [
+                    HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                    HOLZKATALOG_SCRIPT_HANDLES::ZIP,
+                    HOLZKATALOG_SCRIPT_HANDLES::TURF,
+                ],
+                HOLZKATALOG_VERSION,
+                true
+            );
             // D3 v5
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::D3,
@@ -701,7 +711,7 @@ class HOLZKATALOG_Settings
             'OpenStreetMap.HOT'    => 'OpenStreetMap – Humanitarian',
             'OpenStreetMap.France'    => 'OpenStreetMap – France',
 
-           
+
             'Esri.WorldTopoMap'    => 'Esri – Topografisch',
             'Esri.WorldImagery'    => 'Esri – Satellit',
             'Esri.WorldStreetMap'  => 'Esri – Straßenkarte',
@@ -731,7 +741,7 @@ class HOLZKATALOG_Settings
         );
 
         if (!array_key_exists($provider, $providers)) {
-            $provider = 'OpenTopoMap';
+            $provider = 'OpenTopoMap    ';
         }
 
         // API-Key-Konfiguration
