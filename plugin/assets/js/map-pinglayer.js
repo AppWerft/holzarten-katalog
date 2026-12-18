@@ -5,7 +5,7 @@ class MapPingLayer {
     this.interval = interval;
     this.timer = null;
     this.color = options.color || "#5555ff";
-    const alpha =
+    const α =
       options.color?.length === 9
         ? parseInt(options.color.substring(7, 9), 16) / 255
         : 1;
@@ -14,9 +14,9 @@ class MapPingLayer {
       autostart: false,
       fps: 32,
       radiusRange: [5, 30],
-      opacityRange: [alpha, 0],
+      opacityRange: [α, 0],
       ...options,
-      opacityRange: [alpha, 0],
+      opacityRange: [α, 0],
     };
     this.layer = L.pingLayer(this.options).addTo(this.map);
     if (this.options.autostart) this.start();
@@ -67,12 +67,12 @@ class MapPingLayer {
   setColor(color) {
     this.color = color;
 
-    const alpha =
+    const α =
       color.length === 9 ? parseInt(color.substring(7, 9), 16) / 255 : 1;
 
-    this.options.opacityRange = [alpha, 0];
-    this.layer.options.opacityRange = [alpha, 0];
-
+    this.options.opacityRange = [α, 0];
+    this.layer.options.opacityRange = [α, 0];
+    console.log('α',α)
     this.layer.data().forEach((ping) => {
       ping.c
         .attr("fill", color.substring(0, 7))
