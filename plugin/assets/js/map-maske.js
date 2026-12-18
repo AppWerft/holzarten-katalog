@@ -1,15 +1,144 @@
+
 class MapMaske {
-  constructor(map, latlng, endpunkt, km = 20, maskenfarbe = "#ffffffcc") {
+  constructor(map, latlng, endpunkt, km = 20) {
     this.map = map;
     this.latlng = latlng;
     this.endpunkt = endpunkt;
     this.km = km;
-    this.maskenfarbe = maskenfarbe;
+
     this.geojson = null;
     this.maskLayer = null;
+    this.maskenfarbe = "#ffffff";
 
     this.load();
   }
+
+  // --------------------------------------------------
+  // IndexedDB Cache
+  // --------------------------------------------------
+
+  async getCache(key) {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open("MapMaskeDB", 1);
+
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore("geojson");
+      };
+
+      request.onsuccess = () => {
+        const db = request.result;
+        const transaction = db.transaction("geojson", "readonly");
+        const getRequest = transaction.objectStore("geojson").get(key);
+
+        getRequest.onsuccess = () => {
+          resolve(getRequest.result || null);
+          db.close();
+        };
+
+        getRequest.onerror = () => {
+          reject(getRequest.error);
+          db.close();
+        };
+      };
+
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  async setCache(key, value) {
+    return new Promise((resolve, reject) => {
+      const request = indexedDB.open("MapMaskeDB", 1);
+
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore("geojson");
+      };
+
+      request.onsuccess = () => {
+        const db = request.result;
+        const transaction = db.transaction("geojson", "readwrite");
+
+        transaction.objectStore("geojson").put(value, key);
+
+        transaction.oncomplete = () => {
+          db.close();
+          resolve();
+        };
+
+        transaction.onerror = () => {
+          db.close();
+          reject(transaction.error);
+        };
+
+        transaction.onabort = () => {
+          db.close();
+          reject(transaction.error);
+        };
+      };
+
+      request.onerror = () => reject(request.error);
+    });
+  }
+
+  // --------------------------------------------------
+  // GeoJSON laden
+  // --------------------------------------------------
+
+  async load() {
+    const cacheKey = this.endpunkt;
+
+    try {
+      // Zuerst IndexedDB prüfen
+      try {
+        const cached = await this.getCache(cacheKey);
+
+        if (cached) {
+          this.geojson = cached;
+          console.log("GeoJSON aus IndexedDB geladen");
+          this.render();
+          return;
+        }
+      } catch (error) {
+        console.warn("IndexedDB-Cache nicht verfügbar:", error);
+      }
+
+      // ZIP-Datei laden
+      const response = await fetch(this.endpunkt);
+
+      if (!response.ok) {
+        throw new Error(`ZIP-Ladefehler: ${response.status}`);
+      }
+
+      const zip = await JSZip.loadAsync(await response.arrayBuffer());
+
+      const file = Object.values(zip.files).find(
+        (file) => file.name.endsWith(".json") && !file.dir,
+      );
+
+      if (!file) {
+        throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
+      }
+
+      this.geojson = JSON.parse(await file.async("string"));
+
+      // Im Cache speichern
+      try {
+        await this.setCache(cacheKey, this.geojson);
+        console.log("GeoJSON in IndexedDB gespeichert");
+      } catch (error) {
+        console.warn("GeoJSON konnte nicht gecacht werden:", error);
+      }
+
+      this.render();
+
+    } catch (error) {
+      console.error("GeoJSON-Ladefehler:", error);
+    }
+  }
+
+  // --------------------------------------------------
+  // Maske erzeugen
+  // --------------------------------------------------
+
   createMask(geojson) {
     const outerRing = [
       [-180, -90],
@@ -45,57 +174,10 @@ class MapMaske {
       },
     };
   }
-  async load() {
-    const cacheKey = `mapmaske:${this.endpunkt}`;
 
-    // 1. Zuerst LocalStorage prüfen
-    const cached = localStorage.getItem(cacheKey);
-
-    if (cached) {
-      try {
-        this.geojson = JSON.parse(cached);
-        console.log("GeoJSON aus LocalStorage geladen");
-        this.render();
-        return;
-      } catch (error) {
-        console.warn("Ungültiger GeoJSON-Cache, lade neu.");
-        localStorage.removeItem(cacheKey);
-      }
-    }
-
-    // 2. Andernfalls ZIP laden und entpacken
-    try {
-      const response = await fetch(this.endpunkt);
-
-      if (!response.ok) {
-        throw new Error(`ZIP-Ladefehler: ${response.status}`);
-      }
-
-      const zip = await JSZip.loadAsync(await response.arrayBuffer());
-
-      const file = Object.values(zip.files).find(
-        (file) => file.name.endsWith(".json") && !file.dir,
-      );
-
-      if (!file) {
-        throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
-      }
-
-      this.geojson = JSON.parse(await file.async("string"));
-
-      // 3. Im LocalStorage speichern
-      try {
-        localStorage.setItem(cacheKey, JSON.stringify(this.geojson));
-        console.log("GeoJSON im LocalStorage gespeichert");
-      } catch (error) {
-        console.warn("GeoJSON konnte nicht gecacht werden:", error);
-      }
-
-      this.render();
-    } catch (error) {
-      console.error("GeoJSON-Ladefehler:", error);
-    }
-  }
+  // --------------------------------------------------
+  // Einstellungen
+  // --------------------------------------------------
 
   setKm(km) {
     this.km = Number(km);
@@ -104,6 +186,21 @@ class MapMaske {
       this.render();
     }
   }
+
+  setMaskenfarbe(farbe) {
+    this.maskenfarbe = farbe;
+
+    if (this.maskLayer) {
+      this.maskLayer.setStyle({
+        color: farbe,
+        fillColor: farbe,
+      });
+    }
+  }
+
+  // --------------------------------------------------
+  // Darstellung
+  // --------------------------------------------------
 
   render() {
     const point = turf.point([...this.latlng].reverse());
@@ -149,6 +246,8 @@ class MapMaske {
       maxZoom: 13,
     });
 
-    this.map.once("moveend", () => this.map.setTileLayerOpacity(1));
+    this.map.once("moveend", () => {
+      this.map.setTileLayerOpacity(1);
+    });
   }
 }
