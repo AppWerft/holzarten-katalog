@@ -161,7 +161,10 @@ document.addEventListener("DOMContentLoaded", function () {
   maskenfarbeInput?.addEventListener("input", () => {
     mapMaske.setMaskenfarbe(maskenfarbeInput.value);
   });
-
+  // Änderung der Pingfarbe:
+  pingcolorInput?.addEventListener("input", () => {
+    pingLayer.setColor(pingcolorInput.value);
+  });
   // Anfangszustand übernehmen
   updateContentPreview();
   // --------------------------------------------------
