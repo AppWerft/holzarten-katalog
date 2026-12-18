@@ -173,8 +173,6 @@ document.addEventListener("DOMContentLoaded", function () {
           return enthaeltPunkt || schneidetKreis;
         });
 
-        console.log("Gefundene Polygone:", polygons);
-
         if (!polygons.length) {
           console.warn("Kein Polygon gefunden für:", STANDARDPOSITION);
           return;

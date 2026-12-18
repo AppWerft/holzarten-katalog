@@ -249,7 +249,7 @@ if (!defined('ABSPATH')) {
                             ); ?>>
                     </td>
                 </tr>
-                <tr>
+               <!-- <tr>
                     <th scope="row">
                         <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>">
                             Karte maskieren
@@ -263,7 +263,7 @@ if (!defined('ABSPATH')) {
 
                         </select>
                     </td>
-                </tr>
+                </tr>-->
                 <tr>
                     <th scope="row">
                         <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>">
