@@ -159,7 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const point = turf.point([STANDARDPOSITION[1], STANDARDPOSITION[0]]);
 
-        const kreis = turf.circle(point, 50, {
+        const kreis = turf.circle(point, 30, {
           units: "kilometers",
           steps: 64,
         });
