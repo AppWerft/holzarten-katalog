@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   async function getPznUrl(pzn) {
+    console.log(pzn)
     const url = new URL("https://www.medizinfuchs.de/");
 
     url.searchParams.set("params[search]", pzn);
@@ -20,7 +21,10 @@ document.addEventListener("DOMContentLoaded", () => {
       return null;
     }
   }
-getPznUrl('18861777').then(_ => console.log(_))
+getPznUrl('18861777').then(_ => console.log(_));
+
+
+
   document.querySelectorAll(".geopositions_map").forEach((mapContainer) => {
     const [lat, lng] = mapContainer.dataset.geo.split(",").map(Number);
 
