@@ -4,7 +4,7 @@ class MapMaske {
     this.latlng = latlng;
     this.endpunkt = endpunkt;
     this.km = km;
-
+this.maskenfarbe=maskenfarbe;
     this.geojson = null;
     this.maskLayer = null;
 
@@ -106,10 +106,10 @@ class MapMaske {
 
     this.maskLayer = L.geoJSON(mask, {
       style: {
-        color: maskenfarbe,
+        color: this.maskenfarbe,
         weight: 
         0,
-        fillColor: maskenfarbe,
+        fillColor: this.maskenfarbe,
         fillOpacity: 1,
       },
     }).addTo(this.map);
