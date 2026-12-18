@@ -141,6 +141,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     tileLayer = L.tileLayer.provider(provider);
+    tileLayer.opacity=0;
     tileLayer.addTo(map);
   };
 
@@ -165,11 +166,9 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         // Alle Polygone im Umkreis oder mit enthaltenem Standort
-        const polygons = geojson.features.filter((feature) => {
+         const polygons = geojson.features.filter((feature) => {
           const enthaeltPunkt = turf.booleanPointInPolygon(point, feature);
-
           const schneidetKreis = turf.booleanIntersects(feature, kreis);
-
           return enthaeltPunkt || schneidetKreis;
         });
 
@@ -200,6 +199,7 @@ document.addEventListener("DOMContentLoaded", function () {
             fillOpacity: 1,
           },
         }).addTo(map);
+        tileLayer.opacity=1;
       })
       .catch((error) => {
         console.error("GeoJSON-Ladefehler:", error);
