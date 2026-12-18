@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   //const STANDARDPOSITION = [51.3406751, 12.4256434];
-  const STANDARDPOSITION = [53.1128979, 10.75017];
+  const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
   const heightInput = document.getElementById("hk-map-height");
@@ -190,10 +190,9 @@ document.addEventListener("DOMContentLoaded", function () {
           padding: [100, 15],
           maxZoom: 13,
         });
+
         // Erst nach abgeschlossener Kartenbewegung einblenden
-        map.once("moveend", () => {
-          tileLayer.setOpacity(1);
-        });
+        map.once("moveend", () => tileLayer.setOpacity(1));
 
         const mask = createMask(polygonCollection);
 
