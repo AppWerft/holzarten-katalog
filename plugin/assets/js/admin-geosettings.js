@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-  
+
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
@@ -109,6 +109,7 @@ document.addEventListener("DOMContentLoaded", function () {
     Number(kmInput?.value) || 15,
     maskenfarbeInput.value,
   );
+  mapMaske.setMaskenfarbe(maskenfarbeInput.value);
 
   // nur die Area darstellen (mittels geojson polygon)
 
