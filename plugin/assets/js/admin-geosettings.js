@@ -93,9 +93,9 @@ document.addEventListener("DOMContentLoaded", function () {
     boxZoom: false,
     keyboard: false,
   }).setView(STANDARDPOSITION, 11);
-map.setTileLayerOpacity = (opacity) => {
-  tileLayer.setOpacity(opacity);
-};
+  map.setTileLayerOpacity = (opacity) => {
+    tileLayer.setOpacity(opacity);
+  };
   // --------------------------------------------------
   // Kartenanbieter
   // --------------------------------------------------
@@ -120,7 +120,13 @@ map.setTileLayerOpacity = (opacity) => {
 
   const endpoint = previewFundortMap.dataset.geojson + ".zip";
 
-  new MapMaske(map, STANDARDPOSITION, endpoint, Number(kmInput?.value) || 15,maskenfarbeInput.value);
+  new MapMaske(
+    map,
+    STANDARDPOSITION,
+    endpoint,
+    Number(kmInput?.value) || 15,
+    maskenfarbeInput.value,
+  );
 
   // nur die Area darstellen (mittels geojson polygon)
 
@@ -210,14 +216,16 @@ map.setTileLayerOpacity = (opacity) => {
   };
 
   // Auf Änderungen reagieren
-  [showFundortInput, maskenfarbeInput, showHolztextInput, showMapInput].forEach(
+  [showFundortInput, showHolztextInput, showMapInput].forEach(
     (input) => {
       input?.addEventListener("change", updateContentPreview);
     },
   );
-  [maskenfarbeInput].forEach((input) => {
-    input?.addEventListener("input", updateContentPreview);
+  // Änderungen an der Maskenfarbe
+  maskenfarbeInput?.addEventListener("input", () => {
+    mapMaske.setMaskenfarbe(maskenfarbeInput.value);
   });
+
   // Anfangszustand übernehmen
   updateContentPreview();
   // --------------------------------------------------

@@ -1,10 +1,10 @@
 class MapMaske {
-  constructor(map, latlng, endpunkt, km = 20,maskenfarbe='#ffffffcc') {
+  constructor(map, latlng, endpunkt, km = 20, maskenfarbe = "#ffffffcc") {
     this.map = map;
     this.latlng = latlng;
     this.endpunkt = endpunkt;
     this.km = km;
-this.maskenfarbe=maskenfarbe;
+    this.maskenfarbe = maskenfarbe;
     this.geojson = null;
     this.maskLayer = null;
 
@@ -65,7 +65,16 @@ this.maskenfarbe=maskenfarbe;
       console.error("GeoJSON-Ladefehler:", error);
     }
   }
+  setMaskenfarbe(farbe) {
+    this.maskenfarbe = farbe;
 
+    if (this.maskLayer) {
+      this.maskLayer.setStyle({
+        color: farbe,
+        fillColor: farbe,
+      });
+    }
+  }
   setKm(km) {
     this.km = Number(km);
 
@@ -107,8 +116,7 @@ this.maskenfarbe=maskenfarbe;
     this.maskLayer = L.geoJSON(mask, {
       style: {
         color: this.maskenfarbe,
-        weight: 
-        0,
+        weight: 0,
         fillColor: this.maskenfarbe,
         fillOpacity: 1,
       },
@@ -118,7 +126,7 @@ this.maskenfarbe=maskenfarbe;
       padding: [100, 15],
       maxZoom: 13,
     });
-    console.log(this.map)
+
     this.map.once("moveend", () => this.map.setTileLayerOpacity(1));
   }
 }
