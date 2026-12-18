@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 getPznUrl('18861777').then(_ => console.log(_));
 
-
+alert();
 
   document.querySelectorAll(".geopositions_map").forEach((mapContainer) => {
     const [lat, lng] = mapContainer.dataset.geo.split(",").map(Number);
