@@ -10,7 +10,41 @@ class MapMaske {
 
     this.load();
   }
+  createMask(geojson) {
+    const outerRing = [
+      [-180, -90],
+      [180, -90],
+      [180, 90],
+      [-180, 90],
+      [-180, -90],
+    ];
 
+    const holes = [];
+
+    const features =
+      geojson.type === "FeatureCollection" ? geojson.features : [geojson];
+
+    features.forEach(({ geometry }) => {
+      if (!geometry) return;
+
+      if (geometry.type === "Polygon") {
+        holes.push(...geometry.coordinates);
+      } else if (geometry.type === "MultiPolygon") {
+        geometry.coordinates.forEach((polygon) => {
+          holes.push(...polygon);
+        });
+      }
+    });
+
+    return {
+      type: "Feature",
+      properties: {},
+      geometry: {
+        type: "Polygon",
+        coordinates: [outerRing, ...holes],
+      },
+    };
+  }
   async load() {
     try {
       const response = await fetch(this.endpunkt);
@@ -25,10 +59,7 @@ class MapMaske {
       if (!file) {
         throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
       }
-
       this.geojson = JSON.parse(await file.async("string"));
-     
-
       this.render();
     } catch (error) {
       console.error("GeoJSON-Ladefehler:", error);
