@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   //const STANDARDPOSITION = [51.3406751, 12.4256434];
+  alert();
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
@@ -151,9 +152,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // nur die Area darstellen (mittels geojson polygon)
 
-  const onlyarea = onlyareaInput.checked;
+  
 
-  if (onlyarea|| true) {
+  
     const endpoint = previewFundortMap.dataset.geojson + ".zip";
 
     loadGeoJSON(endpoint)
@@ -208,7 +209,7 @@ document.addEventListener("DOMContentLoaded", function () {
       .catch((error) => {
         console.error("GeoJSON-Ladefehler:", error);
       });
-  }
+  
 
   // --------------------------------------------------
   // PingLayer
