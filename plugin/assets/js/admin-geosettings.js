@@ -190,6 +190,10 @@ document.addEventListener("DOMContentLoaded", function () {
           padding: [100, 15],
           maxZoom: 13,
         });
+        // Erst nach abgeschlossener Kartenbewegung einblenden
+        map.once("moveend", () => {
+          tileLayer.setOpacity(1);
+        });
 
         const mask = createMask(polygonCollection);
 
@@ -201,7 +205,6 @@ document.addEventListener("DOMContentLoaded", function () {
             fillOpacity: 1,
           },
         }).addTo(map);
-        tileLayer.setOpacity(1.0);
       })
       .catch((error) => {
         console.error("GeoJSON-Ladefehler:", error);
