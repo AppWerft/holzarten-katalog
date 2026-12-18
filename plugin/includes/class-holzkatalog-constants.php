@@ -89,6 +89,8 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const COLORPICKER = 'vendor-jscolor'; 
     public const TURF = 'vendor-turf'; 
      public const ZIP = 'vendor-jszip';  
+     public const MAPMASKE = 'hk_mapmaske';  
+     
     
 }
 
@@ -177,6 +179,8 @@ final class HOLZKATALOG_JS
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
     public const FRONTEND = 'assets/js/hk-frontend.js';
     public const MULTIIMAGEMARKER = 'assets/js/multiimagemarker.js';
+    public const MAPMASKE = 'assets/js/mapmaske.js';
+    
 }
 
 final class HOLZKATALOG_CSS
