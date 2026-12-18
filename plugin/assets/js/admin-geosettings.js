@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded", function () {
             fillOpacity: 1,
           },
         }).addTo(map);
-        tileLayer.opacity = 1;
+        tileLayer.setOpacity(1.0);
       })
       .catch((error) => {
         console.error("GeoJSON-Ladefehler:", error);
