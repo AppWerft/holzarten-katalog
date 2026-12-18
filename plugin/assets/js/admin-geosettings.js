@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", function () {
           padding: [100, 15],
           maxZoom: 13,
         });
-        const mask = createMask(polygon);
+        const mask = createMask(polygons);
 
         maskLayer = L.geoJSON(mask, {
           style: {
