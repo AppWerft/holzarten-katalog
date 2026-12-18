@@ -16,9 +16,9 @@ SERVICE = (
 
 OUTPUT = "nsg-deutschland.geojson"
 
-TOLERANCE = 100       # Vereinfachung in Metern
-BATCH_SIZE = 200
-DECIMALS = 4          # Nachkommastellen der Koordinaten
+TOLERANCE = 10       # Vereinfachung in Metern
+BATCH_SIZE = 1000
+DECIMALS = 6          # Nachkommastellen der Koordinaten
 
 SOURCE_CRS = "EPSG:25833"
 OUTPUT_CRS = "EPSG:4326"

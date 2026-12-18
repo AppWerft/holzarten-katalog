@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   //const STANDARDPOSITION = [51.3406751, 12.4256434];
-  const STANDARDPOSITION = [53.1128979,10.75017];
+  const STANDARDPOSITION = [53.1128979, 10.75017];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
   const heightInput = document.getElementById("hk-map-height");
@@ -149,12 +149,22 @@ document.addEventListener("DOMContentLoaded", function () {
         kreisGeoJSON = geojson;
 
         const point = turf.point([STANDARDPOSITION[1], STANDARDPOSITION[0]]);
-        const kandidaten = geojson.features.filter((feature) =>
-          turf.booleanPointInPolygon(
-            point,
-            turf.bboxPolygon(turf.bbox(feature)),
-          ),
-        );
+
+        // 10-km-Kreis um den Punkt
+        const kreis = turf.circle(point, 10, {
+          units: "kilometers",
+          steps: 64,
+        });
+
+        const kandidaten = geojson.features.filter((feature) => {
+          // Punkt liegt im Polygon
+          const enthaeltPunkt = turf.booleanPointInPolygon(point, feature);
+
+          // Polygon schneidet den 10-km-Kreis
+          const schneidetKreis = turf.booleanIntersects(feature, kreis);
+
+          return enthaeltPunkt || schneidetKreis;
+        });
 
         const polygon = geojson.features.find((feature) =>
           turf.booleanPointInPolygon(point, feature),
