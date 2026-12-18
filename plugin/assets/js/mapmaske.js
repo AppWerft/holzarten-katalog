@@ -100,7 +100,7 @@ class MapMaske {
     };
 
     const bounds = L.geoJSON(polygonCollection).getBounds();
-    const mask = createMask(polygonCollection);
+    const mask = this.createMask(polygonCollection);
 
     this.maskLayer?.remove();
 
