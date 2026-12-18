@@ -1,5 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
@@ -35,7 +34,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
   previewWrapper.style.display = "flex";
   previewWrapper.style.margin = "10px 0";
-
 
   // --------------------------------------------------
   // Vorschaugröße und Position
@@ -116,56 +114,13 @@ document.addEventListener("DOMContentLoaded", function () {
   // --------------------------------------------------
   // PingLayer
   // --------------------------------------------------
-
-  pingLayer = L.pingLayer({
+  new MapPingLayer(map, STANDARDPOSITION, 2500, {
     duration: 2500,
+    autostart: true,
     fps: 32,
     radiusRange: [5, 130],
     opacityRange: [0.5, 0],
-  });
-  function darkenColor(hex, factor = 0.75) {
-    hex = hex.replace("#", "");
-
-    const r = parseInt(hex.substring(0, 2), 16);
-    const g = parseInt(hex.substring(2, 4), 16);
-    const b = parseInt(hex.substring(4, 6), 16);
-
-    const toHex = (value) =>
-      Math.round(value * factor)
-        .toString(16)
-        .padStart(2, "0");
-
-    return "#" + toHex(r) + toHex(g) + toHex(b);
-  }
-
-  function addPing() {
-    pingLayer.ping([STANDARDPOSITION[1], STANDARDPOSITION[0]], "preview");
-
-    const pings = pingLayer.data();
-
-    if (pings.length) {
-      const ping = pings[pings.length - 1];
-      const pingColor = pingcolorInput?.value || "#555555";
-
-      ping.c
-        .attr("fill", pingColor)
-        .attr("stroke", darkenColor(pingColor, 0.75));
-    }
-  }
-
-  pingLayer.addTo(map);
-
-  addPing();
-
-  pingTimer = setInterval(addPing, 2500);
-
-  // Farbe unmittelbar aktualisieren
-  pingcolorInput?.addEventListener("input", function () {
-    const pingColor = this.value || "#555555";
-
-    pingLayer.data().forEach((ping) => {
-      ping.c.attr("fill", pingColor).attr("stroke", pingColor);
-    });
+    color: pingcolorInput?.value || "#555555",
   });
 
   // --------------------------------------------------
@@ -199,11 +154,9 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   // Auf Änderungen reagieren
-  [showFundortInput, showHolztextInput, showMapInput].forEach(
-    (input) => {
-      input?.addEventListener("change", updateContentPreview);
-    },
-  );
+  [showFundortInput, showHolztextInput, showMapInput].forEach((input) => {
+    input?.addEventListener("change", updateContentPreview);
+  });
   // Änderungen an der Maskenfarbe
   maskenfarbeInput?.addEventListener("input", () => {
     mapMaske.setMaskenfarbe(maskenfarbeInput.value);
@@ -227,7 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
   widthInput.addEventListener("input", updatePreview);
   radiusInput?.addEventListener("input", updatePreview);
   positionSelect?.addEventListener("change", updatePreview);
-  
+
   function providerRequiresApiKey(providerName) {
     const providers = L.TileLayer.Provider.providers;
 

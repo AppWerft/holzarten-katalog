@@ -4,6 +4,7 @@ class MapPingLayer {
     this.latlng = latlng;
     this.interval = interval;
     this.timer = null;
+    this.color = options.color || "#5555ff";
     this.options = {
       duration: 1500,
       autostart: false,
@@ -17,7 +18,17 @@ class MapPingLayer {
   }
 
   ping() {
-    this.layer.ping([...this.latlng].reverse(), "origin");
+    this.layer.ping([...this.latlng].reverse(), "preview");
+
+    const pings = this.layer.data();
+
+    if (pings.length) {
+      const ping = pings[pings.length - 1];
+
+      ping.c
+        .attr("fill", this.color)
+        .attr("stroke", this.darkenColor(this.color, 0.75));
+    }
   }
 
   start() {
@@ -49,4 +60,24 @@ class MapPingLayer {
       this.ping();
     }
   }
+  setColor(color) {
+    this.color = color;
+
+    this.layer.data().forEach((ping) => {
+      ping.c.attr("fill", color).attr("stroke", darkenColor(color, 0.75));
+    });
+  }
+}
+
+function darkenColor(hex, factor = 0.75) {
+  hex = hex.replace("#", "").substring(0, 6);
+  const r = parseInt(hex.substring(0, 2), 16),
+    g = parseInt(hex.substring(2, 4), 16),
+    b = parseInt(hex.substring(4, 6), 16),
+    toHex = value =>
+      Math.round(value * factor)
+        .toString(16)
+        .padStart(2, "0");
+
+  return "#" + toHex(r) + toHex(g) + toHex(b);
 }
