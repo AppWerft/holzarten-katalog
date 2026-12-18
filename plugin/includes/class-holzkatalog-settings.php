@@ -131,7 +131,7 @@ class HOLZKATALOG_Settings
         }
 
         // Holzarteneinstellungen (Menü: Holzarten)
-        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN) {
+        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN ||$hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE) {
             error_log('// Holzarteneinstellungen (Menü: Holzarten)');
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN_SETTINGS,
