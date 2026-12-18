@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
   //const STANDARDPOSITION = [51.3406751, 12.4256434];
-  alert();
+
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const providerSelect = document.getElementById("hk-tile-provider");
   const pingcolorInput = document.getElementById("hk-map-pingcolor");
-  const onlyareaInput = document.getElementById("hk-map-onlyarea");
+  const kmInput = document.getElementById("hk-map-km");
   const maskenfarbeInput = document.getElementById("hk-map-maskenfarbe");
 
   // Formularschalter
@@ -54,44 +54,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     return JSON.parse(await file.async("string"));
   }
-
-  const createMask = (geojson) => {
-    const outerRing = [
-      [-180, -90],
-      [180, -90],
-      [180, 90],
-      [-180, 90],
-      [-180, -90],
-    ];
-
-    const holes = [];
-
-    const features =
-      geojson.type === "FeatureCollection" ? geojson.features : [geojson];
-
-    features.forEach((feature) => {
-      const geometry = feature.geometry;
-
-      if (!geometry) return;
-
-      if (geometry.type === "Polygon") {
-        holes.push(...geometry.coordinates);
-      } else if (geometry.type === "MultiPolygon") {
-        geometry.coordinates.forEach((polygon) => {
-          holes.push(...polygon);
-        });
-      }
-    });
-
-    return {
-      type: "Feature",
-      properties: {},
-      geometry: {
-        type: "Polygon",
-        coordinates: [outerRing, ...holes],
-      },
-    };
-  };
 
   // --------------------------------------------------
   // Vorschaugröße und Position
@@ -150,66 +112,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
   setTileProvider(providerSelect?.value || "OpenStreetMap.Mapnik");
 
+  // --------------------------------------------------
+  // Kartenmaske
+  // --------------------------------------------------
+
+  const endpoint = previewFundortMap.dataset.geojson + ".zip";
+
+  new MapMaske(map, STANDARDPOSITION, endpoint, Number(kmInput?.value) || 15);
+
   // nur die Area darstellen (mittels geojson polygon)
-
-  
-
-  
-    const endpoint = previewFundortMap.dataset.geojson + ".zip";
-
-    loadGeoJSON(endpoint)
-      .then((geojson) => {
-        kreisGeoJSON = geojson;
-
-        const point = turf.point([STANDARDPOSITION[1], STANDARDPOSITION[0]]);
-
-        const kreis = turf.circle(point, 15, {
-          units: "kilometers",
-          steps: 64,
-        });
-
-        // Alle Polygone im Umkreis oder mit enthaltenem Standort
-        const polygons = geojson.features.filter((feature) => {
-          const enthaeltPunkt = turf.booleanPointInPolygon(point, feature);
-          const schneidetKreis = turf.booleanIntersects(feature, kreis);
-          return enthaeltPunkt || schneidetKreis;
-        });
-
-        if (!polygons.length) {
-          console.warn("Kein Polygon gefunden für:", STANDARDPOSITION);
-          return;
-        }
-
-        const polygonCollection = {
-          type: "FeatureCollection",
-          features: polygons,
-        };
-
-        const bounds = L.geoJSON(polygonCollection).getBounds();
-
-        map.fitBounds(bounds, {
-          padding: [100, 15],
-          maxZoom: 13,
-        });
-
-        // Erst nach abgeschlossener Kartenbewegung einblenden
-        map.once("moveend", () => tileLayer.setOpacity(1));
-
-        const mask = createMask(polygonCollection);
-
-        maskLayer = L.geoJSON(mask, {
-          style: {
-            color: maskenfarbeInput.value,
-            weight: 0,
-            fillColor: maskenfarbeInput.value,
-            fillOpacity: 1,
-          },
-        }).addTo(map);
-      })
-      .catch((error) => {
-        console.error("GeoJSON-Ladefehler:", error);
-      });
-  
 
   // --------------------------------------------------
   // PingLayer
