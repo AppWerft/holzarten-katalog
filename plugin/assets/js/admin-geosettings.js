@@ -155,22 +155,16 @@ document.addEventListener("DOMContentLoaded", function () {
           units: "kilometers",
           steps: 64,
         });
-
-        const kandidaten = geojson.features.filter((feature) => {
-          // Punkt liegt im Polygon
-          const enthaeltPunkt = turf.booleanPointInPolygon(point, feature);
-
-          // Polygon schneidet den 10-km-Kreis
+          // Polygon schneidet den Kreis
           const schneidetKreis = turf.booleanIntersects(feature, kreis);
-
           return enthaeltPunkt || schneidetKreis;
         });
 
-        const polygon = geojson.features.find((feature) =>
+        const polygons = geojson.features.find((feature) =>
           turf.booleanPointInPolygon(point, feature),
         );
-
-        if (!polygon) {
+        console.log(polygons);
+        if (!polygons) {
           console.warn("Kein Polygon gefunden für:", STANDARDPOSITION);
           return;
         }
