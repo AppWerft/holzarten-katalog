@@ -27,7 +27,7 @@ class MapPingLayer {
 
       ping.c
         .attr("fill", this.color)
-        .attr("stroke", this.darkenColor(this.color, 0.75));
+        .attr("stroke", darkenColor(this.color, 0.75));
     }
   }
 
