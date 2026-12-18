@@ -33,11 +33,9 @@ class MapPingLayer {
 
   start() {
     if (this.timer !== null) return;
-    this.ping();
-    console.log('started')
+    this.ping();  
     this.timer = setInterval(() => {
       this.ping();
-      console.log('intervalPing')
     }, this.interval);
   }
 

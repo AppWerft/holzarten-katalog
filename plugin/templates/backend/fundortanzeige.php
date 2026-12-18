@@ -189,7 +189,9 @@ if (!defined('ABSPATH')) {
                     </th>
                     <td>
                         <input
-                            type="color"
+                            type="text"
+                            class="jscolor"
+                            data-jscolor="{format:'hexa', alphaChannel:true}"   
                             id="hk-map-pingcolor"
                             name="hk_map_settings[pingcolor]"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGCOLOR]); ?>">
