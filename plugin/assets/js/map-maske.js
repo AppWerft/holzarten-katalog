@@ -188,6 +188,8 @@ class MapMaske {
   }
 
   setMaskenfarbe(farbe) {
+     console.log("Neue Maskenfarbe:", farbe);
+  console.log("MaskLayer:", this.maskLayer);
     this.maskenfarbe = farbe;
 
     if (this.maskLayer) {
