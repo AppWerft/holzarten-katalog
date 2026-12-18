@@ -75,22 +75,6 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
-        error_log('hook=' . $hook);
-        error_log('Hook tatsächlich: ' . var_export($hook, true));
-        error_log(
-            'Hook erwartet: ' .
-                var_export(
-                    HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN,
-                    true
-                )
-        );
-        error_log(
-            'Vergleich: ' .
-                var_export(
-                    $hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN,
-                    true
-                )
-        );
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED) {
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::SETTING,
@@ -131,22 +115,30 @@ class HOLZKATALOG_Settings
         }
 
         // Holzarteneinstellungen (Menü: Holzarten)
-        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN ||$hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE) {
-            error_log('// Holzarteneinstellungen (Menü: Holzarten)');
+        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN) {
+            $js_file = HOLZKATALOG_PLUGIN_DIR
+                . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS;
+            $css_file = HOLZKATALOG_PLUGIN_DIR
+                . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS;
+
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN_SETTINGS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS,
                 [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-                HOLZKATALOG_VERSION
+                file_exists($js_file)
+                    ? filemtime($js_file)
+                    : HOLZKATALOG_VERSION,
+                true
             );
-            error_log(HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS);
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
                 [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-                HOLZKATALOG_VERSION
+                file_exists($js_file)
+                    ? filemtime($js_file)
+                    : HOLZKATALOG_VERSION,
+                true
             );
-            error_log(HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG);
 
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::SETTING,
@@ -154,18 +146,26 @@ class HOLZKATALOG_Settings
                 [],
                 HOLZKATALOG_VERSION
             );
+        }
 
+        // Holzfundorteinstellungen
+        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE) {
+
+            // Leaflet CSS
+            wp_enqueue_style(
+                HOLZKATALOG_STYLE_HANDLES::LEAFLET,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
+                [],
+                HOLZKATALOG_VERSION,
+            );
             wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::COLORPICKER,
                 [],
                 HOLZKATALOG_VERSION,
                 true
             );
-            error_log(HOLZKATALOG_JS::LEAFLET);
-
-
-            // ZIP
+            // Leaflet ZIP
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::ZIP,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ZIP,
@@ -173,9 +173,7 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_VERSION,
                 true
             );
-            error_log(HOLZKATALOG_JS::ZIP);
-
-            // Turf
+            // Leaflet Turf
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::TURF,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::TURF,
@@ -183,21 +181,34 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_VERSION,
                 true
             );
-            error_log(HOLZKATALOG_JS::TURF);
-
-            // MapMaske
+            // leaflet
             wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAPMASKE,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPMASKE,
-                [
-                    HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                    HOLZKATALOG_SCRIPT_HANDLES::ZIP,
-                    HOLZKATALOG_SCRIPT_HANDLES::TURF,
-                ],
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
+                [],
                 HOLZKATALOG_VERSION,
                 true
             );
 
+            // D3 v5
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::D3,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::D3V5,
+                [],
+                HOLZKATALOG_VERSION,
+                true
+            );
+
+            // PingLayer
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PINGLAYER,
+                [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET, HOLZKATALOG_SCRIPT_HANDLES::D3],
+                HOLZKATALOG_VERSION,
+                true
+            );
+
+            // Tile Provider
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
@@ -205,21 +216,30 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_VERSION,
                 true
             );
-            error_log(HOLZKATALOG_JS::LEAFLET_PROVIDERS);
+
+            $js_file = HOLZKATALOG_PLUGIN_DIR
+                . HOLZKATALOG_JS::ADMIN_GEOSETTINGS;
 
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
                 [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET, HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS],
-                HOLZKATALOG_VERSION,
+                file_exists($js_file)
+                    ? filemtime($js_file)
+                    : HOLZKATALOG_VERSION,
                 true
             );
-            error_log(HOLZKATALOG_JS::ADMIN_GEOSETTINGS);
+
+            $css_file = HOLZKATALOG_PLUGIN_DIR
+                . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS;
+
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::GEOSETTINGS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
                 [],
-                HOLZKATALOG_VERSION,
+                file_exists($css_file)
+                    ? filemtime($css_file)
+                    : HOLZKATALOG_VERSION
             );
         }
     }
@@ -681,7 +701,7 @@ class HOLZKATALOG_Settings
             'OpenStreetMap.HOT'    => 'OpenStreetMap – Humanitarian',
             'OpenStreetMap.France'    => 'OpenStreetMap – France',
 
-
+           
             'Esri.WorldTopoMap'    => 'Esri – Topografisch',
             'Esri.WorldImagery'    => 'Esri – Satellit',
             'Esri.WorldStreetMap'  => 'Esri – Straßenkarte',
