@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // --------------------------------------------------
   // PingLayer
   // --------------------------------------------------
-  new MapPingLayer(map, STANDARDPOSITION, 2500, {
+  const mapPinglayer = new MapPingLayer(map, STANDARDPOSITION, 2500, {
     duration: 2500,
     autostart: true,
     fps: 32,
@@ -164,7 +164,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Änderung der Pingfarbe:
   pingcolorInput?.addEventListener("input", () => {
     console.log(pingcolorInput)
-    pingLayer.setColor(pingcolorInput.value);
+    mapPinglayer.setColor(pingcolorInput.value);
   });
   // Anfangszustand übernehmen
   updateContentPreview();
