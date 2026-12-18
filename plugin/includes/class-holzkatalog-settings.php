@@ -291,7 +291,7 @@ class HOLZKATALOG_Settings
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
                 HOLZKATALOG_OPTIONS::PINGCOLOR    => '#4285F4',
-                HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeee',
+                HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeeeff',
 
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,
@@ -699,7 +699,7 @@ class HOLZKATALOG_Settings
             'OpenStreetMap.DE'     => 'OpenStreetMap – Deutsch',
             'OpenStreetMap.HOT'    => 'OpenStreetMap – Humanitarian',
             'OpenStreetMap.France'    => 'OpenStreetMap – France',
-           
+
             'OpenTopoMap'          => 'OpenTopoMap – Gelände',
             'Esri.WorldTopoMap'    => 'Esri – Topografisch',
             'Esri.WorldImagery'    => 'Esri – Satellit',
@@ -853,9 +853,12 @@ class HOLZKATALOG_Settings
                 $input[HOLZKATALOG_OPTIONS::PINGCOLOR] ?? '#4285F4'
             ) ?: '#4285F4',
 
-            HOLZKATALOG_OPTIONS::MASKENFARBE => sanitize_hex_color(
-                $input[HOLZKATALOG_OPTIONS::MASKENFARBE] ?? '#eeeeee'
-            ) ?: '#4285F4',
+            HOLZKATALOG_OPTIONS::MASKENFARBE => preg_match(
+                '/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/',
+                $input[HOLZKATALOG_OPTIONS::MASKENFARBE] ?? ''
+            )
+                ? $input[HOLZKATALOG_OPTIONS::MASKENFARBE]
+                : '#eeeeee',
 
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $provider,
             HOLZKATALOG_OPTIONS::APIKEY_KEY => $apikey_key,
