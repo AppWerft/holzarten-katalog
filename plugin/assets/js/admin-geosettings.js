@@ -93,7 +93,9 @@ document.addEventListener("DOMContentLoaded", function () {
     boxZoom: false,
     keyboard: false,
   }).setView(STANDARDPOSITION, 11);
-
+map.setTileLayerOpacity = (opacity) => {
+  tileLayer.setOpacity(opacity);
+};
   // --------------------------------------------------
   // Kartenanbieter
   // --------------------------------------------------

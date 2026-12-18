@@ -118,7 +118,7 @@ this.maskenfarbe=maskenfarbe;
       padding: [100, 15],
       maxZoom: 13,
     });
-
-    this.map.once("moveend", () => tileLayer.setOpacity(1));
+    console.log(this.map)
+    this.map.once("moveend", () => this.map.setTileLayerOpacity(1));
   }
 }
