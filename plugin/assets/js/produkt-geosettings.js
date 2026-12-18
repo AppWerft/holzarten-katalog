@@ -1,98 +1,107 @@
+document.addEventListener("DOMContentLoaded", () => {
+  async function getPznUrl(pzn) {
+    const url = new URL("https://www.medizinfuchs.de/");
 
-document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.geopositions_map').forEach(mapContainer => {
-       
-        const [lat, lng] = mapContainer.dataset.geo
-            .split(',')
-            .map(Number);
+    url.searchParams.set("params[search]", pzn);
+    url.searchParams.set("params[search_cat]", "1");
 
-        const zoom = parseInt(mapContainer.dataset.zoom, 10) || 6;
-        const tileProvider = mapContainer.dataset.tileProvider;
-       
-        if (
-            !Number.isFinite(lat) ||
-            !Number.isFinite(lng)
-        ) {
-            console.error('Ungültige Geoposition:', mapContainer.dataset.geo);
-            return;
-        }
+    try {
+      const response = await fetch(url, {
+        method: "GET",
+        redirect: "follow",
+      });
 
-        if (typeof L === 'undefined') {
-            console.error('Leaflet ist nicht geladen.');
-            return;
-        }
+      console.log("Status:", response.status);
+      console.log("Ziel-URL:", response.url);
 
-        // --------------------------------------------------
-        // Kartengröße aus PHP übernehmen
-        // --------------------------------------------------
+      return response.url;
+    } catch (error) {
+      console.error("PZN-Abfrage fehlgeschlagen:", error);
+      return null;
+    }
+  }
+getPznUrl('18861777').then(_ => console.log(_))
+  document.querySelectorAll(".geopositions_map").forEach((mapContainer) => {
+    const [lat, lng] = mapContainer.dataset.geo.split(",").map(Number);
 
-        mapContainer.style.display = 'block';
+    const zoom = parseInt(mapContainer.dataset.zoom, 10) || 6;
+    const tileProvider = mapContainer.dataset.tileProvider;
 
-        // --------------------------------------------------
-        // Karte initialisieren
-        // --------------------------------------------------
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      console.error("Ungültige Geoposition:", mapContainer.dataset.geo);
+      return;
+    }
 
-        const map = L.map(mapContainer).setView(
-            [lat, lng],
-            zoom
-        );
+    if (typeof L === "undefined") {
+      console.error("Leaflet ist nicht geladen.");
+      return;
+    }
 
-       
-        L.tileLayer.provider(tileProvider).addTo(map);
+    // --------------------------------------------------
+    // Kartengröße aus PHP übernehmen
+    // --------------------------------------------------
 
-        // --------------------------------------------------
-        // PingLayer initialisieren
-        // --------------------------------------------------
+    mapContainer.style.display = "block";
 
-        const pingLayer = L.pingLayer({
-            duration: 2500,
-            fps: 32,
-            radiusRange: [5, 130],
-            opacityRange: [0.5, 0]
-        }).addTo(map);
+    // --------------------------------------------------
+    // Karte initialisieren
+    // --------------------------------------------------
 
-        // --------------------------------------------------
-        // Ping-Farbe
-        // --------------------------------------------------
+    const map = L.map(mapContainer).setView([lat, lng], zoom);
 
-        const pingColor = mapContainer.dataset.pingcolor || '#4285F4';
+    L.tileLayer.provider(tileProvider).addTo(map);
 
-        function darkenColor(hex, factor = 0.75) {
-            hex = hex.replace('#', '');
+    // --------------------------------------------------
+    // PingLayer initialisieren
+    // --------------------------------------------------
 
-            const r = parseInt(hex.substring(0, 2), 16),
-                g = parseInt(hex.substring(2, 4), 16),
-                b = parseInt(hex.substring(4, 6), 16),
-                toHex = value =>
-                    Math.round(value * factor)
-                        .toString(16)
-                        .padStart(2, '0');
+    const pingLayer = L.pingLayer({
+      duration: 2500,
+      fps: 32,
+      radiusRange: [5, 130],
+      opacityRange: [0.5, 0],
+    }).addTo(map);
 
-            return '#' + toHex(r) + toHex(g) + toHex(b);
-        }
+    // --------------------------------------------------
+    // Ping-Farbe
+    // --------------------------------------------------
 
-        function addPing() {
-            pingLayer.ping([lng, lat], 'origin');
+    const pingColor = mapContainer.dataset.pingcolor || "#4285F4";
 
-            const pings = pingLayer.data();
+    function darkenColor(hex, factor = 0.75) {
+      hex = hex.replace("#", "");
 
-            if (pings.length) {
-                const ping = pings[pings.length - 1];
+      const r = parseInt(hex.substring(0, 2), 16),
+        g = parseInt(hex.substring(2, 4), 16),
+        b = parseInt(hex.substring(4, 6), 16),
+        toHex = (value) =>
+          Math.round(value * factor)
+            .toString(16)
+            .padStart(2, "0");
 
-                ping.c
-                    .attr('fill', pingColor)
-                    .attr('stroke', darkenColor(pingColor));
-            }
-        }
+      return "#" + toHex(r) + toHex(g) + toHex(b);
+    }
 
-        addPing();
+    function addPing() {
+      pingLayer.ping([lng, lat], "origin");
 
-        setInterval(addPing, 2500);
+      const pings = pingLayer.data();
 
-        // --------------------------------------------------
-        // Karte nach dem Aufbau aktualisieren
-        // --------------------------------------------------
+      if (pings.length) {
+        const ping = pings[pings.length - 1];
 
-        requestAnimationFrame(() => map.invalidateSize());
-    });
+        ping.c.attr("fill", pingColor).attr("stroke", darkenColor(pingColor));
+      }
+    }
+
+    addPing();
+
+    setInterval(addPing, 2500);
+
+    // --------------------------------------------------
+    // Karte nach dem Aufbau aktualisieren
+    // --------------------------------------------------
+
+    requestAnimationFrame(() => map.invalidateSize());
+  });
 });
