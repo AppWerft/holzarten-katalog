@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const onlyarea = onlyareaInput.checked;
 
-  if (onlyarea) {
+  if (onlyarea|| true) {
     const endpoint = previewFundortMap.dataset.geojson + ".zip";
 
     loadGeoJSON(endpoint)
