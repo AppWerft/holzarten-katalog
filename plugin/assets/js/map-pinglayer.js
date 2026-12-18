@@ -34,8 +34,10 @@ class MapPingLayer {
   start() {
     if (this.timer !== null) return;
     this.ping();
+    console.log('started')
     this.timer = setInterval(() => {
       this.ping();
+      console.log('intervalPing')
     }, this.interval);
   }
 
@@ -53,7 +55,6 @@ class MapPingLayer {
       this.start();
     }
   }
-
   setPosition(latlng) {
     this.latlng = latlng;
     if (this.timer !== null) {
@@ -62,7 +63,6 @@ class MapPingLayer {
   }
   setColor(color) {
     this.color = color;
-
     this.layer.data().forEach((ping) => {
       ping.c.attr("fill", color).attr("stroke", darkenColor(color, 0.75));
     });
