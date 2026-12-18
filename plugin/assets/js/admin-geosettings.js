@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function () {
         const point = turf.point([STANDARDPOSITION[1], STANDARDPOSITION[0]]);
 
         // 10-km-Kreis um den Punkt
-        const kreis = turf.circle(point, 10, {
+        const kreis = turf.circle(point, 30, {
           units: "kilometers",
           steps: 64,
         });
