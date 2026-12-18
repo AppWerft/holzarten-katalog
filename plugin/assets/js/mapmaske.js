@@ -30,7 +30,7 @@ class MapMaske {
       }
 
       this.geojson = JSON.parse(await file.async("string"));
-      kreisGeoJSON = this.geojson;
+     
 
       this.render();
     } catch (error) {
