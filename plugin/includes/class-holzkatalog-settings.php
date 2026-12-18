@@ -76,6 +76,21 @@ class HOLZKATALOG_Settings
     public static function enqueue_scripts($hook)
     {
         error_log('hook=' . $hook);
+        error_log('Hook tatsächlich: ' . var_export($hook, true));
+        error_log(
+            'Hook erwartet: ' .
+                var_export(
+                    HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN,
+                    true
+                )
+        );
+        error_log(
+            'Vergleich: ' .
+                var_export(
+                    $hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN,
+                    true
+                )
+        );
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED) {
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::SETTING,
