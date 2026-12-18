@@ -28,6 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!previewMap || !previewWrapper || !heightInput || !widthInput) {
     return;
   }
+  let mapMaske=null;
   let maskLayer = null;
   let pingLayer = null;
   let pingTimer = null;
@@ -120,7 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const endpoint = previewFundortMap.dataset.geojson + ".zip";
 
-  new MapMaske(
+  mapMaske = new mapMaske(
     map,
     STANDARDPOSITION,
     endpoint,
