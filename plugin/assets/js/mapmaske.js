@@ -18,13 +18,10 @@ class MapMaske {
       if (!response.ok) {
         throw new Error(`ZIP-Ladefehler: ${response.status}`);
       }
-
       const zip = await JSZip.loadAsync(await response.arrayBuffer());
-
       const file = Object.values(zip.files).find(
         (file) => file.name.endsWith(".json") && !file.dir,
       );
-
       if (!file) {
         throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
       }
