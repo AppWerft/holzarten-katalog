@@ -118,7 +118,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const endpoint = previewFundortMap.dataset.geojson + ".zip";
 
-  new MapMaske(map, STANDARDPOSITION, endpoint, Number(kmInput?.value) || 15);
+  new MapMaske(map, STANDARDPOSITION, endpoint, Number(kmInput?.value) || 15,maskenfarbeInput.value);
 
   // nur die Area darstellen (mittels geojson polygon)
 
