@@ -75,6 +75,7 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
+        error_log('hook=' . $hook);
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED) {
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::SETTING,
@@ -116,7 +117,7 @@ class HOLZKATALOG_Settings
 
         // Holzarteneinstellungen (Menü: Holzarten)
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN) {
-
+            error_log('// Holzarteneinstellungen (Menü: Holzarten)');
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN_SETTINGS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS,
@@ -199,7 +200,6 @@ class HOLZKATALOG_Settings
                 true
             );
             error_log(HOLZKATALOG_JS::ADMIN_GEOSETTINGS);
-
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::GEOSETTINGS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
