@@ -272,7 +272,8 @@ if (!defined('ABSPATH')) {
                     </th>
                     <td>
                         <input
-                            type="color"
+                            type="text"
+                            class="jscolor"
                             id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>]"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::MASKENFARBE]);?>"

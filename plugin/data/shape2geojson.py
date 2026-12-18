@@ -16,7 +16,7 @@ TOLERANCE = 100
 SOURCE_CRS = "EPSG:25833"
 OUTPUT_CRS = "EPSG:4326"
 
-
+#https://geodienste.bfn.de/ogc/wfs/schutzgebiet?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetCapabilities
 # ---------------------------------------------
 # Shapefile laden
 # ---------------------------------------------

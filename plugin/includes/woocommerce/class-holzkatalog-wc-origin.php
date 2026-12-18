@@ -24,7 +24,7 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_HOOKS::WC_ADMIN_PROCESS_PRODUCT_OBJECT,
             [$this, 'save_fields']
         );
-        
+
         add_action(
             HOLZKATALOG_HOOKS::WC_ADMIN_PROCESS_PRODUCT_OBJECT, // Hook
             [$this, 'limit_wood_attribute'],
@@ -147,7 +147,7 @@ class HOLZKATALOG_WC_Origin
                 $detail_order[] = $key;
             }
         }
-/*
+        /*
         // Ausgabefunktionen
         $renderers = [
 
@@ -244,7 +244,7 @@ class HOLZKATALOG_WC_Origin
     /**
      * Holzartbeschreibung aus dem JSON-Katalog anzeigen.
      */
-   /* public function render_holzbeschreibung($settings)
+    /* public function render_holzbeschreibung($settings)
     {
         global $product;
 
@@ -359,48 +359,48 @@ class HOLZKATALOG_WC_Origin
     }
 
     public function enqueue_geosuche_assets($hook)
-{
-    if (
-        !in_array($hook, ['post.php', 'post-new.php'], true) ||
-        get_post_type() !== 'product'
-    ) {
-        return;
-    }
+    {
+        if (
+            !in_array($hook, ['post.php', 'post-new.php'], true) ||
+            get_post_type() !== 'product'
+        ) {
+            return;
+        }
 
-    wp_enqueue_style(
-        HOLZKATALOG_STYLE_HANDLES::LEAFLET,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
-        [],
-        '1.9.4'
-    );
+        wp_enqueue_style(
+            HOLZKATALOG_STYLE_HANDLES::LEAFLET,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
+            [],
+            '1.9.4'
+        );
 
-    wp_enqueue_script(
-        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
-        [],
-        '1.9.4',
-        true
-    );
-
-    wp_enqueue_script(
-        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-        [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-        HOLZKATALOG_VERSION,
-        true
-    );
-
-    wp_enqueue_script(
-        HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
-        HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
-        [
+        wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
+            [],
+            '1.9.4',
+            true
+        );
+
+        wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-        ],
-        HOLZKATALOG_VERSION,
-        true
-    );
-}
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
+            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+            HOLZKATALOG_VERSION,
+            true
+        );
+
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
+    }
 
     public function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
     {
@@ -408,7 +408,7 @@ class HOLZKATALOG_WC_Origin
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
                 HOLZKATALOG_OPTIONS::PINGCOLOR    => '#4285F4',
-                 HOLZKATALOG_OPTIONS::MASKENFARBE    => '#4285F4',
+                HOLZKATALOG_OPTIONS::MASKENFARBE    => '#4285F4',
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,
                 HOLZKATALOG_OPTIONS::WIDTH  => 100,
@@ -423,6 +423,8 @@ class HOLZKATALOG_WC_Origin
         $options = [
             HOLZKATALOG_OPTIONS::ADMIN => $admin ? 1 : 0,
             HOLZKATALOG_OPTIONS::PINGCOLOR    => $settings[HOLZKATALOG_OPTIONS::PINGCOLOR],
+            HOLZKATALOG_OPTIONS::MASKENFARBE    =>  $settings[HOLZKATALOG_OPTIONS::MASKENFARBE],
+
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $settings[HOLZKATALOG_OPTIONS::TILE_PROVIDER],
             HOLZKATALOG_OPTIONS::ZOOM  => $zoom,
             HOLZKATALOG_OPTIONS::HEIGHT  => (int) $settings[HOLZKATALOG_OPTIONS::HEIGHT],
