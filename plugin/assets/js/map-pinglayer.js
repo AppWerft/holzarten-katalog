@@ -4,31 +4,25 @@ class MapPingLayer {
     this.latlng = latlng;
     this.interval = interval;
     this.timer = null;
-
     this.options = {
       duration: 1500,
+      autostart: false,
       fps: 32,
       radiusRange: [5, 30],
       opacityRange: [0.8, 0],
       ...options,
     };
-
     this.layer = L.pingLayer(this.options).addTo(this.map);
-
-    this.start();
+    if (this.options.autostart) this.start();
   }
 
   ping() {
-    this.layer.ping(
-      [this.latlng[1], this.latlng[0]],
-      "origin"
-    );
+    this.layer.ping([...this.latlng].reverse(), "origin");
   }
 
   start() {
-    this.stop();
+    if (this.timer !== null) return;
     this.ping();
-
     this.timer = setInterval(() => {
       this.ping();
     }, this.interval);
@@ -43,11 +37,16 @@ class MapPingLayer {
 
   setInterval(interval) {
     this.interval = interval;
-    this.start();
+    if (this.timer !== null) {
+      this.stop();
+      this.start();
+    }
   }
 
   setPosition(latlng) {
     this.latlng = latlng;
-    this.ping();
+    if (this.timer !== null) {
+      this.ping();
+    }
   }
 }

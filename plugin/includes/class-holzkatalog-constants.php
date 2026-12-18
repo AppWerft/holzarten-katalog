@@ -90,7 +90,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const TURF = 'vendor-turf'; 
      public const ZIP = 'vendor-jszip';  
      public const MAPMASKE = 'hk_mapmaske';  
-     
+     public const MAPPINGLAYER = 'hk-map-pinglayer';
     
 }
 
@@ -179,8 +179,8 @@ final class HOLZKATALOG_JS
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
     public const FRONTEND = 'assets/js/hk-frontend.js';
     public const MULTIIMAGEMARKER = 'assets/js/multiimagemarker.js';
-    public const MAPMASKE = 'assets/js/mapmaske.js';
-    
+    public const MAPMASKE = 'assets/js/map-maske.js';
+    public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';       
 }
 
 final class HOLZKATALOG_CSS

@@ -200,6 +200,17 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_VERSION,
                 true
             );
+            wp_enqueue_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,
+                [
+                    HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                    HOLZKATALOG_SCRIPT_HANDLES::ZIP,
+                    HOLZKATALOG_SCRIPT_HANDLES::TURF,
+                ],
+                HOLZKATALOG_VERSION,
+                true
+            );
             // D3 v5
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::D3,

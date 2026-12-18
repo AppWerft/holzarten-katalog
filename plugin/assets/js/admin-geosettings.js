@@ -1,6 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-  //const STANDARDPOSITION = [51.3406751, 12.4256434];
-
+  
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
@@ -36,25 +35,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   previewWrapper.style.display = "flex";
   previewWrapper.style.margin = "10px 0";
-  async function loadGeoJSON(zipUrl) {
-    const response = await fetch(zipUrl);
 
-    if (!response.ok) {
-      throw new Error(`ZIP-Ladefehler: ${response.status}`);
-    }
-
-    const zip = await JSZip.loadAsync(await response.arrayBuffer());
-
-    const file = Object.values(zip.files).find(
-      (file) => file.name.endsWith(".json") && !file.dir,
-    );
-
-    if (!file) {
-      throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
-    }
-
-    return JSON.parse(await file.async("string"));
-  }
 
   // --------------------------------------------------
   // Vorschaugröße und Position
@@ -245,6 +226,7 @@ document.addEventListener("DOMContentLoaded", function () {
   widthInput.addEventListener("input", updatePreview);
   radiusInput?.addEventListener("input", updatePreview);
   positionSelect?.addEventListener("change", updatePreview);
+  
   function providerRequiresApiKey(providerName) {
     const providers = L.TileLayer.Provider.providers;
 
