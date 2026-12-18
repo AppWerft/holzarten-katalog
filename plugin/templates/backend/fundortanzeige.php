@@ -235,18 +235,19 @@ if (!defined('ABSPATH')) {
                 <tr>
                     <th scope="row">
                         <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>">
-                            Nur Bereich anzeigen
+                             Größe des Bereiches
                         </label>
                     </th>
                     <td>
                         <input
-                            type="checkbox"
+                            type="range"
                             id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>]"
-                            value="1"
-                            <?php checked(
-                                !empty($settings[HOLZKATALOG_OPTIONS::ONLYAREA])
-                            ); ?>>
+                            min="0"
+                            max="50"
+                            step="5"
+                            value="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>"        
+                            >
                     </td>
                 </tr>
                <!-- <tr>
