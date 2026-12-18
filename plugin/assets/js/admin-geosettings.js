@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
   // Änderung der Pingfarbe:
   pingcolorInput?.addEventListener("input", () => {
-    console.log(pingcolorInput)
+   
     mapPinglayer.setColor(pingcolorInput.value);
   });
   // Anfangszustand übernehmen

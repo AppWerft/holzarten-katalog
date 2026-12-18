@@ -5,13 +5,18 @@ class MapPingLayer {
     this.interval = interval;
     this.timer = null;
     this.color = options.color || "#5555ff";
+    const alpha =
+      options.color?.length === 9
+        ? parseInt(options.color.substring(7, 9), 16) / 255
+        : 1;
     this.options = {
       duration: 1500,
       autostart: false,
       fps: 32,
       radiusRange: [5, 30],
-      opacityRange: [0.8, 0],
+      opacityRange: [alpha, 0],
       ...options,
+      opacityRange: [alpha, 0],
     };
     this.layer = L.pingLayer(this.options).addTo(this.map);
     if (this.options.autostart) this.start();
@@ -33,7 +38,7 @@ class MapPingLayer {
 
   start() {
     if (this.timer !== null) return;
-    this.ping();  
+    this.ping();
     this.timer = setInterval(() => {
       this.ping();
     }, this.interval);
@@ -61,8 +66,17 @@ class MapPingLayer {
   }
   setColor(color) {
     this.color = color;
+
+    const alpha =
+      color.length === 9 ? parseInt(color.substring(7, 9), 16) / 255 : 1;
+
+    this.options.opacityRange = [alpha, 0];
+    this.layer.options.opacityRange = [alpha, 0];
+
     this.layer.data().forEach((ping) => {
-      ping.c.attr("fill", color).attr("stroke", darkenColor(color, 0.75));
+      ping.c
+        .attr("fill", color.substring(0, 7))
+        .attr("stroke", darkenColor(color, 0.75));
     });
   }
 }
@@ -72,7 +86,7 @@ function darkenColor(hex, factor = 0.75) {
   const r = parseInt(hex.substring(0, 2), 16),
     g = parseInt(hex.substring(2, 4), 16),
     b = parseInt(hex.substring(4, 6), 16),
-    toHex = value =>
+    toHex = (value) =>
       Math.round(value * factor)
         .toString(16)
         .padStart(2, "0");
