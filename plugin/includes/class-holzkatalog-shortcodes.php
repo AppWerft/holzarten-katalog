@@ -36,7 +36,9 @@ class HOLZKATALOG_Shortcodes
             [HOLZKATALOG_Tree_Carousel::class, 'shortcode']
         );
         add_filter('the_content', function ($content) {
+            error_log('Shortcode registriert: ' . (shortcode_exists('hk_fundortkarte') ? 'JA' : 'NEIN'));
 
+            error_log('Shortcode-Test: ' . do_shortcode('[hk_fundortkarte]'));
             error_log(
                 'Shortcode fundortkarte vorhanden: ' .
                     (has_shortcode($content, 'hk_fundortkarte') ? 'JA' : 'NEIN')
