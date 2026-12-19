@@ -1,4 +1,4 @@
-const createMakingOfPlayer = (
+window.createMakingOfPlayer = (
     videoUrl,
     posterUrl,
     playbuttonsettings,
