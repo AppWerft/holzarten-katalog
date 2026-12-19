@@ -119,6 +119,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
   _render: function (container) {
     const settings = this.options;
     console.log('_render');
+    container.style.backgroundColor="white";
     console.log(container.style)
     container.innerHTML = `
             <form>
