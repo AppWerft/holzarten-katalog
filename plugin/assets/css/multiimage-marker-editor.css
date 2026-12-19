@@ -1,5 +1,6 @@
-.leaflet-control-mi-editor,
-.leaflet-control-mi-editor form,
-.leaflet-control-mi-editor .hk-mi-editor {
+
+.leaflet-top .leaflet-control-mi-editor {
+    background: #fff !important;
     background-color: #fff !important;
+    opacity: 1 !important;
 }
