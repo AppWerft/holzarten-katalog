@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-
+    alert();
     const selector =
         '.hk-making-of-list-preview, .hk-making-of, .hk-mediathek-preview';
 
