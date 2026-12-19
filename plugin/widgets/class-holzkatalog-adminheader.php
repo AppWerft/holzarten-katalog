@@ -58,13 +58,13 @@ class HOLZKATALOG_Adminheader
             }
 
             .hk-admin-logo {
-                flex: 0 0 80px;
+                flex: 0 0 180px;
             }
 
             .hk-admin-logo img {
                 display: block;
-                width: 80px;
-                height: 80px;
+                width: 180px;
+                height: 180px;
                 object-fit: contain;
             }
 
