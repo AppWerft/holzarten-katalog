@@ -114,7 +114,8 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 console.log("Inline:", container.getAttribute("style"));
 console.log("Computed:", window.getComputedStyle(container).cssText);
 console.log("Background:", window.getComputedStyle(container).getPropertyValue("background-color"));
-    return container;
+container.style.setProperty("background", "red", "important");   
+return container;
   },
 
   _render: function (container) {
