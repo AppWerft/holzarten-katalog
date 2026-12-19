@@ -117,7 +117,7 @@ class HOLZKATALOG_Fundortkarte
             HOLZKATALOG_VERSION,
             true
         );
-        wp_enqueue_script(
+        wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::MULTIIMAGEMARKER_EDITOR,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::MULTIIMAGEMARKER_EDITOR,
            
