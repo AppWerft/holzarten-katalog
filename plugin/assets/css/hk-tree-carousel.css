@@ -154,23 +154,37 @@
 
 .hk-urn-prev,
 .hk-urn-next {
-    flex: 0 0 36px;
-    width: 36px;
-    height: 36px;
-    border: 0;
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+    border: none;
     border-radius: 50%;
-    background: #eee;
-    color: #333;
+    background: transparent;
+
+    color: #aaa;
     cursor: pointer;
-    font-size: 18px;
+    font-size: 17px;
+    font-weight: 300;
     line-height: 1;
+
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.hk-urn-prev:hover,
+.hk-urn-next:hover {
+    color: #555;
+    background: transparent;
 }
 
 .hk-urn-prev:disabled,
 .hk-urn-next:disabled {
-    opacity: 0.3;
+    opacity: 0.2;
     cursor: default;
 }
+
+
 
 /* Tablet */
 
