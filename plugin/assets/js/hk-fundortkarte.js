@@ -18,9 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const mapsettings = JSON.parse(container.dataset.mapsettings || "{}");
   const urneUrl = container.dataset.urne;
 
-  console.log("fundorte", fundorte);
-  console.log("mapsettings", mapsettings);
-
   // Karte initialisieren
   const map = L.map(container, {
     zoomControl: false,
@@ -177,8 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
       circleMarkers.push(marker);
     }
   });
-  console.log(circleMarkers);
-  console.log(multiImageMarkers);
+  
   // Karte hinschieben:
 
   if (bounds.isValid()) {
@@ -186,7 +182,5 @@ document.addEventListener("DOMContentLoaded", () => {
       padding: [padding, padding],
       maxZoom: 14,
     });
-
-    console.log("Zoom:", map.getZoom());
   } else error.warn("bounds not valid");
 });

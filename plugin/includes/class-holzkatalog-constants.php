@@ -146,7 +146,7 @@ final class HOLZKATALOG_OPTIONS
     public const PLAYBUTTON = 'hk_playbutton_options';
     public const ONLYAREA  = 'hk-map-onlyarea';
     public const MASKENFARBE  = 'hk-map-maskenfarbe';
-    public const GEOJSON = 'hk_geojson'; 
+    public const GEOJSON = 'geojsonendpunkt'; 
     
     
 }

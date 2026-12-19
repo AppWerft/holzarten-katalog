@@ -153,8 +153,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hasPosition) {
       mapPingLayer.start();
     }
-    console.log(MapMaske)
-    const mapMaske = new MapMaske (map, [lat, lng], options['hk-geojson'], km = 20)
+    console.log(options)
+
+    const mapMaske = new MapMaske (map, [lat, lng], options.geojson, km = 20)
 
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
