@@ -1,281 +1,282 @@
 .hk-image-zoom {
-    display: inline-block;
-    position: relative;
+  display: inline-block;
+  position: relative;
 }
 
 .hk-wood-image {
-    display: block;
-    width: 60px;
-    height: 60px;
-    object-fit: cover;
-    border-radius: 4px;
-    cursor: zoom-in;
-    transition: transform 0.2s ease;
+  display: block;
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
+  cursor: zoom-in;
+  transition: transform 0.2s ease;
 }
 
-
 .hk-image-zoom:hover {
-    z-index: 1000;
+  z-index: 1000;
 }
 
 .hk-image-zoom:hover .hk-wood-image {
-    position: relative;
-    z-index: 1001;
-    transform: scale(5);
-    transform-origin: top left;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
+  position: relative;
+  z-index: 1001;
+  transform: scale(5);
+  transform-origin: top left;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.4);
 }
 
 .hk-image-placeholder {
-    width: 60px;
-    height: 60px;
-    object-fit: cover;
-    border-radius: 4px;
-
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 4px;
 }
 
 .hk-origin-search-wrapper {
-    position: relative;
-    width: 50%;
+  position: relative;
+  width: 50%;
 }
 
 #hk-origin-search-input {
-    width: 100%;
+  width: 100%;
 }
 
 .hk-origin-search {
-    position: relative;
-    width: 100%;
+  position: relative;
+  width: 100%;
 }
 
 #hk-origin-search-results {
-    position: absolute;
-    top: 100%;
-    left: 150px;
-    right: 40px;
-    z-index: 1000;
-    color: white;
-    background: #333;
-    border: 1px solid #ccc;
-    border-top: none;
-    max-height: 270px;
-    overflow-y: auto;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  position: absolute;
+  top: 100%;
+  left: 150px;
+  right: 40px;
+  z-index: 1000;
+  color: white;
+  background: #333;
+  border: 1px solid #ccc;
+  border-top: none;
+  max-height: 270px;
+  overflow-y: auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
 #hk-origin-search-results:empty {
-    display: none;
+  display: none;
 }
 
 .ping {
-    fill: #0026ff !important;
-    stroke: #117796 !important;
-    stroke-width: 2px;
+  fill: #0026ff !important;
+  stroke: #117796 !important;
+  stroke-width: 2px;
 }
 
 .hk-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
 }
 
 .hk-switch input {
-    display: none;
+  display: none;
 }
 
 .hk-slider {
-    position: relative;
-    width: 36px;
-    height: 20px;
-    background: #8c8f94;
-    border-radius: 20px;
-    transition: background 0.2s;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  background: #8c8f94;
+  border-radius: 20px;
+  transition: background 0.2s;
 }
 
 .hk-slider::before {
-    content: "";
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    left: 3px;
-    top: 3px;
-    background: #fff;
-    border-radius: 50%;
-    transition: transform 0.2s;
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  left: 3px;
+  top: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.2s;
 }
 
-.hk-switch input:checked+.hk-slider {
-    background: #3858e9;
+.hk-switch input:checked + .hk-slider {
+  background: #3858e9;
 }
 
-.hk-switch input:checked+.hk-slider::before {
-    transform: translateX(16px);
+.hk-switch input:checked + .hk-slider::before {
+  transform: translateX(16px);
 }
 
-.hk-switch input:focus-visible+.hk-slider {
-    outline: 2px solid #3858e9;
-    outline-offset: 2px;
+.hk-switch input:focus-visible + .hk-slider {
+  outline: 2px solid #3858e9;
+  outline-offset: 2px;
 }
 
 .hk-switch-label {
-    font-size: 13px;
+  font-size: 13px;
 }
 
 #hk-image-paste {
-    border: 2px dashed #aaa;
-    padding: 25px;
-    text-align: center;
-    cursor: pointer;
-    background: #f9f9f9;
+  border: 2px dashed #aaa;
+  padding: 25px;
+  text-align: center;
+  cursor: pointer;
+  background: #f9f9f9;
 }
 
 #hk-image-paste:focus {
-    border-color: #3858e9;
-    outline: none;
+  border-color: #3858e9;
+  outline: none;
 }
 
 .hk-origin-search-row {
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
-    gap: 16px;
-    align-items: center;
-    margin: 15px 0;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  margin: 15px 0;
 }
 
 .hk-origin-search-row label {
-    margin: 0;
+  margin: 0;
 }
 
 .hk-origin-search-row input {
-    width: 100%;
-    box-sizing: border-box;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .hk-wood-image,
 .hk-image-placeholder {
-    border-radius: 30px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+  border-radius: 30px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
 }
 
 .hk-search-loading {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px;
-    color: #666;
-    font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  color: #666;
+  font-size: 13px;
 }
 
 .hk-search-spinner {
-    width: 16px;
-    height: 16px;
-    border: 2px solid #ddd;
-    border-top-color: #477cba;
-    border-radius: 50%;
-    animation: hk-spin 0.7s linear infinite;
-    flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #ddd;
+  border-top-color: #477cba;
+  border-radius: 50%;
+  animation: hk-spin 0.7s linear infinite;
+  flex-shrink: 0;
 }
 
 @keyframes hk-spin {
-    to {
-        transform: rotate(360deg);
-    }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .hk-material-cards .hk-wood-item {
-    text-align: center;
+  text-align: center;
 }
 
 .hk-material-cards .hk-wood-item img {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Import/Export*/
 .hk-import-export-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
 
-    margin-top: 20px;
+  margin-top: 20px;
 
-    max-width: 1100px;
+  max-width: 1100px;
 }
 
 .hk-import-export-box {
-    padding: 20px;
-    background: #fff;
+  padding: 20px;
+  background: #fff;
 
-    border: 1px solid #dcdcde;
-    border-radius: 4px;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
 }
 
 .hk-import-export-box h2 {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .hk-import-export-box form {
-    margin-top: 20px;
+  margin-top: 20px;
 }
 
 @media screen and (max-width: 782px) {
-    .hk-import-export-grid {
-        grid-template-columns: 1fr;
-    }
+  .hk-import-export-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .hk-autocomplete {
-    position: relative;
-    display: inline-block;
+  position: relative;
+  display: inline-block;
 }
 
 .hk-autocomplete-results {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    min-width: 280px;
-    max-height: 250px;
-    overflow-y: auto;
-    background: #fff;
-    border: 1px solid #c3c4c7;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, .15);
-    z-index: 10000;
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  min-width: 280px;
+  max-height: 250px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
 }
 
 .hk-autocomplete-results.active {
-    display: block;
+  display: block;
 }
 
 .hk-autocomplete-item {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 7px 10px;
-    cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  cursor: pointer;
 }
 
 .hk-autocomplete-item:hover,
 .hk-autocomplete-item.selected {
-    background: #f0f0f1;
+  background: #f0f0f1;
 }
 
 .hk-autocomplete-code {
-    color: #646970;
-    white-space: nowrap;
+  color: #646970;
+  white-space: nowrap;
 }
 /* Trennlinie vor dem 4. Untermenüpunkt */
 #adminmenu .wp-has-submenu .wp-submenu li:nth-child(5) {
-    border-top: 1px solid #646970;
-    margin-top: 6px;
-    padding-top: 6px;
+  border-top: 1px solid #646970;
+  margin-top: 6px;
+  padding-top: 6px;
 }
 
 .hk-making-of-iframe {
-    width: 220px;
-    height: 124px;
-    border: 0;
+  width: 220px;
+  height: 124px;
+  border: 0;
+}
+.leaflet-control-container {
+  background-color: white !important;
 }
