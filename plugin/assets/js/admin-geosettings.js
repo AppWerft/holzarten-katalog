@@ -1,28 +1,3 @@
-async function getPznUrl(pzn) {
-    console.log(pzn)
-    const url = new URL("https://www.medizinfuchs.de/");
-
-    url.searchParams.set("params[search]", pzn);
-    url.searchParams.set("params[search_cat]", "1");
-
-    try {
-      const response = await fetch(url, {
-        method: "GET",
-        redirect: "follow",
-      });
-
-      console.log("Status:", response.status);
-      console.log("Ziel-URL:", response.url);
-
-      return response.url;
-    } catch (error) {
-      console.error("PZN-Abfrage fehlgeschlagen:", error);
-      return null;
-    }
-  }
-getPznUrl('18861777').then(_ => console.log(_));
-
-alert();
 document.addEventListener("DOMContentLoaded", function () {
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");

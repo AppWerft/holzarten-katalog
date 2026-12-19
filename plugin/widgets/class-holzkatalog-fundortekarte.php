@@ -98,69 +98,8 @@ class HOLZKATALOG_Fundortkarte
 
     private static function enqueue_assets()
     {
-        // Leaflet CSS
-        wp_enqueue_style(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
-            [],
-            '1.9.4'
-        );
-        wp_enqueue_style(
-            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::HK_FUNDORTKARTE,
-            [],
-            '1.9.4'
-        );
-
-        // D3
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::D3,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::D3V5,
-            [],
-            HOLZKATALOG_VERSION,
-            true
-        );
-
-
-        // Leaflet
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
-            [],
-            HOLZKATALOG_VERSION,
-            true
-        );
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-            HOLZKATALOG_VERSION,
-            true
-        );
-        // PingLayer
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PINGLAYER,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::D3,
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
-
-        // MultiImageMarker
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MULTIIMAGEMARKER,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::D3,
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
-
+        HOLZKATALOG_Assets::enqueue_frontend();
+       
         // MultiImageMarker Editor nur im Backend
         if (is_admin()) {
             wp_enqueue_script(
