@@ -20,12 +20,13 @@ class HOLZKATALOG_Tree_Carousel
     private function __construct()
     {
 
-        add_shortcode(
-            'hk_baumkarussell',
-            [$this, 'render']
-        );
+       
     }
-
+public static function shortcode(array $atts): string
+    {
+        $atts = shortcode_atts([], $atts, 'hk_baumkarusell');
+        return self::render();
+    }
     /**
      * Baumkarussell ausgeben.
      */

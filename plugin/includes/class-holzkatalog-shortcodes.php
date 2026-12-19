@@ -28,11 +28,11 @@ class HOLZKATALOG_Shortcodes
     {
         add_shortcode(
             'hk_fundortkarte',
-            [HOLZKATALOG_Fundortkarte::class, 'render']
+            [HOLZKATALOG_Fundortkarte::class, 'shortcode']
         );
          add_shortcode(
             'hk_baumkarussell',
-            [HOLZKATALOG_Tree_Carousel::class, 'render']
+            [HOLZKATALOG_Tree_Carousel::class, 'shortcode']
         );
     }
     
