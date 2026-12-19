@@ -267,3 +267,30 @@
     height: 220px;
     object-fit: contain;
 }
+.hk-tree-carousel-button {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    color: #aaa;
+    font-size: 17px;
+    font-weight: 300;
+
+    cursor: pointer;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.hk-tree-carousel-button:hover {
+    color: #555;
+    background: transparent;
+}
+
+.hk-tree-carousel-button:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
