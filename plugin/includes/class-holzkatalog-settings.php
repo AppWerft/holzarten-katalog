@@ -175,7 +175,14 @@ class HOLZKATALOG_Settings
                 );
                 break;
             case 'index.php':  // dashboard
-
+                HOLZKATALOG_Assets::enqueue_frontend();
+                wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
+                    [],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
                 break;
         }
     }
