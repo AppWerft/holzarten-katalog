@@ -20,7 +20,7 @@ class HOLZKATALOG_Fundortkarte
     }
 
     public static function render($height = '720px')
-    {
+    {   error_log('render HOLZKATALOG_Fundortkarte');
         self::enqueue_assets();
 
         ob_start();
@@ -97,7 +97,7 @@ class HOLZKATALOG_Fundortkarte
     private static function enqueue_assets()
     {
         HOLZKATALOG_Assets::enqueue_frontend();
-       
+       error_log('enqueue_assets ' . is_admin());
         // MultiImageMarker Editor nur im Backend
         if (is_admin()) {
             wp_enqueue_script(
@@ -112,8 +112,6 @@ class HOLZKATALOG_Fundortkarte
                 true
             );
         }
-
-
         $dependencies = [
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
