@@ -396,7 +396,7 @@ if (!defined('ABSPATH')) {
         </div>
 
         <div id="preview-fundort-map"
-                data-geojson="<?php echo HOLZKATALOG_OPTIONS::GEOJSONENDPOINTGEMEINDEN ?>">
+                data-geojson="<?php echo HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN ?>">
 
             <div id="settings-preview-wrapper">
                 <div id="settings-preview-map"></div>
