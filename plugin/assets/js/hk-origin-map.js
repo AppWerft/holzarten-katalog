@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
+    console.log(options)
     const isAdmin = Number(options.admin) === 1;
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
