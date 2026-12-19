@@ -11,7 +11,8 @@ if (!defined('ABSPATH')) {
 class HOLZKATALOG_Fundortkarte
 {
     public static function shortcode(array $atts): string
-    {   error_log('HOLZKATALOG_Fundortkarte::shortcode()');
+    {
+        error_log('HOLZKATALOG_Fundortkarte::shortcode()');
         $atts = shortcode_atts([
             'height' => '500px',
         ], $atts, 'hk_fundortkarte');
@@ -21,7 +22,7 @@ class HOLZKATALOG_Fundortkarte
 
     public static function render($height = '720px')
     {
-        error_log('>>>>>>>> render HOLZKATALOG_Fundortkarte');
+
         self::enqueue_assets();
 
         ob_start();
@@ -99,6 +100,18 @@ class HOLZKATALOG_Fundortkarte
     {
         // Grundsätzlich immer die Frontend-Assets der Karte laden
         HOLZKATALOG_Assets::enqueue_frontend();
+        
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
+                HOLZKATALOG_SCRIPT_HANDLES::D3,
+                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
 
         // Im Frontend ist damit alles erledigt
         if (!is_admin()) {
@@ -122,7 +135,6 @@ class HOLZKATALOG_Fundortkarte
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::MULTIIMAGEMARKER_EDITOR,
             [],
             HOLZKATALOG_VERSION,
-            true
         );
         wp_localize_script(
             HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
