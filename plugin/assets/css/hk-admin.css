@@ -81,3 +81,6 @@
 .hk-origin-clear svg {
     display: block;
 }
+.leaflet-control-container {
+  background-color: white !important;
+}
