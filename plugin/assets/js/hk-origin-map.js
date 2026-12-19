@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-    console.log(options)
+   
     const isAdmin = Number(options.admin) === 1;
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
@@ -154,7 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
       mapPingLayer.start();
     }
     console.log(MapMaske)
-    const mapMaske = new MapMaske (map, [lat, lng], options.endpunkt, km = 20)
+    const mapMaske = new MapMaske (map, [lat, lng], options['hk-geojson'], km = 20)
 
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
