@@ -174,7 +174,7 @@ class HOLZKATALOG_Settings
                     true
                 );
                 break;
-            case 'index.php':  // dashboard
+            case 'index.php':  // Dashboard
                 HOLZKATALOG_Assets::enqueue_frontend();
                 wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,

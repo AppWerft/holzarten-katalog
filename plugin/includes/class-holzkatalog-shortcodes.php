@@ -24,18 +24,23 @@ class HOLZKATALOG_Shortcodes
         HOLZKATALOG_Frontend::instance();
         add_action('init', [$this, 'register_shortcodes']);
     }
-   public function register_shortcodes()
-{
-    error_log('1. register_shortcodes');
+    public function register_shortcodes()
+    {
+        error_log('1. register_shortcodes');
 
-    add_shortcode(
-        'hk_fundortkarte',
-        [HOLZKATALOG_Fundortkarte::class, 'shortcode']
-    );
+        add_shortcode(
+            'hk_fundortkarte',
+            [HOLZKATALOG_Fundortkarte::class, 'shortcode']
+        );
 
-    add_shortcode(
-        'hk_baumkarusell',
-        [HOLZKATALOG_Tree_Carousel::class, 'shortcode']
-    );
-  }
+        add_shortcode(
+            'hk_baumkarusell',
+            [HOLZKATALOG_Tree_Carousel::class, 'shortcode']
+        );
+
+        add_shortcode(
+            'hk_mediathek',
+            [HOLZKATALOG_Mediathek::class, 'shortcode']
+        );
+    }
 }
