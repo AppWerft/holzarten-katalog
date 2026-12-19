@@ -473,6 +473,7 @@ class HOLZKATALOG_MakingOf
 
     public static function get_all(): array
     {
+        error_log('HOLZKATALOG_MakingOf::get_all()');    
         $file = self::get_file();
 
         if (!file_exists($file)) {
