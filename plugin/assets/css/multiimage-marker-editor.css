@@ -2,7 +2,7 @@
     background: #fff !important;
     opacity: 1 !important;
     padding: 10px;
-    animation: slideInRight 0.6s ease-out;
+    animation: slideInRight 1s ease-out;
 }
 
 @keyframes slideInRight {
