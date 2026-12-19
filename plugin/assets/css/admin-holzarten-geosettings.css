@@ -26,3 +26,6 @@
 #hk-wood-preview.hk-wood-zoom {
     cursor: zoom-in;
 }
+.leaflet-control-container {
+  background-color: white !important;
+}
