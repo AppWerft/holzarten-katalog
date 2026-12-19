@@ -32,7 +32,6 @@ class HOLZKATALOG_Fundortkarte
 
         if (is_admin() && function_exists('get_current_screen')) {
             $screen = get_current_screen();
-
             if (
                 $screen &&
                 $screen->id === 'holzartenkatalog_page_hk_settings_fundorte'
@@ -40,13 +39,12 @@ class HOLZKATALOG_Fundortkarte
                 $editurl = admin_url('admin.php?page=hk_settings_fundorte');
             }
         }
-        $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
-        error_log(print_r($mapsettings,true));
+        $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);       
+        // hk-origin-map.js
         echo '<div
                 id="hk-fundortkarte"
                 data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
                 data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
-                
                 data-editurl="' . esc_attr($editurl) . '"
                 data-urne="' . esc_url(plugins_url('assets/images/urne.webp', HOLZKATALOG_PLUGIN_FILE)) . '"
                 style="height:' . esc_attr($height) . '"

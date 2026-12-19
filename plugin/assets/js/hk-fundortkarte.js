@@ -119,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const urnenanzahl = fundort.products.length;
     if (editurl) {
-      console.log("EDIT");
       html = `
                 <b>${fundort.name}</b>
                <div class="hk-fundort-urnen hk-produktanzeige">
