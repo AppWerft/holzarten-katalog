@@ -74,8 +74,9 @@ class HOLZKATALOG_Settings
 
 
     public static function enqueue_scripts($hook)
-    {
+    {   error_log('========= Hook in ……settings');
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED) {
+            error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED');
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::SETTING,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
@@ -91,6 +92,7 @@ class HOLZKATALOG_Settings
         }
         // Holzlistendarstellung
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
+            error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG');
             wp_enqueue_style(
                 HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
@@ -116,27 +118,20 @@ class HOLZKATALOG_Settings
 
         // Holzarteneinstellungen (Menü: Holzarten)
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN) {
-            $js_file = HOLZKATALOG_PLUGIN_DIR
-                . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS;
-            $css_file = HOLZKATALOG_PLUGIN_DIR
-                . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS;
-
+            error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN');
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN_SETTINGS,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS,
                 [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-                file_exists($js_file)
-                    ? filemtime($js_file)
-                    : HOLZKATALOG_VERSION,
+                
+             HOLZKATALOG_VERSION,
                 true
             );
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
                 [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-                file_exists($js_file)
-                    ? filemtime($js_file)
-                    : HOLZKATALOG_VERSION,
+                HOLZKATALOG_VERSION,
                 true
             );
 
@@ -150,6 +145,7 @@ class HOLZKATALOG_Settings
 
         // Holzfundorteinstellungen
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE) {
+            error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE');
             HOLZKATALOG_Assets::enqueue_admin($hook);
         }
     }
