@@ -150,7 +150,7 @@ class HOLZKATALOG_Settings
 
         // Holzfundorteinstellungen
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE) {
-              HOLZKATALOG_Assets::enqueue_admin($hook);
+            HOLZKATALOG_Assets::enqueue_admin($hook);
         }
     }
     public static function delete_fundort()
@@ -202,7 +202,6 @@ class HOLZKATALOG_Settings
             [
                 HOLZKATALOG_OPTIONS::PINGCOLOR    => '#4285F4',
                 HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeeeff',
-
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,
                 HOLZKATALOG_OPTIONS::WIDTH  => 100,
@@ -760,9 +759,10 @@ class HOLZKATALOG_Settings
                 min(100, absint($input[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35))
             ),
 
-            HOLZKATALOG_OPTIONS::PINGCOLOR => sanitize_hex_color(
-                $input[HOLZKATALOG_OPTIONS::PINGCOLOR] ?? '#4285F4'
-            ) ?: '#4285F4',
+            HOLZKATALOG_OPTIONS::PINGCOLOR =>
+            preg_match('/^#[0-9A-Fa-f]{8}$/', $input[HOLZKATALOG_OPTIONS::PINGCOLOR] ?? '')
+                ? $input[HOLZKATALOG_OPTIONS::PINGCOLOR]
+                : '#4285F4FF',
 
             HOLZKATALOG_OPTIONS::MASKENFARBE => preg_match(
                 '/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/',
