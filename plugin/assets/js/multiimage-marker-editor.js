@@ -110,18 +110,20 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
         this.onSave(settings);
       });*/
-      console.log("DOM:", container.isConnected);
-console.log("Inline:", container.getAttribute("style"));
-console.log("Computed:", window.getComputedStyle(container).cssText);
-console.log("Background:", window.getComputedStyle(container).getPropertyValue("background-color"));
-container.style.setProperty("background", "red", "important");   
-return container;
+    console.log("DOM:", container.isConnected);
+    console.log("Inline:", container.getAttribute("style"));
+    console.log("Computed:", window.getComputedStyle(container).cssText);
+    console.log(
+      "Background:",
+      window.getComputedStyle(container).getPropertyValue("background-color"),
+    );
+    container.style.setProperty("background", "red", "important");
+    return container;
   },
 
   _render: function (container) {
     const settings = this.options;
-
-    container.style.backgroundColor = "white";
+    setTimeout(() => (container.style.backgroundColor = "white"), 200);
 
     container.innerHTML = `
             <form>
@@ -263,7 +265,7 @@ return container;
                 </div>
             </form>
         `;
-  }
+  },
 });
 
 L.control.multiImageMarkerEditor = function (options) {
