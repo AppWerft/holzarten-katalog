@@ -42,5 +42,9 @@ class HOLZKATALOG_Shortcodes
             'hk_mediathek',
             [HOLZKATALOG_Mediathek::class, 'shortcode']
         );
+        error_log(
+            'Mediathek-Klasse geladen: ' .
+                (class_exists(HOLZKATALOG_Mediathek::class) ? 'JA' : 'NEIN')
+        );
     }
 }
