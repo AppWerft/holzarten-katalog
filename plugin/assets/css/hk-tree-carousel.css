@@ -242,22 +242,3 @@
     height: 220px;
     object-fit: contain;
 }
-
-hk-tree-carousel-viewport,
-.hk-urn-viewport {
-    -webkit-mask-image: linear-gradient(
-        to right,
-        rgba(0,0,0,0.25) 0%,
-        black 12%,
-        black 88%,
-        rgba(0,0,0,0.25) 100%
-    );
-
-    mask-image: linear-gradient(
-        to right,
-        rgba(0,0,0,0.25) 0%,
-        black 12%,
-        black 88%,
-        rgba(0,0,0,0.25) 100%
-    );
-}
