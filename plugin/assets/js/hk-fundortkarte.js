@@ -2,8 +2,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");
   if (!container) {
     console.warn("kein Kartencontainer");
+
     return;
   }
+  alert()
   const multiImageMarkers = [];
   const circleMarkers = [];
 
