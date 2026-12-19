@@ -1,10 +1,5 @@
-.leaflet-control-container {background:white!important;}
-
-.leaflet-control-mi-editor {
+.leaflet-control-mi-editor,
+.leaflet-control-mi-editor form,
+.leaflet-control-mi-editor .hk-mi-editor {
     background-color: #fff !important;
-    border: none !important;
-    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
-    border-radius: 4px;
-    padding: 8px;
-    box-sizing: border-box;
 }
