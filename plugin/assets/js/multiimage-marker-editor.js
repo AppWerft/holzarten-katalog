@@ -42,9 +42,6 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
   },
 
   onAdd: function (map) {
-    
-
-    container.style.backgroundColor = "white";
     const getOptionData = (input) => {
       const option = input.dataset.option;
       if (!option) return null;
