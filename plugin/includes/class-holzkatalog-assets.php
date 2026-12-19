@@ -120,7 +120,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION,
             true
         );
-
+        error_log('########');
         error_log(
             'Leaflet registriert: ' .
                 (wp_script_is(HOLZKATALOG_SCRIPT_HANDLES::LEAFLET, 'registered') ? 'JA' : 'NEIN')
