@@ -20,7 +20,7 @@ class HOLZKATALOG_Adminheader
             <div class="hk-admin-logo">
                 <img
                     src="<?php echo esc_url(
-                                HOLZKATALOG_PLUGIN_PATH . 'assets/images/mike.webp
+                                HOLZKATALOG_PLUGIN_PATH . 'assets/images/mike.webp'
                             ); ?>"
                     alt="Holzverwaltung">
             </div>
