@@ -17,10 +17,11 @@ class HOLZKATALOG_Mediathek
 
 
     public static function render($atts = [])
-    {   error_log('3. MEDIATHEK RENDER AUFGERUFEN');
+    {
+        error_log('3. MEDIATHEK RENDER AUFGERUFEN');
 
         $videos = HOLZKATALOG_MakingOf::get_all();
-error_log('MEDIATHEK-DATENSATZ: ' . print_r($video, true));
+        error_log('MEDIATHEK-DATENSATZ: ' . print_r($video, true));
         if (empty($videos)) {
             return '<p>Keine Videos vorhanden.</p>';
         }
@@ -32,20 +33,20 @@ error_log('MEDIATHEK-DATENSATZ: ' . print_r($video, true));
         <div class="hk-mediathek">
 
             <?php foreach ($videos as $video) : ?>
- <?php echo esc_html(print_r($video, true)); ?>
+                <?php echo esc_html(print_r($video, true)); ?>
                 <article class="hk-mediathek-item"
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
 
                     <div class="hk-mediathek-preview"
-                        data-video-url="<?php echo esc_url($video['videoUrl']); ?>"
-                        data-poster-url="<?php echo esc_url($video['posterUrl']); ?>">
+                        data-video-url="<?php echo esc_url($video['url']); ?>"
+                        data-poster-url="<?php echo esc_url($video['thumbnail']); ?>">
                     </div>
 
                     <div class="hk-mediathek-content">
 
                         <h3>
                             TEST MEDIATHEK NEUE VERSION:
-    <?php echo esc_html($video['title']); ?>
+                            <?php echo esc_html($video['title']); ?>
                             <?php echo esc_html($video['title']); ?>
                         </h3>
 
