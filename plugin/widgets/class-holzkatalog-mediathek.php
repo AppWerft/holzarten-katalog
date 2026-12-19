@@ -18,7 +18,7 @@ class HOLZKATALOG_Mediathek
 
     public static function render($atts = [])
     {
-      
+
         $videos = HOLZKATALOG_MakingOf::get_all();
         if (empty($videos)) {
             return '<p>Keine Videos vorhanden.</p>';
@@ -34,20 +34,15 @@ class HOLZKATALOG_Mediathek
                 <?php echo esc_html(print_r($video, true)); ?>
                 <article class="hk-mediathek-item"
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
-
                     <div class="hk-mediathek-preview"
                         data-video-url="<?php echo esc_url($video['url']); ?>"
                         data-poster-url="<?php echo esc_url($video['thumbnail']); ?>">
                     </div>
-
                     <div class="hk-mediathek-content">
-
                         <h3>
-                            TEST MEDIATHEK NEUE VERSION:
                             <?php echo esc_html($video['title']); ?>
                             <?php echo esc_html($video['title']); ?>
                         </h3>
-
                         <?php if (!empty($video['description'])) : ?>
                             <p>
                                 <?php echo esc_html($video['description']); ?>
