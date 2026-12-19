@@ -416,8 +416,7 @@ class HOLZKATALOG_WC_Origin
                 HOLZKATALOG_OPTIONS::POSITION => 'left',
                 HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
                 HOLZKATALOG_OPTIONS::ALLOW_PAN => 1,
-
-
+                HOLZKATALOG_OPTIONS::GEOJSON => HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN
             ]
         );
         $options = [
@@ -432,8 +431,10 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_OPTIONS::RADIUS => (int) $settings[HOLZKATALOG_OPTIONS::RADIUS],
             HOLZKATALOG_OPTIONS::POSITION  => $settings[HOLZKATALOG_OPTIONS::POSITION],
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
-            HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
-        ];
+            HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM],
+            HOLZKATALOG_OPTIONS::GEOJSON => HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN
+       
+            ];
         $json = esc_attr(wp_json_encode($options));
 
         return '

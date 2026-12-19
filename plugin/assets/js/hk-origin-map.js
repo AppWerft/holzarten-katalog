@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
+ 
   if (typeof L === "undefined") {
     return;
   }
@@ -151,6 +152,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hasPosition) {
       mapPingLayer.start();
     }
+    console.log(MapMaske)
+    const mapMaske = MapMaske (map, [lat, lng], options.endpunkt, km = 20)
+
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
     // --------------------------------------------------
@@ -250,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // --------------------------------------------------
 
       function clearPosition() {
-        clearPing();
+        mapPingLayer.stop();
 
         latField.value = "";
         lngField.value = "";

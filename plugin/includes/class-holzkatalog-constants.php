@@ -146,6 +146,8 @@ final class HOLZKATALOG_OPTIONS
     public const PLAYBUTTON = 'hk_playbutton_options';
     public const ONLYAREA  = 'hk-map-onlyarea';
     public const MASKENFARBE  = 'hk-map-maskenfarbe';
+    public const GEOJSON = 'hk_geojson'; 
+    
     
 }
 
@@ -180,7 +182,9 @@ final class HOLZKATALOG_JS
     public const FRONTEND = 'assets/js/hk-frontend.js';
     public const MULTIIMAGEMARKER = 'assets/js/multiimagemarker.js';
     public const MAPMASKE = 'assets/js/map-maske.js';
-    public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';       
+    public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';  
+    public const GEOJSONENDPOINTGEMEINDEN = HOLZKATALOG_PLUGIN_PATH . 'data/gemeinden.json'; 
+      
 }
 
 final class HOLZKATALOG_CSS
