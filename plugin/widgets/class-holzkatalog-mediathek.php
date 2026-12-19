@@ -32,7 +32,7 @@ error_log('MEDIATHEK-DATENSATZ: ' . print_r($video, true));
         <div class="hk-mediathek">
 
             <?php foreach ($videos as $video) : ?>
-
+ <?php error_log('MEDIATHEK VIDEO: ' . json_encode($video)); ?>
                 <article class="hk-mediathek-item"
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
 
