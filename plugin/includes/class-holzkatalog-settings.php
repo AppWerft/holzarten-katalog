@@ -146,6 +146,7 @@ class HOLZKATALOG_Settings
         // Holzfundorteinstellungen
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE) {
             error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE');
+            HOLZKATALOG_Assets::enqueue_frontend();
             HOLZKATALOG_Assets::enqueue_admin($hook);
         }
     }
