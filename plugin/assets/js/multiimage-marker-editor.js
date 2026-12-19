@@ -42,6 +42,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
   },
 
   onAdd: function (map) {
+
     const getOptionData = (input) => {
       const option = input.dataset.option;
       if (!option) return null;
@@ -77,6 +78,13 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
       ...(this.options.nichtfundort || {}),
     };
     this._render(container);
+ 
+container.style.cssText += `
+    background: #fff !important;
+    background-color: #fff !important;
+    border: none !important;
+    box-shadow: none !important;
+`;
 
     // Live-Aktualisierung
     container.addEventListener("input", (event) => {
