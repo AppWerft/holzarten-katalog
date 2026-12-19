@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return;
   }
-  alert()
+ 
   const multiImageMarkers = [];
   const circleMarkers = [];
 
