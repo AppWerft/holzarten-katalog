@@ -188,6 +188,7 @@ if (!defined('ABSPATH')) {
                         </label>
                     </th>
                     <td>
+                        <?php error_log(print_r($settings,true)); ?>
                         <input
                             type="text"
                             class="jscolor"
