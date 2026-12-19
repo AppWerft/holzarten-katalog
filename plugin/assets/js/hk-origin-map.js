@@ -1,210 +1,192 @@
+document.addEventListener("DOMContentLoaded", () => {
+  const STANDARDPOSITION = [51.33, 12.42];
+  if (typeof L === "undefined") {
+    return;
+  }
 
+  // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
+  document
+    .querySelectorAll(".hk-origin-map, #hk-origin-map")
+    .forEach(initOriginMap);
 
-document.addEventListener('DOMContentLoaded', () => {
-   
-    const STANDARDPOSITION = [51.33, 12.42];
-    if (typeof L === 'undefined') {
-       
-        return;
+  function initOriginMap(mapContainer) {
+    const options = JSON.parse(mapContainer.dataset.options || "{}");
+    const isAdmin = Number(options.admin) === 1;
+    // --------------------------------------------------
+    // Admin-Felder (existieren nur im Backend)
+    // --------------------------------------------------
+
+    const latField = isAdmin ? document.getElementById("_hk_origin_lat") : null;
+
+    const lngField = isAdmin ? document.getElementById("_hk_origin_lng") : null;
+
+    const zoomField = isAdmin
+      ? document.getElementById("_hk_origin_zoom")
+      : null;
+
+    const canEdit = isAdmin && latField && lngField;
+
+    // --------------------------------------------------
+    // Einstellungen
+    // --------------------------------------------------
+
+    const pingColor = options.pingcolor || "#4285F4";
+    const tileProvider = options.tile_provider || "OpenStreetMap.Mapnik";
+
+    const height = parseInt(options.height, 10) || 200;
+    const width = options.width ?? 100;
+    const radius = parseInt(options.radius, 10) || 0;
+    const position = options.position || "left";
+
+    const optionZoom = parseInt(options.zoom, 10) || 6;
+
+    // --------------------------------------------------
+    // Koordinaten und Zoom bestimmen
+    // --------------------------------------------------
+
+    let initialLat;
+    let initialLng;
+
+    if (canEdit) {
+      initialLat = parseFloat(latField.value);
+      initialLng = parseFloat(lngField.value);
+    } else {
+      const geo = (mapContainer.dataset.geo || "")
+        .split(",")
+        .map((value) => parseFloat(value.trim()));
+
+      initialLat = geo[0];
+      initialLng = geo[1];
     }
-   
-    // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
-    document.querySelectorAll('.hk-origin-map, #hk-origin-map')
-        .forEach(initOriginMap);
 
-    function initOriginMap(mapContainer) {
+    const hasPosition =
+      Number.isFinite(initialLat) && Number.isFinite(initialLng);
 
-        const options = JSON.parse(mapContainer.dataset.options || '{}');
-        const isAdmin = Number(options.admin) === 1;
-        // --------------------------------------------------
-        // Admin-Felder (existieren nur im Backend)
-        // --------------------------------------------------
+    const fieldZoom = zoomField ? parseInt(zoomField.value, 10) : NaN;
 
-        const latField = isAdmin
-            ? document.getElementById('_hk_origin_lat')
-            : null;
+    const initialZoom = Number.isFinite(fieldZoom) ? fieldZoom : optionZoom;
 
-        const lngField = isAdmin
-            ? document.getElementById('_hk_origin_lng')
-            : null;
+    const lat = hasPosition ? initialLat : STANDARDPOSITION[0];
 
-        const zoomField = isAdmin
-            ? document.getElementById('_hk_origin_zoom')
-            : null;
+    const lng = hasPosition ? initialLng : STANDARDPOSITION[1];
 
-        const canEdit = isAdmin && latField && lngField;
+    // --------------------------------------------------
+    // Kartencontainer gestalten
+    // --------------------------------------------------
 
-        // --------------------------------------------------
-        // Einstellungen
-        // --------------------------------------------------
+    mapContainer.classList.toggle("is-inactive", !hasPosition);
 
-        const pingColor = options.pingcolor || '#4285F4';
-        const tileProvider = options.tile_provider || 'OpenStreetMap.Mapnik';
+    mapContainer.style.height = `${height}px`;
+    mapContainer.style.width = String(width).endsWith("%")
+      ? width
+      : `${width}%`;
 
-        const height = parseInt(options.height, 10) || 200;
-        const width = options.width ?? 100;
-        const radius = parseInt(options.radius, 10) || 0;
-        const position = options.position || 'left';
+    mapContainer.style.borderRadius = `${radius}px`;
 
-        const optionZoom = parseInt(options.zoom, 10) || 6;
+    const mapWrapper =
+      mapContainer.closest(".hk-origin-map-wrapper") ||
+      document.getElementById("hk-origin-map-wrapper");
 
-        // --------------------------------------------------
-        // Koordinaten und Zoom bestimmen
-        // --------------------------------------------------
+    if (mapWrapper) {
+      mapWrapper.style.display = "flex";
+      mapWrapper.style.justifyContent =
+        position === "right"
+          ? "flex-end"
+          : position === "center"
+            ? "center"
+            : "flex-start";
+    }
 
-        let initialLat;
-        let initialLng;
+    // --------------------------------------------------
+    // Interaktivität
+    // --------------------------------------------------
 
-        if (canEdit) {
+    const allowZoom = isAdmin || Number(options.allow_zoom) === 1;
+    const allowPan = isAdmin || Number(options.allow_pan) === 1;
 
-            initialLat = parseFloat(latField.value);
-            initialLng = parseFloat(lngField.value);
+    // --------------------------------------------------
+    // Karte initialisieren
+    // --------------------------------------------------
 
-        } else {
+    const map = L.map(mapContainer, {
+      scrollWheelZoom: allowZoom,
+      doubleClickZoom: allowZoom,
+      touchZoom: allowZoom,
+      boxZoom: allowZoom,
+      keyboard: allowZoom,
+      dragging: allowPan,
+      zoomControl: allowZoom,
+    }).setView([lat, lng], initialZoom);
 
-            const geo = (mapContainer.dataset.geo || '')
-                .split(',')
-                .map(value => parseFloat(value.trim()));
+    L.tileLayer.provider(tileProvider).addTo(map);
 
-            initialLat = geo[0];
-            initialLng = geo[1];
+    // Zoomänderung nur im Admin speichern
+    // Kartenposition und Zoom im Admin speichern
+
+    if (canEdit) {
+      function updateMapFields() {
+        const center = map.getCenter();
+        latField.value = center.lat.toFixed(6);
+        lngField.value = center.lng.toFixed(6);
+        zoomField.value = map.getZoom();
+        if (typeof window.updateSaveButton === "function") {
+          window.updateSaveButton();
         }
+      }
 
-        const hasPosition =
-            Number.isFinite(initialLat) &&
-            Number.isFinite(initialLng);
+      map.on("moveend", updateMapFields);
+      map.on("zoomend", updateMapFields);
+    }
 
-        const fieldZoom = zoomField
-            ? parseInt(zoomField.value, 10)
-            : NaN;
+    // --------------------------------------------------
+    // PingLayer
+    // --------------------------------------------------
 
-        const initialZoom = Number.isFinite(fieldZoom)
-            ? fieldZoom
-            : optionZoom;
+    const mapPingLayer = new MapPingLayer(map, [lat, lng], 2500, {
+      color: pingColor,
+      duration: 2500,
+      fps: 32,
+      radiusRange: [5, 130],
+    });
+    if (hasPosition) {
+      ping.start();
+    }
+    // --------------------------------------------------
+    // Ab hier ausschließlich Admin-Funktionen
+    // --------------------------------------------------
 
-        const lat = hasPosition
-            ? initialLat
-            : STANDARDPOSITION[0];
+    if (canEdit) {
+      let clearButton = null;
+      let searchInput = null;
+      let searchResults = null;
+      let searchTimer = null;
+      let searchController = null;
 
-        const lng = hasPosition
-            ? initialLng
-            : STANDARDPOSITION[1];
+      // --------------------------------------------------
+      // Ortssuche als Leaflet-Control
+      // --------------------------------------------------
 
-        // --------------------------------------------------
-        // Kartencontainer gestalten
-        // --------------------------------------------------
+      const SearchControl = L.Control.extend({
+        options: {
+          position: "topright",
+        },
+        onAdd: () => {
+          const container = L.DomUtil.create("div", "hk-origin-search-control");
 
-        mapContainer.classList.toggle('is-inactive', !hasPosition);
+          searchInput = L.DomUtil.create("input", "", container);
 
-        mapContainer.style.height = `${height}px`;
-        mapContainer.style.width = String(width).endsWith('%')
-            ? width
-            : `${width}%`;
+          searchInput.type = "search";
+          searchInput.id = "hk-origin-search-input";
+          searchInput.placeholder = "Ort oder Adresse suchen …";
+          searchInput.autocomplete = "off";
 
-        mapContainer.style.borderRadius = `${radius}px`;
+          clearButton = L.DomUtil.create(
+            "button",
+            "hk-origin-clear",
+            container,
+          );
 
-        const mapWrapper = mapContainer.closest('.hk-origin-map-wrapper')
-            || document.getElementById('hk-origin-map-wrapper');
-
-        if (mapWrapper) {
-            mapWrapper.style.display = 'flex';
-            mapWrapper.style.justifyContent =
-                position === 'right' ? 'flex-end' :
-                    position === 'center' ? 'center' :
-                        'flex-start';
-        }
-
-        // --------------------------------------------------
-        // Interaktivität
-        // --------------------------------------------------
-
-        const allowZoom = isAdmin || Number(options.allow_zoom) === 1;
-        const allowPan = isAdmin || Number(options.allow_pan) === 1;
-
-        // --------------------------------------------------
-        // Karte initialisieren
-        // --------------------------------------------------
-
-        const map = L.map(mapContainer, {
-            scrollWheelZoom: allowZoom,
-            doubleClickZoom: allowZoom,
-            touchZoom: allowZoom,
-            boxZoom: allowZoom,
-            keyboard: allowZoom,
-            dragging: allowPan,
-            zoomControl: allowZoom
-        }).setView([lat, lng], initialZoom);
-
-        L.tileLayer.provider(tileProvider).addTo(map);
-
-        // Zoomänderung nur im Admin speichern
-        // Kartenposition und Zoom im Admin speichern
-        
-        if (canEdit) {
-            function updateMapFields() {
-                const center = map.getCenter();
-                latField.value = center.lat.toFixed(6);
-                lngField.value = center.lng.toFixed(6);
-                zoomField.value = map.getZoom();
-                if (typeof window.updateSaveButton === 'function') {
-                    window.updateSaveButton();
-                }
-                
-            }
-
-            map.on('moveend', updateMapFields);
-            map.on('zoomend', updateMapFields);
-        }
-
-        
-        
-
-
-        // --------------------------------------------------
-        // Ab hier ausschließlich Admin-Funktionen
-        // --------------------------------------------------
-
-        if (canEdit) {
-
-            let clearButton = null;
-            let searchInput = null;
-            let searchResults = null;
-            let searchTimer = null;
-            let searchController = null;
-
-            // --------------------------------------------------
-            // Ortssuche als Leaflet-Control
-            // --------------------------------------------------
-
-            const SearchControl = L.Control.extend({
-
-                options: {
-                    position: 'topright'
-                },
-                onAdd: () => {
-                    const container = L.DomUtil.create(
-                        'div',
-                        'hk-origin-search-control'
-                    );
-
-                    searchInput = L.DomUtil.create(
-                        'input',
-                        '',
-                        container
-                    );
-
-                    searchInput.type = 'search';
-                    searchInput.id = 'hk-origin-search-input';
-                    searchInput.placeholder = 'Ort oder Adresse suchen …';
-                    searchInput.autocomplete = 'off';
-
-                    clearButton = L.DomUtil.create(
-                        'button',
-                        'hk-origin-clear',
-                        container
-                    );
-
-                    clearButton.innerHTML = `
+          clearButton.innerHTML = `
                         <svg xmlns="http://www.w3.org/2000/svg"
                             width="19" height="19"
                             viewBox="0 0 24 24"
@@ -221,237 +203,207 @@ document.addEventListener('DOMContentLoaded', () => {
                             <path d="M14 11v6"/>
                         </svg>`;
 
-                    clearButton.type = 'button';
-                    clearButton.title = 'Geoposition löschen';
+          clearButton.type = "button";
+          clearButton.title = "Geoposition löschen";
 
-                    clearButton.setAttribute(
-                        'aria-label',
-                        'Geoposition löschen'
-                    );
+          clearButton.setAttribute("aria-label", "Geoposition löschen");
 
-                    clearButton.hidden = !hasPosition;
+          clearButton.hidden = !hasPosition;
 
-                    searchResults = L.DomUtil.create(
-                        'div',
-                        '',
-                        container
-                    );
+          searchResults = L.DomUtil.create("div", "", container);
 
-                    searchResults.id = 'hk-origin-search-results';
+          searchResults.id = "hk-origin-search-results";
 
-                    L.DomEvent.disableClickPropagation(container);
-                    L.DomEvent.disableScrollPropagation(container);
+          L.DomEvent.disableClickPropagation(container);
+          L.DomEvent.disableScrollPropagation(container);
 
-                    L.DomEvent.on(
-                        clearButton,
-                        'click',
-                        clearPosition
-                    );
+          L.DomEvent.on(clearButton, "click", clearPosition);
 
-                    return container;
-                }
-            });
+          return container;
+        },
+      });
 
-            map.addControl(new SearchControl());
+      map.addControl(new SearchControl());
 
-            // --------------------------------------------------
-            // Position setzen
-            // --------------------------------------------------
+      // --------------------------------------------------
+      // Position setzen
+      // --------------------------------------------------
 
-            function setPosition(position) {
+      function setPosition(position) {
+        clearPing();
 
-                clearPing();
+        latField.value = position.lat.toFixed(6);
+        lngField.value = position.lng.toFixed(6);
 
-                latField.value = position.lat.toFixed(6);
-                lngField.value = position.lng.toFixed(6);
+        mapContainer.classList.remove("is-inactive");
+        clearButton.hidden = false;
 
-                mapContainer.classList.remove('is-inactive');
-                clearButton.hidden = false;
+        map.setView([position.lat, position.lng], Math.max(map.getZoom(), 13), {
+          animate: false,
+        });
 
-                map.setView(
-                    [position.lat, position.lng],
-                    Math.max(map.getZoom(), 13),
-                    { animate: false }
-                );
+        requestAnimationFrame(() => startPing(position));
+      }
 
-                requestAnimationFrame(() => startPing(position));
-            }
+      // --------------------------------------------------
+      // Position löschen
+      // --------------------------------------------------
 
-            // --------------------------------------------------
-            // Position löschen
-            // --------------------------------------------------
+      function clearPosition() {
+        clearPing();
 
-            function clearPosition() {
+        latField.value = "";
+        lngField.value = "";
 
-                clearPing();
+        if (zoomField) {
+          zoomField.value = 6;
+        }
 
-                latField.value = '';
-                lngField.value = '';
+        searchInput.value = "";
+        searchResults.innerHTML = "";
 
-                if (zoomField) {
-                    zoomField.value = 6;
-                }
+        mapContainer.classList.add("is-inactive");
+        clearButton.hidden = true;
 
-                searchInput.value = '';
-                searchResults.innerHTML = '';
+        map.setView(STANDARDPOSITION, 6);
+      }
 
-                mapContainer.classList.add('is-inactive');
-                clearButton.hidden = true;
+      // --------------------------------------------------
+      // Photon-Ortssuche
+      // --------------------------------------------------
 
-                map.setView(STANDARDPOSITION, 6);
-            }
+      searchInput.addEventListener("input", () => {
+        clearPing();
+        clearTimeout(searchTimer);
 
-            // --------------------------------------------------
-            // Photon-Ortssuche
-            // --------------------------------------------------
+        const searchTerm = searchInput.value.trim();
 
-            searchInput.addEventListener('input', () => {
+        if (searchTerm.length < 3) {
+          searchResults.innerHTML = "";
+          return;
+        }
 
-                clearPing();
-                clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => getPosition(searchTerm), 350);
+      });
 
-                const searchTerm = searchInput.value.trim();
+      searchInput.addEventListener("focus", () => {
+        searchInput.value = "";
+        searchResults.innerHTML = "";
+      });
 
-                if (searchTerm.length < 3) {
-                    searchResults.innerHTML = '';
-                    return;
-                }
+      async function getPosition(searchTerm) {
+        if (searchController) {
+          searchController.abort();
+        }
 
-                searchTimer = setTimeout(
-                    () => getPosition(searchTerm),
-                    350
-                );
-            });
+        const controller = new AbortController();
+        searchController = controller;
 
-            searchInput.addEventListener('focus', () => {
-                searchInput.value = '';
-                searchResults.innerHTML = '';
-            });
-
-            async function getPosition(searchTerm) {
-
-                if (searchController) {
-                    searchController.abort();
-                }
-
-                const controller = new AbortController();
-                searchController = controller;
-
-                searchResults.innerHTML = `
+        searchResults.innerHTML = `
                     <div class="hk-search-loading">
                         <span class="hk-search-spinner"></span>
                         <span>Suche läuft …</span>
                     </div>
                 `;
 
-                try {
+        try {
+          const response = await fetch(
+            `https://photon.komoot.io/api/?q=${encodeURIComponent(searchTerm)}&limit=5&lang=de`,
+            { signal: controller.signal },
+          );
 
-                    const response = await fetch(
-                        `https://photon.komoot.io/api/?q=${encodeURIComponent(searchTerm)}&limit=5&lang=de`,
-                        { signal: controller.signal }
-                    );
+          if (!response.ok) {
+            throw new Error(`HTTP-Fehler: ${response.status}`);
+          }
 
-                    if (!response.ok) {
-                        throw new Error(`HTTP-Fehler: ${response.status}`);
-                    }
+          const data = await response.json();
 
-                    const data = await response.json();
+          if (searchController !== controller) return;
 
-                    if (searchController !== controller) return;
+          searchResults.innerHTML = "";
 
-                    searchResults.innerHTML = '';
+          data.features.forEach((feature) => {
+            const properties = feature.properties;
+            const coordinates = feature.geometry.coordinates;
 
-                    data.features.forEach(feature => {
+            const name = [
+              properties.name,
+              properties.street,
+              properties.housenumber,
+              properties.postcode,
+              properties.city,
+              properties.country,
+            ]
+              .filter(Boolean)
+              .join(", ");
 
-                        const properties = feature.properties;
-                        const coordinates = feature.geometry.coordinates;
+            const item = document.createElement("div");
 
-                        const name = [
-                            properties.name,
-                            properties.street,
-                            properties.housenumber,
-                            properties.postcode,
-                            properties.city,
-                            properties.country
-                        ].filter(Boolean).join(', ');
+            item.className = "hk-search-result";
+            item.textContent = name;
 
-                        const item = document.createElement('div');
+            item.addEventListener("click", (event) => {
+              L.DomEvent.stopPropagation(event);
 
-                        item.className = 'hk-search-result';
-                        item.textContent = name;
+              const position = {
+                lat: coordinates[1],
+                lng: coordinates[0],
+              };
 
-                        item.addEventListener('click', event => {
+              setPosition(position);
 
-                            L.DomEvent.stopPropagation(event);
+              searchInput.value = name;
+              searchResults.innerHTML = "";
+            });
 
-                            const position = {
-                                lat: coordinates[1],
-                                lng: coordinates[0]
-                            };
+            searchResults.appendChild(item);
+          });
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            console.error("Fehler bei der Ortssuche:", error);
 
-                            setPosition(position);
-
-                            searchInput.value = name;
-                            searchResults.innerHTML = '';
-                        });
-
-                        searchResults.appendChild(item);
-                    });
-
-                } catch (error) {
-
-                    if (error.name !== 'AbortError') {
-
-                        console.error('Fehler bei der Ortssuche:', error);
-
-                        if (searchController === controller) {
-                            searchResults.textContent =
-                                'Die Suche ist fehlgeschlagen.';
-                        }
-                    }
-
-                } finally {
-
-                    if (searchController === controller) {
-                        searchController = null;
-                    }
-                }
+            if (searchController === controller) {
+              searchResults.textContent = "Die Suche ist fehlgeschlagen.";
             }
+          }
+        } finally {
+          if (searchController === controller) {
+            searchController = null;
+          }
         }
-
-        // --------------------------------------------------
-        // Größe nach dem Aufbau aktualisieren
-        // --------------------------------------------------
-
-        requestAnimationFrame(() => map.invalidateSize());
-
+      }
     }
+
+    // --------------------------------------------------
+    // Größe nach dem Aufbau aktualisieren
+    // --------------------------------------------------
+
+    requestAnimationFrame(() => map.invalidateSize());
+  }
 });
 
 // Abspeichern erst wenn etwas Sinnvolles eingetragen wurde
-document.addEventListener('DOMContentLoaded', () => {
-   
-    const fields = document.querySelectorAll('.pickerfield');
-    const saveButton = document.querySelector('#hk_save_fundort');
+document.addEventListener("DOMContentLoaded", () => {
+  const fields = document.querySelectorAll(".pickerfield");
+  const saveButton = document.querySelector("#hk_save_fundort");
 
-    if (!saveButton) return;
-   
-    function updateSaveButton() {
-       
-        const hasContent = Array.from(fields).some(field =>
-            field.value.trim() !== ''
-        );
+  if (!saveButton) return;
 
-        saveButton.disabled = !hasContent;
-    }
+  function updateSaveButton() {
+    const hasContent = Array.from(fields).some(
+      (field) => field.value.trim() !== "",
+    );
 
-    fields.forEach(field => {
-        field.addEventListener('input', updateSaveButton);
-        field.addEventListener('change', updateSaveButton);
-    });
+    saveButton.disabled = !hasContent;
+  }
 
-    updateSaveButton();
+  fields.forEach((field) => {
+    field.addEventListener("input", updateSaveButton);
+    field.addEventListener("change", updateSaveButton);
+  });
 
-    // Für Änderungen durch Leaflet oder andere JavaScript-Funktionen
-    window.updateSaveButton = updateSaveButton;
+  updateSaveButton();
+
+  // Für Änderungen durch Leaflet oder andere JavaScript-Funktionen
+  window.updateSaveButton = updateSaveButton;
 });
