@@ -11,45 +11,55 @@ class HOLZKATALOG_Mediathek
             return self::render();
         
     }
-    public static function render($atts = [])
-    {   $videos = HOLZKATALOG_MakingOf::get_all();
+    
+public static function render($atts = [])
+{
+    $videos = HOLZKATALOG_MakingOf::get_all();
 
     if (empty($videos)) {
         return '<p>Keine Videos vorhanden.</p>';
     }
-        self::enqueue_assets();
-        $videos = HOLZKATALOG_MakingOf::get_all();
-        if (empty($videos)) {
-            return '<p>Keine Videos vorhanden.</p>';
-        }
-        ob_start();
-?>     
-        <div class="hk-mediathek">
-            <?php foreach ($videos as $video) : ?>
-                <article class="hk-mediathek-item"
-                    data-video-id="<?php echo esc_attr($video['id']); ?>">
 
-                    <div class="hk-mediathek-preview">
-                        <!-- Hier den vorhandenen Video-Player einbinden -->
-                    </div>
+    self::enqueue_assets();
 
-                    <div class="hk-mediathek-content">
-                        <h3>
-                            <?php echo esc_html($video['title']); ?>
-                        </h3>
+    ob_start();
+    ?>
+    <div class="hk-mediathek">
 
+        <?php foreach ($videos as $video) : ?>
+
+            <article class="hk-mediathek-item"
+                data-video-id="<?php echo esc_attr($video['id']); ?>">
+
+                <div class="hk-mediathek-preview"
+                    data-video-url="<?php echo esc_url($video['videoUrl']); ?>"
+                    data-poster-url="<?php echo esc_url($video['posterUrl']); ?>">
+                </div>
+
+                <div class="hk-mediathek-content">
+
+                    <h3>
+                        <?php echo esc_html($video['title']); ?>
+                    </h3>
+
+                    <?php if (!empty($video['description'])) : ?>
                         <p>
-                            <?php echo esc_html($video['description'] ?? ''); ?>
+                            <?php echo esc_html($video['description']); ?>
                         </p>
-                    </div>
+                    <?php endif; ?>
 
-                </article>
-            <?php endforeach; ?>
-        </div>
-<?php
+                </div>
 
-        return ob_get_clean();
-    }
+            </article>
+
+        <?php endforeach; ?>
+
+    </div>
+    <?php
+
+    return ob_get_clean();
+}
+
 
     public static function enqueue_assets()
     {
