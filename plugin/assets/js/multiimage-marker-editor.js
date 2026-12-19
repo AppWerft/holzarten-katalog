@@ -79,12 +79,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     };
     this._render(container);
  
-container.style.cssText += `
-    background: #fff !important;
-    background-color: #fff !important;
-    border: none !important;
-    box-shadow: none !important;
-`;
+
 
     // Live-Aktualisierung
     container.addEventListener("input", (event) => {
@@ -125,8 +120,8 @@ container.style.cssText += `
     const settings = this.options;
     
     container.innerHTML = `
-            <form style="background-color:white">
-                <div class="hk-mi-editor" style="opacity:.8 ">
+            <form>
+                <div class="hk-mi-editor" style="border:1px dotted red;background-color:white;opacity:.8 ">
                     <table>
                         <tr>
                             <th colspan="2">
