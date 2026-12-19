@@ -184,7 +184,7 @@ if (!defined('ABSPATH')) {
                 <tr>
                     <th scope="row">
                         <label for="hk-map-pingcolor">
-                            Farbe des Geostandortes
+                            Farbe des Geostandortes (Ping)
                         </label>
                     </th>
                     <td>
