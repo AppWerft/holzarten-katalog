@@ -261,7 +261,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
         `;
   },
 });
-
+alert();
 L.control.multiImageMarkerEditor = function (options) {
   return new L.Control.MultiImageMarkerEditor(options);
 };
