@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
       mapPingLayer.start();
     }
     console.log(MapMaske)
-    const mapMaske = MapMaske (map, [lat, lng], options.endpunkt, km = 20)
+    const mapMaske = new MapMaske (map, [lat, lng], options.endpunkt, km = 20)
 
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
