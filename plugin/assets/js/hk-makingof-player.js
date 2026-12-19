@@ -1,7 +1,14 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Bestimmung aller Videos in
-   
-    document.querySelectorAll('.hk-making-of-list-preview,.hk-making-of').forEach(element => {
+
+    const selector =
+        '.hk-making-of-list-preview, .hk-making-of, .hk-mediathek-preview';
+
+    document.querySelectorAll(selector).forEach(element => {
+
+        // Keine doppelte Initialisierung
+        if (element.dataset.playerInitialized === 'true') {
+            return;
+        }
 
         const videoUrl = element.dataset.videoUrl;
         const posterUrl = element.dataset.posterUrl;
@@ -10,60 +17,50 @@ document.addEventListener('DOMContentLoaded', () => {
             element.textContent = 'Noch keine Videovorschau verfügbar.';
             return;
         }
-        let videoPlayer = createMakingOfPlayer(
+
+        const videoPlayer = createMakingOfPlayer(
             videoUrl,
             posterUrl,
             hkMakingOf.svgplaybutton
-            
         );
+
         element.appendChild(videoPlayer.element);
+        element.dataset.playerInitialized = 'true';
     });
 
     function setButtonUrl(url) {
-
-        const playButtons = document.querySelectorAll(
-            '.hk-video-playbutton'
-        );
-
-        playButtons.forEach(button => {
-            button.src = url;
-        });
+        document.querySelectorAll('.hk-video-playbutton')
+            .forEach(button => {
+                button.src = url;
+            });
     }
 
     function setButtonSize(size) {
-
-        const playButtons = document.querySelectorAll(
-            '.hk-video-playbutton'
-        );
-
-        playButtons.forEach(button => {
-            button.style.width = size + 'px';
-            button.style.height = size + 'px';
-        });
+        document.querySelectorAll('.hk-video-playbutton')
+            .forEach(button => {
+                button.style.width = size + 'px';
+                button.style.height = size + 'px';
+            });
     }
 
-
-    // Radioabfrage: Playbutton-Auswahl
+    // Playbutton-Auswahl
     document.querySelectorAll(
         'input[name="hk_player_settings[playbutton]"]'
     ).forEach(radio => {
-        
         radio.addEventListener('change', function () {
-            if (!this.checked) return;
-           
-            setButtonUrl(this.dataset.url);
+            if (this.checked) {
+                setButtonUrl(this.dataset.url);
+            }
         });
     });
 
-
-    // Sliderabfrage: Playbutton-Größe
+    // Playbutton-Größe
     document.querySelectorAll(
         'input[name="hk_player_settings[playbutton_size]"]'
     ).forEach(slider => {
         slider.addEventListener('input', function () {
             setButtonSize(this.value);
         });
-
     });
 
-}); 
+});

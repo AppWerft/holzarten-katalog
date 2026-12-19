@@ -24,7 +24,7 @@ class HOLZKATALOG_Mediathek
         }
         ob_start();
 ?>     
-        <div class="hk-mediathek .hk-making-of">
+        <div class="hk-mediathek">
             <?php foreach ($videos as $video) : ?>
                 <article class="hk-mediathek-item"
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
