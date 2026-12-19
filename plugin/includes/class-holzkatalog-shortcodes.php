@@ -37,17 +37,5 @@ class HOLZKATALOG_Shortcodes
         'hk_baumkarusell',
         [HOLZKATALOG_Tree_Carousel::class, 'shortcode']
     );
-
-    error_log('2. Fundortkarte registriert: ' .
-        (shortcode_exists('hk_fundortkarte') ? 'JA' : 'NEIN')
-    );
-
-    error_log('3. Baumkarussell registriert: ' .
-        (shortcode_exists('hk_baumkarusell') ? 'JA' : 'NEIN')
-    );
-
-    $result = do_shortcode('[hk_fundortkarte]');
-
-    error_log('4. Fundortkarte HTML-Länge: ' . strlen($result));
-}
+  }
 }
