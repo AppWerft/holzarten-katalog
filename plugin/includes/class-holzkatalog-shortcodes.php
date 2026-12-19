@@ -25,7 +25,7 @@ class HOLZKATALOG_Shortcodes
         add_action('init', [$this, 'register_shortcodes']);
     }
     public function register_shortcodes()
-    {
+    {   error_log('register_shortcodes');
         add_shortcode(
             'hk_fundortkarte',
             [HOLZKATALOG_Fundortkarte::class, 'shortcode']

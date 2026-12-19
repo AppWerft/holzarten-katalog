@@ -30,7 +30,7 @@ public static function shortcode(array $atts): string
     /**
      * Baumkarussell ausgeben.
      */
-    public function render($atts = [])
+    public static function render($atts = [])
     {
         $items = HOLZKATALOG_Catalog::get_all();
 
