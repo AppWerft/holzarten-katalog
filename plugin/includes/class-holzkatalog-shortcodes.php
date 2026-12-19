@@ -31,7 +31,7 @@ class HOLZKATALOG_Shortcodes
             [HOLZKATALOG_Fundortkarte::class, 'shortcode']
         );
          add_shortcode(
-            'hk_baumkarussell',
+            'hk_baumkarusell',
             [HOLZKATALOG_Tree_Carousel::class, 'shortcode']
         );
     }
