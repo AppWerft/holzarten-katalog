@@ -21,7 +21,7 @@ class HOLZKATALOG_Fundortkarte
 
     public static function render($height = '720px')
     {
-        error_log('render HOLZKATALOG_Fundortkarte');
+        error_log('>>>>>>>> render HOLZKATALOG_Fundortkarte');
         self::enqueue_assets();
 
         ob_start();
@@ -104,7 +104,7 @@ class HOLZKATALOG_Fundortkarte
         if (!is_admin()) {
             return;
         }
-
+       
         // Zusätzliche Backend-Funktionen
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,

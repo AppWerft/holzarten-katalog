@@ -168,7 +168,7 @@ class HOLZKATALOG_Settings
                      wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
-                    [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
+                    [],
                     HOLZKATALOG_VERSION,
                     true
                 );
