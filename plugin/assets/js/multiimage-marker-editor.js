@@ -1,6 +1,7 @@
 L.Control.MultiImageMarkerEditor = L.Control.extend({
   options: {
     position: "topright",
+    style: "backround-color:white",
 
     multiimage: {
       fillColor: "#bbbbbb",

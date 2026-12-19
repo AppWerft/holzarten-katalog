@@ -383,7 +383,7 @@ if (!defined('ABSPATH')) {
 
         <div id="preview-fundort-map"
             data-geojson="<?php echo HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN ?>">
-
+            <!--// admin-geosettings.js-->
             <div id="settings-preview-wrapper">
                 <div id="settings-preview-map"></div>
             </div>
@@ -398,5 +398,5 @@ if (!defined('ABSPATH')) {
     Ist kein Fundort angegeben, entfällt die Karte.
 </div>
 <style>
-    .leaflet-tile {}
+    .leaflet-control-container {background-color:#ffffff90}
 </style>
