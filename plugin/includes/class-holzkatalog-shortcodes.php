@@ -25,15 +25,29 @@ class HOLZKATALOG_Shortcodes
         add_action('init', [$this, 'register_shortcodes']);
     }
     public function register_shortcodes()
-    {   error_log('register_shortcodes');
+    {
+        error_log('register_shortcodes');
         add_shortcode(
             'hk_fundortkarte',
             [HOLZKATALOG_Fundortkarte::class, 'shortcode']
         );
-         add_shortcode(
+        add_shortcode(
             'hk_baumkarusell',
             [HOLZKATALOG_Tree_Carousel::class, 'shortcode']
         );
+        add_filter('the_content', function ($content) {
+
+            error_log(
+                'Shortcode fundortkarte vorhanden: ' .
+                    (has_shortcode($content, 'hk_fundortkarte') ? 'JA' : 'NEIN')
+            );
+
+            error_log(
+                'Shortcode baumkarussell vorhanden: ' .
+                    (has_shortcode($content, 'hk_baumkarusell') ? 'JA' : 'NEIN')
+            );
+
+            return $content;
+        }, 20);
     }
-    
 }
