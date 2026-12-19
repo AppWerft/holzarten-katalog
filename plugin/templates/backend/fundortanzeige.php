@@ -192,8 +192,8 @@ if (!defined('ABSPATH')) {
                             type="text"
                             class="jscolor"
                             data-jscolor="{format:'hexa', alphaChannel:true}"   
-                            id="hk-map-pingcolor"
-                            name="hk_map_settings[pingcolor]"
+                            id="<?php echo HOLZKATALOG_OPTIONS::PINGCOLOR; ?>"
+                            name="<?php echo HOLZKATALOG_OPTIONS::PINGCOLOR; ?>"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGCOLOR]); ?>">
                         <p class="description">
                             Farbe des Markierungseffekts auf der Karte.
