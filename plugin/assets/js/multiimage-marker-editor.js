@@ -117,10 +117,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     const settings = this.options;
 
     container.style.backgroundColor = "white";
-   
-    console.log("Inline:", container.style.backgroundColor);
-    console.log("Berechnet:", getComputedStyle(container).backgroundColor);
-    console.log("Klasse:", container.className);
+
     container.innerHTML = `
             <form>
                 <div class="hk-mi-editor" 
@@ -261,6 +258,22 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
                 </div>
             </form>
         `;
+    console.log("Container:", container);
+    console.log("Form:", container.querySelector("form"));
+    console.log("Editor:", container.querySelector(".hk-mi-editor"));
+
+    [
+      container,
+      container.querySelector("form"),
+      container.querySelector(".hk-mi-editor"),
+    ].forEach((el) => {
+      console.log(
+        el.tagName,
+        el.className,
+        getComputedStyle(el).backgroundColor,
+        getComputedStyle(el).opacity,
+      );
+    });
   },
 });
 
