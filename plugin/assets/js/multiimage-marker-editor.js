@@ -63,7 +63,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
       return { group, option: key, value };
     };
     const container = L.DomUtil.create("div", "leaflet-control-mi-editor");
-    container.style.backgroundColor = "white";
+    
     L.DomEvent.disableClickPropagation(container);
     L.DomEvent.disableScrollPropagation(container);
     // Standardwerte und gespeicherte Einstellungen zusammenführen
@@ -110,14 +110,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
         this.onSave(settings);
       });*/
-    console.log("DOM:", container.isConnected);
-    console.log("Inline:", container.getAttribute("style"));
-    console.log("Computed:", window.getComputedStyle(container).cssText);
-    console.log(
-      "Background:",
-      window.getComputedStyle(container).getPropertyValue("background-color"),
-    );
-    container.style.setProperty("background", "red", "important");
+    
     return container;
   },
 
