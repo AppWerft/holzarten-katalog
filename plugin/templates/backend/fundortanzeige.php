@@ -398,5 +398,5 @@ if (!defined('ABSPATH')) {
     Ist kein Fundort angegeben, entfällt die Karte.
 </div>
 <style>
-    .leaflet-control-container {background-color:#ffffff90}
+    .leaflet-control-container {background-color:white}
 </style>
