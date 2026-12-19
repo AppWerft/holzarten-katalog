@@ -18,10 +18,8 @@ class HOLZKATALOG_Mediathek
 
     public static function render($atts = [])
     {
-        error_log('3. MEDIATHEK RENDER AUFGERUFEN');
-
+      
         $videos = HOLZKATALOG_MakingOf::get_all();
-        error_log('MEDIATHEK-DATENSATZ: ' . print_r($video, true));
         if (empty($videos)) {
             return '<p>Keine Videos vorhanden.</p>';
         }
