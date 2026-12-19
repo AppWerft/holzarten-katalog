@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
         '.hk-making-of-list-preview, .hk-making-of, .hk-mediathek-preview';
 
     document.querySelectorAll(selector).forEach(element => {
-
+        console.log(element)
         // Keine doppelte Initialisierung
         if (element.dataset.playerInitialized === 'true') {
             return;
