@@ -118,10 +118,13 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
   _render: function (container) {
     const settings = this.options;
-    
+    console.log('_render')
     container.innerHTML = `
             <form>
-                <div class="hk-mi-editor" style="border:1px dotted red;background-color:white;opacity:.8 ">
+                <div class="hk-mi-editor" 
+                    style="border:1px dotted red;
+                    background-color:white;
+                    opacity:0.8 ">
                     <table>
                         <tr>
                             <th colspan="2">
