@@ -158,13 +158,20 @@ class HOLZKATALOG_Settings
             // Holzfundorteinstellungen
             case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE:
                 error_log('HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE');
-
                 HOLZKATALOG_Assets::enqueue_frontend();
                 HOLZKATALOG_Assets::enqueue_admin($hook);
                 break;
+            // hk-fundortkarte.js
             case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE:
-                 HOLZKATALOG_Assets::enqueue_frontend();
+                HOLZKATALOG_Assets::enqueue_frontend();
                 HOLZKATALOG_Assets::enqueue_admin($hook);
+                     wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
+                    [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
                 break;
         }
     }
