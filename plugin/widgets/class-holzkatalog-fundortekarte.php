@@ -104,7 +104,7 @@ class HOLZKATALOG_Fundortkarte
         if (!is_admin()) {
             return;
         }
-       
+
         // Zusätzliche Backend-Funktionen
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
@@ -117,7 +117,13 @@ class HOLZKATALOG_Fundortkarte
             HOLZKATALOG_VERSION,
             true
         );
-
+        wp_enqueue_script(
+            HOLZKATALOG_STYLE_HANDLES::MULTIIMAGEMARKER_EDITOR,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::MULTIIMAGEMARKER_EDITOR,
+           
+            HOLZKATALOG_VERSION,
+            true
+        );
         wp_localize_script(
             HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
             'hkMarkerSettings',

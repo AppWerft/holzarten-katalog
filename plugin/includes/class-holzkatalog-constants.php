@@ -60,6 +60,8 @@ final class HOLZKATALOG_STYLE_HANDLES
     public const FRONTEND_HOLZARTEN = 'holzkat-frontend-holzarten';
     public const ADMIN = 'holzkat-admin-css';
     public const FRONTEND = 'hk-frontend';
+    public const MULTIIMAGEMARKER_EDITOR = 'multiimage-marker-editor';
+  
 }
 
 final class HOLZKATALOG_SCRIPT_HANDLES
@@ -188,7 +190,8 @@ final class HOLZKATALOG_JS
 }
 
 final class HOLZKATALOG_CSS
-{
+{ public const MULTIIMAGEMARKER_EDITOR = 'assets/css/multiimage-marker-editor.css';
+   
     public const FRONTEND_HOLZARTEN = 'assets/css/frontend-holzarten.css';
     public const HK_ADMIN = 'assets/css/hk-admin.css';
     public const ADMIN_HOLZARTEN_GEOSETTINGS = 'assets/css/admin-holzarten-geosettings.css';
