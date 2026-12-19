@@ -18,6 +18,7 @@ class HOLZKATALOG_Mediathek
 
     public static function render($atts = [])
     {   error_log('3. MEDIATHEK RENDER AUFGERUFEN');
+
         $videos = HOLZKATALOG_MakingOf::get_all();
 
         if (empty($videos)) {
@@ -43,6 +44,8 @@ class HOLZKATALOG_Mediathek
                     <div class="hk-mediathek-content">
 
                         <h3>
+                            TEST MEDIATHEK NEUE VERSION:
+    <?php echo esc_html($video['title']); ?>
                             <?php echo esc_html($video['title']); ?>
                         </h3>
 
