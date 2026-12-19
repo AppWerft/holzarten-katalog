@@ -69,6 +69,7 @@ class HOLZKATALOG_Mediathek
             HOLZKATALOG_VERSION,
             true
         );
+       
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
@@ -76,5 +77,6 @@ class HOLZKATALOG_Mediathek
             HOLZKATALOG_VERSION,
             true
         );
+         error_log(HOLZKATALOG_JS::MAKINGOFPLAYER);
     }
 }
