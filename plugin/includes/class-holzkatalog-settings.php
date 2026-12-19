@@ -74,81 +74,98 @@ class HOLZKATALOG_Settings
 
 
     public static function enqueue_scripts($hook)
-    {   error_log('================================');
-        error_log('========= Hook in ……settings '. $hook);
-        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED) {
-            error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED');
-            wp_enqueue_style(
-                HOLZKATALOG_STYLE_HANDLES::SETTING,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
-                [],
-                HOLZKATALOG_VERSION
-            );
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::RELATED,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_Js::RELATED,
-                [],
-                HOLZKATALOG_VERSION
-            );
-        }
-        // Holzlistendarstellung
-        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG) {
-            error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG');
-            wp_enqueue_style(
-                HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
-                [],
-                HOLZKATALOG_VERSION
-            );
+    {
+        error_log('================================');
+        error_log('========= Hook in ……settings ' . $hook);
 
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
-                [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-                HOLZKATALOG_VERSION,
-                true
-            );
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HOLZKATLOG_ADMIN_JS,
-                [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-                HOLZKATALOG_VERSION,
-                true
-            );
-        }
+        switch ($hook) {
 
-        // Holzarteneinstellungen (Menü: Holzarten)
-        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN) {
-            error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN');
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN_SETTINGS,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS,
-                [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-                
-             HOLZKATALOG_VERSION,
-                true
-            );
-            wp_enqueue_script(
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
-                [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-                HOLZKATALOG_VERSION,
-                true
-            );
+            // Zugehörige Holzarten
+            case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED:
+                error_log('HOLZARTENKATALOG_RELATED');
 
-            wp_enqueue_style(
-                HOLZKATALOG_STYLE_HANDLES::SETTING,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
-                [],
-                HOLZKATALOG_VERSION
-            );
-        }
+                wp_enqueue_style(
+                    HOLZKATALOG_STYLE_HANDLES::SETTING,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
+                    [],
+                    HOLZKATALOG_VERSION
+                );
 
-        // Holzfundorteinstellungen
-        if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE) {
-            error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE');
-            HOLZKATALOG_Assets::enqueue_frontend();
-            HOLZKATALOG_Assets::enqueue_admin($hook);
+                wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::RELATED,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::RELATED,
+                    [],
+                    HOLZKATALOG_VERSION
+                );
+                break;
+
+            // Holzlistendarstellung
+            case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG:
+                error_log('HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG');
+
+                wp_enqueue_style(
+                    HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
+                    [],
+                    HOLZKATALOG_VERSION
+                );
+
+                wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
+                    [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
+
+                wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HOLZKATLOG_ADMIN_JS,
+                    [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
+                break;
+
+            // Holzarteneinstellungen
+            case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN:
+                error_log('HOLZARTENKATALOG_PAGE_HK_SETTINGS_HOLZARTEN');
+
+                wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN_SETTINGS,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS,
+                    [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
+
+                wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
+                    [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
+
+                wp_enqueue_style(
+                    HOLZKATALOG_STYLE_HANDLES::SETTING,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
+                    [],
+                    HOLZKATALOG_VERSION
+                );
+                break;
+
+            // Holzfundorteinstellungen
+            case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE:
+                error_log('HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTANZEIGE');
+
+                HOLZKATALOG_Assets::enqueue_frontend();
+                HOLZKATALOG_Assets::enqueue_admin($hook);
+                break;
+            case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE:
+                 HOLZKATALOG_Assets::enqueue_frontend();
+                HOLZKATALOG_Assets::enqueue_admin($hook);
+                break;
         }
     }
     public static function delete_fundort()
