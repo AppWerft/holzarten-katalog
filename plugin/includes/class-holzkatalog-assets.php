@@ -120,7 +120,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION,
             true
         );
-       
+
 
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::GEOSETTINGS,
@@ -133,17 +133,16 @@ class HOLZKATALOG_Assets
     /**
      * Backend.
      */
-    public static function enqueue_admin($hook)
+    public static function enqueue_admin(string $hook)
     {
-
-    wp_enqueue_script(
+        wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::COLORPICKER,
             [],
             HOLZKATALOG_VERSION,
             true
         );
-        // Katalog-CSS für die Admin-Vorschau
+
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND_HOLZARTEN,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_HOLZARTEN,
@@ -151,11 +150,11 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION
         );
 
-        // Leaflet nur im Produkteditor laden
-        if (
-            !in_array($hook, ['post.php', 'post-new.php'], true) ||
-            get_post_type() !== 'product'
-        ) {
+        $is_product_editor =
+            in_array($hook, ['post.php', 'post-new.php'], true)
+            && get_post_type() === 'product';
+
+        if (!$is_product_editor) {
             return;
         }
 
@@ -166,7 +165,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER
+                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
             ],
             HOLZKATALOG_VERSION,
             true
