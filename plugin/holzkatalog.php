@@ -81,7 +81,7 @@ require_once HOLZKATALOG_PLUGIN_DIR . 'includes/admin/class-holzkatalog-actions.
 
 
 // Zentrale Plugin-Klasse zuletzt
-require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-plugin.php';
+require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-shortcodes.php';
 
 
 
@@ -98,10 +98,11 @@ register_activation_hook(HOLZKATALOG_PLUGIN_FILE, function () {
 // Klassen initialisieren
 // --------------------------------------------------
 
-HOLZKATALOG_Plugin::instance();
+
 HOLZKATALOG_Product_Editor::instance();
 HOLZKATALOG_Dashboard::init();
 HOLZKATALOG_Tree_Carousel::instance();
+HOLZKATALOG_Shortcodes::instance();
 
 // --------------------------------------------------
 // Einstellungen-Link in der Pluginübersicht

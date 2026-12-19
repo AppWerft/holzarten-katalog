@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-class HOLZKATALOG_Plugin
+class HOLZKATALOG_Shortcodes
 {
     private static $instance = null;
 
@@ -28,7 +28,12 @@ class HOLZKATALOG_Plugin
     {
         add_shortcode(
             'hk_fundortkarte',
-            [HOLZKATALOG_Fundortkarte::class, 'shortcode']
+            [HOLZKATALOG_Fundortkarte::class, 'render']
+        );
+         add_shortcode(
+            'hk_baumkarussell',
+            [HOLZKATALOG_Tree_Carousel::class, 'render']
         );
     }
+    
 }
