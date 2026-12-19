@@ -74,7 +74,7 @@ class HOLZKATALOG_Settings
 
 
     public static function enqueue_scripts($hook)
-    {   error_log('========= Hook in ……settings');
+    {   error_log('========= Hook in ……settings '. $hook);
         if ($hook === HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED) {
             error_log('HOLZKATALOG_HOOKS::HOLZARTENKATALOG_RELATED');
             wp_enqueue_style(
