@@ -42,7 +42,6 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
   },
 
   onAdd: function (map) {
-
     const getOptionData = (input) => {
       const option = input.dataset.option;
       if (!option) return null;
@@ -78,8 +77,6 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
       ...(this.options.nichtfundort || {}),
     };
     this._render(container);
- 
-
 
     // Live-Aktualisierung
     container.addEventListener("input", (event) => {
@@ -118,9 +115,12 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
   _render: function (container) {
     const settings = this.options;
-    console.log('_render');
-    container.style.backgroundColor="white";
-    console.log(container.style)
+
+    container.style.backgroundColor = "white";
+   
+    console.log("Inline:", container.style.backgroundColor);
+    console.log("Berechnet:", getComputedStyle(container).backgroundColor);
+    console.log("Klasse:", container.className);
     container.innerHTML = `
             <form>
                 <div class="hk-mi-editor" 
