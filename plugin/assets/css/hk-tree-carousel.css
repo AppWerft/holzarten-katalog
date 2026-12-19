@@ -199,12 +199,37 @@
         height: 160px;
     }
 
+    
     .hk-urn-prev,
-    .hk-urn-next {
-        flex-basis: 30px;
-        width: 30px;
-        height: 30px;
-    }
+.hk-urn-next {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+
+    color: #999;
+    cursor: pointer;
+
+    font-size: 22px;
+    font-weight: 300;
+    line-height: 1;
+
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.hk-urn-prev:hover,
+.hk-urn-next:hover {
+    color: #444;
+}
+
+.hk-urn-prev:disabled,
+.hk-urn-next:disabled {
+    opacity: 0.2;
+    cursor: default;
+}
 }
 .hk-urn-viewport {
     display: block;
