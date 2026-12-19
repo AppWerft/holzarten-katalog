@@ -496,7 +496,10 @@ class HOLZKATALOG_MakingOf
 
             $normalized[$id] = $item;
         }
-
+error_log(
+    'HK MAKING OF: ' .
+    print_r(reset($normalized), true)
+);
         return $normalized;
     }
 
