@@ -120,16 +120,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION,
             true
         );
-        error_log('########');
-        error_log(
-            'Leaflet registriert: ' .
-                (wp_script_is(HOLZKATALOG_SCRIPT_HANDLES::LEAFLET, 'registered') ? 'JA' : 'NEIN')
-        );
-
-        error_log(
-            'Providers registriert: ' .
-                (wp_script_is(HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS, 'registered') ? 'JA' : 'NEIN')
-        );
+       
 
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::GEOSETTINGS,
@@ -144,6 +135,14 @@ class HOLZKATALOG_Assets
      */
     public static function enqueue_admin($hook)
     {
+
+    wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::COLORPICKER,
+            [],
+            HOLZKATALOG_VERSION,
+            true
+        );
         // Katalog-CSS für die Admin-Vorschau
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND_HOLZARTEN,
