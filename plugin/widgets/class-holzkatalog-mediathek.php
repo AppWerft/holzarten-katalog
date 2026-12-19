@@ -17,14 +17,11 @@ class HOLZKATALOG_Mediathek
     if (empty($videos)) {
         return '<p>Keine Videos vorhanden.</p>';
     }
-
         self::enqueue_assets();
         $videos = HOLZKATALOG_MakingOf::get_all();
-
         if (empty($videos)) {
             return '<p>Keine Videos vorhanden.</p>';
         }
-
         ob_start();
 ?>     
         <div class="hk-mediathek">
@@ -60,6 +57,13 @@ class HOLZKATALOG_Mediathek
             HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
             [],
+            HOLZKATALOG_VERSION,
+            true
+        );
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
+            [HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR],
             HOLZKATALOG_VERSION,
             true
         );
