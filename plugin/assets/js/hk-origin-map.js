@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
       radiusRange: [5, 130],
     });
     if (hasPosition) {
-      ping.start();
+      mapPingLayer.start();
     }
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
