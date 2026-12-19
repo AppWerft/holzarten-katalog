@@ -1,7 +1,6 @@
 L.Control.MultiImageMarkerEditor = L.Control.extend({
   options: {
     position: "topright",
-    style: "backround-color:white",
 
     multiimage: {
       fillColor: "#bbbbbb",
@@ -118,7 +117,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     const settings = this.options;
 
     container.innerHTML = `
-            <form>
+            <form style="background-color:white">
                 <div class="hk-mi-editor" style="opacity:.8 ">
                     <table>
                         <tr>
