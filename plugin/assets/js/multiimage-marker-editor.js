@@ -42,6 +42,9 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
   },
 
   onAdd: function (map) {
+    
+
+    container.style.backgroundColor = "white";
     const getOptionData = (input) => {
       const option = input.dataset.option;
       if (!option) return null;
@@ -63,7 +66,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
       return { group, option: key, value };
     };
     const container = L.DomUtil.create("div", "leaflet-control-mi-editor");
-
+    container.style.backgroundColor = "white";
     L.DomEvent.disableClickPropagation(container);
     L.DomEvent.disableScrollPropagation(container);
     // Standardwerte und gespeicherte Einstellungen zusammenführen
@@ -115,7 +118,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 
   _render: function (container) {
     const settings = this.options;
-
+    
     container.innerHTML = `
             <form style="background-color:white">
                 <div class="hk-mi-editor" style="opacity:.8 ">
