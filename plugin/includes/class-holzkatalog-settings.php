@@ -759,18 +759,15 @@ class HOLZKATALOG_Settings
                 min(100, absint($input[HOLZKATALOG_OPTIONS::PRIORITY] ?? 35))
             ),
 
+
             HOLZKATALOG_OPTIONS::PINGCOLOR =>
-            preg_match('/^#[0-9A-Fa-f]{8}$/', $input[HOLZKATALOG_OPTIONS::PINGCOLOR] ?? '')
-                ? $input[HOLZKATALOG_OPTIONS::PINGCOLOR]
-                : '#4285F4FF',
-
-            HOLZKATALOG_OPTIONS::MASKENFARBE => preg_match(
-                '/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/',
+            hk_sanitize_hex_color(
+                $input[HOLZKATALOG_OPTIONS::PINGCOLOR] ?? ''
+            ) ?: '#4285F4FF',
+            HOLZKATALOG_OPTIONS::MASKENFARBE =>
+            hk_sanitize_hex_color(
                 $input[HOLZKATALOG_OPTIONS::MASKENFARBE] ?? ''
-            )
-                ? $input[HOLZKATALOG_OPTIONS::MASKENFARBE]
-                : '#ffffffaa',
-
+            ) ?: '#4285F4FF',
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $provider,
             HOLZKATALOG_OPTIONS::APIKEY_KEY => $apikey_key,
             HOLZKATALOG_OPTIONS::APIKEY => $apikey,

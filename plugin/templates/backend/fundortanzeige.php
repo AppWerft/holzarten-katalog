@@ -188,14 +188,15 @@ if (!defined('ABSPATH')) {
                         </label>
                     </th>
                     <td>
-                        <?php error_log(print_r($settings,true)); ?>
+                        <?php error_log(print_r($settings, true)); ?>
                         <input
                             type="text"
                             class="jscolor"
-                            data-jscolor="{format:'hexa', alphaChannel:true}"   
-                            id="<?php echo HOLZKATALOG_OPTIONS::PINGCOLOR; ?>"
-                            name="<?php echo HOLZKATALOG_OPTIONS::PINGCOLOR; ?>"
+                            data-jscolor="{format:'hexa', alphaChannel:true}"
+                            id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGCOLOR); ?>"
+                            name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGCOLOR); ?>]"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGCOLOR]); ?>">
+
                         <p class="description">
                             Farbe des Markierungseffekts auf der Karte.
                         </p>
@@ -238,7 +239,7 @@ if (!defined('ABSPATH')) {
                 <tr>
                     <th scope="row">
                         <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>">
-                             Größe des Bereiches
+                            Größe des Bereiches
                         </label>
                     </th>
                     <td>
@@ -249,25 +250,10 @@ if (!defined('ABSPATH')) {
                             min="0"
                             max="50"
                             step="5"
-                            value="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>"        
-                            >
+                            value="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>">
                     </td>
                 </tr>
-               <!-- <tr>
-                    <th scope="row">
-                        <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>">
-                            Karte maskieren
-                        </label>
-                    </th>
-                    <td>
-                        <select>
-                            <option value="">Ohne Maske</option>
-                            <option value="">Kreisgrenzen</option>
-                            <option value="">Wenn möglich Naturschutzgebietgrenze</option>
 
-                        </select>
-                    </td>
-                </tr>-->
                 <tr>
                     <th scope="row">
                         <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>">
@@ -281,8 +267,7 @@ if (!defined('ABSPATH')) {
                             data-jscolor="{format:'hexa', alphaChannel:true}"
                             id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::MASKENFARBE) ?>]"
-                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::MASKENFARBE]);?>"
-                            >
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::MASKENFARBE]); ?>">
                     </td>
                 </tr>
             </table>
@@ -397,7 +382,7 @@ if (!defined('ABSPATH')) {
         </div>
 
         <div id="preview-fundort-map"
-                data-geojson="<?php echo HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN ?>">
+            data-geojson="<?php echo HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN ?>">
 
             <div id="settings-preview-wrapper">
                 <div id="settings-preview-map"></div>
@@ -412,5 +397,6 @@ if (!defined('ABSPATH')) {
     Die Karte wird automatisch in den Beschreibungsblock des Produkte eingefügt, wobei die Position den Bezug zum Fundort hergestellt wird.
     Ist kein Fundort angegeben, entfällt die Karte.
 </div>
-<style>.leaflet-tile {
-}</style>
+<style>
+    .leaflet-tile {}
+</style>

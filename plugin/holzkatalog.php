@@ -155,3 +155,14 @@ add_action('woocommerce_loaded', function () {
     HOLZKATALOG_MakingOf::instance();
 
 }, 20);
+
+function hk_sanitize_hex_color($color)
+{
+    if (!is_string($color)) {
+        return null;
+    }
+
+    return preg_match('/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/', $color)
+        ? $color
+        : null;
+}
