@@ -223,7 +223,6 @@ document.addEventListener('change', (event) => {
   console.log('requestAnimationFrame')
     requestAnimationFrame(() => {
         document.querySelectorAll('.leaflet-container').forEach(container => {
-            console.log(container)
             const map = container._leaflet_map; // falls du die Instanz dort hinterlegst
             if (map) {
                 map.invalidateSize();
