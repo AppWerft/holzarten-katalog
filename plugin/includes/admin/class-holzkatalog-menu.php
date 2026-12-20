@@ -204,7 +204,8 @@ class HOLZKATALOG_Menu
     }
     private function render_fundorte()
     {
-        HOLZKATALOG_Fundortkarte::render();
+        HOLZKATALOG_Settings::instance()->render_fundortliste();
+        
     }
     private function render_videos() {}
     private function render_holz_darstellung() {}

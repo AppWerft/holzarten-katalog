@@ -308,7 +308,7 @@ class HOLZKATALOG_Settings
             : null;
 
         $items = HOLZKATALOG_Fundorte::get_all();
-        error_log('fundortliste.php in SETTINGS');
+       
         if ($item || isset($_GET['new'])) {
             $template = HOLZKATALOG_PLUGIN_DIR
                 . 'templates/backend/fundorteditor.php';
@@ -320,6 +320,7 @@ class HOLZKATALOG_Settings
         if (file_exists($template)) {
             include $template;
         }
+        error_log('render_fundortliste  fertig');
     }
 
     public static function save_fundort()
