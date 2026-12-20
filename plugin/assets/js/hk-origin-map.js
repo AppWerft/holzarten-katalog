@@ -1,7 +1,7 @@
 console.log("EINBINDUNG: hk_origin_map");
 console.log("hk-origin-map.js geladen");
 console.log("MapPingLayer:", typeof MapPingLayer);
-console.log("MapPingLayer:", typeof MapMaske);
+console.log("MapMaske:", typeof MapMaske);
 
 
 
