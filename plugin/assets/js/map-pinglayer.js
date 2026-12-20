@@ -23,12 +23,27 @@ class MapPingLayer {
     };
     this.layer = L.pingLayer(this.options).addTo(this.map);
     if (this.options.autostart) this.start();
+    this.dragMarker.on("mousedown", () => {
+      this.map.dragging.disable();
+    });
+
+    this.dragMarker.on("mouseup", () => {
+      this.map.dragging.enable();
+    });
   }
-enableDrag() {
+
+  enableDrag() {
     console.log("enableDrag aufgerufen", this.latlng);
-}
+    this.dragMarker = L.circleMarker(this.latlng, {
+      radius: 8,
+      color: this.color,
+      fillColor: this.color,
+      fillOpacity: 1,
+      weight: 2,
+      interactive: true,
+    }).addTo(this.map);
+  }
   ping() {
-    
     const that = this;
 
     this.layer.ping([...this.latlng].reverse(), "preview");
@@ -37,16 +52,16 @@ enableDrag() {
     const ping = pings[pings.length - 1];
 
     ping.c
-        .style("pointer-events", "all")
-        .style("cursor", this.editable ? "move" : "default")
-        .on("click", () => {
-            console.log("Ping angeklickt");
+      .style("pointer-events", "all")
+      .style("cursor", this.editable ? "move" : "default")
+      .on("click", () => {
+        console.log("Ping angeklickt");
 
-            if (that.editable) {
-                that.enableDrag();
-            }
-        });
-}
+        if (that.editable) {
+          that.enableDrag();
+        }
+      });
+  }
 
   start() {
     if (this.timer !== null) return;
