@@ -224,7 +224,9 @@ final class HOLZKATALOG_ENQUEUE
 
         $css = HOLZKATALOG_PLUGIN_DIR . 'assets/css/' . $handle . '.css';
         $js  = HOLZKATALOG_PLUGIN_DIR . 'assets/js/' . $handle . '.js';
-
+        error_log($js);
+        error_log($css);
+        
         if (file_exists($css)) {
             wp_enqueue_style(
                 $handle,
@@ -232,6 +234,7 @@ final class HOLZKATALOG_ENQUEUE
                 $dependencies,
                 HOLZKATALOG_VERSION
             );
+            error_log('css addiert');
         }
 
         if (file_exists($js)) {
