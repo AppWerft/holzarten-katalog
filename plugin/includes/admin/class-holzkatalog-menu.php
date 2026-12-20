@@ -144,7 +144,9 @@ class HOLZKATALOG_Menu
 <?php
     }
 
-    private function render_holz() {}
+    private function render_holz() {
+         HOLZKATALOG_Admins::instance()->admin_page();
+    }
     private function render_fundorte() {}
     private function render_videos() {}
     private function render_holz_darstellung() {}
