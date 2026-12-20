@@ -52,7 +52,7 @@ class HOLZKATALOG_Adminheader
                 display: flex;
                 align-items: center;
                 gap: 20px;
-                margin: 20px 0 5px 0;
+                margin: 20px 0 0px 0;
                 padding-bottom: 0px;
                 border-bottom: 1px solid #ddd;
             }
