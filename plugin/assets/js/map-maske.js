@@ -287,7 +287,7 @@ class MapMaske {
 
     this.map.fitBounds(bounds, {
       padding: [0,0],
-      maxZoom: 13,
+      maxZoom: 16,
     });
 
     // 2. Endgültige Höhe anhand des Polygonverhältnisses
