@@ -37,8 +37,8 @@ class HOLZKATALOG_Fundortkarte
             $screen = get_current_screen();
 
             if (
-                $screen &&
-                $screen->id === 'holzartenkatalog_page_hk_settings_fundorte'
+                $screen //&&
+                //$screen->id === 'holzartenkatalog_page_hk_settings_fundorte'
             ) {
                 $editurl = admin_url('admin.php?page=hk_settings_fundorte');
             }
