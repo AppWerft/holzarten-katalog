@@ -1,7 +1,7 @@
 class MapPingLayer {
   constructor(map, latlng, interval = 3000, options = {}) {
     this.map = map;
-    console.log(options)
+    console.log(options);
     this.editable = !!options.editable;
     this.dragMarker = null;
     this.latlng = latlng;
@@ -27,22 +27,20 @@ class MapPingLayer {
 
   ping() {
     this.layer.ping([...this.latlng].reverse(), "preview");
-    const pings = this.layer.data();
-    if (pings.length) {
-        const ping = pings[pings.length - 1];
 
-        ping.c
-            .attr("fill", this.color)
-            .attr("stroke", darkenColor(this.color, 0.75))
-            .style("cursor", this.editable ? "move" : "default")
-            .on("click", e => {
-              console.log('click');
-                if (this.editable) {
-                    this.enableDrag();
-                }
-            });
-    }
-}
+    const pings = this.layer.data();
+    const ping = pings[pings.length - 1];
+
+    ping.c
+      .style("pointer-events", "all")
+      .style("cursor", this.editable ? "move" : "default")
+      .on("click", () => {
+        console.log("Ping angeklickt");
+        if (this.editable) {
+          this.enableDrag();
+        }
+      });
+  }
 
   start() {
     if (this.timer !== null) return;
