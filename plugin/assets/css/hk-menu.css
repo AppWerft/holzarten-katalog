@@ -68,3 +68,11 @@
     display: none;
 }
 
+/* Aktiven Inhalt anzeigen */
+.hk-tabs > input:nth-of-type(1):checked ~ .hk-tab-content .hk-panel:nth-child(1),
+.hk-tabs > input:nth-of-type(2):checked ~ .hk-tab-content .hk-panel:nth-child(2),
+.hk-tabs > input:nth-of-type(3):checked ~ .hk-tab-content .hk-panel:nth-child(3),
+.hk-tabs > input:nth-of-type(4):checked ~ .hk-tab-content .hk-panel:nth-child(4),
+.hk-tabs > input:nth-of-type(5):checked ~ .hk-tab-content .hk-panel:nth-child(5) {
+    display: block;
+}
