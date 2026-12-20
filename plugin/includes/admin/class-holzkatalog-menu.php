@@ -206,6 +206,7 @@ class HOLZKATALOG_Menu
     {
         HOLZKATALOG_Settings::instance()->render_fundortliste();
         
+
     }
     private function render_videos() {}
     private function render_holz_darstellung() {}

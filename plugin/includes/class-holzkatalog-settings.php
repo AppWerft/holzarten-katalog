@@ -11,7 +11,8 @@ class HOLZKATALOG_Settings
         return self::$instance;
     }
     public static function init()
-    {   error_log('HOLZKATALOG_Settings::init');
+    {
+        error_log('HOLZKATALOG_Settings::init');
         add_action('admin_menu', [self::class, 'add_menu']);
         add_action('admin_init', [self::class, 'register_settings']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_scripts']);
@@ -173,7 +174,7 @@ class HOLZKATALOG_Settings
 
             // hk-fundortkarte.js
             case 'holzartenkatalog_page_hk_kataloge':
-            
+
                 error_log(' !!!! holzartenkatalog_page_hk_kataloge');
                 HOLZKATALOG_Assets::enqueue_frontend();
                 HOLZKATALOG_Assets::enqueue_admin($hook);
@@ -195,8 +196,20 @@ class HOLZKATALOG_Settings
                     true
                 );
                 break;
+            case 'holzartenkatalog_page_hk_settings_fundorte':
+                // Geosuche:
+                wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,
+                    [
+                        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET
+                    ],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
+                break;
             default:
-            error_log($hook . ' nicht gefunden');
+                error_log($hook . ' nicht gefunden');
         }
     }
     public static function delete_fundort()
@@ -308,7 +321,7 @@ class HOLZKATALOG_Settings
             : null;
 
         $items = HOLZKATALOG_Fundorte::get_all();
-       
+
         if ($item || isset($_GET['new'])) {
             $template = HOLZKATALOG_PLUGIN_DIR
                 . 'templates/backend/fundorteditor.php';
