@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
     boxZoom: false,
     keyboard: false,
   }).setView(STANDARDPOSITION, 11);
+  container._leaflet_map = map;
   map.setTileLayerOpacity = (opacity) => {
     tileLayer.setOpacity(opacity);
   };
@@ -302,7 +303,7 @@ document.addEventListener('change', (event) => {
     if (!event.target.matches('.hk-tabs input[type="radio"]')) {
         return;
     }
-console.log('requestAnimationFrame')
+  console.log('requestAnimationFrame  ')
     requestAnimationFrame(() => {
         document.querySelectorAll('.leaflet-container').forEach(container => {
             const map = container._leaflet_map; // falls du die Instanz dort hinterlegst
