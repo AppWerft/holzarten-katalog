@@ -92,3 +92,37 @@
     margin: 0 0 0 auto;
     flex-shrink: 0;
 }
+.leaflet-control-container {
+  background-color: white !important;
+}
+.leaflet-pane .hk-fundort-urnen {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    white-space: normal;
+}
+
+.leaflet-pane .hk-fundort-produkt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.leaflet-pane .hk-fundort-produkt img {
+    width: 150px;
+    max-width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 45px;
+    margin: 0;
+}
+
+.leaflet-pane .hk-fundort-produkt span {
+    display: block;
+    margin-top: 5px;
+    font-size: 12px;
+    line-height: 1.3;
+}

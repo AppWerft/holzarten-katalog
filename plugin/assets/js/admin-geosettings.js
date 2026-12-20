@@ -295,7 +295,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-// bei tabwechsel erfrischen:
+// bei Tabwechsel erfrischen:
 document.addEventListener('change', (event) => {
     if (!event.target.matches('.hk-tabs input[type="radio"]')) {
         return;
