@@ -59,6 +59,7 @@ class MapPingLayer {
     }
   }
   setPosition(latlng) {
+    console.log(latlng)
     this.latlng = latlng;
     if (this.timer !== null) {
       this.ping();
