@@ -50,11 +50,14 @@ class HOLZKATALOG_Menu
         return self::$instance;
     }
 
-    private function __construct()
-    {
-        add_action('admin_menu', [$this, 'register_menu']);
-        HOLZKATALOG_ENQUEUE::add('admin-menu', []);
-    }
+    public function __construct()
+{
+    add_action('admin_menu', [$this, 'register_menu']);
+    add_action(
+        'admin_enqueue_scripts',
+        [$this, 'enqueue_assets']
+    );
+}
     public function register_menu()
     {
         foreach ($this->menu as $slug => $settings) {
@@ -68,6 +71,14 @@ class HOLZKATALOG_Menu
                 $settings['position']
             );
         }
+    }
+    public function enqueue_assets(string $hook): void
+    {
+        if ($hook !== 'holzartenkatalog_page_hk_kataloge') {
+            return;
+        }
+
+        HOLZKATALOG_ENQUEUE::add('admin-menu');
     }
     public function render()
     {
