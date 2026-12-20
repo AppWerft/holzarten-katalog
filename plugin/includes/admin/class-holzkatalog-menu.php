@@ -67,7 +67,15 @@ class HOLZKATALOG_Menu
     );
 }
     public function register_menu()
-    {
+    {   add_menu_page(
+            'Holzarten-Katalog',
+            'Holzartenkatalog',
+            'manage_options',
+            'holzarten-katalog',
+            [$this, 'admin_page'],
+            'dashicons-palmtree',
+            57  // magic: after woocommerce! 
+        );
         foreach ($this->menu as $slug => $settings) {
             add_submenu_page(
                 'holzarten-katalog',
@@ -191,7 +199,9 @@ class HOLZKATALOG_Menu
     {
         HOLZKATALOG_Admins::instance()->admin_page();
     }
-    private function render_fundorte() {}
+    private function render_fundorte() {
+        HOLZKATALOG_Settings::instance()->render_fundortliste();
+    }
     private function render_videos() {}
     private function render_holz_darstellung() {}
     private function render_fundorte_darstellung() {}
