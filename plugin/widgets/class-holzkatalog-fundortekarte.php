@@ -22,7 +22,7 @@ class HOLZKATALOG_Fundortkarte
 
     public static function render($height = '720px')
     {
-
+        error_log('HOLZKATALOG_Fundortkarte::render()');
         self::enqueue_assets();
 
         ob_start();
