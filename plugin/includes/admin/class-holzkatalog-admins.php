@@ -89,7 +89,7 @@ class HOLZKATALOG_Admins
      * Admin-Menü registrieren.
      */
     public function register_admin_menu()
-    {
+    {  error_log('add_menu in ADMINS');
        add_menu_page(
             'Holzarten-Katalog',
             'Holzartenkatalog',
@@ -99,15 +99,7 @@ class HOLZKATALOG_Admins
             'dashicons-palmtree',
             57  // magic: after woocommerce! 
         );
-       /* add_submenu_page(
-            'holzarten-katalog',
-            'Import / Export',
-            'Import / Export',
-            'manage_options',
-            'holzarten-import-export',
-            [$this, 'import_export_page'],
-            HOLZKATALOG_SUBMENU::IMPORTEXPORT
-        );*/
+      
     }
 
     /**
@@ -155,7 +147,7 @@ class HOLZKATALOG_Admins
         echo '</div>';
     }
     /**
-     * Admin-Seite darstellen.
+     * Holzverwaltung
      */
     public function admin_page()
     {
