@@ -295,7 +295,7 @@ class MapMaske {
     console.log(container.style.width + "x" + container.style.height);
     this.map.fitBounds(bounds, {
       padding: [0,0],
-      maxZoom: 16,
+      maxZoom: 18,
     });
 
     console.log({
