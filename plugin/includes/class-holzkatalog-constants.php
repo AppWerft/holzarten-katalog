@@ -200,7 +200,7 @@ final class HOLZKATALOG_CSS
 }
 
 
-final class HOLZKATALOG_JSCSS
+final class HOLZKATALOG_ENQUEUE
 {
     private static function getCSS(string $handle): string
     {
