@@ -27,9 +27,7 @@ class MapPingLayer {
 
   ping() {
     this.layer.ping([...this.latlng].reverse(), "preview");
-
     const pings = this.layer.data();
-
     if (pings.length) {
         const ping = pings[pings.length - 1];
 
@@ -37,7 +35,7 @@ class MapPingLayer {
             .attr("fill", this.color)
             .attr("stroke", darkenColor(this.color, 0.75))
             .style("cursor", this.editable ? "move" : "default")
-            .on("click", () => {
+            .on("click", e => {
               console.log('click');
                 if (this.editable) {
                     this.enableDrag();
