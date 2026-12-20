@@ -1,6 +1,10 @@
 console.log("EINBINDUNG: hk_origin_map");
 console.log("hk-origin-map.js geladen");
 console.log("MapPingLayer:", typeof MapPingLayer);
+console.log("MapPingLayer:", typeof MapMaske);
+
+
+
 console.log("Photon:", "https://photon.komoot.io/");
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
@@ -159,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     console.log(options)
 
- //   const mapMaske = new MapMaske (map, [lat, lng], options.geojsonendpunkt+'.zip', km = 20)
+    const mapMaske = new MapMaske (map, [lat, lng], options.geojsonendpunkt+'.zip', km = 20)
 
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
