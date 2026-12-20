@@ -3,7 +3,7 @@ class MapMaske {
     this.map = map;
     this.latlng = latlng;
     this.endpunkt = endpunkt;
-    this.km = km;
+    this.km = 130;//km;
 
     this.geojson = null;
     this.maskLayer = null;
