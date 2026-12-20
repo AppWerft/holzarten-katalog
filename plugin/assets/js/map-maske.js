@@ -286,7 +286,7 @@ class MapMaske {
     this.map.invalidateSize();
 
     this.map.fitBounds(bounds, {
-      padding: [100, 15],
+      padding: [0,0],
       maxZoom: 13,
     });
 
