@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
     boxZoom: false,
     keyboard: false,
   }).setView(STANDARDPOSITION, 11);
-  container._leaflet_map = map;
+  previewMap._leaflet_map = map;
   map.setTileLayerOpacity = (opacity) => {
     tileLayer.setOpacity(opacity);
   };
