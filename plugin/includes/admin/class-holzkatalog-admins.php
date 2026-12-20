@@ -7,7 +7,6 @@ if (!defined('ABSPATH')) {
 class HOLZKATALOG_Admins
 {
     private static $instance = null;
-
     public static function instance()
     {
         if (self::$instance === null) {
@@ -15,7 +14,13 @@ class HOLZKATALOG_Admins
         }
         return self::$instance;
     }
-
+    public static function base_url(array $args = []): string
+    {
+        return add_query_arg(
+            array_merge(['page' => 'hk_kataloge'], $args),
+            admin_url('admin.php')
+        );
+    }
     private function __construct()
     {
         add_action(
@@ -85,7 +90,7 @@ class HOLZKATALOG_Admins
      */
     public function register_admin_menu()
     {
-        add_menu_page(
+       /* add_menu_page(
             'Holzarten-Katalog',
             'Holzartenkatalog',
             'manage_options',
@@ -102,7 +107,7 @@ class HOLZKATALOG_Admins
             'holzarten-import-export',
             [$this, 'import_export_page'],
             HOLZKATALOG_SUBMENU::IMPORTEXPORT
-        );
+        );*/
     }
 
     /**
