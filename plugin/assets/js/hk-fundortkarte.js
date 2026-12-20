@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const editurl = container.dataset.editurl
     ? new URL(container.dataset.editurl)
-    : null;
+    : 'null';
 
   // Im Admin-Editor mehr Platz für die Karte lassen
   const padding = editurl ? 300 : 40;
