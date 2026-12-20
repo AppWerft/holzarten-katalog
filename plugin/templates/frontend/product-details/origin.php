@@ -96,7 +96,7 @@ $renderers = [
         ) {
             return;
         }
-
+        error_log('Start wp_enqueue_scripts in origin.php');
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
@@ -104,7 +104,8 @@ $renderers = [
             HOLZKATALOG_VERSION,
             true
         );
- wp_enqueue_script(
+        error_log(HOLZKATALOG_JS::MAPMASKE);
+        wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MAPMASKE,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPMASKE,
             [
