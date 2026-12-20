@@ -129,9 +129,7 @@ class HOLZKATALOG_Menu
                     <section class="hk-panel hk-panel-<?php echo esc_attr($page . '_' . $slug); ?>">
                         <?php
                         $callback = $settings['callback'];
-                        error_log('Callback: ' . $callback);
-                        error_log('Callable: ' . (is_callable([$this, $callback]) ? 'ja' : 'nein'));
-
+                       
                        
                         if (is_callable([$this, $callback])) {
                             $this->$callback();
@@ -150,7 +148,7 @@ class HOLZKATALOG_Menu
 
     private function render_holz()
     {
-        error_log('render_holz');
+        echo 'TEST';
         HOLZKATALOG_Admins::instance()->admin_page();
     }
     private function render_fundorte() {}

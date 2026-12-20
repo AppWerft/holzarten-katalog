@@ -179,7 +179,7 @@ class HOLZKATALOG_Admins
                 return stripos($text, $search) !== false;
             });
         }
-        echo 'div class="wrap"';
+        echo '<div class="wrap">';
 
         HOLZKATALOG_Adminheader::render(
             'Liste der Holzarten',
