@@ -67,9 +67,9 @@ class HOLZKATALOG_Settings
         );
         // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
-        if (isset($submenu['holzarten-katalog'][0])) {
+       /* if (isset($submenu['holzarten-katalog'][0])) {
             $submenu['holzarten-katalog'][0][0] = 'Holzartenliste';
-        }
+        }*/
     }
 
 
