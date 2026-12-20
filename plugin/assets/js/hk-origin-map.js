@@ -156,6 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
       color: pingColor,
       duration: 2500,
       fps: 32,
+      editable:true,
       radiusRange: [5, 130],
     });
     if (hasPosition) {
