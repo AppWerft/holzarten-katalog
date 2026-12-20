@@ -24,23 +24,29 @@ class MapPingLayer {
     this.layer = L.pingLayer(this.options).addTo(this.map);
     if (this.options.autostart) this.start();
   }
-
+enableDrag() {
+    console.log("enableDrag aufgerufen", this.latlng);
+}
   ping() {
+    
+    const that = this;
+
     this.layer.ping([...this.latlng].reverse(), "preview");
 
     const pings = this.layer.data();
     const ping = pings[pings.length - 1];
 
     ping.c
-      .style("pointer-events", "all")
-      .style("cursor", this.editable ? "move" : "default")
-      .on("click", () => {
-        console.log("Ping angeklickt");
-        if (this.editable) {
-          this.enableDrag();
-        }
-      });
-  }
+        .style("pointer-events", "all")
+        .style("cursor", this.editable ? "move" : "default")
+        .on("click", () => {
+            console.log("Ping angeklickt");
+
+            if (that.editable) {
+                that.enableDrag();
+            }
+        });
+}
 
   start() {
     if (this.timer !== null) return;
