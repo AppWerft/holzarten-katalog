@@ -130,7 +130,6 @@ class HOLZKATALOG_Assets
             true
         );
 
-
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::GEOSETTINGS,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,

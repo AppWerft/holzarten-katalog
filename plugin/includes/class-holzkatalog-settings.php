@@ -1,8 +1,9 @@
 <?php
 
 class HOLZKATALOG_Settings
-{private static $instance = null;
-public static function instance()
+{
+    private static $instance = null;
+    public static function instance()
     {
         if (self::$instance === null) {
             self::$instance = new self();
@@ -24,7 +25,8 @@ public static function instance()
     }
 
     public static function add_menu()
-    {   error_log('add_menu in SETTINGS');
+    {
+        error_log('add_menu in SETTINGS');
         // Einstellungen Holzfundorte
         add_submenu_page(
             'holzarten-katalog',             // Slug der übergeordneten Admin-Menüseite, unter der das Untermenü erscheint.
@@ -74,7 +76,7 @@ public static function instance()
         );
         // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
-       /* if (isset($submenu['holzarten-katalog'][0])) {
+        /* if (isset($submenu['holzarten-katalog'][0])) {
             $submenu['holzarten-katalog'][0][0] = 'Holzartenliste';
         }*/
     }
@@ -169,7 +171,7 @@ public static function instance()
                 HOLZKATALOG_Assets::enqueue_admin($hook);
                 break;
             // hk-fundortkarte.js
-            case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTINGS_FUNDORTE:
+            case 'holzartenkatalog_page_hk_kataloge':
             case 'index.php':
                 HOLZKATALOG_Assets::enqueue_frontend();
                 HOLZKATALOG_Assets::enqueue_admin($hook);
@@ -285,8 +287,6 @@ public static function instance()
         </div>
     ';
     }
-
-
 
     /**Rendert Liste oder Editor der Fundorte */
     public static function render_fundortliste()
