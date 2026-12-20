@@ -256,7 +256,8 @@ class MapMaske {
 
     const bounds = L.geoJSON(polygonCollection).getBounds();
     const mask = this.createMask(polygonCollection);
-const ratio = mask.properties.ratio;
+    const ratio = mask.properties.ratio;
+    console.log("ratio=" + ratio);
     this.maskLayer?.remove();
 
     this.maskLayer = L.geoJSON(mask, {
@@ -281,7 +282,7 @@ const ratio = mask.properties.ratio;
     // 1. Initial ausreichend große Karte
     container.style.width = "100%";
     container.style.height = "999px";
-
+    console.log(container.style.width + "x" + container.style.height);
     this.map.invalidateSize();
 
     this.map.fitBounds(bounds, {
@@ -295,6 +296,7 @@ const ratio = mask.properties.ratio;
     const height = Math.min(width / ratio, maxHeight);
 
     container.style.height = `${height}px`;
+    console.log(container.style.width + "x" + container.style.height);
 
     this.map.invalidateSize();
   }
