@@ -173,6 +173,7 @@ class HOLZKATALOG_Settings
             // hk-fundortkarte.js
             case 'holzartenkatalog_page_hk_kataloge':
             case 'index.php':
+                error_log(' // hk-fundortkarte.js');
                 HOLZKATALOG_Assets::enqueue_frontend();
                 HOLZKATALOG_Assets::enqueue_admin($hook);
                 wp_enqueue_script(
