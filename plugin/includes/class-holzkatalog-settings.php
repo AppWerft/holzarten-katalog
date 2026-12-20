@@ -85,7 +85,7 @@ class HOLZKATALOG_Settings
     public static function enqueue_scripts($hook)
     {
         error_log('========Switch case   =========');
-        error_log('========= Hook in ……settings ' . $hook);
+        error_log('========= Hook in Settings::enqueue_scripts ' . $hook);
 
         switch ($hook) {
 
