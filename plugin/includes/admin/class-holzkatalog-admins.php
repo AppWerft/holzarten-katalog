@@ -99,7 +99,7 @@ class HOLZKATALOG_Admins
             'dashicons-palmtree',
             57  // magic: after woocommerce! 
         );
-        add_submenu_page(
+       /* add_submenu_page(
             'holzarten-katalog',
             'Import / Export',
             'Import / Export',
@@ -107,7 +107,7 @@ class HOLZKATALOG_Admins
             'holzarten-import-export',
             [$this, 'import_export_page'],
             HOLZKATALOG_SUBMENU::IMPORTEXPORT
-        );
+        );*/
     }
 
     /**
