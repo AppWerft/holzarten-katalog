@@ -145,7 +145,9 @@ class HOLZKATALOG_Menu
     }
 
     private function render_holz() {
-         HOLZKATALOG_Admins::instance()->admin_page();
+    error_log('render_holz');     
+    HOLZKATALOG_Admins::instance()->admin_page(); 
+
     }
     private function render_fundorte() {}
     private function render_videos() {}
