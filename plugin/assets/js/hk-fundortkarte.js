@@ -59,10 +59,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Admin-Editor initialisieren
   function addEditorControl() {
-    if (editorControl) return;
-    if (!editurl || !L.control.multiImageMarkerEditor) return;
-
+    if (editorControl) {
+      console.log('schon da!');
+      return;
+    }
+    if (!editurl || !L.control.multiImageMarkerEditor) {
+      console.log('da fehlt was')
+      return;
+    }
     if (container.offsetWidth === 0 || container.offsetHeight === 0) {
+      console.log('offsetproblem')
       return;
     }
 
