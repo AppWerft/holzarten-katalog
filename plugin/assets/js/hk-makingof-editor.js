@@ -1,4 +1,4 @@
-// Datei: hk_makingof-editor.js
+console.log("EINBINDUNG: hk_makingof-editor");
 document.addEventListener("DOMContentLoaded", () => {
   const previewContainer = document.getElementById("hk-making-of-preview"),
     providerSelect = document.getElementById("hk_making_of_provider"),

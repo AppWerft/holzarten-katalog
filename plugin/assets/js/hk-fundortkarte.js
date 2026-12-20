@@ -1,3 +1,4 @@
+console.log("EINBINDUNG: hk-fundortkarte");
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");
 

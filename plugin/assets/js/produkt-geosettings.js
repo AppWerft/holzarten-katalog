@@ -1,3 +1,4 @@
+console.log("EINBINDUNG: produkt-geosettings");
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".geopositions_map").forEach((mapContainer) => {
     const [lat, lng] = mapContainer.dataset.geo.split(",").map(Number);

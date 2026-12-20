@@ -1,3 +1,4 @@
+console.log("EINBINDUNG: holzkatalog-admin");
 jQuery(function ($) {
     const selector =
         'select.attribute_values[data-taxonomy="pa_holzart"]';
