@@ -70,6 +70,8 @@ document.addEventListener("DOMContentLoaded", function () {
     scrollWheelZoom: false,
     doubleClickZoom: false,
     touchZoom: false,
+    zoomSnap: 0.1,
+    zoomDelta: 0.1,
     boxZoom: false,
     keyboard: false,
   }).setView(STANDARDPOSITION, 11);
