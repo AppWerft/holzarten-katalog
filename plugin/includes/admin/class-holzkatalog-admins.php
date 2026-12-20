@@ -90,7 +90,7 @@ class HOLZKATALOG_Admins
      */
     public function register_admin_menu()
     {
-       /* add_menu_page(
+       add_menu_page(
             'Holzarten-Katalog',
             'Holzartenkatalog',
             'manage_options',
@@ -107,7 +107,7 @@ class HOLZKATALOG_Admins
             'holzarten-import-export',
             [$this, 'import_export_page'],
             HOLZKATALOG_SUBMENU::IMPORTEXPORT
-        );*/
+        );
     }
 
     /**
