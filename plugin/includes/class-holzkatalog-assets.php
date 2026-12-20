@@ -120,7 +120,7 @@ class HOLZKATALOG_Assets
         );
 
        
-/*
+
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
@@ -129,7 +129,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION,
             true
         );
-*/
+
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::GEOSETTINGS,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
@@ -167,7 +167,15 @@ class HOLZKATALOG_Assets
         }
 
         self::enqueue_leaflet();
-
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PINGLAYER,
+            [
+                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET
+            ],
+            HOLZKATALOG_VERSION,
+            true
+        );
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,

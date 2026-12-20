@@ -1,3 +1,4 @@
+console.log("EINBINDUNG: admin-geosettings");
 document.addEventListener("DOMContentLoaded", function () {
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
@@ -296,21 +297,4 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-console.log('erfrischer')
-// bei Tabwechsel erfrischen:
-document.addEventListener('change', (event) => {
-  console.log('change')
-    if (!event.target.matches('.hk-tabs input[type="radio"]')) {
-        return;
-    }
-  console.log('requestAnimationFrame  ')
-    requestAnimationFrame(() => {
-        document.querySelectorAll('.leaflet-container').forEach(container => {
-            console.log(container)
-            const map = container._leaflet_map; // falls du die Instanz dort hinterlegst
-            if (map) {
-                map.invalidateSize();
-            }
-        });
-    });
-});
+
