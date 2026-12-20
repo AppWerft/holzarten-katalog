@@ -89,8 +89,7 @@ class HOLZKATALOG_Admins
      * Admin-Menü registrieren.
      */
     public function register_admin_menu()
-    {
-       error_log('add_menu in ADMINS');
+    {  
         add_menu_page(
             'Holzarten-Katalog',
             'Holzartenkatalog',
@@ -106,7 +105,7 @@ class HOLZKATALOG_Admins
      * Fundortverwaltung anzeigen.
      */
     public function fundorte_page()
-    {
+    {   return;
         if (!current_user_can('manage_options')) {
             wp_die('Keine Berechtigung.');
         }
