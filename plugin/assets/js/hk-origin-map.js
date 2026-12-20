@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     console.log(options)
 
-    const mapMaske = new MapMaske (map, [lat, lng], 'data/gemeinden.zip', km = 20)
+    const mapMaske = new MapMaske (map, [lat, lng], '/wp-content/data/gemeinden.zip', km = 20)
 
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
