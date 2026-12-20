@@ -40,6 +40,7 @@ class HOLZKATALOG_Fundortkarte
             ) {
                 $editurl = admin_url('admin.php?page=hk_settings_fundorte');
             }
+            error_log($editurl);
         }
         $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
         // hk-origin-map.js

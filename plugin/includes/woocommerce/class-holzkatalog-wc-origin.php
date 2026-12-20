@@ -294,7 +294,7 @@ class HOLZKATALOG_WC_Origin
         ) {
             return;
         }
-        error_log('WC_ORIGIN::enqueue_admin_scripts');
+        error_log('/////WC_ORIGIN::enqueue_admin_scripts');
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::ADMIN,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::HK_ADMIN,
