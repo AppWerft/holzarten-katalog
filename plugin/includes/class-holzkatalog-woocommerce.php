@@ -444,7 +444,7 @@ class HOLZKATALOG_WooCommerce
             wp_die(esc_html($result->get_error_message()));
         }
         $url = admin_url(
-            'admin.php?page=holzarten-katalog'
+            'admin.php?page=hk_kataloge'
         );
 
         wp_safe_redirect(
