@@ -167,7 +167,7 @@ class HOLZKATALOG_Admins
         $search = isset($_GET['s']) ? sanitize_text_field(wp_unslash($_GET['s'])) : '';
 
         $items = HOLZKATALOG_Catalog::get_all();
-
+        error_log(print_r($items,true));
         if ($search !== '') {
             $items = array_filter($items, function ($entry) use ($search) {
                 $text = implode(' ', [
