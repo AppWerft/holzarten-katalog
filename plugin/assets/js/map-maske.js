@@ -256,7 +256,7 @@ class MapMaske {
 
     const bounds = L.geoJSON(polygonCollection).getBounds();
     const mask = this.createMask(polygonCollection);
-
+const ratio = mask.properties.ratio;
     this.maskLayer?.remove();
 
     this.maskLayer = L.geoJSON(mask, {
