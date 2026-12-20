@@ -90,7 +90,7 @@ class HOLZKATALOG_Admins
      */
     public function register_admin_menu()
     {
-        error_log('add_menu in ADMINS');
+       /* error_log('add_menu in ADMINS');
         add_menu_page(
             'Holzarten-Katalog',
             'Holzartenkatalog',
@@ -99,7 +99,7 @@ class HOLZKATALOG_Admins
             [$this, 'admin_page'],
             'dashicons-palmtree',
             57  // magic: after woocommerce! 
-        );
+        );*/
     }
 
     /**
