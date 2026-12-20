@@ -1,5 +1,5 @@
 class MapMaske {
-  constructor(map, latlng, endpunkt, km = 30) {
+  constructor(map, latlng, endpunkt, km = 130) {
     this.map = map;
     this.latlng = latlng;
     this.endpunkt = endpunkt;
