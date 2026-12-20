@@ -26,24 +26,29 @@ class MapPingLayer {
     
   }
 
-  enableDrag() {
+enableDrag() {
     console.log("enableDrag aufgerufen", this.latlng);
+
+    const color = this.color.substring(0, 7);
+
     this.dragMarker = L.circleMarker(this.latlng, {
-      radius: 8,
-      color: this.color,
-      fillColor: this.color,
-      fillOpacity: 1,
-      weight: 2,
-      interactive: true,
+        radius: 8,
+        color: darkenColor(this.color, 0.75),
+        fillColor: color,
+        fillOpacity: 1,
+        opacity: 1,
+        weight: 2,
+        interactive: true,
     }).addTo(this.map);
+
     this.dragMarker.on("mousedown", () => {
-      this.map.dragging.disable();
+        this.map.dragging.disable();
     });
 
     this.dragMarker.on("mouseup", () => {
-      this.map.dragging.enable();
+        this.map.dragging.enable();
     });
-  }
+}
   ping() {
     const that = this;
 
