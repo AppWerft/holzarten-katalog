@@ -213,7 +213,7 @@ map._hkRefresh = () => {
   if (bounds.isValid()) {
     map.fitBounds(bounds, {
       padding: [padding, padding],
-      maxZoom: 14,
+      maxZoom: 12,
     });
   }
 };
@@ -223,18 +223,14 @@ map._hkRefresh();
 });
 
 // bei Tabwechsel erfrischen:
-document.addEventListener('change', (event) => {
-  console.log('change')
-    if (!event.target.matches('.hk-tabs input[type="radio"]')) {
-        return;
-    }
-  console.log('requestAnimationFrame')
+document.addEventListener("change", (event) => {
+  if (!event.target.matches('.hk-tabs input[type="radio"]')) return;
+
+  requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-        document.querySelectorAll('.leaflet-container').forEach(container => {
-            const map = container._leaflet_map; // falls du die Instanz dort hinterlegst
-            if (map) {
-                map.invalidateSize();
-            }
-        });
+      document.querySelectorAll('.leaflet-container').forEach(element => {
+        element._leaflet_map?._hkRefresh?.();
+      });
     });
+  });
 });
