@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     : null;
 
   // Im Admin-Editor mehr Platz für die Karte lassen
-  const padding = editurl ? 250 : 40;
+  const padding = editurl ? 300 : 40;
 
   const fundorte = JSON.parse(container.dataset.fundorte || "[]");
   const mapsettings = JSON.parse(container.dataset.mapsettings || "{}");
