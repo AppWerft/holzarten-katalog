@@ -23,8 +23,6 @@ class HOLZKATALOG_Admins
     }
     private function __construct()
     {
-        
-
         add_action(
             HOLZKATALOG_HOOKS::WP_ADMIN_ENQUEUE_SCRIPTS,
             [$this, 'enqueue_admin_assets']

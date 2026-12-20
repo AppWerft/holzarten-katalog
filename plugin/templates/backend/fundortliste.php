@@ -6,9 +6,7 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
-    <?php
-    HOLZKATALOG_Adminheader::render('Liste der Holzfundorte', 'Auf dieser Seite kann die Liste der Fundorte bearbeitet werden.')
-    ?>
+    
 
     <a href="<?php echo esc_url(
                     admin_url('admin.php?page=hk_settings_fundorte&new=1')
