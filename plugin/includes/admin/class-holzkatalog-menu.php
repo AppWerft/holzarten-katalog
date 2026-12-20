@@ -82,7 +82,7 @@ class HOLZKATALOG_Menu
         $assets = [
             'holzartenkatalog_page_hk_kataloge' => [
                 'hk-menu',
-                'hk-admin',
+                'admin',
             ],
             'holzartenkatalog_page_hk_darstellungen' => [
                 'hk-menu',
