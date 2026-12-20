@@ -199,8 +199,8 @@ final class HOLZKATALOG_CSS
     public const HK_FUNDORTKARTE = 'assets/css/hk-fundortkarte.css';
 }
 
-/*
-final class HOLZKATALOG_ASSETS
+
+final class HOLZKATALOG_JSCSS
 {
     private static function getCSS(string $handle): string
     {
@@ -233,4 +233,3 @@ final class HOLZKATALOG_ASSETS
         );
     }
 }
-*/
