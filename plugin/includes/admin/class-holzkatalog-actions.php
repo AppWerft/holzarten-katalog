@@ -309,7 +309,7 @@ error_log('HK TREE DEBUG: baumimage_file vorhanden = '
             $id ?: null
         );
 
-        $url = admin_url('admin.php?page=holzarten-katalog');
+        $url = admin_url('admin.php?page=hk_kataloge');
 
         if (is_wp_error($result) || $result === false) {
 
@@ -569,7 +569,7 @@ error_log('HK TREE DEBUG: baumimage_file vorhanden = '
 
         $result = HOLZKATALOG_Catalog::delete($id);
 
-        $url = admin_url('admin.php?page=holzarten-katalog');
+        $url = admin_url('admin.php?page=hk_kataloge');
 
         if (is_wp_error($result) || !$result) {
             wp_safe_redirect(
@@ -615,7 +615,7 @@ error_log('HK TREE DEBUG: baumimage_file vorhanden = '
             wp_die('Import abgebrochen: Ungültige Sicherheitsprüfung.');
         }
 
-        $url = admin_url('admin.php?page=holzarten-katalog');
+        $url = admin_url('admin.php?page=hk_kataloge');
 
         $file = [];
 

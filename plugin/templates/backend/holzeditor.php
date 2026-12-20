@@ -272,7 +272,7 @@ if (!defined('ABSPATH')) {
     <?php submit_button('Speichern'); ?>
 
     <a href="<?php echo esc_url(
-                    admin_url('admin.php?page=holzarten-katalog')
+                    admin_url('admin.php?page=hk_kataloge')
                 ); ?>" class="button">
         Abbrechen
     </a>

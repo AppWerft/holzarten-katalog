@@ -116,7 +116,7 @@ add_filter(
     'plugin_action_links_' . plugin_basename(__FILE__),
     function ($links) {
         $settings_url = admin_url(
-            'admin.php?page=holzarten-katalog'
+            'admin.php?page=hk_kataloge'
         );
 
         array_unshift(
