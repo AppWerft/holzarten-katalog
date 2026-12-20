@@ -1,0 +1,126 @@
+<?php
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+class HOLZKATALOG_Menu
+{
+    private static $instance = null;
+
+    private $menu = [
+        'hk_kataloge' => [
+            'title' => 'Kataloge',
+            'position' => 1,
+            'tabs' => [
+                'holz' => [
+                    'title' => 'Holzarten',
+                    'callback' => 'render_holz',
+                ],
+                'fundorte' => [
+                    'title' => 'Fundorte',
+                    'callback' => 'render_fundorte',
+                ],
+                'videos' => [
+                    'title' => 'Videos',
+                    'callback' => 'render_videos',
+                ],
+            ],
+        ],
+        'hk_darstellungen' => [
+            'title' => 'Darstellungen',
+            'position' => 2,
+            'tabs' => [
+                'holz' => [
+                    'title' => 'Holz',
+                    'callback' => 'render_holz_darstellung',
+                ],
+                'fundorte' => [
+                    'title' => 'Fundorte',
+                    'callback' => 'render_fundorte_darstellung',
+                ],
+            ],
+        ],
+    ];
+    public static function instance()
+    {
+        if (self::$instance === null) {
+            self::$instance = new self();
+        }
+        return self::$instance;
+    }
+
+    private function __construct()
+    {
+        foreach ($this->menu as $slug => $settings) {
+            add_submenu_page(
+                'holzarten-katalog',
+                $settings['title'],
+                $settings['title'],
+                'manage_options',
+                $slug,
+                [$this, 'render'],
+                $settings['position']
+            );
+        }
+    }
+
+    public function render()
+    {
+        $page = sanitize_key($_GET['page'] ?? '');
+
+        if (!isset($this->menu[$page])) {
+            return;
+        }
+
+        $tabs = $this->menu[$page]['tabs'];
+        $first = array_key_first($tabs);
+?>
+
+        <div class="wrap hk-tabs">
+
+            <?php foreach ($tabs as $slug => $settings): ?>
+
+                <input
+                    type="radio"
+                    name="hk-tab"
+                    id="hk-tab-<?php echo esc_attr($page . '_' . $slug); ?>"
+                    <?php checked($slug, $first); ?>>
+
+            <?php endforeach; ?>
+
+            <div class="hk-tab-labels">
+
+                <?php foreach ($tabs as $slug => $settings): ?>
+
+                    <label for="hk-tab-<?php echo esc_attr($page . '_' . $slug); ?>">
+                        <?php echo esc_html($settings['title']); ?>
+                    </label>
+
+                <?php endforeach; ?>
+
+            </div>
+
+            <div class="hk-tab-content">
+
+                <?php foreach ($tabs as $slug => $settings): ?>
+
+                    <section class="hk-panel hk-panel-<?php echo esc_attr($page . '_' . $slug); ?>">
+                        <?php
+                        $callback = $settings['callback'];
+
+                        if (is_callable([$this, $callback])) {
+                            $this->$callback();
+                        }
+                        ?>
+                    </section>
+
+                <?php endforeach; ?>
+
+            </div>
+
+        </div>
+
+<?php
+    }
+}

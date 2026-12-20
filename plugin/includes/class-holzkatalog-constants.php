@@ -61,7 +61,6 @@ final class HOLZKATALOG_STYLE_HANDLES
     public const ADMIN = 'holzkat-admin-css';
     public const FRONTEND = 'hk-frontend';
     public const MULTIIMAGEMARKER_EDITOR = 'multiimage-marker-editor';
-  
 }
 
 final class HOLZKATALOG_SCRIPT_HANDLES
@@ -88,12 +87,11 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const MULTIIMAGEMARKER = 'multiimagemarker';
     public const MULTIIMAGEMARKER_EDITOR = 'multiimagemarker-editor';
     public const PLAYBUTTONGENERATOR = 'playbuttongenerator';
-    public const COLORPICKER = 'vendor-jscolor'; 
-    public const TURF = 'vendor-turf'; 
-     public const ZIP = 'vendor-jszip';  
-     public const MAPMASKE = 'hk_mapmaske';  
-     public const MAPPINGLAYER = 'hk-map-pinglayer';
-    
+    public const COLORPICKER = 'vendor-jscolor';
+    public const TURF = 'vendor-turf';
+    public const ZIP = 'vendor-jszip';
+    public const MAPMASKE = 'hk_mapmaske';
+    public const MAPPINGLAYER = 'hk-map-pinglayer';
 }
 
 final class HOLZKATALOG_SETTINGSGROUP
@@ -148,9 +146,7 @@ final class HOLZKATALOG_OPTIONS
     public const PLAYBUTTON = 'hk_playbutton_options';
     public const ONLYAREA  = 'hk-map-onlyarea';
     public const MASKENFARBE  = 'hk-map-maskenfarbe';
-    public const GEOJSON = 'geojsonendpunkt'; 
-    
-    
+    public const GEOJSON = 'geojsonendpunkt';
 }
 
 final class HOLZKATALOG_JS
@@ -175,23 +171,23 @@ final class HOLZKATALOG_JS
     public const HK_MAKING_OF_EDITOR = 'assets/js/hk-makingof-editor.js';
     public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
     public const MULTIIMAGEMARKER_EDITOR = 'assets/js/multiimage-marker-editor.js';
-    public const PLAYBUTTONGENERATOR = 'assets/js/playbutton-generator.js';  
-    public const COLORPICKER = 'assets/vendor/jscolor.js';  
-   public const TURF = 'assets/vendor/turf.min.js';  
-   public const ZIP = 'assets/vendor/jszip.min.js';  
+    public const PLAYBUTTONGENERATOR = 'assets/js/playbutton-generator.js';
+    public const COLORPICKER = 'assets/vendor/jscolor.js';
+    public const TURF = 'assets/vendor/turf.min.js';
+    public const ZIP = 'assets/vendor/jszip.min.js';
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
     public const FRONTEND = 'assets/js/hk-frontend.js';
     public const MULTIIMAGEMARKER = 'assets/js/multiimagemarker.js';
     public const MAPMASKE = 'assets/js/map-maske.js';
-    public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';  
-    public const GEOJSONENDPOINTGEMEINDEN = HOLZKATALOG_PLUGIN_PATH . 'data/gemeinden.json'; 
-      
+    public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';
+    public const GEOJSONENDPOINTGEMEINDEN = HOLZKATALOG_PLUGIN_PATH . 'data/gemeinden.json';
 }
 
 final class HOLZKATALOG_CSS
-{ public const MULTIIMAGEMARKER_EDITOR = 'assets/css/multiimage-marker-editor.css';
-   
+{
+    public const MULTIIMAGEMARKER_EDITOR = 'assets/css/multiimage-marker-editor.css';
+
     public const FRONTEND_HOLZARTEN = 'assets/css/frontend-holzarten.css';
     public const HK_ADMIN = 'assets/css/hk-admin.css';
     public const ADMIN_HOLZARTEN_GEOSETTINGS = 'assets/css/admin-holzarten-geosettings.css';
@@ -201,4 +197,39 @@ final class HOLZKATALOG_CSS
     public const ADMIN = 'assets/css/admin.css';
     public const FRONTEND = 'assets/css/hk-frontend.css';
     public const HK_FUNDORTKARTE = 'assets/css/hk-fundortkarte.css';
+}
+
+
+final class HOLZKATALOG_ASSETS
+{
+    private static function getCSS(string $handle): string
+    {
+        return HOLZKATALOG_PLUGIN_URL . 'assets/css/' . $handle . '.css';
+    }
+
+    private static function getJS(string $handle): string
+    {
+        return HOLZKATALOG_PLUGIN_URL . 'assets/js/' . $handle . '.js';
+    }
+
+    public static function enqueue(
+        string $handle,
+        array $dependencies = []
+    ): void {
+
+        wp_enqueue_style(
+            $handle,
+            self::getCSS($handle),
+            $dependencies,
+            HOLZKATALOG_VERSION
+        );
+
+        wp_enqueue_script(
+            $handle,
+            self::getJS($handle),
+            $dependencies,
+            HOLZKATALOG_VERSION,
+            true
+        );
+    }
 }
