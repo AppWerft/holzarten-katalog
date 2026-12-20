@@ -291,10 +291,10 @@ class MapMaske {
     const height = Math.min(width / ratio, maxHeight);
 
     container.style.height = `${height}px`;
-    container.style.border = "1px dotted red";
+    //container.style.border = "1px dotted red";
     console.log(container.style.width + "x" + container.style.height);
     this.map.fitBounds(bounds, {
-      padding: [15, 15],
+      padding: [0,0],
       maxZoom: 16,
     });
 
