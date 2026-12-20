@@ -267,18 +267,35 @@ class MapMaske {
         fillOpacity: 1,
       },
     }).addTo(this.map);
-    container.style.height="999px"
+    this.maskLayer = L.geoJSON(mask, {
+      style: {
+        color: this.maskenfarbe,
+        weight: 0,
+        fillColor: this.maskenfarbe,
+        fillOpacity: 1,
+      },
+    }).addTo(this.map);
+
+    const container = this.map.getContainer();
+
+    // 1. Initial ausreichend große Karte
     container.style.width = "100%";
-    container.style.height = `${Math.min(height, maxHeight)}px`;
+    container.style.height = "999px";
 
     this.map.invalidateSize();
+
     this.map.fitBounds(bounds, {
       padding: [100, 15],
       maxZoom: 13,
     });
 
-    this.map.once("moveend", () => {
-      this.map.setTileLayerOpacity(1);
-    });
+    // 2. Endgültige Höhe anhand des Polygonverhältnisses
+    const width = container.clientWidth;
+    const maxHeight = 500;
+    const height = Math.min(width / ratio, maxHeight);
+
+    container.style.height = `${height}px`;
+
+    this.map.invalidateSize();
   }
 }
