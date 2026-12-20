@@ -59,8 +59,10 @@ class MapPingLayer {
     }
   }
   setPosition(latlng) {
-    console.log(latlng)
-    this.latlng = latlng;
+    console.log(latlng);
+  
+    if (Array.isArray(latlng)) this.latlng = latlng;
+    else if (typeof latlng == "object") this.latlng = [latlng.lat, latlng.lng];
     if (this.timer !== null) {
       this.ping();
     }
@@ -74,7 +76,7 @@ class MapPingLayer {
 
     this.options.opacityRange = [α, 0];
     this.layer.options.opacityRange = [α, 0];
-    console.log('α',α)
+    console.log("α", α);
     this.layer.data().forEach((ping) => {
       ping.c
         .attr("fill", color.substring(0, 7))
