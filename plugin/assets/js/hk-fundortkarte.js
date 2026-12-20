@@ -27,8 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const map = L.map(container, {
     zoomControl: false,
     scrollWheelZoom: !!Number(mapsettings.allow_zoom),
-    dragging: !!Number(mapsettings.allow_pan),
-  }).setView([53, 10], 6);
+    dragging: !!editurl || !!Number(mapsettings.allow_pan),
+}).setView([53, 10], 6);
 
   map.getContainer()._leaflet_map = map;
 
@@ -196,7 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
           opacity: 1,
         })
         .bindPopup(html, {
-          autoPan: false,
+          autoPan: true,
         })
         .addTo(map);
 
