@@ -83,6 +83,7 @@ class HOLZKATALOG_Menu
             'holzartenkatalog_page_hk_kataloge' => [
                 'hk-menu',
                 'admin',
+                'admin-holzarten-katalog'
             ],
             'holzartenkatalog_page_hk_darstellungen' => [
                 'hk-menu',
