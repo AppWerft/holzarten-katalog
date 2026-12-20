@@ -23,13 +23,7 @@ class MapPingLayer {
     };
     this.layer = L.pingLayer(this.options).addTo(this.map);
     if (this.options.autostart) this.start();
-    this.dragMarker.on("mousedown", () => {
-      this.map.dragging.disable();
-    });
-
-    this.dragMarker.on("mouseup", () => {
-      this.map.dragging.enable();
-    });
+    
   }
 
   enableDrag() {
@@ -42,6 +36,13 @@ class MapPingLayer {
       weight: 2,
       interactive: true,
     }).addTo(this.map);
+    this.dragMarker.on("mousedown", () => {
+      this.map.dragging.disable();
+    });
+
+    this.dragMarker.on("mouseup", () => {
+      this.map.dragging.enable();
+    });
   }
   ping() {
     const that = this;
