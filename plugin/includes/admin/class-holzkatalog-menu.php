@@ -86,7 +86,8 @@ class HOLZKATALOG_Menu
         HOLZKATALOG_ENQUEUE::add('hk-menu');
     }
     public function render()
-    {   HOLZKATALOG_Adminheader::render('Kataloge','Hier können die Daten, die den Shop anreichern, eingepflegt werden');
+    {
+        HOLZKATALOG_Adminheader::render('Kataloge', 'Hier können die Daten, die den Shop anreichern, eingepflegt werden');
         $page = sanitize_key($_GET['page'] ?? '');
 
         if (!isset($this->menu[$page])) {
@@ -128,7 +129,10 @@ class HOLZKATALOG_Menu
                     <section class="hk-panel hk-panel-<?php echo esc_attr($page . '_' . $slug); ?>">
                         <?php
                         $callback = $settings['callback'];
-error_log($callback);
+                        error_log('Callback: ' . $callback);
+                        error_log('Callable: ' . (is_callable([$this, $callback]) ? 'ja' : 'nein'));
+
+                       
                         if (is_callable([$this, $callback])) {
                             $this->$callback();
                         } else error_log('kein callback');
@@ -144,10 +148,10 @@ error_log($callback);
 <?php
     }
 
-    private function render_holz() {
-    error_log('render_holz');     
-    HOLZKATALOG_Admins::instance()->admin_page(); 
-
+    private function render_holz()
+    {
+        error_log('render_holz');
+        HOLZKATALOG_Admins::instance()->admin_page();
     }
     private function render_fundorte() {}
     private function render_videos() {}
