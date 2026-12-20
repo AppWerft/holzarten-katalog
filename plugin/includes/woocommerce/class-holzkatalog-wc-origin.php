@@ -461,6 +461,7 @@ class HOLZKATALOG_WC_Origin
        
             ];
         $json = esc_attr(wp_json_encode($options));
+        error_log('///////////////////////////////////');
         error_log($json);
         return '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
