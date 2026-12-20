@@ -287,9 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // --------------------------------------------------
 
       searchInput.addEventListener("input", () => {
-        clearPing();
-        clearTimeout(searchTimer);
-
+       
         const searchTerm = searchInput.value.trim();
 
         if (searchTerm.length < 3) {
