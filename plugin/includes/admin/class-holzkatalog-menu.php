@@ -123,4 +123,10 @@ class HOLZKATALOG_Menu
 
 <?php
     }
+
+    private function render_holz() {}
+    private function render_fundorte() {}
+    private function render_videos() {}
+    private function render_holz_darstellung() {}
+    private function render_fundorte_darstellung() {}
 }
