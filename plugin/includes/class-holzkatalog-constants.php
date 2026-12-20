@@ -217,19 +217,26 @@ final class HOLZKATALOG_ENQUEUE
         array $dependencies = []
     ): void {
 
-        wp_enqueue_style(
-            $handle,
-            self::getCSS($handle),
-            $dependencies,
-            HOLZKATALOG_VERSION
-        );
+        $css = HOLZKATALOG_PLUGIN_DIR . 'assets/css/' . $handle . '.css';
+        $js  = HOLZKATALOG_PLUGIN_DIR . 'assets/js/' . $handle . '.js';
 
-        wp_enqueue_script(
-            $handle,
-            self::getJS($handle),
-            $dependencies,
-            HOLZKATALOG_VERSION,
-            true
-        );
+        if (file_exists($css)) {
+            wp_enqueue_style(
+                $handle,
+                self::getCSS($handle),
+                $dependencies,
+                HOLZKATALOG_VERSION
+            );
+        }
+
+        if (file_exists($js)) {
+            wp_enqueue_script(
+                $handle,
+                self::getJS($handle),
+                $dependencies,
+                HOLZKATALOG_VERSION,
+                true
+            );
+        }
     }
 }
