@@ -1,4 +1,3 @@
-
 class MapMaske {
   constructor(map, latlng, endpunkt, km = 20) {
     this.map = map;
@@ -129,7 +128,6 @@ class MapMaske {
       }
 
       this.render();
-
     } catch (error) {
       console.error("GeoJSON-Ladefehler:", error);
     }
@@ -149,6 +147,7 @@ class MapMaske {
     ];
 
     const holes = [];
+    const bounds = L.latLngBounds([]);
 
     const features =
       geojson.type === "FeatureCollection" ? geojson.features : [geojson];
@@ -158,16 +157,44 @@ class MapMaske {
 
       if (geometry.type === "Polygon") {
         holes.push(...geometry.coordinates);
+
+        geometry.coordinates.forEach((ring) => {
+          ring.forEach(([lng, lat]) => {
+            bounds.extend([lat, lng]);
+          });
+        });
       } else if (geometry.type === "MultiPolygon") {
         geometry.coordinates.forEach((polygon) => {
           holes.push(...polygon);
+
+          polygon.forEach((ring) => {
+            ring.forEach(([lng, lat]) => {
+              bounds.extend([lat, lng]);
+            });
+          });
         });
       }
     });
 
+    // Boundingbox in Meter umrechnen
+    const sw = bounds.getSouthWest();
+    const ne = bounds.getNorthEast();
+
+    const width = L.CRS.EPSG3857.distance(
+      L.latLng(sw.lat, sw.lng),
+      L.latLng(sw.lat, ne.lng),
+    );
+
+    const height = L.CRS.EPSG3857.distance(
+      L.latLng(sw.lat, sw.lng),
+      L.latLng(ne.lat, sw.lng),
+    );
+
+    const ratio = width / height;
+
     return {
       type: "Feature",
-      properties: {},
+      properties: { ratio },
       geometry: {
         type: "Polygon",
         coordinates: [outerRing, ...holes],
@@ -188,8 +215,6 @@ class MapMaske {
   }
 
   setMaskenfarbe(farbe) {
-     console.log("Neue Maskenfarbe:", farbe);
-  console.log("MaskLayer:", this.maskLayer);
     this.maskenfarbe = farbe;
 
     if (this.maskLayer) {
@@ -242,7 +267,11 @@ class MapMaske {
         fillOpacity: 1,
       },
     }).addTo(this.map);
+    container.style.height="999px"
+    container.style.width = "100%";
+    container.style.height = `${Math.min(height, maxHeight)}px`;
 
+    this.map.invalidateSize();
     this.map.fitBounds(bounds, {
       padding: [100, 15],
       maxZoom: 13,
