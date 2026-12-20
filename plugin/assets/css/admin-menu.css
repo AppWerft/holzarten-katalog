@@ -1,7 +1,7 @@
 .hk-tabs > input[type="radio"] {
     display: none !important;
 }
-
+body {opacity:0.1}
 
 
 .hk-tabs {

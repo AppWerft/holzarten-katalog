@@ -227,14 +227,14 @@ final class HOLZKATALOG_ENQUEUE
         error_log($js);
         error_log($css);
         
-        if (file_exists($css)) {
+        if (is_file($css)) {
             wp_enqueue_style(
                 $handle,
                 self::getCSS($handle),
                 $dependencies,
                 HOLZKATALOG_VERSION
             );
-            error_log('css addiert');
+            
         }
 
         if (file_exists($js)) {
