@@ -206,7 +206,7 @@ class HOLZKATALOG_MakingOf
                 'hkMakingOf',
                 $player_config
             );
-            error_log(print_r($player_config, true));
+            
             $items = self::get_all();
 
             include HOLZKATALOG_PLUGIN_DIR .

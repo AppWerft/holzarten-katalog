@@ -57,12 +57,15 @@ class HOLZKATALOG_Menu
             'admin_enqueue_scripts',
             [$this, 'enqueue_assets']
         );
-        error_log(
-            'Request: ' . ($_SERVER['REQUEST_URI'] ?? 'CLI')
-                . ' | Hook: ' . current_filter()
-                . ' | Zeit: ' . microtime(true)
-        );
+         add_action('admin_menu', [$this, 'remove_duplicate_menu'], 99);
     }
+    public function remove_duplicate_menu(): void
+{
+    remove_submenu_page(
+        'holzarten-katalog',
+        'holzarten-katalog'
+    );
+}
     public function register_menu()
     {
         foreach ($this->menu as $slug => $settings) {
