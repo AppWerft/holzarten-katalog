@@ -167,7 +167,7 @@ class HOLZKATALOG_Admins
         $search = isset($_GET['s']) ? sanitize_text_field(wp_unslash($_GET['s'])) : '';
 
         $items = HOLZKATALOG_Catalog::get_all();
-       
+
         if ($search !== '') {
             $items = array_filter($items, function ($entry) use ($search) {
                 $text = implode(' ', [
@@ -179,107 +179,102 @@ class HOLZKATALOG_Admins
                 return stripos($text, $search) !== false;
             });
         }
+        echo 'div class="wrap"';
 
+        HOLZKATALOG_Adminheader::render(
+            'Liste der Holzarten',
+            'Auf dieser Seite kann die Liste der Holzarten bearbeitet werden.'
+        );
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
+        if (isset($_GET['saved'])) {
+            echo '<div class="notice notice-success is-dismissible">';
+            echo '<p>Die Holzart wurde gespeichert.</p>';
+            echo '</div>';
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
+        if (isset($_GET['deleted'])) {
+            echo '<div class="notice notice-success is-dismissible">';
+            echo '<p>Die Holzart wurde gelöscht.</p>';
+            echo '</div>';
+        }
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET
+        if (isset($_GET['error'])) {
+            echo '<div class="notice notice-error">';
+            echo '<p>Die Aktion konnte nicht ausgeführt werden.</p>';
+            echo '</div>';
+        }
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
+        if (isset($_GET['imported'])) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
+            $count = absint(wp_unslash($_GET['imported']));
+            echo '<div class="notice notice-success is-dismissible">';
+            echo '<p>' . esc_html(
+                $count . ' Holzarten wurden erfolgreich importiert.'
+            ) . '</p>';
+            echo '</div>';
+        }
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
+        if (isset($_GET['import_error'])) {
+            $errors = [
+                'upload'           => 'Keine gültige ZIP-Datei hochgeladen.',
+                'type'             => 'Es wurde keine ZIP-Datei ausgewählt.',
+                'zip_missing'      => 'Die PHP-Erweiterung ZipArchive ist nicht verfügbar.',
+                'archive_missing'  => 'Die ZIP-Datei wurde nicht gefunden oder ist nicht lesbar.',
+                'zip_open'         => 'Das ZIP-Archiv konnte nicht geöffnet werden.',
+                'catalog_missing'  => 'Im Archiv fehlt catalog.json.',
+                'catalog_invalid'  => 'Die catalog.json ist ungültig.',
+                'json_invalid'     => 'Eine JSON-Datei im Archiv ist ungültig.',
+                'directory'        => 'Das Datenverzeichnis konnte nicht angelegt werden.',
+                'backup_directory' => 'Das Backup-Verzeichnis konnte nicht angelegt werden.',
+                'backup_file'      => 'Eine Katalogdatei konnte nicht gesichert werden.',
+                'backup_images'    => 'Das Bilder-Backup-Verzeichnis konnte nicht angelegt werden.',
+                'backup_scan'      => 'Das Bilderverzeichnis konnte nicht gelesen werden.',
+                'backup_image'     => 'Ein vorhandenes Bild konnte nicht gesichert werden.',
+                'write_json'       => 'Eine JSON-Datei konnte nicht gespeichert werden.',
+                'image_write'      => 'Ein geprüftes Bild konnte nicht gespeichert werden.',
+                'zip_entries'      => 'Das Archiv enthält keine Dateien oder zu viele Einträge.',
+                'zip_entry_invalid' => 'Ein Archiveintrag ist ungültig.',
+                'zip_duplicate'    => 'Das Archiv enthält doppelte Dateinamen.',
+                'zip_symlink'      => 'Das Archiv enthält einen nicht erlaubten symbolischen Link.',
+                'zip_too_large'    => 'Das Archiv oder ein Eintrag ist zu groß.',
+                'json_too_large'   => 'Eine JSON-Datei im Archiv ist zu groß.',
+                'zip_read'         => 'Eine Datei im Archiv konnte nicht gelesen werden.',
+                'zip_path'         => 'Das Archiv enthält einen nicht erlaubten Dateipfad.',
+                'image_name'       => 'Das Archiv enthält einen ungültigen Bilddateinamen.',
+                'image_empty'      => 'Das Archiv enthält eine leere Bilddatei.',
+                'image_read'       => 'Ein Bild im Archiv konnte nicht gelesen werden.',
+                'image_validation_unavailable' => 'Die Bildprüfung ist auf diesem Server nicht verfügbar.',
+                'image_type'       => 'Eine Datei ist kein gültiges JPEG-, PNG- oder WebP-Bild.',
+                'catalog_item_invalid' => 'Der Katalog enthält einen ungültigen Eintrag.',
+                'catalog_image_reference' => 'Der Katalog enthält einen ungültigen Bilddateinamen.',
+                'import_failed'    => 'Der Import konnte nicht abgeschlossen werden.',
+            ];
+
+            $error = sanitize_key(
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET
+                wp_unslash($_GET['import_error'])
+            );
+
+            echo '<div class="notice notice-error">';
+            echo '<p>Der Import ist fehlgeschlagen. ';
+
+            if (isset($errors[$error])) {
+                echo esc_html($errors[$error]);
+            }
+
+            echo '</p></div>';
+        }
 ?>
 
-        XX<div class="wrap">
+        <?php
 
-            <?php
-
-            HOLZKATALOG_Adminheader::render(
-                'Liste der Holzarten',
-                'Auf dieser Seite kann die Liste der Holzarten bearbeitet werden.'
-            );
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
-            if (isset($_GET['saved'])) {
-                echo '<div class="notice notice-success is-dismissible">';
-                echo '<p>Die Holzart wurde gespeichert.</p>';
-                echo '</div>';
-            }
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
-            if (isset($_GET['deleted'])) {
-                echo '<div class="notice notice-success is-dismissible">';
-                echo '<p>Die Holzart wurde gelöscht.</p>';
-                echo '</div>';
-            }
-
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET
-            if (isset($_GET['error'])) {
-                echo '<div class="notice notice-error">';
-                echo '<p>Die Aktion konnte nicht ausgeführt werden.</p>';
-                echo '</div>';
-            }
-
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
-            if (isset($_GET['imported'])) {
-                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
-                $count = absint(wp_unslash($_GET['imported']));
-                echo '<div class="notice notice-success is-dismissible">';
-                echo '<p>' . esc_html(
-                    $count . ' Holzarten wurden erfolgreich importiert.'
-                ) . '</p>';
-                echo '</div>';
-            }
-
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
-            if (isset($_GET['import_error'])) {
-                $errors = [
-                    'upload'           => 'Keine gültige ZIP-Datei hochgeladen.',
-                    'type'             => 'Es wurde keine ZIP-Datei ausgewählt.',
-                    'zip_missing'      => 'Die PHP-Erweiterung ZipArchive ist nicht verfügbar.',
-                    'archive_missing'  => 'Die ZIP-Datei wurde nicht gefunden oder ist nicht lesbar.',
-                    'zip_open'         => 'Das ZIP-Archiv konnte nicht geöffnet werden.',
-                    'catalog_missing'  => 'Im Archiv fehlt catalog.json.',
-                    'catalog_invalid'  => 'Die catalog.json ist ungültig.',
-                    'json_invalid'     => 'Eine JSON-Datei im Archiv ist ungültig.',
-                    'directory'        => 'Das Datenverzeichnis konnte nicht angelegt werden.',
-                    'backup_directory' => 'Das Backup-Verzeichnis konnte nicht angelegt werden.',
-                    'backup_file'      => 'Eine Katalogdatei konnte nicht gesichert werden.',
-                    'backup_images'    => 'Das Bilder-Backup-Verzeichnis konnte nicht angelegt werden.',
-                    'backup_scan'      => 'Das Bilderverzeichnis konnte nicht gelesen werden.',
-                    'backup_image'     => 'Ein vorhandenes Bild konnte nicht gesichert werden.',
-                    'write_json'       => 'Eine JSON-Datei konnte nicht gespeichert werden.',
-                    'image_write'      => 'Ein geprüftes Bild konnte nicht gespeichert werden.',
-                    'zip_entries'      => 'Das Archiv enthält keine Dateien oder zu viele Einträge.',
-                    'zip_entry_invalid' => 'Ein Archiveintrag ist ungültig.',
-                    'zip_duplicate'    => 'Das Archiv enthält doppelte Dateinamen.',
-                    'zip_symlink'      => 'Das Archiv enthält einen nicht erlaubten symbolischen Link.',
-                    'zip_too_large'    => 'Das Archiv oder ein Eintrag ist zu groß.',
-                    'json_too_large'   => 'Eine JSON-Datei im Archiv ist zu groß.',
-                    'zip_read'         => 'Eine Datei im Archiv konnte nicht gelesen werden.',
-                    'zip_path'         => 'Das Archiv enthält einen nicht erlaubten Dateipfad.',
-                    'image_name'       => 'Das Archiv enthält einen ungültigen Bilddateinamen.',
-                    'image_empty'      => 'Das Archiv enthält eine leere Bilddatei.',
-                    'image_read'       => 'Ein Bild im Archiv konnte nicht gelesen werden.',
-                    'image_validation_unavailable' => 'Die Bildprüfung ist auf diesem Server nicht verfügbar.',
-                    'image_type'       => 'Eine Datei ist kein gültiges JPEG-, PNG- oder WebP-Bild.',
-                    'catalog_item_invalid' => 'Der Katalog enthält einen ungültigen Eintrag.',
-                    'catalog_image_reference' => 'Der Katalog enthält einen ungültigen Bilddateinamen.',
-                    'import_failed'    => 'Der Import konnte nicht abgeschlossen werden.',
-                ];
-
-                $error = sanitize_key(
-                    // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET
-                    wp_unslash($_GET['import_error'])
-                );
-
-                echo '<div class="notice notice-error">';
-                echo '<p>Der Import ist fehlgeschlagen. ';
-
-                if (isset($errors[$error])) {
-                    echo esc_html($errors[$error]);
-                }
-
-                echo '</p></div>';
-            }
-            ?>
-
-            <?php
-
-            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
-            if ($item || isset($_GET['new'])) $this->render_holzeditor($item);
-            else $this->render_holzliste($items, $search);
-            ?>
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
+        if ($item || isset($_GET['new'])) $this->render_holzeditor($item);
+        else $this->render_holzliste($items, $search);
+        ?>
         </div>
     <?php
     }
