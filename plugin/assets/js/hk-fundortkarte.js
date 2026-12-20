@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return;
   }
- 
+
   const multiImageMarkers = [];
   const circleMarkers = [];
 
@@ -119,9 +119,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const urnenanzahl = fundort.products.length;
     let html = "Inhalt des Popups";
 
-const productsHtml = fundort.products
-  .map(
-    (product) => `
+    const productsHtml = fundort.products
+      .map(
+        (product) => `
       <a href="${product.url}" title="${product.name}">
         <img
           src="${product.image || urneUrl}"
@@ -129,12 +129,12 @@ const productsHtml = fundort.products
           loading="lazy"
         >
       </a>`,
-  )
-  .join("");
+      )
+      .join("");
 
-const urnenanzahl = fundort.products.length;
+    const urnenanzahl = fundort.products.length;
 
-html = `
+    html = `
   <b>${fundort.name}</b>
 
   <div class="hk-fundort-urnen hk-produktanzeige">
@@ -159,8 +159,6 @@ html = `
   }
 `;
 
-      
-    
     if (fundort.products.length) {
       let marker = L.multiImageMarker(
         [fundort.lat, fundort.lng],
@@ -188,7 +186,7 @@ html = `
       circleMarkers.push(marker);
     }
   });
-  
+
   // Karte hinschieben:
 
   if (bounds.isValid()) {
