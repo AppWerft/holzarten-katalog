@@ -120,7 +120,7 @@ class HOLZKATALOG_Assets
         );
 
        
-
+/*
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
@@ -129,7 +129,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION,
             true
         );
-
+*/
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::GEOSETTINGS,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
