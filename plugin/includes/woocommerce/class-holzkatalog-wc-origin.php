@@ -294,7 +294,6 @@ class HOLZKATALOG_WC_Origin
         ) {
             return;
         }
-        error_log('/////WC_ORIGIN::enqueue_admin_scripts');
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::ADMIN,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::HK_ADMIN,
@@ -462,7 +461,7 @@ class HOLZKATALOG_WC_Origin
        
             ];
         $json = esc_attr(wp_json_encode($options));
-
+        error_log($json);
         return '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
