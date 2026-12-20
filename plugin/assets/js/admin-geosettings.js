@@ -294,3 +294,19 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 });
+
+// bei tabwechsel erfrischen:
+document.addEventListener('change', (event) => {
+    if (!event.target.matches('.hk-tabs input[type="radio"]')) {
+        return;
+    }
+
+    requestAnimationFrame(() => {
+        document.querySelectorAll('.leaflet-container').forEach(container => {
+            const map = container._leaflet_map; // falls du die Instanz dort hinterlegst
+            if (map) {
+                map.invalidateSize();
+            }
+        });
+    });
+});
