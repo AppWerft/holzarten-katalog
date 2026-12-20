@@ -11,7 +11,7 @@ class HOLZKATALOG_Settings
         return self::$instance;
     }
     public static function init()
-    {
+    {   error_log('HOLZKATALOG_Settings::init');
         add_action('admin_menu', [self::class, 'add_menu']);
         add_action('admin_init', [self::class, 'register_settings']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_scripts']);
@@ -84,7 +84,7 @@ class HOLZKATALOG_Settings
 
     public static function enqueue_scripts($hook)
     {
-        error_log('================================');
+        error_log('========Switch case   =========');
         error_log('========= Hook in ……settings ' . $hook);
 
         switch ($hook) {
@@ -170,10 +170,11 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_Assets::enqueue_frontend();
                 HOLZKATALOG_Assets::enqueue_admin($hook);
                 break;
+
             // hk-fundortkarte.js
             case 'holzartenkatalog_page_hk_kataloge':
-            case 'index.php':
-                error_log(' // hk-fundortkarte.js');
+            
+                error_log(' !!!! holzartenkatalog_page_hk_kataloge');
                 HOLZKATALOG_Assets::enqueue_frontend();
                 HOLZKATALOG_Assets::enqueue_admin($hook);
                 wp_enqueue_script(
