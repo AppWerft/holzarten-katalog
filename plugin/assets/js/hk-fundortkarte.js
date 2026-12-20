@@ -203,15 +203,23 @@ map.getContainer()._leaflet_map = map;
     }
   });
 
-  // Kartenausschnitt an die Fundorte anpassen
+  // Kartenansicht aktualisieren
+map._hkRefresh = () => {
+  map.invalidateSize({
+    pan: false,
+    animate: false
+  });
+
   if (bounds.isValid()) {
     map.fitBounds(bounds, {
       padding: [padding, padding],
       maxZoom: 14,
     });
-  } else {
-    console.warn("Bounds not valid");
   }
+};
+
+// Erste Darstellung
+map._hkRefresh();
 });
 
 // bei Tabwechsel erfrischen:
