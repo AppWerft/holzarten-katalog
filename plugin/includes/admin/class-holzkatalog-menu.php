@@ -131,7 +131,7 @@ class HOLZKATALOG_Menu
 
                         if (is_callable([$this, $callback])) {
                             $this->$callback();
-                        }
+                        } else error_log('kein callback');
                         ?>
                     </section>
 
