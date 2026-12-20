@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
           animate: false,
         });
 
-        requestAnimationFrame(() => startPing(position));
+       // requestAnimationFrame(() => startPing(position));
       }
 
       // --------------------------------------------------
