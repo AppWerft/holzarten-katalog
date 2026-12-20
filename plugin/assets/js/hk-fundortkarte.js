@@ -159,12 +159,7 @@ html = `
   }
 `;
 
-      html = `
-    <div class="hk-fundort-popup">
-        <b>${fundort.name}</b>
-        <ul>${productsHtml}</ul>
-    </div>
-`;
+      
     }
     if (fundort.products.length) {
       let marker = L.multiImageMarker(
