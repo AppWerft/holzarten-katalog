@@ -1,6 +1,7 @@
 class MapPingLayer {
   constructor(map, latlng, interval = 3000, options = {}) {
     this.map = map;
+    console.log(options)
     this.editable = !!options.editable;
     this.dragMarker = null;
     this.latlng = latlng;
