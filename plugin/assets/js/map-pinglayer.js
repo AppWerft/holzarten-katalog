@@ -63,6 +63,7 @@ class MapPingLayer {
     if (this.timer !== null) {
       this.ping();
     }
+    this.start();
   }
   setColor(color) {
     this.color = color;
