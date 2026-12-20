@@ -1,6 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  
-
   document.querySelectorAll(".geopositions_map").forEach((mapContainer) => {
     const [lat, lng] = mapContainer.dataset.geo.split(",").map(Number);
 
@@ -27,7 +25,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // Karte initialisieren
     // --------------------------------------------------
 
-    const map = L.map(mapContainer).setView([lat, lng], zoom);
+    const map = L.map(mapContainer, {
+      zoomSnap: 0.1,
+      zoomDelta: 0.1,
+    }).setView([lat, lng], zoom);
 
     L.tileLayer.provider(tileProvider).addTo(map);
 

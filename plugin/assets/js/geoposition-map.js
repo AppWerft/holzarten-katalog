@@ -17,6 +17,8 @@ jQuery('.geopositions_map').each(function () {
     const map = L.map($mapContainer[0], {
         zoomControl: false,
         dragging: false,
+        zoomSnap: 0.1,
+    zoomDelta: 0.1,
         scrollWheelZoom: false,
         doubleClickZoom: false,
         touchZoom: false,
