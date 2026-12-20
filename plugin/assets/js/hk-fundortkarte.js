@@ -123,18 +123,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Produktbilder für das Popup erzeugen
     const productsHtml = products
-      .map(
-        (product) => `
-          <a href="${product.url}" title="${product.name}">
-            <img
-              src="${product.image || urneUrl}"
-              alt="${product.name}"
-              style="width:150px"
-              loading="lazy"
-            >
-          </a>`,
-      )
-      .join("");
+  .map(
+    (product) => `
+      <a class="hk-fundort-produkt"
+         href="${product.url}"
+         title="${product.name}">
+        <img
+          src="${product.image || urneUrl}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+        <span>${product.name}</span>
+      </a>`,
+  )
+  .join("");
 
     const urnenanzahl = products.length;
 
