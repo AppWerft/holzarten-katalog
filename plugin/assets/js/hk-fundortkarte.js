@@ -129,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <img
               src="${product.image || urneUrl}"
               alt="${product.name}"
+              style="width:60px"
               loading="lazy"
             >
           </a>`,
