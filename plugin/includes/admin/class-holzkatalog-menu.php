@@ -52,6 +52,10 @@ class HOLZKATALOG_Menu
 
     private function __construct()
     {
+         add_action('admin_menu', [$this, 'register_menu']);
+        
+    }
+    public function register_menu() {
         foreach ($this->menu as $slug => $settings) {
             add_submenu_page(
                 'holzarten-katalog',
@@ -64,7 +68,6 @@ class HOLZKATALOG_Menu
             );
         }
     }
-
     public function render()
     {
         $page = sanitize_key($_GET['page'] ?? '');
