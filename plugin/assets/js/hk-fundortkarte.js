@@ -27,57 +27,73 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollWheelZoom: !!Number(mapsettings.allow_zoom),
     dragging: !!Number(mapsettings.allow_pan),
   }).setView([53, 10], 6);
-map.getContainer()._leaflet_map = map;    
+  map.getContainer()._leaflet_map = map;
+  requestAnimationFrame(() => {
+    requestAnimationFrame(refreshMap);
+  });
   L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
 
   // Admin-Editor nur bei vorhandener Bearbeitungs-URL initialisieren
-  if (editurl && L.control.multiImageMarkerEditor) {
-    L.control
-      .multiImageMarkerEditor({
-        position: "topright",
+  function refreshMap() {
+    map.invalidateSize({
+      pan: false,
+      animate: false,
+    });
 
-        // Gespeicherte Einstellungen übernehmen
-        multiimage: mapsettings.multiimage,
-        nichtfundort: mapsettings.nichtfundort,
+    map._hkRefresh?.();
 
-        onChange: (event) => {
-          if (event.group === "multiimage") {
-            multiImageMarkers.forEach((marker) => {
-              marker.setOption({
-                option: event.option,
-                value: event.value,
-              });
-            });
-          }
-
-          if (event.group === "nichtfundort") {
-            const optionMap = {
-              fillColor: ["color", "fillColor"],
-              radius: ["radius"],
-              weight: ["weight"],
-              opacity: ["opacity", "fillOpacity"],
-            };
-
-            const options = Object.fromEntries(
-              (optionMap[event.option] || []).map((key) => [
-                key,
-                event.value,
-              ]),
-            );
-
-            circleMarkers.forEach((marker) => {
-              marker.setStyle(options);
-            });
-          }
-        },
-
-        onSave: (settings) => {
-          saveMapSettings(settings);
-        },
-      })
-      .addTo(map);
+    if (container.offsetWidth > 0 && container.offsetHeight > 0) {
+      addEditorControl();
+    }
   }
+  function addEditorControl() {
+    if (editurl && L.control.multiImageMarkerEditor) {
+      L.control
+        .multiImageMarkerEditor({
+          position: "topright",
 
+          // Gespeicherte Einstellungen übernehmen
+          multiimage: mapsettings.multiimage,
+          nichtfundort: mapsettings.nichtfundort,
+
+          onChange: (event) => {
+            if (event.group === "multiimage") {
+              multiImageMarkers.forEach((marker) => {
+                marker.setOption({
+                  option: event.option,
+                  value: event.value,
+                });
+              });
+            }
+
+            if (event.group === "nichtfundort") {
+              const optionMap = {
+                fillColor: ["color", "fillColor"],
+                radius: ["radius"],
+                weight: ["weight"],
+                opacity: ["opacity", "fillOpacity"],
+              };
+
+              const options = Object.fromEntries(
+                (optionMap[event.option] || []).map((key) => [
+                  key,
+                  event.value,
+                ]),
+              );
+
+              circleMarkers.forEach((marker) => {
+                marker.setStyle(options);
+              });
+            }
+          },
+
+          onSave: (settings) => {
+            saveMapSettings(settings);
+          },
+        })
+        .addTo(map);
+    }
+  }
   // Karteneinstellungen speichern
   function saveMapSettings(settings) {
     const formData = new FormData();
@@ -95,7 +111,6 @@ map.getContainer()._leaflet_map = map;
         if (!result.success) {
           throw new Error(result.data);
         }
-
       })
       .catch((error) => {
         console.error("Speichern fehlgeschlagen:", error);
@@ -108,23 +123,17 @@ map.getContainer()._leaflet_map = map;
   fundorte.forEach((fundort) => {
     const lat = Number(fundort.lat);
     const lng = Number(fundort.lng);
-    const products = Array.isArray(fundort.products)
-      ? fundort.products
-      : [];
+    const products = Array.isArray(fundort.products) ? fundort.products : [];
 
     // Gültige Koordinaten mit Produkten in die Kartengrenzen aufnehmen
-    if (
-      Number.isFinite(lat) &&
-      Number.isFinite(lng) &&
-      products.length > 0
-    ) {
+    if (Number.isFinite(lat) && Number.isFinite(lng) && products.length > 0) {
       bounds.extend([lat, lng]);
     }
 
     // Produktbilder für das Popup erzeugen
     const productsHtml = products
-  .map(
-    (product) => `
+      .map(
+        (product) => `
       <a class="hk-fundort-produkt"
          href="${product.url}"
          title="${product.name}">
@@ -135,8 +144,8 @@ map.getContainer()._leaflet_map = map;
         >
         <span>${product.name}</span>
       </a>`,
-  )
-  .join("");
+      )
+      .join("");
 
     const urnenanzahl = products.length;
 
@@ -179,16 +188,13 @@ map.getContainer()._leaflet_map = map;
           offset: [0, -8],
           opacity: 1,
         })
-        .bindPopup(html,{autoPan: false})
+        .bindPopup(html, { autoPan: false })
         .addTo(map);
 
       multiImageMarkers.push(marker);
     } else {
       // Schlichte Circlemarker für Fundorte ohne Produkte
-      const marker = L.circleMarker(
-        [lat, lng],
-        mapsettings.nichtfundort || {},
-      );
+      const marker = L.circleMarker([lat, lng], mapsettings.nichtfundort || {});
 
       marker
         .bindTooltip(fundort.name, {
@@ -204,33 +210,29 @@ map.getContainer()._leaflet_map = map;
   });
 
   // Kartenansicht aktualisieren
-map._hkRefresh = () => {
-  map.invalidateSize({
-    pan: false,
-    animate: false
-  });
-
-  if (bounds.isValid()) {
-    map.fitBounds(bounds, {
-      padding: [padding, padding],
-      maxZoom: 12,
+  map._hkRefresh = () => {
+    map.invalidateSize({
+      pan: false,
+      animate: false,
     });
-  }
-};
 
-// Erste Darstellung
-map._hkRefresh();
+    if (bounds.isValid()) {
+      map.fitBounds(bounds, {
+        padding: [padding, padding],
+        maxZoom: 12,
+      });
+    }
+  };
+
+  // Erste Darstellung
+  map._hkRefresh();
 });
 
 // bei Tabwechsel erfrischen:
 document.addEventListener("change", (event) => {
-  if (!event.target.matches('.hk-tabs input[type="radio"]')) return;
+    if (!event.target.matches('.hk-tabs input[type="radio"]')) return;
 
-  requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      document.querySelectorAll('.leaflet-container').forEach(element => {
-        element._leaflet_map?._hkRefresh?.();
-      });
+        requestAnimationFrame(refreshMap);
     });
-  });
 });
