@@ -244,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // --------------------------------------------------
 
       function setPosition(position) {
-        //clearPing();
+        mapPingLayer.stop();
 
         latField.value = position.lat.toFixed(6);
         lngField.value = position.lng.toFixed(6);
@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
           animate: false,
         });
 
-       // requestAnimationFrame(() => startPing(position));
+        requestAnimationFrame(() => mapPingLayer.setPosition(position));
       }
 
       // --------------------------------------------------
