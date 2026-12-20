@@ -79,11 +79,29 @@ class HOLZKATALOG_Menu
     }
     public function enqueue_assets(string $hook): void
     {
+        $assets = [
+            'holzartenkatalog_page_hk_kataloge' => [
+                'hk-menu',
+                'hk-admin',
+            ],
+            'holzartenkatalog_page_hk_darstellungen' => [
+                'hk-menu',
+                'hk-darstellungen',
+            ],
+        ];
+
+        if (!isset($assets[$hook])) {
+            return;
+        }
+
+        foreach ($assets[$hook] as $handle) {
+            HOLZKATALOG_ENQUEUE::add($handle);
+        }
         if ($hook !== 'holzartenkatalog_page_hk_kataloge') {
             return;
         }
 
-        HOLZKATALOG_ENQUEUE::add('hk-menu');
+       //HOLZKATALOG_ENQUEUE::add('hk-menu');
     }
     public function render()
     {
