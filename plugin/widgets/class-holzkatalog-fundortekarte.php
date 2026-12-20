@@ -35,6 +35,7 @@ class HOLZKATALOG_Fundortkarte
 
         if (is_admin() && function_exists('get_current_screen')) {
             $screen = get_current_screen();
+            error_log($screen->id);
 
             if (
                 $screen //&&
