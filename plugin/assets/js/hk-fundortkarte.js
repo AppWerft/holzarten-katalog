@@ -179,7 +179,7 @@ map.getContainer()._leaflet_map = map;
           offset: [0, -8],
           opacity: 1,
         })
-        .bindPopup(html)
+        .bindPopup(html,{autoPan: false})
         .addTo(map);
 
       multiImageMarkers.push(marker);
