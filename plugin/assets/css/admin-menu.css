@@ -1,3 +1,8 @@
+.hk-tabs > input[type="radio"] {
+    display: none !important;
+}
+
+
 
 .hk-tabs {
     margin-top: 20px;
