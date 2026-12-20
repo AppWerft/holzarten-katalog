@@ -23,10 +23,7 @@ class HOLZKATALOG_Admins
     }
     private function __construct()
     {
-        add_action(
-            HOLZKATALOG_HOOKS::WP_ADMIN_MENU,
-            [$this, 'register_admin_menu']
-        );
+        
 
         add_action(
             HOLZKATALOG_HOOKS::WP_ADMIN_ENQUEUE_SCRIPTS,
