@@ -1,3 +1,4 @@
+console.log("EINBINDUNG: hk_related");
 document.addEventListener('DOMContentLoaded', () => {
 
     const imageSettings = [
