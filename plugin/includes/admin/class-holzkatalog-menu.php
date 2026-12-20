@@ -51,13 +51,18 @@ class HOLZKATALOG_Menu
     }
 
     public function __construct()
-{
-    add_action('admin_menu', [$this, 'register_menu']);
-    add_action(
-        'admin_enqueue_scripts',
-        [$this, 'enqueue_assets']
-    );
-}
+    {
+        add_action('admin_menu', [$this, 'register_menu']);
+        add_action(
+            'admin_enqueue_scripts',
+            [$this, 'enqueue_assets']
+        );
+        error_log(
+            'Request: ' . ($_SERVER['REQUEST_URI'] ?? 'CLI')
+                . ' | Hook: ' . current_filter()
+                . ' | Zeit: ' . microtime(true)
+        );
+    }
     public function register_menu()
     {
         foreach ($this->menu as $slug => $settings) {
