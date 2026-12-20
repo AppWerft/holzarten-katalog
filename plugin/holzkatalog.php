@@ -83,7 +83,7 @@ require_once HOLZKATALOG_PLUGIN_DIR . 'includes/admin/class-holzkatalog-actions.
 
 // Zentrale Plugin-Klasse zuletzt
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-shortcodes.php';
-require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-menu.php';
+require_once HOLZKATALOG_PLUGIN_DIR . 'includes/admin/class-holzkatalog-menu.php';
 
 
 
