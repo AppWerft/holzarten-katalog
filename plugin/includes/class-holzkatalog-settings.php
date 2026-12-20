@@ -17,7 +17,7 @@ class HOLZKATALOG_Settings
     }
 
     public static function add_menu()
-    {
+    {   error_log('add_menu in SETTINGS');
         // Einstellungen Holzfundorte
         add_submenu_page(
             'holzarten-katalog',             // Slug der übergeordneten Admin-Menüseite, unter der das Untermenü erscheint.
@@ -279,8 +279,6 @@ class HOLZKATALOG_Settings
     ';
     }
 
-
-
     /**Rendert Liste oder Editor der Fundorte */
     public static function render_fundortliste()
     {
@@ -297,7 +295,7 @@ class HOLZKATALOG_Settings
             : null;
 
         $items = HOLZKATALOG_Fundorte::get_all();
-
+        error_log('fundortliste.php in SETTINGS');
         if ($item || isset($_GET['new'])) {
             $template = HOLZKATALOG_PLUGIN_DIR
                 . 'templates/backend/fundorteditor.php';
