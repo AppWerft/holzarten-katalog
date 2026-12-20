@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");
-  if (!container) {
-    console.warn("kein Kartencontainer");
 
+  if (!container) {
+    console.warn("Kein Kartencontainer");
     return;
   }
 
@@ -12,11 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const editurl = container.dataset.editurl
     ? new URL(container.dataset.editurl)
     : null;
-  // Admin-Editor nur bei vorhandener Bearbeitungs-URL initialisieren
-  let padding = 40;
-  if (editurl) padding = 250; // damit editor platz hat
 
-  const fundorte = JSON.parse(container.dataset.fundorte);
+  // Im Admin-Editor mehr Platz für die Karte lassen
+  const padding = editurl ? 250 : 40;
+
+  const fundorte = JSON.parse(container.dataset.fundorte || "[]");
   const mapsettings = JSON.parse(container.dataset.mapsettings || "{}");
   const urneUrl = container.dataset.urne;
 
@@ -26,9 +26,11 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollWheelZoom: !!Number(mapsettings.allow_zoom),
     dragging: !!Number(mapsettings.allow_pan),
   }).setView([53, 10], 6);
+
   L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
 
-  if (container.dataset.editurl && L.control.multiImageMarkerEditor) {
+  // Admin-Editor nur bei vorhandener Bearbeitungs-URL initialisieren
+  if (editurl && L.control.multiImageMarkerEditor) {
     L.control
       .multiImageMarkerEditor({
         position: "topright",
@@ -36,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Gespeicherte Einstellungen übernehmen
         multiimage: mapsettings.multiimage,
         nichtfundort: mapsettings.nichtfundort,
+
         onChange: (event) => {
           if (event.group === "multiimage") {
             multiImageMarkers.forEach((marker) => {
@@ -55,10 +58,15 @@ document.addEventListener("DOMContentLoaded", () => {
             };
 
             const options = Object.fromEntries(
-              (optionMap[event.option] || []).map((key) => [key, event.value]),
+              (optionMap[event.option] || []).map((key) => [
+                key,
+                event.value,
+              ]),
             );
 
-            circleMarkers.forEach((marker) => marker.setStyle(options));
+            circleMarkers.forEach((marker) => {
+              marker.setStyle(options);
+            });
           }
         },
 
@@ -68,6 +76,8 @@ document.addEventListener("DOMContentLoaded", () => {
       })
       .addTo(map);
   }
+
+  // Karteneinstellungen speichern
   function saveMapSettings(settings) {
     const formData = new FormData();
 
@@ -94,75 +104,71 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const bounds = L.latLngBounds([]);
 
+  // Fundorte darstellen
   fundorte.forEach((fundort) => {
     const lat = Number(fundort.lat);
     const lng = Number(fundort.lng);
-    const products = fundort.products;
-    if (Number.isFinite(lat) && Number.isFinite(lng) && products.length > 0) {
+    const products = Array.isArray(fundort.products)
+      ? fundort.products
+      : [];
+
+    // Gültige Koordinaten mit Produkten in die Kartengrenzen aufnehmen
+    if (
+      Number.isFinite(lat) &&
+      Number.isFinite(lng) &&
+      products.length > 0
+    ) {
       bounds.extend([lat, lng]);
     }
-    // const position = [lat, lng];
-    let html = "Inhalt des Popups";
-    const productsHtml = fundort.products
+
+    // Produktbilder für das Popup erzeugen
+    const productsHtml = products
       .map(
         (product) => `
-                <a href="${product.url}" title="${product.name}">
-                    <img
-                        src="${product.image || urneUrl}"
-                        alt="${product.name}"
-                        loading="lazy"
-                    >
-                </a>`,
+          <a href="${product.url}" title="${product.name}">
+            <img
+              src="${product.image || urneUrl}"
+              alt="${product.name}"
+              loading="lazy"
+            >
+          </a>`,
       )
       .join("");
 
-    const urnenanzahl = fundort.products.length;
-    let html = "Inhalt des Popups";
+    const urnenanzahl = products.length;
 
-    const productsHtml = fundort.products
-      .map(
-        (product) => `
-      <a href="${product.url}" title="${product.name}">
-        <img
-          src="${product.image || urneUrl}"
-          alt="${product.name}"
-          loading="lazy"
-        >
-      </a>`,
-      )
-      .join("");
+    // Einheitliches Popup für Frontend und Admin
+    const html = `
+      <b>${fundort.name}</b>
 
-    const urnenanzahl = fundort.products.length;
+      <div class="hk-fundort-urnen hk-produktanzeige">
+        ${
+          urnenanzahl
+            ? productsHtml
+            : "<i>Derweil keine Urnen von diesem Standort</i>"
+        }
+      </div>
 
-    html = `
-  <b>${fundort.name}</b>
+      ${
+        editurl
+          ? `
+            <p class="hk-fundort-description">${fundort.description || ""}</p>
 
-  <div class="hk-fundort-urnen hk-produktanzeige">
-    ${
-      urnenanzahl
-        ? productsHtml
-        : "<i>Derweil keine Urnen von diesem Standort</i>"
-    }
-  </div>
+            <button
+              class="hk-fundort-edit button button-primary"
+              data-id="${fundort.id}">
+              Fundort bearbeiten
+            </button>
+          `
+          : ""
+      }
+    `;
 
-  ${
-    editurl
-      ? `
-        <p class="hk-fundort-description">${fundort.description}</p>
-        <button
-          class="hk-fundort-edit button button-primary"
-          data-id="${fundort.id}">
-          Fundort bearbeiten
-        </button>
-      `
-      : ""
-  }
-`;
-
-    if (fundort.products.length) {
-      let marker = L.multiImageMarker(
-        [fundort.lat, fundort.lng],
-        fundort.products.map((p) => p.image),
+    // Marker mit Produkten
+    if (products.length > 0) {
+      const marker = L.multiImageMarker(
+        [lat, lng],
+        products.map((product) => product.image || urneUrl),
         mapsettings.multiimage,
       )
         .bindTooltip(fundort.name, {
@@ -172,27 +178,35 @@ document.addEventListener("DOMContentLoaded", () => {
         })
         .bindPopup(html)
         .addTo(map);
+
       multiImageMarkers.push(marker);
     } else {
-      // schlichte circlemarker
-      let marker = L.circleMarker([fundort.lat, fundort.lng]);
+      // Schlichte Circlemarker für Fundorte ohne Produkte
+      const marker = L.circleMarker(
+        [lat, lng],
+        mapsettings.nichtfundort || {},
+      );
+
       marker
         .bindTooltip(fundort.name, {
           direction: "top",
           offset: [0, -8],
           opacity: 1,
         })
+        .bindPopup(html)
         .addTo(map);
+
       circleMarkers.push(marker);
     }
   });
 
-  // Karte hinschieben:
-
+  // Kartenausschnitt an die Fundorte anpassen
   if (bounds.isValid()) {
     map.fitBounds(bounds, {
       padding: [padding, padding],
       maxZoom: 14,
     });
-  } else error.warn("bounds not valid");
+  } else {
+    console.warn("Bounds not valid");
+  }
 });
