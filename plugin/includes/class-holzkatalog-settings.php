@@ -195,6 +195,8 @@ class HOLZKATALOG_Settings
                     true
                 );
                 break;
+            default:
+            error_log($hook . ' nicht gefunden');
         }
     }
     public static function delete_fundort()
