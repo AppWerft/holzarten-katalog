@@ -287,7 +287,7 @@ class MapMaske {
 
     // 2. Endgültige Höhe anhand des Polygonverhältnisses
     const width = container.clientWidth;
-    const maxHeight = 500;
+    const maxHeight = 900;
     const height = Math.min(width / ratio, maxHeight);
 
     container.style.height = `${height}px`;

@@ -7,7 +7,7 @@ window.createMakingOfPlayer = (
       playbutton.className = 'hk-video-playbutton';
       const generator = new PlaybuttonGenerator(
             playbutton,
-            {
+             {
                 settings:playbuttonsettings
             }
         );
