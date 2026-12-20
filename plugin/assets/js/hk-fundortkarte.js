@@ -117,37 +117,54 @@ document.addEventListener("DOMContentLoaded", () => {
       .join("");
 
     const urnenanzahl = fundort.products.length;
-    if (editurl) {
-      html = `
-                <b>${fundort.name}</b>
-               <div class="hk-fundort-urnen hk-produktanzeige">
-                  ${urnenanzahl ? productsHtml : "<i>Derweil keine Urnen von diesem Standort</i>"}   
-            </div>
-                <p class="hk-fundort-description">${fundort.description}</p>
-                <button 
-                    class="hk-fundort-edit button button-primary" 
-                    data-id="${fundort.id}">
-                 Fundort bearbeiten
-                </button>
-            `;
-    } else if (Array.isArray(fundort.products) && fundort.products.length > 0) {
-      const productsHtml = fundort.products
-        .map(
-          (product) => `
-                <a href="${product.url}" title="${product.name}">
-                    <img
-                        src="${product.image || urneUrl}"
-                        alt="${product.name}"
-                        loading="lazy"
-                    >
-                </a>`,
-        )
-        .join("");
+    let html = "Inhalt des Popups";
+
+const productsHtml = fundort.products
+  .map(
+    (product) => `
+      <a href="${product.url}" title="${product.name}">
+        <img
+          src="${product.image || urneUrl}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+      </a>`,
+  )
+  .join("");
+
+const urnenanzahl = fundort.products.length;
+
+html = `
+  <b>${fundort.name}</b>
+
+  <div class="hk-fundort-urnen hk-produktanzeige">
+    ${
+      urnenanzahl
+        ? productsHtml
+        : "<i>Derweil keine Urnen von diesem Standort</i>"
+    }
+  </div>
+
+  ${
+    editurl
+      ? `
+        <p class="hk-fundort-description">${fundort.description}</p>
+        <button
+          class="hk-fundort-edit button button-primary"
+          data-id="${fundort.id}">
+          Fundort bearbeiten
+        </button>
+      `
+      : ""
+  }
+`;
 
       html = `
-                <b>${fundort.name}</b>
-                <ul>${productsHtml}</ul>
-            `;
+    <div class="hk-fundort-popup">
+        <b>${fundort.name}</b>
+        <ul>${productsHtml}</ul>
+    </div>
+`;
     }
     if (fundort.products.length) {
       let marker = L.multiImageMarker(
