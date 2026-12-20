@@ -285,20 +285,26 @@ class MapMaske {
     console.log(container.style.width + "x" + container.style.height);
     this.map.invalidateSize();
 
-    this.map.fitBounds(bounds, {
-      padding: [0,0],
-      maxZoom: 16,
-    });
-
     // 2. Endgültige Höhe anhand des Polygonverhältnisses
     const width = container.clientWidth;
     const maxHeight = 500;
     const height = Math.min(width / ratio, maxHeight);
 
     container.style.height = `${height}px`;
-    container.style.border="1px dotted red"
+    container.style.border = "1px dotted red";
     console.log(container.style.width + "x" + container.style.height);
+    this.map.fitBounds(bounds, {
+      padding: [15, 15],
+      maxZoom: 16,
+    });
 
+    console.log({
+      ratio,
+      width,
+      height,
+      zoom: this.map.getZoom(),
+      mapSize: this.map.getSize(),
+    });
     this.map.invalidateSize();
   }
 }
