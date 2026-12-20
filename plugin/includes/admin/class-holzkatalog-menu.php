@@ -102,9 +102,22 @@ class HOLZKATALOG_Menu
             return;
         }
 
-       //HOLZKATALOG_ENQUEUE::add('hk-menu');
+        //HOLZKATALOG_ENQUEUE::add('hk-menu');
     }
-  public function render(): void
+    public function render(): void
+    {
+        $page = sanitize_key($_GET['page'] ?? '');
+
+        if (!isset($this->menu[$page])) {
+            return;
+        }
+
+        // Edit- und Neuanlage ohne Tabs darstellen
+        if (
+            $page === 'hk_kataloge'
+            && (isset($_GET['edit']) || isset($_GET['new']))
+        ) {
+            public function render(): void
 {
     $page = sanitize_key($_GET['page'] ?? '');
 
@@ -122,14 +135,28 @@ class HOLZKATALOG_Menu
     }
 
     HOLZKATALOG_Adminheader::render(
-        'Kataloge',
-        'Hier können die Daten, die den Shop anreichern, eingepflegt werden'
+        'Bearbeitung Holzarten und Bäume',
+        'Hier kannst Du die Holzarten und Bäume bebildern und Texte erfassen.'
     );
 
     $tabs = $this->menu[$page]['tabs'];
     $first = array_key_first($tabs);
 
     // Ab hier folgt deine bisherige Tab-Ausgabe ...
+}
+            HOLZKATALOG_Admins::instance()->admin_page();
+            return;
+        }
+
+        HOLZKATALOG_Adminheader::render(
+            'Kataloge',
+            'Hier können die Daten, die den Shop anreichern, eingepflegt werden'
+        );
+
+        $tabs = $this->menu[$page]['tabs'];
+        $first = array_key_first($tabs);
+
+        // Ab hier folgt deine bisherige Tab-Ausgabe ...
 ?>
         <div class="wrap hk-tabs">
 
