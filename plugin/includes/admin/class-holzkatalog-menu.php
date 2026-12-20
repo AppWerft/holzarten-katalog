@@ -104,19 +104,33 @@ class HOLZKATALOG_Menu
 
        //HOLZKATALOG_ENQUEUE::add('hk-menu');
     }
-    public function render()
-    {
-        HOLZKATALOG_Adminheader::render('Kataloge', 'Hier können die Daten, die den Shop anreichern, eingepflegt werden');
-        $page = sanitize_key($_GET['page'] ?? '');
+  public function render(): void
+{
+    $page = sanitize_key($_GET['page'] ?? '');
 
-        if (!isset($this->menu[$page])) {
-            return;
-        }
+    if (!isset($this->menu[$page])) {
+        return;
+    }
 
-        $tabs = $this->menu[$page]['tabs'];
-        $first = array_key_first($tabs);
+    // Edit- und Neuanlage ohne Tabs darstellen
+    if (
+        $page === 'hk_kataloge'
+        && (isset($_GET['edit']) || isset($_GET['new']))
+    ) {
+        HOLZKATALOG_Admins::instance()->admin_page();
+        return;
+    }
+
+    HOLZKATALOG_Adminheader::render(
+        'Kataloge',
+        'Hier können die Daten, die den Shop anreichern, eingepflegt werden'
+    );
+
+    $tabs = $this->menu[$page]['tabs'];
+    $first = array_key_first($tabs);
+
+    // Ab hier folgt deine bisherige Tab-Ausgabe ...
 ?>
-
         <div class="wrap hk-tabs">
 
             <?php foreach ($tabs as $slug => $settings): ?>
