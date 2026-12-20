@@ -1,9 +1,9 @@
 class MapMaske {
-  constructor(map, latlng, endpunkt, km = 130) {
+  constructor(map, latlng, endpunkt, km = 50) {
     this.map = map;
     this.latlng = latlng;
     this.endpunkt = endpunkt;
-    this.km = 130;//km;
+    this.km = 50;//km;
 
     this.geojson = null;
     this.maskLayer = null;
