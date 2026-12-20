@@ -168,8 +168,8 @@ class HOLZKATALOG_Assets
 
         self::enqueue_leaflet();
         wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PINGLAYER,
+            HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET
             ],
