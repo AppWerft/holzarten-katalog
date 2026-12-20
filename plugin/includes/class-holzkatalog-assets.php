@@ -119,8 +119,7 @@ class HOLZKATALOG_Assets
             true
         );
 
-        $js_file = HOLZKATALOG_PLUGIN_DIR
-            . HOLZKATALOG_JS::ADMIN_GEOSETTINGS;
+       
 
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,

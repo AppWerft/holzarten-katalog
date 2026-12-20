@@ -12,7 +12,7 @@ class HOLZKATALOG_Fundortkarte
 {
     public static function shortcode(array $atts): string
     {
-        error_log('HOLZKATALOG_Fundortkarte::shortcode()');
+       
         $atts = shortcode_atts([
             'height' => '500px',
         ], $atts, 'hk_fundortkarte');
