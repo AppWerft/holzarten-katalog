@@ -52,7 +52,7 @@ class HOLZKATALOG_Menu
 
     public function __construct()
     {
-        add_action('admin_menu', [$this, 'register_menu']);
+        add_action('hk_menu', [$this, 'register_menu']);
         add_action(
             'admin_enqueue_scripts',
             [$this, 'enqueue_assets']
