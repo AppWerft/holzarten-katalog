@@ -96,7 +96,6 @@ map.getContainer()._leaflet_map = map;
           throw new Error(result.data);
         }
 
-        console.log("Map-Einstellungen gespeichert:", result.data);
       })
       .catch((error) => {
         console.error("Speichern fehlgeschlagen:", error);
@@ -221,7 +220,7 @@ document.addEventListener('change', (event) => {
     if (!event.target.matches('.hk-tabs input[type="radio"]')) {
         return;
     }
-  console.log('requestAnimationFrame  ')
+  console.log('requestAnimationFrame')
     requestAnimationFrame(() => {
         document.querySelectorAll('.leaflet-container').forEach(container => {
             console.log(container)
