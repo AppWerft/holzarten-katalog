@@ -37,6 +37,7 @@ class MapPingLayer {
             .attr("stroke", darkenColor(this.color, 0.75))
             .style("cursor", this.editable ? "move" : "default")
             .on("click", () => {
+              console.log('click');
                 if (this.editable) {
                     this.enableDrag();
                 }
