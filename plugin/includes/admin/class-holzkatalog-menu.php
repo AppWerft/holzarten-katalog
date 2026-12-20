@@ -52,7 +52,7 @@ class HOLZKATALOG_Menu
 
     public function __construct()
     {
-        add_action('hk_menu', [$this, 'register_menu']);
+        add_action('admin_menu', [$this, 'register_menu']);
         add_action(
             'admin_enqueue_scripts',
             [$this, 'enqueue_assets']
@@ -83,7 +83,7 @@ class HOLZKATALOG_Menu
             return;
         }
 
-        HOLZKATALOG_ENQUEUE::add('admin-menu');
+        HOLZKATALOG_ENQUEUE::add('hk-menu');
     }
     public function render()
     {
