@@ -89,8 +89,9 @@ class HOLZKATALOG_Admins
      * Admin-Menü registrieren.
      */
     public function register_admin_menu()
-    {  error_log('add_menu in ADMINS');
-       add_menu_page(
+    {
+        error_log('add_menu in ADMINS');
+        add_menu_page(
             'Holzarten-Katalog',
             'Holzartenkatalog',
             'manage_options',
@@ -99,7 +100,6 @@ class HOLZKATALOG_Admins
             'dashicons-palmtree',
             57  // magic: after woocommerce! 
         );
-      
     }
 
     /**
@@ -120,7 +120,7 @@ class HOLZKATALOG_Admins
             : null;
 
         $items = HOLZKATALOG_Fundorte::get_all();
-
+        error_log('fundortliste.php in ADMINS');
         if ($item || isset($_GET['new'])) {
             include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundorteditor.php';
         } else {
