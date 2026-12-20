@@ -92,6 +92,9 @@
     margin: 0 0 0 auto;
     flex-shrink: 0;
 }
+
+
+
 .leaflet-control-container {
   background-color: white !important;
 }
@@ -125,4 +128,16 @@
     margin-top: 5px;
     font-size: 12px;
     line-height: 1.3;
+}
+
+/* Leaflet-Control-Animationen abschalten */
+.leaflet-control-container,
+.leaflet-control-container * {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* Hintergrund */
+.leaflet-control-container {
+    background-color: white !important;
 }
