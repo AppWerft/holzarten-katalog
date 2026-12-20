@@ -244,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // --------------------------------------------------
 
       function setPosition(position) {
-        clearPing();
+        //clearPing();
 
         latField.value = position.lat.toFixed(6);
         lngField.value = position.lng.toFixed(6);
