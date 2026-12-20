@@ -1,0 +1,68 @@
+
+.hk-tabs {
+    margin-top: 20px;
+}
+
+/* Radio-Buttons verstecken */
+.hk-tabs > input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Tab-Leiste */
+.hk-tab-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 1px solid #c3c4c7;
+    margin-bottom: 0;
+}
+
+/* Einzelne Tabs */
+.hk-tab-labels label {
+    display: inline-block;
+    padding: 10px 18px;
+    margin-bottom: -1px;
+    background: #e5e5e5;
+    border: 1px solid #c3c4c7;
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
+    color: #50575e;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.hk-tab-labels label:hover {
+    background: #f0f0f1;
+    color: #135e96;
+}
+
+/* Aktiver Tab */
+.hk-tabs > input:nth-of-type(1):checked ~ .hk-tab-labels label:nth-child(1),
+.hk-tabs > input:nth-of-type(2):checked ~ .hk-tab-labels label:nth-child(2),
+.hk-tabs > input:nth-of-type(3):checked ~ .hk-tab-labels label:nth-child(3),
+.hk-tabs > input:nth-of-type(4):checked ~ .hk-tab-labels label:nth-child(4),
+.hk-tabs > input:nth-of-type(5):checked ~ .hk-tab-labels label:nth-child(5) {
+    background: #fff;
+    color: #2271b1;
+    border-color: #c3c4c7;
+    position: relative;
+    z-index: 1;
+    font-weight: 600;
+}
+
+/* Inhaltsbereich */
+.hk-tab-content {
+    background: #fff;
+    border: 1px solid #c3c4c7;
+    border-top: none;
+    padding: 20px;
+}
+
+/* Panels standardmäßig ausblenden */
+.hk-panel {
+    display: none;
+}
+

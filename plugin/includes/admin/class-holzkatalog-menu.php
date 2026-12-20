@@ -52,10 +52,11 @@ class HOLZKATALOG_Menu
 
     private function __construct()
     {
-         add_action('admin_menu', [$this, 'register_menu']);
-        
+        add_action('admin_menu', [$this, 'register_menu']);
+        HOLZKATALOG_ENQUEUE::add('admin-menu', []);
     }
-    public function register_menu() {
+    public function register_menu()
+    {
         foreach ($this->menu as $slug => $settings) {
             add_submenu_page(
                 'holzarten-katalog',

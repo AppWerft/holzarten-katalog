@@ -18,7 +18,7 @@ final class HOLZKATALOG_SUBMENU
     public const HOLZFUNDORTE_LISTE = 4;
     public const HOLZARTEN_ANZEIGE = 5;
     public const HOLZLISTEN_ANZEIGE = 6;
-    public const HOLZARTERN_LISTE = 7;
+    public const HOLZARTERN_LISTE = 17;
     public const TONBEWEGTBILDER = 10;
     public const HOLZARTENKATALOG = 11;
     public const IMPORTEXPORT = 12;
@@ -49,6 +49,11 @@ final class HOLZKATALOG_NONCES
 {
     public const TOGGLE_STATUS = 'holzkatalog_toggle_status';
     public const CAT_NONCE = 'hk_catalog_nonce';
+}
+
+
+final class HOLZKATALOG_HANDLES {
+    public const MENU = 'admin-menu';
 }
 
 final class HOLZKATALOG_STYLE_HANDLES
@@ -212,7 +217,7 @@ final class HOLZKATALOG_ENQUEUE
         return HOLZKATALOG_PLUGIN_URL . 'assets/js/' . $handle . '.js';
     }
 
-    public static function enqueue(
+    public static function add(
         string $handle,
         array $dependencies = []
     ): void {
