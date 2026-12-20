@@ -181,10 +181,6 @@ class HOLZKATALOG_Admins
         }
         echo '<div class="wrap">';
 
-        HOLZKATALOG_Adminheader::render(
-            'Liste der Holzarten',
-            'Auf dieser Seite kann die Liste der Holzarten bearbeitet werden.'
-        );
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- GET dient hier nur der Navigation, nicht der Verarbeitung einer Aktion.
         if (isset($_GET['saved'])) {
             echo '<div class="notice notice-success is-dismissible">';

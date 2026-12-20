@@ -148,12 +148,6 @@ class HOLZKATALOG_Menu
 
     private function render_holz()
     {
-        error_log('RENDER HOLZ START');
-
-        echo '<p style="color:red;font-size:30px">TEST</p>';
-
-        error_log('RENDER HOLZ ENDE');
-
         HOLZKATALOG_Admins::instance()->admin_page();
     }
     private function render_fundorte() {}
