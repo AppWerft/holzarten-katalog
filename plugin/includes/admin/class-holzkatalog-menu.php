@@ -86,7 +86,7 @@ class HOLZKATALOG_Menu
         HOLZKATALOG_ENQUEUE::add('hk-menu');
     }
     public function render()
-    {
+    {   HOLZKATALOG_Adminheader::render('Kataloge','Hier können die Daten, die den Shop anreichern, eingepflegt werden');
         $page = sanitize_key($_GET['page'] ?? '');
 
         if (!isset($this->menu[$page])) {
