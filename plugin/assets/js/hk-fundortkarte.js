@@ -63,8 +63,12 @@ document.addEventListener("DOMContentLoaded", () => {
       console.log('schon da!');
       return;
     }
-    if (!editurl || !L.control.multiImageMarkerEditor) {
-      console.log('da fehlt was')
+    if (!editurl ) {
+      console.log('da fehlt editurl')
+      return;
+    }
+    if ( !L.control.multiImageMarkerEditor) {
+      console.log('da fehlt multiImageMarkerEditor')
       return;
     }
     if (container.offsetWidth === 0 || container.offsetHeight === 0) {
