@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-   
+    console.log(options)
     const isAdmin = Number(options.admin) === 1;
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
@@ -163,7 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     console.log(options)
 
-    const mapMaske = new MapMaske (map, [lat, lng], '/wp-content/data/gemeinden.zip', km = 20)
+    const mapMaske = new MapMaske (map, [lat, lng], options.geojsonendpunkt+'.zip', km = 20)
 
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
