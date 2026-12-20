@@ -160,7 +160,7 @@ html = `
 `;
 
       
-    }
+    
     if (fundort.products.length) {
       let marker = L.multiImageMarker(
         [fundort.lat, fundort.lng],
