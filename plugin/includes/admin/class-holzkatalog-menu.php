@@ -128,7 +128,7 @@ class HOLZKATALOG_Menu
                     <section class="hk-panel hk-panel-<?php echo esc_attr($page . '_' . $slug); ?>">
                         <?php
                         $callback = $settings['callback'];
-
+error_log($callback);
                         if (is_callable([$this, $callback])) {
                             $this->$callback();
                         } else error_log('kein callback');
