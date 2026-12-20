@@ -22,11 +22,7 @@ jQuery(document).ready(function ($) {
       })
 
       .fail(function (xhr, status, error) {
-        console.error("AJAX-Fehler");
-        console.error("HTTP-Status:", xhr.status);
-        console.error("Status:", status);
-        console.error("Fehler:", error);
-        console.error("Antwort:", xhr.responseText);
+       
 
         checkbox.prop("checked", !active);
       });

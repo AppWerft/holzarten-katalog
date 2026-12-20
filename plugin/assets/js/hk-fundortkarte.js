@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     scrollWheelZoom: !!Number(mapsettings.allow_zoom),
     dragging: !!Number(mapsettings.allow_pan),
   }).setView([53, 10], 6);
-
+map.getContainer()._leaflet_map = map;    
   L.tileLayer.provider(mapsettings.tile_provider).addTo(map);
 
   // Admin-Editor nur bei vorhandener Bearbeitungs-URL initialisieren
@@ -213,4 +213,22 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     console.warn("Bounds not valid");
   }
+});
+
+// bei Tabwechsel erfrischen:
+document.addEventListener('change', (event) => {
+  console.log('change')
+    if (!event.target.matches('.hk-tabs input[type="radio"]')) {
+        return;
+    }
+  console.log('requestAnimationFrame  ')
+    requestAnimationFrame(() => {
+        document.querySelectorAll('.leaflet-container').forEach(container => {
+            console.log(container)
+            const map = container._leaflet_map; // falls du die Instanz dort hinterlegst
+            if (map) {
+                map.invalidateSize();
+            }
+        });
+    });
 });
