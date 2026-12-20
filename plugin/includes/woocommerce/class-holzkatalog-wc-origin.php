@@ -333,6 +333,13 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
+        wp_enqueue_script(
+            HOLZKATALOG_SCRIPT_HANDLES::ZIP,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ZIP,
+            [],
+            HOLZKATALOG_VERSION,
+            true
+        );
  error_log(HOLZKATALOG_JS::MAPMASKE);
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MAPMASKE,
