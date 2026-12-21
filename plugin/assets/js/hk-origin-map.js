@@ -7,7 +7,7 @@ window.L = L;
 await import("../vendor/leaflet/leaflet.sidepanel.js");
 await import("../vendor/leaflet/leaflet-providers.js");
 
-import "./map-pinglayer.js";
+import { MapPingLayer } from "./map-pinglayer.js";
 console.log(L)
 
 document.addEventListener("DOMContentLoaded", () => {
