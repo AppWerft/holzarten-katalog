@@ -1,5 +1,6 @@
 
 
+alert();
 import "../vendor/leaflet/leaflet.sidepanel.js";
 import "../vendor/leaflet/leaflet.sidepanel.css";
 console.log(L)
