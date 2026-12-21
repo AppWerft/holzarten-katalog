@@ -111,9 +111,9 @@ class MapMaske {
         throw new Error(`adefehler: ${response.status}`);
       }
 
-    console.log(response.text) 
+    
     this.geojson = await response.json();
-
+console.log("Gefundene Polygone:", this.geojson.length, this.geojson[0]);
       // Im Cache speichern
       try {
         await this.setCache(cacheKey, this.geojson);
