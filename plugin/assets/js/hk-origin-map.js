@@ -1,13 +1,12 @@
-console.log("EINBINDUNG: hk_origin_map");
-console.log("hk-origin-map.js geladen");
-console.log("MapPingLayer:", typeof MapPingLayer);
-console.log("MapMaske:", typeof MapMaske);
 
-console.log("Photon:", "https://photon.komoot.io/");
+import L from "../vendor/leaflet/leaflet";
+import "../vendor/leaflet/leaflet.slider";
+
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
 
   if (typeof L === "undefined") {
+    console.log('L unbekannt')
     return;
   }
 
