@@ -1,6 +1,8 @@
 
 
-import "../vendor/leaflet/leaflet.sidepanel";
+import "../vendor/leaflet/leaflet.sidepanel.js";
+import "../vendor/leaflet/leaflet.sidepanel.css";
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
