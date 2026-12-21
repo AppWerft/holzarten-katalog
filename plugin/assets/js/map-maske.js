@@ -103,6 +103,7 @@ class MapMaske {
       } catch (error) {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
       }
+      console.log(this.endpunkt)
       // Datei laden
       const response = await fetch(this.endpunkt);
 
