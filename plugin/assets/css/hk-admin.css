@@ -35,7 +35,8 @@
     overflow-y: auto;
     z-index: 1001;
 }
-.leaflet-pane input[type=search] {
+
+#hk-origin-search-input {
     font-size:18pt;
 
 }
