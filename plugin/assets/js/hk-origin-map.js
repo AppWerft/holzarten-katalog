@@ -5,7 +5,7 @@ import * as L from "../vendor/leaflet/leaflet.esm.js";
 
 import Sidebar from "../vendor/leaflet/leaflet.sidepanel.js";
 //import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
-import * as ProviderModule from "./leaflet-providers.js";
+import * as ProviderModule from  "../vendor/leaflet/leaflet-providers.js";
 
 console.log("Provider-Modul:", ProviderModule);
 console.log("Exporte:", Object.keys(ProviderModule));
