@@ -97,7 +97,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const COLORPICKER = 'vendor-jscolor';
     public const TURF = 'vendor-turf';
     public const ZIP = 'vendor-jszip';
-    public const MAPMASKE = 'hk_mapmaske';
+  
     public const MAPPINGLAYER = 'hk-map-pinglayer';
     public const LEAFLETSIDEPANEL = 'sidepanel';
 }
