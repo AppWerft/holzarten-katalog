@@ -207,6 +207,24 @@ class HOLZKATALOG_Settings
                     HOLZKATALOG_VERSION,
                     true
                 );
+                 wp_enqueue_script(
+                    HOLZKATALOG_SCRIPT_HANDLES::LEAFLETSIDEPANEL,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLETSIDEPANEL,
+                    [
+                        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET
+                    ],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
+                wp_enqueue_style(
+                    HOLZKATALOG_STYLE_HANDLES::LEAFLETSIDEPANEL,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLETSIDEPANEL,
+                    [
+                        
+                    ],
+                    HOLZKATALOG_VERSION,
+                    true
+                );
                 wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,

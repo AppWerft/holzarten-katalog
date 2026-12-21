@@ -52,7 +52,8 @@ final class HOLZKATALOG_NONCES
 }
 
 
-final class HOLZKATALOG_HANDLES {
+final class HOLZKATALOG_HANDLES
+{
     public const MENU = 'admin-menu';
 }
 
@@ -66,6 +67,7 @@ final class HOLZKATALOG_STYLE_HANDLES
     public const ADMIN = 'holzkat-admin-css';
     public const FRONTEND = 'hk-frontend';
     public const MULTIIMAGEMARKER_EDITOR = 'multiimage-marker-editor';
+    public const LEAFLETSIDEPANEL = 'sidepanel';
 }
 
 final class HOLZKATALOG_SCRIPT_HANDLES
@@ -97,6 +99,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const ZIP = 'vendor-jszip';
     public const MAPMASKE = 'hk_mapmaske';
     public const MAPPINGLAYER = 'hk-map-pinglayer';
+    public const LEAFLETSIDEPANEL = 'sidepanel';
 }
 
 final class HOLZKATALOG_SETTINGSGROUP
@@ -187,6 +190,7 @@ final class HOLZKATALOG_JS
     public const MAPMASKE = 'assets/js/map-maske.js';
     public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';
     public const GEOJSONENDPOINTGEMEINDEN = HOLZKATALOG_PLUGIN_PATH . 'data/gemeinden.json';
+    public const LEAFLETSIDEPANEL = 'assets/leaflet/leaflet.sidepanel.js';
 }
 
 final class HOLZKATALOG_CSS
@@ -202,6 +206,7 @@ final class HOLZKATALOG_CSS
     public const ADMIN = 'assets/css/admin.css';
     public const FRONTEND = 'assets/css/hk-frontend.css';
     public const HK_FUNDORTKARTE = 'assets/css/hk-fundortkarte.css';
+    public const LEAFLETSIDEPANEL = 'vendor/leaflet/leaflet.sidepanel.css';
 }
 
 
@@ -226,7 +231,7 @@ final class HOLZKATALOG_ENQUEUE
         $js  = HOLZKATALOG_PLUGIN_DIR . 'assets/js/' . $handle . '.js';
         error_log($js);
         error_log($css);
-        
+
         if (is_file($css)) {
             wp_enqueue_style(
                 $handle,
@@ -234,7 +239,6 @@ final class HOLZKATALOG_ENQUEUE
                 $dependencies,
                 HOLZKATALOG_VERSION
             );
-            
         }
 
         if (file_exists($js)) {
