@@ -198,15 +198,7 @@ class HOLZKATALOG_Settings
                 break;
             case 'holzartenkatalog_page_hk_settings_fundorte':
                 // Geosuche:
-                wp_enqueue_script(
-                    HOLZKATALOG_SCRIPT_HANDLES::TURF,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::TURF,
-                    [
-                        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET
-                    ],
-                    HOLZKATALOG_VERSION,
-                    true
-                );
+                
                
              /*   wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
