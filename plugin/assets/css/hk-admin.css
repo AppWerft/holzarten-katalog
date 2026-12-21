@@ -15,7 +15,7 @@
     right: 12px;
     border:1px dotted green;
     width: 300px;
-    max-width: calc(100% - 124px);
+    max-width: calc(100% - 1px);
     z-index: 1000;
 }
 
