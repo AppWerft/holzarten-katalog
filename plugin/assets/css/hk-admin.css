@@ -21,7 +21,7 @@
 #hk-origin-search-results {
     position: absolute;
     top: 100%;
-    left: 0;
+    right: 0;
     width: max-content;
     min-width: 100%;
     max-width: min(500px, calc(100vw - 24px));
