@@ -202,7 +202,7 @@ class HOLZKATALOG_WC_Origin
                 );
 
                 wp_enqueue_script(
-                    HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+                    HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
                     [
                         HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
@@ -351,14 +351,13 @@ class HOLZKATALOG_WC_Origin
         );
         error_log(HOLZKATALOG_JS::MAPPINGLAYER. ' eingebunden' );
         wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+            HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
             ],
-            HOLZKATALOG_VERSION,
-            true
+            HOLZKATALOG_VERSION
         );
 
 
@@ -372,15 +371,15 @@ class HOLZKATALOG_WC_Origin
         // JS für Verwaltung der Fundorte, also mit Ortssuche
         // rendert in 
 
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+        wp_enqueue_script_module(
+            HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
             ],
-            HOLZKATALOG_VERSION,
-            true
+            HOLZKATALOG_VERSION
+            
         );
     }
 
@@ -416,15 +415,14 @@ class HOLZKATALOG_WC_Origin
             true
         );
 
-        wp_enqueue_script(
+        wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
             ],
-            HOLZKATALOG_VERSION,
-            true
+            HOLZKATALOG_VERSION       
         );
     }
 

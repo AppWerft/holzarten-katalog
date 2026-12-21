@@ -116,7 +116,7 @@ $renderers = [
         );
         error_log(HOLZKATALOG_JS::MAPPINGLAYER . ' eingebunden');
         wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+            HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
@@ -128,7 +128,7 @@ $renderers = [
         
         error_log(HOLZKATALOG_JS::HK_ORIGIN_MAP . ' eingebunden');
         wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+            HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,

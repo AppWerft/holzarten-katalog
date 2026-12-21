@@ -82,7 +82,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const ADMIN = 'holzkat-admin';
     public const HOLZARTEN = 'holzkat-holzarten';
     public const GEOPOSITION_MAP = 'holzkat-geopositions-map';
-    public const ORIGIN_MAP = 'holzkat-origin-picker';
+    public const HK_ORIGIN_MAP = 'hk_origin_map';
     public const WC_ENHANCED_SELECT = 'wc-enhanced-select';
     public const RELATED = 'wc-related';
     public const PRODUCT_DETAILS = 'product-details';
