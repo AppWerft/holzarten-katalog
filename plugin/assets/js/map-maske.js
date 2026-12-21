@@ -50,7 +50,7 @@ class MapMaske {
 
   async setCache(key, value) {
     return new Promise((resolve, reject) => {
-      const request = indexedDB.open("MapMaskeDB", 1);
+      const request = indexedDB.open("MapMaskeDB2", 1);
 
       request.onupgradeneeded = () => {
         request.result.createObjectStore("geojson");
@@ -113,7 +113,7 @@ class MapMaske {
 
     
     this.geojson = await response.json();
-console.log("Gefundene Polygone:", this.geojson.length, this.geojson[0]);
+console.log("Gefundene Polygone:", this.geojson.length, this.geojson      [0]);
       // Im Cache speichern
       try {
         await this.setCache(cacheKey, this.geojson);
