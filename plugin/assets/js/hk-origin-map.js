@@ -7,7 +7,7 @@ import Sidebar from "../vendor/leaflet/leaflet.sidepanel.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 
 import { MapPingLayer } from "./map-pinglayer.js";
-import {MapMaske} from "./map-maske.js";
+import MapMaske from "./map-maske.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
