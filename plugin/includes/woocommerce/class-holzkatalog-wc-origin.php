@@ -339,8 +339,8 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
-        error_log(HOLZKATALOG_JS::MAPMASKE);
-        wp_enqueue_script_module(
+       // error_log(HOLZKATALOG_JS::MAPMASKE);
+       /* wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::MAPMASKE,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPMASKE,
             [
@@ -348,7 +348,7 @@ class HOLZKATALOG_WC_Origin
             ],
             HOLZKATALOG_VERSION
             
-        );
+        );*/
         error_log(HOLZKATALOG_JS::MAPPINGLAYER. ' eingebunden' );
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
