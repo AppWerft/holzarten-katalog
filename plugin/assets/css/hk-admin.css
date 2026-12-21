@@ -13,33 +13,26 @@
     position: absolute;
     top: 12px;
     right: 12px;
-    
     width: 300px;
     max-width: calc(100% - 124px);
     z-index: 1000;
 }
 
-#hk-origin-search-input {
-    width: 100%;
-    font-size:18pt;
-    background: #fff;
-    box-shadow: 0 1px 5px rgba(0,0,0,.3);
-}
-
 #hk-origin-search-results {
-    background: #fff;
-    padding:10px;
-    border-bottom: 1px solid silver;
-    font-size:16pt;
-    max-height: 280px;
-    overflow-y: auto;
     position: absolute;
     top: 100%;
     left: 0;
-    right: 0;
-     width: max-content;
+    width: max-content;
     min-width: 100%;
-    max-width: 500px;
+    max-width: min(500px, calc(100vw - 24px));
+    box-sizing: border-box;
+
+    background: #fff;
+    padding: 10px;
+    border-bottom: 1px solid silver;
+    font-size: 16pt;
+    max-height: 280px;
+    overflow-y: auto;
     z-index: 1001;
 }
 
