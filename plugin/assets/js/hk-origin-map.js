@@ -321,7 +321,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
           const response = await fetch(
-            `https://photon.komoot.io/api/?q=${encodeURIComponent(searchTerm)}&limit=10&lang=de&ountrycode=DE``,
+            `https://photon.komoot.io/api/?q=${encodeURIComponent(searchTerm)}&limit=10&lang=de&ountrycode=DE`,
             { signal: controller.signal },
           );
 
