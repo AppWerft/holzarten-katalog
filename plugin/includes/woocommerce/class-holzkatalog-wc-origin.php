@@ -357,12 +357,6 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION
         );
 
-
-       
-        // JS für Verwaltung der Fundorte, also mit Ortssuche
-        // rendert in 
-
-        
     }
 
     public function enqueue_geosuche_assets($hook)
