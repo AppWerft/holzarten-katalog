@@ -18,7 +18,7 @@
     max-width: calc(100% - 124px);
     z-index: 1000;
 }
-body {opacity:0.1}
+
 #hk-origin-search-input {
     width: 100%;
     font-size:12pt;
@@ -29,6 +29,7 @@ body {opacity:0.1}
 #hk-origin-search-results {
     background: #fff;
     font-size:12pt;
+    width:300px;
     max-height: 280px;
     overflow-y: auto;
     position: absolute;
