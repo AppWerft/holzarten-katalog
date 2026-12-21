@@ -1,7 +1,7 @@
 
 
 import "../vendor/leaflet/leaflet.sidepanel.js";
-import L from "../vendor/leaflet/leaflet.js";
+import L from "../vendor/leaflet/leaflet.esm.js";
 import "../vendor/leaflet/leaflet.sidepanel.js";
 import "./map-pinglayer.js";
 console.log(L)
