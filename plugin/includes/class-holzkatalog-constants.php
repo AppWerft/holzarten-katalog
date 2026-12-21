@@ -72,8 +72,7 @@ final class HOLZKATALOG_STYLE_HANDLES
 
 final class HOLZKATALOG_SCRIPT_HANDLES
 {
-    public const LEAFLET_PROVIDERS = 'holzkat-leaflet-providers';
-    public const GEOSETTINGS = 'holzkat-holzarten-geosettings_js';
+   public const GEOSETTINGS = 'holzkat-holzarten-geosettings_js';
     public const HOLZCAT_PINGLAYER = 'holzkat-ping-layer';
     public const HOLZARTEN_SETTINGS = 'holzkat-holzarten-settings';
     public const LEAFLET = 'leaflet';
@@ -95,11 +94,10 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const MULTIIMAGEMARKER_EDITOR = 'multiimagemarker-editor';
     public const PLAYBUTTONGENERATOR = 'playbuttongenerator';
     public const COLORPICKER = 'vendor-jscolor';
-    public const TURF = 'vendor-turf';
-    public const ZIP = 'vendor-jszip';
+   
   
     public const MAPPINGLAYER = 'hk-map-pinglayer';
-    public const LEAFLETSIDEPANEL = 'sidepanel';
+    
 }
 
 final class HOLZKATALOG_SETTINGSGROUP
@@ -168,7 +166,6 @@ final class HOLZKATALOG_JS
     public const HOLZKATLOG_ADMIN_JS = 'assets/js/holzkatalog-admin.js';
     public const LEAFLET = 'assets/vendor/leaflet/leaflet.js';
     public const PINGLAYER = 'assets/vendor/leaflet/leaflet-d3.js';
-   // public const LEAFLET_PROVIDERS = 'assets/vendor/leaflet/leaflet-providers.js';
     public const PRODUKT_GEOSETTINGS = 'assets/js/produkt-geosettings.js';
     public const D3V5 = 'assets/vendor/d3/d3v5.js';
     public const GEOPOSITION_MAP = 'assets/js/geoposition-map.js';
@@ -181,8 +178,7 @@ final class HOLZKATALOG_JS
     public const MULTIIMAGEMARKER_EDITOR = 'assets/js/multiimage-marker-editor.js';
     public const PLAYBUTTONGENERATOR = 'assets/js/playbutton-generator.js';
     public const COLORPICKER = 'assets/vendor/jscolor.js';
-    public const TURF = 'assets/vendor/turf.min.js';
-    public const ZIP = 'assets/vendor/jszip.min.js';
+   
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
     public const FRONTEND = 'assets/js/hk-frontend.js';
@@ -190,7 +186,7 @@ final class HOLZKATALOG_JS
    // public const MAPMASKE = 'assets/js/map-maske.js';
     public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';
     public const GEOJSONENDPOINTGEMEINDEN = HOLZKATALOG_PLUGIN_PATH . 'data/gemeinden.json';
-    public const LEAFLETSIDEPANEL = 'assets/leaflet/leaflet.sidepanel.js';
+   
 }
 
 final class HOLZKATALOG_CSS
