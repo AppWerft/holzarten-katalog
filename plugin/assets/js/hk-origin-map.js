@@ -1,8 +1,8 @@
 
 
-import L from "../../vendor/leaflet/leaflet.js";
-import "../../vendor/leaflet/leaflet.slider.js";
-import "../../vendor/leaflet/leaflet.sidepanel.js";
+import L from "../vendor/leaflet/leaflet.js";
+import "../vendor/leaflet/leaflet.slider.js";
+import "../vendor/leaflet/leaflet.sidepanel.js";
 import "./holzkat-ping-layer.js";
 console.log(L)
 
