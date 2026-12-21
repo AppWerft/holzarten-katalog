@@ -130,4 +130,4 @@ function darkenColor(hex, factor = 0.75) {
 
   return "#" + toHex(r) + toHex(g) + toHex(b);
 }
-export { MapPingLayer };
+export default MapPingLayer;
