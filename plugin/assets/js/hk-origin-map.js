@@ -2,7 +2,7 @@
 
 import "../vendor/leaflet/leaflet.sidepanel.js";
 import "../vendor/leaflet/leaflet.sidepanel.css";
-
+console.log(L)
 
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
