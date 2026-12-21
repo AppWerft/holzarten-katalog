@@ -111,7 +111,7 @@ class MapMaske {
         throw new Error(`adefehler: ${response.status}`);
       }
 
-     
+    console.log(response.text) 
     this.geojson = await response.json();
 
       // Im Cache speichern
