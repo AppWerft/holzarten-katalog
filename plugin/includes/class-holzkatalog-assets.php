@@ -60,7 +60,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION,
             true
         );
-        wp_enqueue_script_module(
+       /* wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::MAPMASKE,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPMASKE,
             [
@@ -70,7 +70,7 @@ class HOLZKATALOG_Assets
             ],
             HOLZKATALOG_VERSION
             
-        );
+        );*/
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MULTIIMAGEMARKER,
