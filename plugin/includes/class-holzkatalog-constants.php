@@ -168,7 +168,7 @@ final class HOLZKATALOG_JS
     public const HOLZKATLOG_ADMIN_JS = 'assets/js/holzkatalog-admin.js';
     public const LEAFLET = 'assets/vendor/leaflet/leaflet.js';
     public const PINGLAYER = 'assets/vendor/leaflet/leaflet-d3.js';
-    public const LEAFLET_PROVIDERS = 'assets/vendor/leaflet/leaflet-providers.js';
+   // public const LEAFLET_PROVIDERS = 'assets/vendor/leaflet/leaflet-providers.js';
     public const PRODUKT_GEOSETTINGS = 'assets/js/produkt-geosettings.js';
     public const D3V5 = 'assets/vendor/d3/d3v5.js';
     public const GEOPOSITION_MAP = 'assets/js/geoposition-map.js';
