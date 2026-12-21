@@ -113,7 +113,7 @@ class MapMaske {
 
     
     this.geojson = await response.json();
-console.log("Gefundene Polygone:", this.geojson.length, this.geojson      [0]);
+console.log("Gefundene Polygone:", this.geojson);
       // Im Cache speichern
       try {
         await this.setCache(cacheKey, this.geojson);
