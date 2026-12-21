@@ -22,6 +22,7 @@
     "rollup": "^5.1.0"
   },
   "dependencies": {
+    "jszip": "^3.10.2",
     "leaflet.sidepanel": "^1.2.4"
   }
 }

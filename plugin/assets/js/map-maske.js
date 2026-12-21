@@ -1,4 +1,4 @@
-import JSZip from "../vendor/jszip.min.js";
+
 import * as turf from "../vendor/turf.min.js";
 
 class MapMaske {
@@ -6,7 +6,7 @@ class MapMaske {
     this.map = map;
     this.latlng = latlng;
     this.endpunkt = endpunkt;
-    this.km = 30;//km;
+    this.km = km;
 
     this.geojson = null;
     this.maskLayer = null;
@@ -95,32 +95,22 @@ class MapMaske {
 
         if (cached) {
           this.geojson = cached;
-          console.log("GeoJSON aus IndexedDB geladen");
+        
           this.render();
           return;
         }
       } catch (error) {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
       }
-      console.log(this.endpoint)
-      // ZIP-Datei laden
+      // Datei laden
       const response = await fetch(this.endpunkt);
 
       if (!response.ok) {
-        throw new Error(`ZIP-Ladefehler: ${response.status}`);
+        throw new Error(`adefehler: ${response.status}`);
       }
 
-      const zip = await JSZip.loadAsync(await response.arrayBuffer());
-
-      const file = Object.values(zip.files).find(
-        (file) => file.name.endsWith(".json") && !file.dir,
-      );
-
-      if (!file) {
-        throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
-      }
-
-      this.geojson = JSON.parse(await file.async("string"));
+     
+    this.geojson = await response.json();
 
       // Im Cache speichern
       try {
@@ -260,7 +250,7 @@ class MapMaske {
     const bounds = L.geoJSON(polygonCollection).getBounds();
     const mask = this.createMask(polygonCollection);
     const ratio = mask.properties.ratio;
-    console.log("ratio=" + ratio);
+   
     this.maskLayer?.remove();
 
     this.maskLayer = L.geoJSON(mask, {
@@ -271,15 +261,7 @@ class MapMaske {
         fillOpacity: 1,
       },
     }).addTo(this.map);
-    this.maskLayer = L.geoJSON(mask, {
-      style: {
-        color: this.maskenfarbe,
-        weight: 0,
-        fillColor: this.maskenfarbe,
-        fillOpacity: 1,
-      },
-    }).addTo(this.map);
-
+  
     const container = this.map.getContainer();
 
     // 1. Initial ausreichend große Karte
