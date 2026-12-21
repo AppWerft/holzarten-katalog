@@ -1,11 +1,13 @@
 
 
-import "../vendor/leaflet/leaflet.sidepanel.js";
+
 import * as L from "../vendor/leaflet/leaflet.esm.js";
-import "../vendor/leaflet/leaflet.sidepanel.js";
-import "./map-pinglayer.js";
 window.L = L;
+
+await import("../vendor/leaflet/leaflet.sidepanel.js");
 await import("../vendor/leaflet/leaflet-providers.js");
+
+import "./map-pinglayer.js";
 console.log(L)
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -30,9 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --------------------------------------------------
 
     const latField = isAdmin ? document.getElementById("_hk_origin_lat") : null;
-
     const lngField = isAdmin ? document.getElementById("_hk_origin_lng") : null;
-
     const zoomField = isAdmin
       ? document.getElementById("_hk_origin_zoom")
       : null;
