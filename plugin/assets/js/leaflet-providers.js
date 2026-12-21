@@ -1135,3 +1135,5 @@
 
 	return L;
 }));
+
+export default L.TileLayer.provider;

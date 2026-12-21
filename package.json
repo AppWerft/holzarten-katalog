@@ -1,0 +1,27 @@
+{
+  "name": "holzarten-katalog",
+  "version": "1.0.0",
+  "description": "Wordpressmodul, das woocommerce um die Anzeige der Holzarten und ihrer Einschlagorte erweitert.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Appwerft/holzarten-katalog.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Appwerft/holzarten-katalog/issues"
+  },
+  "homepage": "https://github.com/Appwerft/holzarten-katalog#readme",
+  "devDependencies": {
+    "rollup": "^5.1.0"
+  },
+  "dependencies": {
+    "leaflet.sidepanel": "^1.2.4"
+  }
+}

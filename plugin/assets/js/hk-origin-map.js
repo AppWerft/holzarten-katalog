@@ -4,11 +4,12 @@
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 window.L = L;
 
+
 await import("../vendor/leaflet/leaflet.sidepanel.js");
 await import("../vendor/leaflet/leaflet-providers.js");
 
 import { MapPingLayer } from "./map-pinglayer.js";
-console.log(L)
+import {MapMaske} from "./map-maske.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
