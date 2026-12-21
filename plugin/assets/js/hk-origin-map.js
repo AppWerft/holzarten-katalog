@@ -1,7 +1,7 @@
 import * as L from "../vendor/leaflet/leaflet.esm.js";
-window.L = L;
 
-// L ist jetzt global und kann in sidepaneö genutzt werden
+
+// L ist jetzt global und kann in sidepanel genutzt werden
 
 import Sidebar from "../vendor/leaflet/leaflet.sidepanel.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";

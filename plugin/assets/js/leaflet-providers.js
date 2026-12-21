@@ -1,10 +1,4 @@
-const L = window.L;
-
-if (!L) {
-    throw new Error("Leaflet muss vor leaflet-providers.js geladen sein.");
-}
-
-'use strict';
+import * as L from "./leaflet.esm.js";
 
 L.TileLayer.Provider = L.TileLayer.extend({
     initialize: function(arg, options) {
@@ -1133,8 +1127,8 @@ L.TileLayer.Provider = L.TileLayer.extend({
     return new L.TileLayer.Provider(provider, options);
 };
 
-export { L };
+L.tileLayer.provider = function(provider, options) {
+    return new L.TileLayer.Provider(provider, options);
+};
 
-export const tileLayerProvider = L.tileLayer.provider;
-
-export default tileLayerProvider;
+export default L.tileLayer.provider;
