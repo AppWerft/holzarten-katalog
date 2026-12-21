@@ -1,7 +1,204 @@
-/**
- * Skipped minification because the original files appears to be already minified.
- * Original file: /npm/leaflet.sidepanel@1.2.4/dist/leaflet-sidepanel.umd.js
- *
- * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
- */
-(function(e,t){typeof exports==`object`&&typeof module<`u`?t(require("leaflet")):typeof define==`function`&&define.amd?define([`leaflet`],t):(e=typeof globalThis<`u`?globalThis:e||self,t(e.L))})(this,function(e){var t=Object.create,n=Object.defineProperty,r=Object.getOwnPropertyDescriptor,i=Object.getOwnPropertyNames,a=Object.getPrototypeOf,o=Object.prototype.hasOwnProperty,s=(e,t,a,s)=>{if(t&&typeof t==`object`||typeof t==`function`)for(var c=i(t),l=0,u=c.length,d;l<u;l++)d=c[l],!o.call(e,d)&&d!==a&&n(e,d,{get:(e=>t[e]).bind(null,d),enumerable:!(s=r(t,d))||s.enumerable});return e};e=((e,r,i)=>(i=e==null?{}:t(a(e)),s(n(i,`default`,{value:e,enumerable:!0}),e)))(e,1);var c=class extends e.Control{constructor(t,n){if(n||={},Object.keys(n).forEach(e=>{n[e]===void 0&&delete n[e]}),n.position){let e="Leaflet.SidePanel: You cannot set the `position` option. It is controlled by the `panelPosition` option.";n.panelPosition?console.warn(e):console.error(e)}n.panelPosition&&![`left`,`right`].includes(n.panelPosition)&&(console.error('Leaflet.SidePanel: The `panelPosition` option must be either "left" or "right".'),n.panelPosition=`left`),n.tabsPosition&&![`top`,`bottom`,`left`,`right`].includes(n.tabsPosition)&&(console.error('Leaflet.SidePanel: The `tabsPosition` option must be either "top", "bottom", "left", or "right".'),n.tabsPosition=`top`),super(n),this.options={panelPosition:`left`,hasTabs:!0,tabsPosition:`top`,darkMode:!1,pushControls:!1,defaultTab:1,size:`400px`,onTabClick:()=>{},onToggle:()=>{},...n},this._panel=e.DomUtil.get(t),this._panel.style.setProperty(`--panel-width`,this.options.size),e.setOptions(this,n)}addTo(t){if(this._map=t,e.DomUtil.addClass(this._panel,`sidepanel-`+this.options.panelPosition),this.options.darkMode&&e.DomUtil.addClass(this._panel,`sidepanel-dark`),e.DomEvent.disableScrollPropagation(this._panel),e.DomEvent.disableClickPropagation(this._panel),this.options.pushControls){let t=this._map,n=(t instanceof e.Map?t.getContainer():t).querySelector(`.leaflet-control-container`);e.DomUtil.addClass(n,`leaflet-animate-control-container`),n.style.setProperty(`--panel-width-${this.options.panelPosition}`,this.options.size)}return this.options.hasTabs?this._initTabs(this.options.tabsPosition):this._initContent(),this}_initContent(){this._toggleButton()}_initTabs(t){e.DomUtil.addClass(this._panel,`tabs-`+t);let n=this._panel.querySelectorAll(`a.sidebar-tab-link`),r=this._panel.querySelectorAll(`.sidepanel-tab-content`);n.forEach((t,i)=>{let a=!1,o;typeof this.options.defaultTab==`number`&&this.options.defaultTab-1===i&&(a=!0,o=r[i]),typeof this.options.defaultTab==`string`&&this.options.defaultTab===t.dataset.tabLink&&(a=!0,o=this._panel.querySelector(`.sidepanel-tab-content[data-tab-content="${this.options.defaultTab}"]`)),a&&(e.DomUtil.addClass(t,`active`),e.DomUtil.addClass(o,`active`)),e.DomEvent.on(t,`click`,i=>{e.DomEvent.preventDefault(i),n.forEach(t=>e.DomUtil.removeClass(t,`active`)),e.DomUtil.addClass(t,`active`),r.forEach(n=>{t.dataset.tabLink===n.dataset.tabContent?e.DomUtil.addClass(n,`active`):e.DomUtil.removeClass(n,`active`)}),this.options.onTabClick(t)},t)}),this._toggleButton()}toggle(t){let n=!0,r=e.DomUtil.hasClass(this._panel,`opened`),i=e.DomUtil.hasClass(this._panel,`closed`);if(!r&&!i?e.DomUtil.addClass(this._panel,`opened`):!r&&i?(e.DomUtil.addClass(this._panel,`opened`),e.DomUtil.removeClass(this._panel,`closed`)):r&&!i&&(n=!1,e.DomUtil.removeClass(this._panel,`opened`),e.DomUtil.addClass(this._panel,`closed`)),this.options.pushControls){let t=this._map;if(t){let r=(t instanceof e.Map?t.getContainer():t).querySelector(`.leaflet-control-container`);n?(e.DomUtil.removeClass(r,this.options.panelPosition+`-closed`),e.DomUtil.addClass(r,this.options.panelPosition+`-opened`)):(e.DomUtil.removeClass(r,this.options.panelPosition+`-opened`),e.DomUtil.addClass(r,this.options.panelPosition+`-closed`))}else console.error("Leaflet.SidePanel: You must add the SidePanel to the map before setting the `pushControls` option.")}this.options.onToggle(n)}isOpened(){return e.DomUtil.hasClass(this._panel,`opened`)}open(){this.isOpened()||this.toggle()}close(){this.isOpened()&&this.toggle()}_toggleButton(){let t=this._panel.querySelector(`.sidepanel-toggle-container`),n=t.querySelector(`.sidepanel-toggle-button`);e.DomEvent.on(n,`click`,e=>{this.toggle(e)},t)}};e.Control.SidePanel=c,e.control.sidepanel=function(e,t){return new c(e,t)}});
+L.Control.Sidebar = L.Control.extend({
+
+    includes: L.Evented.prototype || L.Mixin.Events,
+
+    options: {
+        closeButton: true,
+        position: 'left',
+        autoPan: true,
+    },
+
+    initialize: function (placeholder, options) {
+        L.setOptions(this, options);
+
+        // Find content container
+        var content = this._contentContainer = L.DomUtil.get(placeholder);
+
+        // Remove the content container from its original parent        
+        if(content.parentNode != undefined){
+          content.parentNode.removeChild(content);
+        }
+        var l = 'leaflet-';
+
+        // Create sidebar container
+        var container = this._container =
+            L.DomUtil.create('div', l + 'sidebar ' + this.options.position);
+
+        // Style and attach content container
+        L.DomUtil.addClass(content, l + 'control');
+        container.appendChild(content);
+
+        // Create close button and attach it if configured
+        if (this.options.closeButton) {
+            var close = this._closeButton =
+                L.DomUtil.create('a', 'close', container);
+            close.innerHTML = '&times;';
+        }
+    },
+
+    addTo: function (map) {
+        var container = this._container;
+        var content = this._contentContainer;
+
+        // Attach event to close button
+        if (this.options.closeButton) {
+            var close = this._closeButton;
+
+            L.DomEvent.on(close, 'click', this.hide, this);
+        }
+
+        L.DomEvent
+            .on(container, 'transitionend',
+                this._handleTransitionEvent, this)
+            .on(container, 'webkitTransitionEnd',
+                this._handleTransitionEvent, this);
+
+        // Attach sidebar container to controls container
+        var controlContainer = map._controlContainer;
+        controlContainer.insertBefore(container, controlContainer.firstChild);
+
+        this._map = map;
+
+        // Make sure we don't drag the map when we interact with the content
+        var stop = L.DomEvent.stopPropagation;
+        var fakeStop = L.DomEvent._fakeStop || stop;
+        L.DomEvent
+            .on(content, 'contextmenu', stop)
+            .on(content, 'click', fakeStop)
+            .on(content, 'mousedown', stop)
+            .on(content, 'touchstart', stop)
+            .on(content, 'dblclick', fakeStop)
+            .on(content, 'mousewheel', stop)
+            .on(content, 'wheel', stop)
+            .on(content, 'scroll', stop)
+            .on(content, 'MozMousePixelScroll', stop);
+
+        return this;
+    },
+
+    removeFrom: function (map) {
+        //if the control is visible, hide it before removing it.
+        this.hide();
+
+        var container = this._container;
+        var content = this._contentContainer;
+
+        // Remove sidebar container from controls container
+        var controlContainer = map._controlContainer;
+        controlContainer.removeChild(container);
+
+        //disassociate the map object
+        this._map = null;
+
+        // Unregister events to prevent memory leak
+        var stop = L.DomEvent.stopPropagation;
+        var fakeStop = L.DomEvent._fakeStop || stop;
+        L.DomEvent
+            .off(content, 'contextmenu', stop)
+            .off(content, 'click', fakeStop)
+            .off(content, 'mousedown', stop)
+            .off(content, 'touchstart', stop)
+            .off(content, 'dblclick', fakeStop)
+            .off(content, 'mousewheel', stop)
+            .off(content, 'wheel', stop)
+            .off(content, 'scroll', stop)
+            .off(content, 'MozMousePixelScroll', stop);
+
+        L.DomEvent
+            .off(container, 'transitionend',
+                this._handleTransitionEvent, this)
+            .off(container, 'webkitTransitionEnd',
+                this._handleTransitionEvent, this);
+
+        if (this._closeButton && this._close) {
+            var close = this._closeButton;
+
+            L.DomEvent.off(close, 'click', this.hide, this);
+        }
+
+        return this;
+    },
+
+    isVisible: function () {
+        return L.DomUtil.hasClass(this._container, 'visible');
+    },
+
+    show: function () {
+        if (!this.isVisible()) {
+            L.DomUtil.addClass(this._container, 'visible');
+            if (this.options.autoPan) {
+                this._map.panBy([-this.getOffset() / 2, 0], {
+                    duration: 0.5
+                });
+            }
+            this.fire('show');
+        }
+    },
+
+    hide: function (e) {
+        if (this.isVisible()) {
+            L.DomUtil.removeClass(this._container, 'visible');
+            if (this.options.autoPan) {
+                this._map.panBy([this.getOffset() / 2, 0], {
+                    duration: 0.5
+                });
+            }
+            this.fire('hide');
+        }
+        if(e) {
+            L.DomEvent.stopPropagation(e);
+        }
+    },
+
+    toggle: function () {
+        if (this.isVisible()) {
+            this.hide();
+        } else {
+            this.show();
+        }
+    },
+
+    getContainer: function () {
+        return this._contentContainer;
+    },
+
+    getCloseButton: function () {
+        return this._closeButton;
+    },
+
+    setContent: function (content) {
+        var container = this.getContainer();
+
+        if (typeof content === 'string') {
+            container.innerHTML = content;
+        } else {
+            // clean current content
+            while (container.firstChild) {
+                container.removeChild(container.firstChild);
+            }
+
+            container.appendChild(content);
+        }
+
+        return this;
+    },
+
+    getOffset: function () {
+        if (this.options.position === 'right') {
+            return -this._container.offsetWidth;
+        } else {
+            return this._container.offsetWidth;
+        }
+    },
+
+    _handleTransitionEvent: function (e) {
+        if (e.propertyName == 'left' || e.propertyName == 'right')
+            this.fire(this.isVisible() ? 'shown' : 'hidden');
+    }
+});
+
+L.control.sidebar = function (placeholder, options) {
+    return new L.Control.Sidebar(placeholder, options);
+};
+
+export default L.Control.Sidebar;
