@@ -1,13 +1,12 @@
-
 import * as turf from "../vendor/turf.bundle.js";
-
+import JSZip from "../vendor/jszip.bundle.js";
 
 class MapMaske {
   constructor(map, latlng, endpunkt, km = 50) {
     this.map = map;
     this.latlng = latlng;
     this.endpunkt = endpunkt;
-    this.km = km;
+    this.km = 30; //km;
 
     this.geojson = null;
     this.maskLayer = null;
@@ -50,7 +49,7 @@ class MapMaske {
 
   async setCache(key, value) {
     return new Promise((resolve, reject) => {
-      const request = indexedDB.open("MapMaskeDB2", 1);
+      const request = indexedDB.open("MapMaskeDB", 1);
 
       request.onupgradeneeded = () => {
         request.result.createObjectStore("geojson");
@@ -96,24 +95,30 @@ class MapMaske {
 
         if (cached) {
           this.geojson = cached;
-        
+          console.log("GeoJSON aus IndexedDB geladen");
           this.render();
           return;
         }
       } catch (error) {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
       }
-      console.log(this.endpunkt)
-      // Datei laden
-      const response = await fetch(this.endpunkt);
+      console.log(this.endpoint);
+      const response = await fetch(this.endpunkt+'.zip');
 
       if (!response.ok) {
-        throw new Error(`adefehler: ${response.status}`);
+        throw new Error(`Ladefehler: ${response.status}`);
       }
 
-    
-    this.geojson = await response.json();
-console.log("Gefundene Polygone:", this.geojson);
+      const zip = await JSZip.loadAsync(await response.arrayBuffer());
+
+      const file = Object.values(zip.files).find(
+        (entry) =>
+          (entry.name.endsWith(".json") || entry.name.endsWith(".geojson")) &&
+          !entry.dir,
+      );
+
+      this.geojson = await response.json();
+
       // Im Cache speichern
       try {
         await this.setCache(cacheKey, this.geojson);
@@ -252,7 +257,7 @@ console.log("Gefundene Polygone:", this.geojson);
     const bounds = L.geoJSON(polygonCollection).getBounds();
     const mask = this.createMask(polygonCollection);
     const ratio = mask.properties.ratio;
-   
+    console.log("ratio=" + ratio);
     this.maskLayer?.remove();
 
     this.maskLayer = L.geoJSON(mask, {
@@ -263,7 +268,15 @@ console.log("Gefundene Polygone:", this.geojson);
         fillOpacity: 1,
       },
     }).addTo(this.map);
-  
+    this.maskLayer = L.geoJSON(mask, {
+      style: {
+        color: this.maskenfarbe,
+        weight: 0,
+        fillColor: this.maskenfarbe,
+        fillOpacity: 1,
+      },
+    }).addTo(this.map);
+
     const container = this.map.getContainer();
 
     // 1. Initial ausreichend große Karte
@@ -281,7 +294,7 @@ console.log("Gefundene Polygone:", this.geojson);
     //container.style.border = "1px dotted red";
     console.log(container.style.width + "x" + container.style.height);
     this.map.fitBounds(bounds, {
-      padding: [0,0],
+      padding: [0, 0],
       maxZoom: 18,
     });
 
