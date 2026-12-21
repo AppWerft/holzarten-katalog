@@ -7,8 +7,7 @@ import Sidebar from "../vendor/leaflet/leaflet.sidepanel.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 //import * as ProviderModule from  "../vendor/leaflet/leaflet-providers.js";  
 
-console.log("Provider-Modul:", ProviderModule);
-console.log("Exporte:", Object.keys(ProviderModule));
+
 
 import { MapPingLayer } from "./map-pinglayer.js";
 //import {MapMaske} from "./map-maske.js";
