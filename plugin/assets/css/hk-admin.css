@@ -1,86 +1,88 @@
 #hk-origin-map-wrapper {
-    position: relative;
-    margin: 12px;
+  position: relative;
+  margin: 12px;
 }
 
 #hk-origin-map {
-    width: 100%;
-    height: 400px;
-    z-index: 1;
+  width: 100%;
+  height: 400px;
+  z-index: 1;
 }
 
 #hk-origin-map-search {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 300px;
-    font-size:18pt;
-    max-width: calc(100% - 124px);
-    z-index: 1000;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 300px;
+  font-size: 18pt;
+  max-width: calc(100% - 124px);
+  z-index: 1000;
 }
 
 #hk-origin-search-results {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    width: max-content;
-    min-width: 100%;
-    max-width: min(500px, calc(100vw - 24px));
-    box-sizing: border-box;
-
-    background: #fff;
-    padding: 10px;
-    border-bottom: 1px solid silver;
-    font-size: 16pt;
-    max-height: 280px;
-    overflow-y: auto;
-    z-index: 1001;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(500px, calc(100vw - 24px));
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background: #fff;
+  padding: 10px;
+  border-bottom: 1px solid silver;
+  font-size: 16pt;
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 1001;
 }
 
 #hk-origin-search-results:empty {
-    display: none;
+  display: none;
 }
 
-/* Karte ghosten */ 
+/* Karte ghosten */
 #hk-origin-map.is-inactive .leaflet-tile-pane,
 #hk-origin-map.is-inactive .leaflet-overlay-pane {
-    filter: grayscale(1);
-    opacity: 0.45;
+  filter: grayscale(1);
+  opacity: 0.45;
 }
 
 /* nativen X weg */
 /* Safari / Chrome */
 #hk-origin-search-input::-webkit-search-cancel-button {
-    -webkit-appearance: none;
-    appearance: none;
-    display: none;
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
 }
 
 /* Edge */
 #hk-origin-search-input::-ms-clear {
-    display: none;
+  display: none;
 }
 .hk-origin-clear {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    margin-left: 5px;
-    padding: 0;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    background: #fff;
-    color: #c62828;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 5px;
+  padding: 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: #fff;
+  color: #c62828;
+  cursor: pointer;
 }
 
 .hk-origin-clear:hover {
-    background: #fbe9e7;
-    border-color: #c62828;
+  background: #fbe9e7;
+  border-color: #c62828;
 }
 
 .hk-origin-clear svg {
-    display: block;
+  display: block;
 }
-
