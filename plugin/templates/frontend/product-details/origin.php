@@ -114,8 +114,8 @@ $renderers = [
             HOLZKATALOG_VERSION,
             true
         );
-        error_log(HOLZKATALOG_JS::MAPPINGLAYER. ' eingebunden' );
-        wp_enqueue_script(
+        error_log(HOLZKATALOG_JS::MAPPINGLAYER . ' eingebunden');
+        wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
@@ -123,18 +123,19 @@ $renderers = [
                 HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
             ],
             HOLZKATALOG_VERSION,
-            true
+           
         );
-        error_log(HOLZKATALOG_JS::HK_ORIGIN_MAP. ' eingebunden' );
-        wp_enqueue_script(
+        
+        error_log(HOLZKATALOG_JS::HK_ORIGIN_MAP . ' eingebunden');
+        wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
                 HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
             ],
-            HOLZKATALOG_VERSION,
-            true
+            HOLZKATALOG_VERSION
+            
         );
 
         echo wp_kses_post(
