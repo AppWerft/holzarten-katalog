@@ -37,6 +37,9 @@
     top: 100%;
     left: 0;
     right: 0;
+     width: max-content;
+    min-width: 100%;
+    max-width: 500px;
     z-index: 1001;
 }
 
