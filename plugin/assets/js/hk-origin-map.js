@@ -1,9 +1,9 @@
 
 
-import L from "../vendor/leaflet/leaflet.js";
 import "../vendor/leaflet/leaflet.slider.js";
+import L from "../vendor/leaflet/leaflet.js";
 import "../vendor/leaflet/leaflet.sidepanel.js";
-import "./holzkat-ping-layer.js";
+import "./map-pinglayer.js";
 console.log(L)
 
 document.addEventListener("DOMContentLoaded", () => {
