@@ -354,8 +354,7 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
+              
             ],
             HOLZKATALOG_VERSION
         );
@@ -375,8 +374,7 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+                
             ],
             HOLZKATALOG_VERSION
             
@@ -419,8 +417,7 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
+               
             ],
             HOLZKATALOG_VERSION       
         );

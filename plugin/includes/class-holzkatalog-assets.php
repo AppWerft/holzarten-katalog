@@ -171,7 +171,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,
             [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET
+               
             ],
             HOLZKATALOG_VERSION,
             true
