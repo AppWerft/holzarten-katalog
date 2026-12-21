@@ -362,13 +362,7 @@ class HOLZKATALOG_WC_Origin
         // JS für Verwaltung der Fundorte, also mit Ortssuche
         // rendert in 
 
-        wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
-            [],
-            HOLZKATALOG_VERSION
-            
-        );
+        
     }
 
     public function enqueue_geosuche_assets($hook)
