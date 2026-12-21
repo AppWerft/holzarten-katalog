@@ -3,12 +3,10 @@ console.log("hk-origin-map.js geladen");
 console.log("MapPingLayer:", typeof MapPingLayer);
 console.log("MapMaske:", typeof MapMaske);
 
-
-
 console.log("Photon:", "https://photon.komoot.io/");
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
- 
+
   if (typeof L === "undefined") {
     return;
   }
@@ -20,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-    console.log(options)
+    console.log(options);
     const isAdmin = Number(options.admin) === 1;
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
@@ -156,15 +154,15 @@ document.addEventListener("DOMContentLoaded", () => {
       color: pingColor,
       duration: 2500,
       fps: 32,
-      editable:true,
+      editable: true,
       radiusRange: [5, 130],
     });
     if (hasPosition) {
       mapPingLayer.start();
     }
-    console.log(options)
+    console.log(options);
 
-   // const mapMaske = new MapMaske (map, [lat, lng], options.geojsonendpunkt+'.zip', km = 20)
+    // const mapMaske = new MapMaske (map, [lat, lng], options.geojsonendpunkt+'.zip', km = 20)
 
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
@@ -288,7 +286,6 @@ document.addEventListener("DOMContentLoaded", () => {
       // --------------------------------------------------
 
       searchInput.addEventListener("input", () => {
-       
         const searchTerm = searchInput.value.trim();
 
         if (searchTerm.length < 3) {
@@ -320,8 +317,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 `;
 
         try {
+          const params = new URLSearchParams({
+            q: searchTerm,
+            limit: 10,
+            lang: "de",
+            countrycode: "DE",
+          });
+
           const response = await fetch(
-            `https://photon.komoot.io/api/?q=${encodeURIComponent(searchTerm)}&limit=10&lang=de&ountrycode=DE`,
+            `https://photon.komoot.io/api/?${params}`,
             { signal: controller.signal },
           );
 
