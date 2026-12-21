@@ -15,10 +15,10 @@
     right: 12px;
     border:1px dotted green;
     width: 300px;
-    max-width: calc(100% - 1px);
+    max-width: calc(100% - 124px);
     z-index: 1000;
 }
-
+body {opacity:0.1}
 #hk-origin-search-input {
     width: 100%;
     font-size:12pt;
