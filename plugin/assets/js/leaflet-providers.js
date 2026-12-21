@@ -1,75 +1,75 @@
-(function(root, factory) {
-	if (typeof define === 'function' && define.amd) {
-		// AMD. Register as an anonymous module.
-		define(['leaflet'], factory);
-	} else if (typeof modules === 'object' && module.exports) {
-		// define a Common JS module that relies on 'leaflet'
-		module.exports = factory(require('leaflet'));
-	} else {
-		// Assume Leaflet is loaded into global object L already
-		factory(L);
-	}
-}(this, function(L) {
-	'use strict';
+const L = window.L;
 
-	L.TileLayer.Provider = L.TileLayer.extend({
-		initialize: function(arg, options) {
-			var providers = L.TileLayer.Provider.providers;
+if (!L) {
+    throw new Error("Leaflet muss vor leaflet-providers.js geladen sein.");
+}
 
-			var parts = arg.split('.');
+'use strict';
 
-			var providerName = parts[0];
-			var variantName = parts[1];
+L.TileLayer.Provider = L.TileLayer.extend({
+    initialize: function(arg, options) {
+        var providers = L.TileLayer.Provider.providers;
 
-			if (!providers[providerName]) {
-				throw 'No such provider (' + providerName + ')';
-			}
+        var parts = arg.split('.');
 
-			var provider = {
-				url: providers[providerName].url,
-				options: providers[providerName].options
-			};
+        var providerName = parts[0];
+        var variantName = parts[1];
 
-			// overwrite values in provider from variant.
-			if (variantName && 'variants' in providers[providerName]) {
-				if (!(variantName in providers[providerName].variants)) {
-					throw 'No such variant of ' + providerName + ' (' + variantName + ')';
-				}
-				var variant = providers[providerName].variants[variantName];
-				var variantOptions;
-				if (typeof variant === 'string') {
-					variantOptions = {
-						variant: variant
-					};
-				} else {
-					variantOptions = variant.options;
-				}
-				provider = {
-					url: variant.url || provider.url,
-					options: L.Util.extend({}, provider.options, variantOptions)
-				};
-			}
+        if (!providers[providerName]) {
+            throw new Error('No such provider (' + providerName + ')');
+        }
 
-			// replace attribution placeholders with their values from toplevel provider attribution,
-			// recursively
-			var attributionReplacer = function(attr) {
-				if (attr.indexOf('{attribution.') === -1) {
-					return attr;
-				}
-				return attr.replace(
-					/\{attribution.(\w*)\}/g,
-					function(match, attributionName) {
-						return attributionReplacer(providers[attributionName].options.attribution);
-					}
-				);
-			};
-			provider.options.attribution = attributionReplacer(provider.options.attribution);
+        var provider = {
+            url: providers[providerName].url,
+            options: providers[providerName].options
+        };
 
-			// Compute final options combining provider options with any user overrides
-			var layerOpts = L.Util.extend({}, provider.options, options);
-			L.TileLayer.prototype.initialize.call(this, provider.url, layerOpts);
-		}
-	});
+        // overwrite values in provider from variant.
+        if (variantName && 'variants' in providers[providerName]) {
+            if (!(variantName in providers[providerName].variants)) {
+                throw new Error('No such variant of ' + providerName + ' (' + variantName + ')');
+            }
+
+            var variant = providers[providerName].variants[variantName];
+            var variantOptions;
+
+            if (typeof variant === 'string') {
+                variantOptions = {
+                    variant: variant
+                };
+            } else {
+                variantOptions = variant.options;
+            }
+
+            provider = {
+                url: variant.url || provider.url,
+                options: L.Util.extend({}, provider.options, variantOptions)
+            };
+        }
+
+        // replace attribution placeholders with their values from toplevel provider attribution,
+        // recursively
+        var attributionReplacer = function(attr) {
+            if (attr.indexOf('{attribution.') === -1) {
+                return attr;
+            }
+
+            return attr.replace(
+                /\{attribution.(\w*)\}/g,
+                function(match, attributionName) {
+                    return attributionReplacer(providers[attributionName].options.attribution);
+                }
+            );
+        };
+
+        provider.options.attribution = attributionReplacer(provider.options.attribution);
+
+        // Compute final options combining provider options with any user overrides
+        var layerOpts = L.Util.extend({}, provider.options, options);
+
+        L.TileLayer.prototype.initialize.call(this, provider.url, layerOpts);
+    }
+});
 
 	/**
 	 * Definition of providers.
@@ -1130,11 +1130,11 @@
 	};
 
 	L.tileLayer.provider = function(provider, options) {
-		return new L.TileLayer.Provider(provider, options);
-	};
+    return new L.TileLayer.Provider(provider, options);
+};
 
-	
-}));
+export { L };
 
-export default L.TileLayer.provider;
+export const tileLayerProvider = L.tileLayer.provider;
 
+export default tileLayerProvider;
