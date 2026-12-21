@@ -5,9 +5,6 @@ import * as L from "../vendor/leaflet/leaflet.esm.js";
 
 import Sidebar from "../vendor/leaflet/leaflet.sidepanel.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
-//import * as ProviderModule from  "../vendor/leaflet/leaflet-providers.js";  
-
-
 
 import { MapPingLayer } from "./map-pinglayer.js";
 //import {MapMaske} from "./map-maske.js";
@@ -27,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-    console.log(options);
+    
     const isAdmin = Number(options.admin) === 1;
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
