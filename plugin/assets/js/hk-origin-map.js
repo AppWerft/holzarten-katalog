@@ -129,9 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dragging: allowPan,
       zoomControl: allowZoom,
     }).setView([lat, lng], initialZoom);
-console.log("Map:", map);
-console.log("Container:", container);
-console.log("Map size:", map.getSize());
+
     L.tileLayer.provider(tileProvider).addTo(map);
 
     // Zoomänderung nur im Admin speichern
