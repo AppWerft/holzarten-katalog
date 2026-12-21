@@ -4,6 +4,8 @@ import "../vendor/leaflet/leaflet.sidepanel.js";
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 import "../vendor/leaflet/leaflet.sidepanel.js";
 import "./map-pinglayer.js";
+window.L = L;
+await import("../vendor/leaflet/leaflet-providers.js");
 console.log(L)
 
 document.addEventListener("DOMContentLoaded", () => {
