@@ -36,22 +36,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION,
             true
         );
-        // Leaflet ZIP
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::ZIP,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ZIP,
-            [],
-            HOLZKATALOG_VERSION,
-            true
-        );
-        // Leaflet Turf
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::TURF,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::TURF,
-            [],
-            HOLZKATALOG_VERSION,
-            true
-        );
+        
         // leaflet
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
@@ -81,17 +66,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION,
             true
         );
-        wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::ZIP,
-                HOLZKATALOG_SCRIPT_HANDLES::TURF,
-            ],
-            HOLZKATALOG_VERSION
-            
-        );
+        
         // D3 v5
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::D3,
@@ -102,22 +77,9 @@ class HOLZKATALOG_Assets
         );
 
         // PingLayer
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::HOLZCAT_PINGLAYER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PINGLAYER,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET, HOLZKATALOG_SCRIPT_HANDLES::D3],
-            HOLZKATALOG_VERSION,
-            true
-        );
+       
 
         // Tile Provider
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-            HOLZKATALOG_VERSION,
-            true
-        );
 
        
 
@@ -167,17 +129,9 @@ class HOLZKATALOG_Assets
         }
 
         self::enqueue_leaflet();
-        wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,
-            [
-               
-            ],
-            HOLZKATALOG_VERSION
-           
-        );
+        
        
-        error_log(HOLZKATALOG_JS::HK_ORIGIN_MAP. ' eingebunden' );
+        
     }
 
     /**
