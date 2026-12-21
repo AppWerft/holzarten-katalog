@@ -1,5 +1,5 @@
 
-import * as turf from "../vendor/turf.min.js";
+import  "../vendor/turf.min.js";
 const turf = window.turf;
 
 class MapMaske {
