@@ -1,3 +1,6 @@
+import JSZip from "../vendor/jszip.min.js";
+import * as turf from "../vendor/turf.min.js";
+
 class MapMaske {
   constructor(map, latlng, endpunkt, km = 50) {
     this.map = map;

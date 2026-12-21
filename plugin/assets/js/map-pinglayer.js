@@ -1,4 +1,4 @@
-import pinglayer from '../vendor/leaflet/ping-layer.js';
+import pinglayer from '../vendor/leaflet/leaflet-d3-ping-layer.js';
 
 class MapPingLayer {
   constructor(map, latlng, interval = 3000, options = {}) {
