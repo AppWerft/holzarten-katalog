@@ -1133,7 +1133,8 @@
 		return new L.TileLayer.Provider(provider, options);
 	};
 
-	return L;
+	
 }));
 
 export default L.TileLayer.provider;
+
