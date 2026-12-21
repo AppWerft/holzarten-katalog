@@ -118,9 +118,7 @@ $renderers = [
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
-            [
-               
-            ],
+            [],
             HOLZKATALOG_VERSION,
            
         );
@@ -129,9 +127,7 @@ $renderers = [
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
-            [
-               
-            ],
+            [],
             HOLZKATALOG_VERSION
             
         );
