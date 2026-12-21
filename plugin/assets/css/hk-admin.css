@@ -29,6 +29,7 @@
 #hk-origin-search-results {
     background: #fff;
     padding:10px;
+    border-bottom: 1px solid silver;
     font-size:16pt;
     max-height: 280px;
     overflow-y: auto;
