@@ -308,4 +308,4 @@ class MapMaske {
     this.map.invalidateSize();
   }
 }
-export MapMaske;
+export default MapMaske;
