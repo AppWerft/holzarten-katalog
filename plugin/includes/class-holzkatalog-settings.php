@@ -208,15 +208,15 @@ class HOLZKATALOG_Settings
                     true
                 );
                
-                wp_enqueue_script(
+             /*   wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,
                     [
                         HOLZKATALOG_SCRIPT_HANDLES::LEAFLET
                     ],
-                    HOLZKATALOG_VERSION,
-                    true
-                );
+                    HOLZKATALOG_VERSION
+                    
+                );*/
                 break;
             default:
                 error_log($hook . ' nicht gefunden');
