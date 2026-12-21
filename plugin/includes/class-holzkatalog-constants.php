@@ -187,7 +187,7 @@ final class HOLZKATALOG_JS
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
     public const FRONTEND = 'assets/js/hk-frontend.js';
     public const MULTIIMAGEMARKER = 'assets/js/multiimagemarker.js';
-    public const MAPMASKE = 'assets/js/map-maske.js';
+   // public const MAPMASKE = 'assets/js/map-maske.js';
     public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';
     public const GEOJSONENDPOINTGEMEINDEN = HOLZKATALOG_PLUGIN_PATH . 'data/gemeinden.json';
     public const LEAFLETSIDEPANEL = 'assets/leaflet/leaflet.sidepanel.js';
