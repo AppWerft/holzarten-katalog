@@ -6,7 +6,7 @@ class MapMaske {
   constructor(map, latlng, geojsonendpunkt, km = 50) {
     this.map = map;
     this.latlng = latlng;
-    this.geojsonendpunkt = goejsonendpunkt;
+    this.geojsonendpunkt = geojsonendpunkt;
     this.km = 30; //km;
 
     this.geojson = null;
