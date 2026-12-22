@@ -3,7 +3,7 @@ export default class MapMaskeCache {
   constructor(
     dbName = "MapMaskeDB",
     storeName = "geojsonendpoint",
-    version = 1
+    version = 2
   ) {
     this.dbName = dbName;
     this.storeName = storeName;
