@@ -122,7 +122,7 @@ class HOLZKATALOG_Menu
 
     public function render(): void
     {
-    /*
+        /*
     Holzliste:
     /wp-admin/admin.php?page=hk_kataloge
     Holzeditor:
@@ -131,15 +131,35 @@ class HOLZKATALOG_Menu
     Fundortliste:
     /wp-admin/admin.php?page=hk_kataloge#fundorte
     Fundorteditor:
-    /wp-admin/admin.php?page=hk_kataloge&fundort_edit=10637db2-3931-47ce-866a-f70922d6175e
+    /wp-admin/admin.php?page=hk_kataloge&tab=fundorte&edit=10637db2-3931-47ce-866a-f70922d6175e
     
     Videoliste:
     /wp-admin/admin.php?page=hk_kataloge#videos
     Videoeditor
     /wp-admin/admin.php?page=hk_kataloge&tab=videos&edit=3a33d2a3-0dfc-4e1a-8619-f0f7c79111d9
     
-    */ 
+    */
+        $tab = sanitize_key($_GET['tab'] ?? 'holz');
+        $page = sanitize_key($_GET['page'] ?? '');
+        if ($page === 'hk_kataloge' && isset($_GET['edit'])) {
 
+            switch ($tab) {
+
+                case 'holz':
+                    
+                    HOLZKATALOG_Admins::instance()->admin_page();
+                    return;
+
+                case 'fundorte':
+                    
+                    HOLZKATALOG_Settings::render_fundortliste();
+                    return;
+
+                case 'videos':
+                    HOLZKATALOG_MakingOf::instance()->render();
+                    return;
+            }
+        }
 
         $page = sanitize_key($_GET['page'] ?? '');
         if (!isset($this->menu[$page])) {
@@ -147,10 +167,10 @@ class HOLZKATALOG_Menu
         }
         if (
             $page === 'hk_kataloge'
-            && (isset($_GET['edit']) || isset($_GET['fundort_new']))
+            && (isset($_GET['edit']) || isset($_GET['new']))
         ) {
             $_GET['edit'] = $_GET['edit'] ?? '';
-            if (isset($_GET['fundort_new'])) {
+            if (isset($_GET['new'])) {
                 $_GET['new'] = '1';
             }
             HOLZKATALOG_Adminheader::render(
@@ -250,7 +270,7 @@ class HOLZKATALOG_Menu
     {
         HOLZKATALOG_MakingOf::instance()->render();
     }
-   
+
     private function render_holz_darstellung() {}
     private function render_fundorte_darstellung() {}
 }

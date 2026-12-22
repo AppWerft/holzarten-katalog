@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
     
 
     <a href="<?php echo esc_url(
-                   admin_url('admin.php?page=hk_kataloge&tab=fundort&new=1')
+                   admin_url('admin.php?page=hk_kataloge&tab=fundorte&new=1')
                 ); ?>" class="page-title-action">
         Neuen Fundort anlegen
     </a>
@@ -97,7 +97,7 @@ if (!defined('ABSPATH')) {
                     <td>
                         <a href="<?php echo esc_url(
                                         admin_url(
-                                            'admin.php?page=hk_kataloge&tab=fundort&edit='
+                                            'admin.php?page=hk_kataloge&tab=fundorte&edit='
                                                 . rawurlencode($item['id'])
                                         )
                                     ); ?>">
