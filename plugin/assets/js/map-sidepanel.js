@@ -12,7 +12,30 @@ export class MapSidePanel {
       <div class="sidepanel-inner-wrapper">
         <div class="sidepanel-content-wrapper">
           <div class="sidepanel-content">
-            SidePanel-Inhalt
+
+            <div id="hk-origin-map-search">
+
+              <label for="hk-origin-search-input">
+                Ort oder Adresse suchen
+              </label>
+
+              <input
+                type="search"
+                id="hk-origin-search-input"
+                placeholder="Ort oder Adresse suchen …"
+                autocomplete="off"
+              >
+
+              <div id="hk-origin-search-results"></div>
+
+              <button
+                type="button"
+                id="hk-origin-clear">
+                Position löschen
+              </button>
+
+            </div>
+
           </div>
         </div>
       </div>
