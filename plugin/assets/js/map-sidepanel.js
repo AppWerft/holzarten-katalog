@@ -16,7 +16,7 @@ export class MapSidePanel {
     sidepanel.id = "sidepanel";
     sidepanel.className = "sidepanel sidepanel-right closed";
 
-    sidepanel.innerHTML = `XXXX
+    sidepanel.innerHTML = `
       <div class="sidepanel-inner-wrapper">
         <div class="sidepanel-content-wrapper">
           <div class="sidepanel-content">
@@ -32,7 +32,7 @@ export class MapSidePanel {
         </button>
       </div>
     `;
-
+    console.log(sidepanel.innerHTML)
     mapContainer.appendChild(sidepanel);
 
     if (canEdit) {
@@ -47,7 +47,7 @@ export class MapSidePanel {
 
   renderSearch(container, hasPosition) {
     const { L } = this;
-
+    console.log('renderSearch')
     const searchContainer = L.DomUtil.create(
       "div",
       "hk-origin-search-control",
