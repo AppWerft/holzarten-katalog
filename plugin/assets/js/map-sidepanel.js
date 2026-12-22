@@ -9,13 +9,12 @@ export class MapSidePanel {
     this.clearButton = null;
   }
 
-  render() {
-    alert();
+  render() {    
     const { L, mapContainer, canEdit, hasPosition } = this;
-
     const sidepanel = document.createElement("div");
     sidepanel.id = "sidepanel";
     sidepanel.className = "sidepanel sidepanel-right closed";
+    console.log('sidepanel',sidepanel);
 
     sidepanel.innerHTML = `
       <div class="sidepanel-inner-wrapper">
