@@ -64,7 +64,7 @@ export class MapSidePanel {
     this.searchInput.id = "hk-origin-search-input";
     this.searchInput.placeholder = "Ort oder Adresse suchen …";
     this.searchInput.autocomplete = "off";
-
+/*
     this.clearButton = L.DomUtil.create(
       "button",
       "hk-origin-clear",
@@ -99,8 +99,8 @@ export class MapSidePanel {
     L.DomEvent.disableClickPropagation(searchContainer);
     L.DomEvent.disableScrollPropagation(searchContainer);
 
-    L.DomEvent.on(this.clearButton, "click", () => this.onClear());
-
+   // L.DomEvent.on(this.clearButton, "click", () => this.onClear());
+/*
     this.searchInput.addEventListener("input", () => {
       const searchTerm = this.searchInput.value.trim();
 
@@ -113,7 +113,7 @@ export class MapSidePanel {
       }
 
       this.searchTimer = setTimeout(() => this.getPosition(searchTerm), 350);
-    });
+    });*/
 
     this.searchInput.addEventListener("focus", () => {
       this.searchInput.value = "";
