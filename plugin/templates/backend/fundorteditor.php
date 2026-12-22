@@ -83,7 +83,7 @@ if (!defined('ABSPATH')) {
 
         <?php
         wp_enqueue_style(
-            HOLZKATALOG_STYLE_HANDLES::ADMIN,
+            'hk_map_origin',//HOLZKATALOG_STYLE_HANDLES::ADMIN,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ADMIN,
             [],
             HOLZKATALOG_VERSION
