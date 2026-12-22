@@ -105,35 +105,14 @@ class HOLZKATALOG_Fundortkarte
         // Grundsätzlich immer die Frontend-Assets der Karte laden
         HOLZKATALOG_Assets::enqueue_frontend();
 
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::D3,
-                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
-
+        
         // Im Frontend ist damit alles erledigt
         if (!is_admin()) {
             return;
         }
 
         // Zusätzliche Backend-Funktionen
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MULTIIMAGEMARKER_EDITOR,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::D3,
-                HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
+       
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::MULTIIMAGEMARKER_EDITOR,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::MULTIIMAGEMARKER_EDITOR,
@@ -141,7 +120,7 @@ class HOLZKATALOG_Fundortkarte
             HOLZKATALOG_VERSION,
         );
         wp_localize_script(
-            HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER_EDITOR,
+            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
             'hkMarkerSettings',
             [
                 'ajaxUrl' => admin_url('admin-ajax.php'),
