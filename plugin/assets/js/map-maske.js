@@ -1,5 +1,5 @@
 import * as turf from "../vendor/turf.bundle.js";
-import  "../vendor/jszip.min.js";
+import "../vendor/jszip.min.js";
 const JSZip = window.JSZip;
 
 class MapMaske {
@@ -88,6 +88,7 @@ class MapMaske {
 
   async load() {
     const cacheKey = this.geojsonendpunkt;
+    console.log(this.geojsonendpunkt)
     try {
       // Zuerst IndexedDB prüfen
       try {
@@ -103,36 +104,34 @@ class MapMaske {
       }
       const response = await fetch(this.geojsonendpunkt + ".zip");
 
-if (!response.ok) {
-  throw new Error(`Ladefehler: ${response.status}`);
-}
+      if (!response.ok) {
+        throw new Error(`Ladefehler: ${response.status}`);
+      }
 
-const zip = await JSZip.loadAsync(await response.arrayBuffer());
+      const zip = await JSZip.loadAsync(await response.arrayBuffer());
 
-const file = Object.values(zip.files).find(
-  (entry) =>
-    (entry.name.endsWith(".json") ||
-      entry.name.endsWith(".geojson")) &&
-    !entry.dir,
-);
+      const file = Object.values(zip.files).find(
+        (entry) =>
+          (entry.name.endsWith(".json") || entry.name.endsWith(".geojson")) &&
+          !entry.dir,
+      );
 
-if (!file) {
-  throw new Error("Keine GeoJSON-Datei im ZIP-Archiv gefunden");
-}
+      if (!file) {
+        throw new Error("Keine GeoJSON-Datei im ZIP-Archiv gefunden");
+      }
 
-// GeoJSON aus dem ZIP lesen und parsen
-this.geojson = JSON.parse(await file.async("text"));
+      // GeoJSON aus dem ZIP lesen und parsen
+      this.geojson = JSON.parse(await file.async("text"));
 
-// Im Cache speichern
-try {
-  await this.setCache(cacheKey, this.geojson);
-  console.log("GeoJSON in IndexedDB gespeichert");
-} catch (error) {
-  console.warn("GeoJSON konnte nicht gecacht werden:", error);
-}
+      // Im Cache speichern
+      try {
+        await this.setCache(cacheKey, this.geojson);
+        console.log("GeoJSON in IndexedDB gespeichert");
+      } catch (error) {
+        console.warn("GeoJSON konnte nicht gecacht werden:", error);
+      }
 
       this.render();
-
     } catch (error) {
       console.error("GeoJSON-Ladefehler:", error);
     }
