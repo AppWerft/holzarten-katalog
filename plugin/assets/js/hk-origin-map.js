@@ -162,6 +162,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     console.log("Sidebar-Element:", document.getElementById("sidebar"));
     console.log("Leaflet:", L.version);
+    const sidebarElement = document.getElementById("sidebar");
+    console.log("Sidebar-Element:", sidebarElement);
     const sidebarContent = new MapSidebar({
       L,
       map,
