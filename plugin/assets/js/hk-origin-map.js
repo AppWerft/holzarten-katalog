@@ -159,6 +159,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hasPosition) {
       mapPingLayer.start();
     }
+
+    console.log("Sidebar-Element:", document.getElementById("sidebar"));
+    console.log("Leaflet:", L.version);
     const sidebarContent = new MapSidebar({
       L,
       map,
