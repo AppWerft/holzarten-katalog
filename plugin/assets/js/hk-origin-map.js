@@ -216,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
         lngField.value = position.lng.toFixed(6);
 
         mapContainer.classList.remove("is-inactive");
-        clearButton.hidden = false;
+       // clearButton.hidden = false;
 
         map.setView([position.lat, position.lng], Math.max(map.getZoom(), 13), {
           animate: false,
