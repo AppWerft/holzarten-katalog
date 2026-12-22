@@ -10,7 +10,7 @@ export class MapSidebar {
 
     sidebar.innerHTML = `
       <div class="leaflet-sidebar-content">
-        <!-- Sidebar-Inhalt -->
+         Sidebar-Inhalt 
       </div>
     `;
 
