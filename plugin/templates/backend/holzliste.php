@@ -163,7 +163,7 @@ if (!defined('ABSPATH')) {
 
                         <a href="<?php echo esc_url(
                                         admin_url(
-                                            'admin.php?page=hk_kataloge&edit='
+                                            'admin.php?page=hk_kataloge&tab=holz&edit='
                                                 . rawurlencode($item['id'])
                                         )
                                     ); ?>">

@@ -122,15 +122,34 @@ class HOLZKATALOG_Menu
 
     public function render(): void
     {
+    /*
+    Holzliste:
+    /wp-admin/admin.php?page=hk_kataloge
+    Holzeditor:
+    /wp-admin/admin.php?page=hk_kataloge&tab=holz&edit=ABAL
+    
+    Fundortliste:
+    /wp-admin/admin.php?page=hk_kataloge#fundorte
+    Fundorteditor:
+    /wp-admin/admin.php?page=hk_kataloge&fundort_edit=10637db2-3931-47ce-866a-f70922d6175e
+    
+    Videoliste:
+    /wp-admin/admin.php?page=hk_kataloge#videos
+    Videoeditor
+    /wp-admin/admin.php?page=hk_kataloge&tab=videos&edit=3a33d2a3-0dfc-4e1a-8619-f0f7c79111d9
+    
+    */ 
+
+
         $page = sanitize_key($_GET['page'] ?? '');
         if (!isset($this->menu[$page])) {
             return;
         }
         if (
             $page === 'hk_kataloge'
-            && (isset($_GET['fundort_edit']) || isset($_GET['fundort_new']))
+            && (isset($_GET['edit']) || isset($_GET['fundort_new']))
         ) {
-            $_GET['edit'] = $_GET['fundort_edit'] ?? '';
+            $_GET['edit'] = $_GET['edit'] ?? '';
             if (isset($_GET['fundort_new'])) {
                 $_GET['new'] = '1';
             }
