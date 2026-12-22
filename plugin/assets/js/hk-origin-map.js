@@ -126,34 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }).setView([lat, lng], initialZoom);
 
     L.tileLayer.provider(tileProvider).addTo(map);
-    const sidebarContent = new MapSidebar({
-      L,
-      map,
-      mapPingLayer,
-      latField,
-      lngField,
-      zoomField,
-      mapContainer,
-    });
-
-    // Sidebar an die Karte hängen
-    const sidebar = L.control.sidebar("sidebar", {
-      position: "right",
-    });
-
-    map.addControl(sidebar);
-
-    // Inhalt und Funktionen initialisieren
-    const mapSidebar = new MapSidebar({
-      L,
-      map,
-      sidebar,
-      mapPingLayer,
-      latField,
-      lngField,
-      zoomField,
-      mapContainer,
-    });
 
     // Zoomänderung nur im Admin speichern
     // Kartenposition und Zoom im Admin speichern
@@ -187,7 +159,22 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hasPosition) {
       mapPingLayer.start();
     }
+    const sidebarContent = new MapSidebar({
+      L,
+      map,
+      mapPingLayer,
+      latField,
+      lngField,
+      zoomField,
+      mapContainer,
+    });
 
+    // Sidebar an die Karte hängen
+    const sidebar = L.control.sidebar("sidebar", {
+      position: "right",
+    });
+
+    map.addControl(sidebar);
     const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
 
     // --------------------------------------------------
