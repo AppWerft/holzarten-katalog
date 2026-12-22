@@ -261,3 +261,9 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
 L.control.multiImageMarkerEditor = function (options) {
   return new L.Control.MultiImageMarkerEditor(options);
 };
+
+export const MultiImageMarkerEditor =
+  L.Control.MultiImageMarkerEditor;
+
+export const multiImageMarkerEditor =
+  L.control.multiImageMarkerEditor;

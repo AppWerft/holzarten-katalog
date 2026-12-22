@@ -1,5 +1,9 @@
 
 console.log("EINBINDUNG: hk-fundortkarte");
+import * as L from "../vendor/leaflet/leaflet.esm.js";
+import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
+import multiImageMarker from './multiimagemarker.js';
+import multiImageMarkerEditor from './multiimagemarkereditor.js';
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");

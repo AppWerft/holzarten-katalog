@@ -166,3 +166,6 @@ L.MultiImageMarker = L.Marker.extend({
     }
 });
 L.multiImageMarker = (latlng, images, options) => new L.MultiImageMarker(latlng, images, options);
+
+export const MultiImageMarker = L.MultiImageMarker;
+export const multiImageMarker = L.multiImageMarker;
