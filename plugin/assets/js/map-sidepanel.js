@@ -78,7 +78,7 @@ export class MapSidePanel {
     this.clearButton.className = "submit";
     
     this.clearButton.title = "Geoposition löschen";
-   // this.clearButton.hidden = !hasPosition;
+   this.clearButton.hidden = !hasPosition;
 
     this.searchResults = L.DomUtil.create("div", "", searchContainer);
 
