@@ -341,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (searchController !== controller) return;
 
           searchResults.innerHTML = "";
-
+          console.log(data)
           data.features.forEach((feature) => {
             const properties = feature.properties;
             const coordinates = feature.geometry.coordinates;
