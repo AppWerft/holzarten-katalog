@@ -1,3 +1,5 @@
+import { Renderer } from "../vendor/leaflet/leaflet.esm";
+
 export class MapSidePanel {
   constructor(options = {}) {
     Object.assign(this, options);
@@ -36,6 +38,7 @@ export class MapSidePanel {
     mapContainer.appendChild(sidepanel);
 
     if (canEdit) {
+      console.log('kann editieren')
       this.renderSearch(
         sidepanel.querySelector(".sidepanel-content"),
         hasPosition,
@@ -47,7 +50,7 @@ export class MapSidePanel {
 
   renderSearch(container, hasPosition) {
     const { L } = this;
-
+    console.log('renderSearch');
     const searchContainer = L.DomUtil.create(
       "div",
       "hk-origin-search-control",
