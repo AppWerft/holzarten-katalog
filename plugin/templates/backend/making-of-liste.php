@@ -5,13 +5,7 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
-    <?php
     
-    HOLZKATALOG_Adminheader::render(
-        'Verwaltung der Liste der Bewegtbilder mit Tonspur',
-        'Jedem Produkt kann ein Bewegtbild zugefügt werden. Es erscheint dann auf der Produktdetailseite.'
-    );
-    ?>
 
     <div style="margin:10px 0">
         <a href="<?php echo esc_url(
