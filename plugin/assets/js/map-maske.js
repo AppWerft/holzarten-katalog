@@ -18,6 +18,15 @@ class MapMaske {
     this.load();
   }
 
+  setPosition(latlng) {
+  this.latlng = Array.isArray(latlng)
+    ? latlng
+    : [latlng.lat, latlng.lng];
+
+  if (this.geojson) {
+    this.render();
+  }
+}
   // --------------------------------------------------
   // GeoJSON laden
   // --------------------------------------------------

@@ -216,13 +216,17 @@ document.addEventListener("DOMContentLoaded", () => {
         lngField.value = position.lng.toFixed(6);
 
         mapContainer.classList.remove("is-inactive");
-       // clearButton.hidden = false;
 
         map.setView([position.lat, position.lng], Math.max(map.getZoom(), 13), {
           animate: false,
         });
 
-        requestAnimationFrame(() => mapPingLayer.setPosition(position));
+        mapMaske.setPosition([position.lat, position.lng]);
+
+        requestAnimationFrame(() => {
+          mapPingLayer.setPosition(position);
+          mapPingLayer.start();
+        });
       }
 
       // --------------------------------------------------
