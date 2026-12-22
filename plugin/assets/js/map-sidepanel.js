@@ -35,13 +35,13 @@ export class MapSidePanel {
     //console.log(sidepanel.innerHTML)
     mapContainer.appendChild(sidepanel);
 
-    if (canEdit) {
+   // if (canEdit) {
       console.log('canEdit => renderSearch')
       this.renderSearch(
         sidepanel.querySelector(".sidepanel-content"),
         hasPosition,
       );
-    }
+   // }
 
     return sidepanel;
   }
