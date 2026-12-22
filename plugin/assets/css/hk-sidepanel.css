@@ -78,4 +78,5 @@
     font-size: 13pt!important;
     overflow-y: auto;
     overflow-x: hidden;
+    border-bottom:1px solid silver;
 }   
