@@ -1,5 +1,6 @@
 import * as turf from "../vendor/turf.bundle.js";
 import "../vendor/jszip.min.js";
+import MapMaskeCache from "map-masken-cache.js";
 const JSZip = window.JSZip;
 
 class MapMaske {
@@ -12,7 +13,7 @@ class MapMaske {
     this.geojson = null;
     this.maskLayer = null;
     this.maskenfarbe = "#ffffff";
-
+    this.cache = new MapMaskeCache();
     this.load();
   }
 
@@ -20,80 +21,18 @@ class MapMaske {
   // IndexedDB Cache
   // --------------------------------------------------
 
-  async getCache(key) {
-    return new Promise((resolve, reject) => {
-      const request = indexedDB.open("MapMaskeDB", 1);
-
-      request.onupgradeneeded = () => {
-        request.result.createObjectStore("geojsonendpoint");
-      };
-
-      request.onsuccess = () => {
-        const db = request.result;
-        const transaction = db.transaction("geojsonendpoint", "readonly");
-        const getRequest = transaction.objectStore("geojson").get(key);
-
-        getRequest.onsuccess = () => {
-          resolve(getRequest.result || null);
-          db.close();
-        };
-
-        getRequest.onerror = () => {
-          reject(getRequest.error);
-          db.close();
-        };
-      };
-
-      request.onerror = () => reject(request.error);
-    });
-  }
-
-  async setCache(key, value) {
-    return new Promise((resolve, reject) => {
-
-      const request = indexedDB.open("MapMaskeDB", 1);
-
-      request.onupgradeneeded = () => {
-        request.result.createObjectStore("geojsonendpoint");
-      };
-
-      request.onsuccess = () => {
-        const db = request.result;
-        const transaction = db.transaction("geojsonendpoint", "readwrite");
-
-        transaction.objectStore("geojsonendpoint").put(value, key);
-
-        transaction.oncomplete = () => {
-          db.close();
-          resolve();
-        };
-
-        transaction.onerror = () => {
-          db.close();
-          reject(transaction.error);
-        };
-
-        transaction.onabort = () => {
-          db.close();
-          reject(transaction.error);
-        };
-      };
-
-      request.onerror = () => reject(request.error);
-    });
-  }
-
   // --------------------------------------------------
   // GeoJSON laden
   // --------------------------------------------------
 
   async load() {
-    const cacheKey = this.geojsonendpunkt+'v2';
-    console.log(this.geojsonendpunkt);
+    const cacheKey = this.geojsonendpunkt;
+
     try {
-      // Zuerst IndexedDB prüfen
+      // Cache prüfen
       try {
-        const cached = await this.getCache(cacheKey);
+        const cached = await this.cache.get(cacheKey);
+
         if (cached) {
           this.geojson = cached;
           console.log("GeoJSON aus IndexedDB geladen");
@@ -103,13 +42,14 @@ class MapMaske {
       } catch (error) {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
       }
-      console.log('DB fertig, nun holen')
+
+      // ZIP laden
       const response = await fetch(this.geojsonendpunkt + ".zip");
 
       if (!response.ok) {
         throw new Error(`Ladefehler: ${response.status}`);
       }
-      
+
       const zip = await JSZip.loadAsync(await response.arrayBuffer());
 
       const file = Object.values(zip.files).find(
@@ -119,15 +59,14 @@ class MapMaske {
       );
 
       if (!file) {
-        throw new Error("Keine GeoJSON-Datei im ZIP-Archiv gefunden");
+        throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
       }
 
-      // GeoJSON aus dem ZIP lesen und parsen
       this.geojson = JSON.parse(await file.async("text"));
 
-      // Im Cache speichern
+      // Cache speichern
       try {
-        await this.setCache(cacheKey, this.geojson);
+        await this.cache.set(cacheKey, this.geojson);
         console.log("GeoJSON in IndexedDB gespeichert");
       } catch (error) {
         console.warn("GeoJSON konnte nicht gecacht werden:", error);
