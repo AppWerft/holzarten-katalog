@@ -138,23 +138,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Sidebar an die Karte hängen
-    const sidebar = L.control.sidebar("sidebar", {
-      position: "right",
-    });
-
-    map.addControl(sidebar);
-
-    // Inhalt und Funktionen initialisieren
-    const mapSidebar = new MapSidebar({
-      L,
-      map,
-      sidebar,
-      mapPingLayer,
-      latField,
-      lngField,
-      zoomField,
-      mapContainer,
-    });
+    
 
     // Zoomänderung nur im Admin speichern
     // Kartenposition und Zoom im Admin speichern
