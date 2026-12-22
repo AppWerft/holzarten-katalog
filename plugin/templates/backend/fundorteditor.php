@@ -108,6 +108,6 @@ if (!defined('ABSPATH')) {
         </p>
     </form>
     <?php 
-    HOLZKATALOG_Settings::render_geomap()
+    echo HOLZKATALOG_Settings::render_geomap();
     ?>
 </div>
