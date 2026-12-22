@@ -1,5 +1,6 @@
 #hk-origin-map-wrapper {
     position: relative;
+    border:1px dotted green;
     margin: 12px;
 }
 
