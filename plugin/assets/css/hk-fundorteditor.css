@@ -37,7 +37,7 @@
 }
 
 #hk-origin-search-input {
-    font-size:14pt;width:100%
+    font-size:14pt;
 
 }
 #hk-origin-search-results .hk-search-result {
@@ -94,3 +94,34 @@
     display: block;
 }
 
+/* Panel-Inhalt */
+.sidepanel-content {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+/* Suchbereich */
+.hk-origin-search-control {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* Eingabe bleibt oben */
+#hk-origin-search-input {
+    flex: 0 0 auto;
+    width: 100%;
+}
+
+/* Trefferliste nimmt den Rest ein */
+#hk-origin-search-results {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
