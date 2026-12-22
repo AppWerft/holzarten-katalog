@@ -124,7 +124,21 @@ class HOLZKATALOG_Menu
             return;
         }
 
-        // Edit- und Neuanlage ohne Tabs darstellen
+        // Fundort-Editor: Bearbeitung und Neuanlage
+        if (
+            $page === 'hk_kataloge'
+            && (isset($_GET['fundort_edit']) || isset($_GET['fundort_new']))
+        ) {
+            HOLZKATALOG_Adminheader::render(
+                'Fundort bearbeiten',
+                'Fundortdaten und Koordinaten verwalten.'
+            );
+
+            HOLZKATALOG_Settings::instance()->render_fundort_editor();
+            return;
+        }
+
+        // Holz-Editor: Bearbeitung und Neuanlage
         if (
             $page === 'hk_kataloge'
             && (isset($_GET['edit']) || isset($_GET['new']))
@@ -138,16 +152,17 @@ class HOLZKATALOG_Menu
             return;
         }
 
+        // Normale Menü- und Tab-Ausgabe
         HOLZKATALOG_Adminheader::render(
-            'Kataloge',
+            $this->menu[$page]['title'],
             'Hier können die Daten, die den Shop anreichern, eingepflegt werden'
         );
 
         $tabs = $this->menu[$page]['tabs'];
         $first = array_key_first($tabs);
 
-        // Ab hier folgt deine bisherige Tab-Ausgabe ...
 ?>
+
         <div class="wrap hk-tabs">
 
             <?php foreach ($tabs as $slug => $settings): ?>
@@ -182,10 +197,11 @@ class HOLZKATALOG_Menu
                         <?php
                         $callback = $settings['callback'];
 
-
                         if (is_callable([$this, $callback])) {
                             $this->$callback();
-                        } else error_log('kein callback');
+                        } else {
+                            error_log('Kein Callback: ' . $callback);
+                        }
                         ?>
                     </section>
 
@@ -205,8 +221,6 @@ class HOLZKATALOG_Menu
     private function render_fundorte()
     {
         HOLZKATALOG_Settings::instance()->render_fundortliste();
-        
-
     }
     private function render_videos() {}
     private function render_holz_darstellung() {}
