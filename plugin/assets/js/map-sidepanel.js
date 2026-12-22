@@ -1,7 +1,7 @@
 export class MapSidePanel {
   constructor(options = {}) {
     Object.assign(this, options);
-
+    this.hasPosition=options.hasPosition;
     this.searchTimer = null;
     this.onSelect = options.onSelect;
     this.onFound = options.onFound;
@@ -13,7 +13,7 @@ export class MapSidePanel {
   }
 
   render() {
-    const { L, mapContainer, canEdit, hasPosition } = this;
+    const { L, mapContainer, hasPosition } = this;
 
     const sidepanel = document.createElement("div");
     sidepanel.id = "sidepanel";
@@ -50,6 +50,7 @@ export class MapSidePanel {
   }
 
   renderSearch(container, hasPosition) {
+
     const { L } = this;
     console.log("renderSearch");
     const searchContainer = L.DomUtil.create(
