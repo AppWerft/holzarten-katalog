@@ -1,15 +1,21 @@
 export class MapSidebar {
   constructor(options = {}) {
-    this.L = options.L;
-    this.map = options.map;
-    this.mapPingLayer = options.mapPingLayer;
-    this.latField = options.latField;
-    this.lngField = options.lngField;
-    this.zoomField = options.zoomField;
-    this.mapContainer = options.mapContainer;
+    Object.assign(this, options);
   }
 
   render() {
-    // Sidebar-Inhalt erzeugen
+    const sidebar = document.createElement("div");
+    sidebar.id = "sidebar";
+    sidebar.className = "leaflet-sidebar";
+
+    sidebar.innerHTML = `
+      <div class="leaflet-sidebar-content">
+        <!-- Sidebar-Inhalt -->
+      </div>
+    `;
+
+    this.mapContainer.parentElement.appendChild(sidebar);
+
+    return sidebar;
   }
 }
