@@ -77,7 +77,7 @@ L.Control.Sidebar = L.Control.extend({
         return this;
     },
 
-    removeFrom: function (map) {
+    onRemove: function (map) {
         //if the control is visible, hide it before removing it.
         this.hide();
 
