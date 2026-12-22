@@ -13,7 +13,7 @@ export class MapSidebar {
          Sidebar-Inhalt 
       </div>
     `;
-
+    console.log(this.mapContainer.parentElement)
     this.mapContainer.parentElement.appendChild(sidebar);
 
     return sidebar;
