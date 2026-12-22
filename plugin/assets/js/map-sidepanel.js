@@ -19,8 +19,9 @@ export class MapSidePanel {
     sidepanel.innerHTML = `
       <div class="sidepanel-inner-wrapper">
         <div class="sidepanel-content-wrapper">
-        <h3>Navigation zum Fundort durch Ortssuche</h3>
+       
           <div class="sidepanel-content">
+           <h3>Navigation zum Fundort durch Ortssuche</h3>
           </div>
         </div>
       </div>
