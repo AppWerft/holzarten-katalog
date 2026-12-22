@@ -3,11 +3,11 @@ if (!defined('ABSPATH')) {
     exit;
 }
  wp_enqueue_style(
-            'fundorteditor',
-            HOLZKATALOG_PLUGIN_URL . 'assets/css/fundorteditor.css',
-            [],
-            HOLZKATALOG_VERSION
-        );
+    'hk-sidepanel',
+    HOLZKATALOG_PLUGIN_URL . 'assets/css/hk-sidepanel.css',
+    [],
+    HOLZKATALOG_VERSION
+);
 ?>
 
 <div class="wrap">

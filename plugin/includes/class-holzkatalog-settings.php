@@ -184,7 +184,7 @@ class HOLZKATALOG_Settings
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
                     [],
                     HOLZKATALOG_VERSION,
-                   
+
                 );
                 break;
             case 'index.php':  // Dashboard
@@ -198,9 +198,9 @@ class HOLZKATALOG_Settings
                 break;
             case 'holzartenkatalog_page_hk_settings_fundorte':
                 // Geosuche:
-                
-               
-             /*   wp_enqueue_script_module(
+
+
+                /*   wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,
                     [
@@ -213,9 +213,10 @@ class HOLZKATALOG_Settings
             default:
                 error_log($hook . ' nicht gefunden');
         }
+
         wp_enqueue_style(
-            'fundorteditor',
-            HOLZKATALOG_PLUGIN_URL . 'assets/css/fundorteditor.css',
+            'hk-sidepanel',
+            HOLZKATALOG_PLUGIN_URL . 'assets/css/hk-sidepanel.css',
             [],
             HOLZKATALOG_VERSION
         );
@@ -263,7 +264,7 @@ class HOLZKATALOG_Settings
     }
 
     public static function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
-    {   
+    {
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
@@ -296,7 +297,7 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::POSITION  => $settings[HOLZKATALOG_OPTIONS::POSITION],
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
             HOLZKATALOG_OPTIONS::ONLYAREA  => $settings[HOLZKATALOG_OPTIONS::ONLYAREA],
-HOLZKATALOG_OPTIONS::GEOJSON=> HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN,
+            HOLZKATALOG_OPTIONS::GEOJSON => HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN,
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
@@ -386,7 +387,7 @@ HOLZKATALOG_OPTIONS::GEOJSON=> HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN,
         }
 
         wp_safe_redirect(
-             admin_url('admin.php?page=hk_kataloge&tab=fundorte&saved=1#fundorte')
+            admin_url('admin.php?page=hk_kataloge&tab=fundorte&saved=1#fundorte')
         );
         exit;
     }
