@@ -241,6 +241,16 @@ class HOLZKATALOG_Menu
             </div>
 
         </div>
+        <script>document.addEventListener('DOMContentLoaded', () => {
+    const hash = window.location.hash;
+    const tab = hash ? hash.substring(1) : 'holz';
+    const radio = document.getElementById(
+        `hk-tab-hk_kataloge_${tab}`
+    );
+    if (radio) {
+        radio.checked = true;
+    }
+});</script>
 
 <?php
     }
