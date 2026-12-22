@@ -87,13 +87,12 @@ class MapMaske {
   // --------------------------------------------------
 
   async load() {
-    const cacheKey = this.endpunkt;
+    const cacheKey = this.endpunkt+'#';
 
     try {
       // Zuerst IndexedDB prüfen
       try {
         const cached = await this.getCache(cacheKey);
-
         if (cached) {
           this.geojson = cached;
           console.log("GeoJSON aus IndexedDB geladen");
