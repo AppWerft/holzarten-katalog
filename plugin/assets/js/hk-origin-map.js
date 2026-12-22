@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (hasPosition) {
         mapPingLayer.start();
       }
-      let mapSearchResults = null;
+      const mapSearchResults = new MapSearchResults(map);
       const sidePanelContent = new MapSidePanel({
         L,
         map,
@@ -172,7 +172,6 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomField,
         mapContainer,
         onFound: (features) => {
-          if (!mapSearchResults) mapSearchResults == new MapSearchResults();
           mapSearchResults.show(features);
           console.log("features", features);
         },
