@@ -1,207 +1,90 @@
-export function registerSidebar(L) {
-  L.Control.Sidebar = L.Control.extend({
-    includes: L.Evented.prototype,
+import * as e from "leaflet";
+// src/leaflet-sidepanel.ts
+var t = class extends e.Control {
+	constructor(t, n) {
+		if (n ||= {}, Object.keys(n).forEach((e) => {
+			n[e] === void 0 && delete n[e];
+		}), n.position) {
+			let e = "Leaflet.SidePanel: You cannot set the position option. It is controlled by the panelPosition option.";
+			n.panelPosition ? console.warn(e) : console.error(e);
+		}
+		n.panelPosition && !["left", "right"].includes(n.panelPosition) && (console.error("Leaflet.SidePanel: The panelPosition option must be either \"left\" or \"right\"."), n.panelPosition = "left"), n.tabsPosition && ![
+			"top",
+			"bottom",
+			"left",
+			"right"
+		].includes(n.tabsPosition) && (console.error("Leaflet.SidePanel: The tabsPosition option must be either \"top\", \"bottom\", \"left\", or \"right\"."), n.tabsPosition = "top"), super(n), this.options = {
+			panelPosition: "left",
+			hasTabs: !0,
+			tabsPosition: "top",
+			darkMode: !1,
+			pushControls: !1,
+			defaultTab: 1,
+			size: "400px",
+			onTabClick: () => {},
+			onToggle: () => {},
+			...n
+		}, this._panel = e.DomUtil.get(t), this._panel.style.setProperty("--panel-width", this.options.size), e.setOptions(this, n);
+	}
+	addTo(t) {
+		if (this._map = t, e.DomUtil.addClass(this._panel, "sidepanel-" + this.options.panelPosition), this.options.darkMode && e.DomUtil.addClass(this._panel, "sidepanel-dark"), e.DomEvent.disableScrollPropagation(this._panel), e.DomEvent.disableClickPropagation(this._panel), this.options.pushControls) {
+			let t = this._map, n = (t instanceof e.Map ? t.getContainer() : t).querySelector(".leaflet-control-container");
+			e.DomUtil.addClass(n, "leaflet-animate-control-container"), n.style.setProperty(--panel-width-${this.options.panelPosition}, this.options.size);
+		}
+		return this.options.hasTabs ? this._initTabs(this.options.tabsPosition) : this._initContent(), this;
+	}
+	_initContent() {
+		this._toggleButton();
+	}
+	_initTabs(t) {
+		e.DomUtil.addClass(this._panel, "tabs-" + t);
+		let n = this._panel.querySelectorAll("a.sidebar-tab-link"), r = this._panel.querySelectorAll(".sidepanel-tab-content");
+		n.forEach((t, i) => {
+			let a = !1, o;
+			typeof this.options.defaultTab == "number" && this.options.defaultTab - 1 === i && (a = !0, o = r[i]), typeof this.options.defaultTab == "string" && this.options.defaultTab === t.dataset.tabLink && (a = !0, o = this._panel.querySelector(.sidepanel-tab-content[data-tab-content="${this.options.defaultTab}"])), a && (e.DomUtil.addClass(t, "active"), e.DomUtil.addClass(o, "active")), e.DomEvent.on(t, "click", (i) => {
+				e.DomEvent.preventDefault(i), n.forEach((t) => e.DomUtil.removeClass(t, "active")), e.DomUtil.addClass(t, "active"), r.forEach((n) => {
+					t.dataset.tabLink === n.dataset.tabContent ? e.DomUtil.addClass(n, "active") : e.DomUtil.removeClass(n, "active");
+				}), this.options.onTabClick(t);
+			}, t);
+		}), this._toggleButton();
+	}
+	toggle(t) {
+		let n = !0, r = e.DomUtil.hasClass(this._panel, "opened"), i = e.DomUtil.hasClass(this._panel, "closed");
+		if (!r && !i ? e.DomUtil.addClass(this._panel, "opened") : !r && i ? (e.DomUtil.addClass(this._panel, "opened"), e.DomUtil.removeClass(this._panel, "closed")) : r && !i && (n = !1, e.DomUtil.removeClass(this._panel, "opened"), e.DomUtil.addClass(this._panel, "closed")), this.options.pushControls) {
+			let t = this._map;
+			if (t) {
+				let r = (t instanceof e.Map ? t.getContainer() : t).querySelector(".leaflet-control-container");
+				n ? (e.DomUtil.removeClass(r, this.options.panelPosition + "-closed"), e.DomUtil.addClass(r, this.options.panelPosition + "-opened")) : (e.DomUtil.removeClass(r, this.options.panelPosition + "-opened"), e.DomUtil.addClass(r, this.options.panelPosition + "-closed"));
+			} else console.error("Leaflet.SidePanel: You must add the SidePanel to the map before setting the pushControls option.");
+		}
+		this.options.onToggle(n);
+	}
+	isOpened() {
+		return e.DomUtil.hasClass(this._panel, "opened");
+	}
+	open() {
+		this.isOpened() || this.toggle();
+	}
+	close() {
+		this.isOpened() && this.toggle();
+	}
+	_toggleButton() {
+		let t = this._panel.querySelector(".sidepanel-toggle-container"), n = t.querySelector(".sidepanel-toggle-button");
+		e.DomEvent.on(n, "click", (e) => {
+			this.toggle(e);
+		}, t);
+	}
+};
+e.Control.SidePanel = t, e.control.sidepanel = function(e, n) {
+	return new t(e, n);
+};
 
-    options: {
-      closeButton: true,
-      position: "left",
-      autoPan: true,
-    },
+export { t as SidePanel };
 
-    initialize: function (placeholder, options) {
-      L.setOptions(this, options);
+export function registerSidePanel(L) {
+    L.Control.SidePanel = t;
 
-      // Content-Element suchen
-      const content = (this._contentContainer = L.DomUtil.get(placeholder));
-
-      if (!content) {
-        throw new Error(
-          `Leaflet Sidebar: Element "${placeholder}" wurde nicht gefunden.`,
-        );
-      }
-
-      // Sidebar-Container erzeugen
-      const container = (this._container = L.DomUtil.create(
-        "div",
-        `leaflet-sidebar ${this.options.position}`,
-      ));
-
-      // Content verschieben
-      L.DomUtil.addClass(content, "leaflet-control");
-      container.appendChild(content);
-
-      // Schließen-Button
-      if (this.options.closeButton) {
-        const close = (this._closeButton = L.DomUtil.create(
-          "a",
-          "close",
-          container,
-        ));
-
-        close.href = "#";
-        close.innerHTML = "&times;";
-      }
-    },
-
-    onAdd: function (map) {
-      const container = this._container;
-      const content = this._contentContainer;
-
-      this._map = map;
-
-      if (this.options.closeButton) {
-        L.DomEvent.on(this._closeButton, "click", this.hide, this);
-      }
-
-      L.DomEvent.on(
-        container,
-        "transitionend",
-        this._handleTransitionEvent,
-        this,
-      ).on(container, "webkitTransitionEnd", this._handleTransitionEvent, this);
-
-      // Interaktionen in der Sidebar nicht an die Karte weitergeben
-      const stop = L.DomEvent.stopPropagation;
-      const fakeStop = L.DomEvent._fakeStop || stop;
-
-      L.DomEvent.on(content, "contextmenu", stop)
-        .on(content, "click", fakeStop)
-        .on(content, "mousedown", stop)
-        .on(content, "touchstart", stop)
-        .on(content, "dblclick", fakeStop)
-        .on(content, "mousewheel", stop)
-        .on(content, "wheel", stop)
-        .on(content, "scroll", stop)
-        .on(content, "MozMousePixelScroll", stop);
-
-      return container;
-    },
-
-    onRemove: function (map) {
-      this.hide();
-
-      const container = this._container;
-      const content = this._contentContainer;
-
-      const stop = L.DomEvent.stopPropagation;
-      const fakeStop = L.DomEvent._fakeStop || stop;
-
-      L.DomEvent.off(content, "contextmenu", stop)
-        .off(content, "click", fakeStop)
-        .off(content, "mousedown", stop)
-        .off(content, "touchstart", stop)
-        .off(content, "dblclick", fakeStop)
-        .off(content, "mousewheel", stop)
-        .off(content, "wheel", stop)
-        .off(content, "scroll", stop)
-        .off(content, "MozMousePixelScroll", stop);
-
-      L.DomEvent.off(
-        container,
-        "transitionend",
-        this._handleTransitionEvent,
-        this,
-      ).off(
-        container,
-        "webkitTransitionEnd",
-        this._handleTransitionEvent,
-        this,
-      );
-
-      if (this._closeButton) {
-        L.DomEvent.off(this._closeButton, "click", this.hide, this);
-      }
-
-      this._map = null;
-    },
-
-    isVisible: function () {
-      return L.DomUtil.hasClass(this._container, "visible");
-    },
-
-    show: function () {
-      if (!this.isVisible()) {
-        L.DomUtil.addClass(this._container, "visible");
-
-        if (this.options.autoPan && this._map) {
-          this._map.panBy([-this.getOffset() / 2, 0], {
-            duration: 0.5,
-          });
-        }
-
-        this.fire("show");
-      }
-
-      return this;
-    },
-
-    hide: function (e) {
-      if (this.isVisible()) {
-        L.DomUtil.removeClass(this._container, "visible");
-
-        if (this.options.autoPan && this._map) {
-          this._map.panBy([this.getOffset() / 2, 0], {
-            duration: 0.5,
-          });
-        }
-
-        this.fire("hide");
-      }
-
-      if (e) {
-        L.DomEvent.stopPropagation(e);
-        L.DomEvent.preventDefault(e);
-      }
-
-      return this;
-    },
-
-    toggle: function () {
-      return this.isVisible() ? this.hide() : this.show();
-    },
-
-    getContainer: function () {
-      return this._contentContainer;
-    },
-
-    getCloseButton: function () {
-      return this._closeButton;
-    },
-
-    setContent: function (content) {
-      const container = this.getContainer();
-
-      if (typeof content === "string") {
-        container.innerHTML = content;
-      } else {
-        while (container.firstChild) {
-          container.removeChild(container.firstChild);
-        }
-
-        if (content) {
-          container.appendChild(content);
-        }
-      }
-
-      return this;
-    },
-    getPosition: function () {
-      return "topright";
-    },
-    getOffset: function () {
-      return this.options.position === "right"
-        ? -this._container.offsetWidth
-        : this._container.offsetWidth;
-    },
-
-    _handleTransitionEvent: function (e) {
-      if (e.propertyName === "left" || e.propertyName === "right") {
-        this.fire(this.isVisible() ? "shown" : "hidden");
-      }
-    },
-  });
-
-  L.control.sidebar = function (placeholder, options) {
-    return new L.Control.Sidebar(placeholder, options);
-  };
+    L.control.sidepanel = function (element, options) {
+        return new t(element, options);
+    };
 }

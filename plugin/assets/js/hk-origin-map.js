@@ -2,9 +2,7 @@ import * as L from "../vendor/leaflet/leaflet.esm.js";
 
 import MapPingLayer from "./map-pinglayer.js";
 import { MapSidebar } from "./map-sidebar.js";
-import { registerSidebar } from "../vendor/leaflet/leaflet.sidepanel.js";
-
-registerSidebar(L);
+import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
 import MapMaske from "./map-maske.js";
 
 document.addEventListener("DOMContentLoaded", () => {
