@@ -82,6 +82,12 @@ if (!defined('ABSPATH')) {
         </table>
 
         <?php
+         wp_enqueue_script_module(
+            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
+            [],
+            HOLZKATALOG_VERSION
+        );
         echo wp_kses_post(
             HOLZKATALOG_Settings::render_geomap(
                 (int) ($item['zoom'] ?? 13),
@@ -91,12 +97,7 @@ if (!defined('ABSPATH')) {
             )
         );
 
-        wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
-            [],
-            HOLZKATALOG_VERSION
-        );
+       
 
         ?>
         <p class="submit">
