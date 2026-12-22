@@ -38,8 +38,9 @@ L.Control.Sidebar = L.Control.extend({
     },
 
    onAdd: function (map) {
-        var container = this._container;
-        var content = this._contentContainer;
+    var container = this._container;
+    var content = this._contentContainer;
+
 
         // Attach event to close button
         if (this.options.closeButton) {
@@ -74,7 +75,7 @@ L.Control.Sidebar = L.Control.extend({
             .on(content, 'scroll', stop)
             .on(content, 'MozMousePixelScroll', stop);
 
-        return this;
+        return container;
     },
 
     onRemove: function (map) {
