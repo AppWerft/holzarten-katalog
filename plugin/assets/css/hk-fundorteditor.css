@@ -38,7 +38,7 @@
 }
 
 #hk-origin-search-input {
-    font-size:14pt;
+    font-size:14pt;width:100%
 
 }
 #hk-origin-search-results .hk-search-result {
@@ -66,7 +66,6 @@
     display: none;
 }
 
-body {opacity:0.2}
 
 /* Edge */
 #hk-origin-search-input::-ms-clear {
