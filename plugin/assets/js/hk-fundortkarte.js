@@ -3,7 +3,7 @@ import * as L from "../vendor/leaflet/leaflet.esm.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 import { multiImageMarker } from "./multiimage-marker.js";
 import { multiImageMarkerEditor } from "./multiimage-marker-editor.js";
-alert()
+
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");
 
