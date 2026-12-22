@@ -263,20 +263,29 @@ class MapMaske {
     console.log("dataBounds-Typ:", this.dataBounds.constructor.name);
     console.log("SouthWest:", this.dataBounds.getSouthWest());
     console.log("NorthEast:", this.dataBounds.getNorthEast());
+console.log(
+  "Karte gehört zu globalem L:",
+  this.map instanceof L.Map
+);
 
+console.log(
+  "Bounds gehören zu globalem L:",
+  bounds instanceof L.LatLngBounds
+);
     // Geometrie in den sichtbaren Kartenausschnitt einpassen
-    this.map.fitBounds(bounds, {
-      padding: [0, 0],
-      maxZoom: 18,
-    });
+    const sw = bounds.getSouthWest();
+const ne = bounds.getNorthEast();
 
-    console.log({
-      ratio,
-      width,
-      height,
-      zoom: this.map.getZoom(),
-      mapSize: this.map.getSize(),
-    });
+this.map.fitBounds(
+  [
+    [sw.lat, sw.lng],
+    [ne.lat, ne.lng]
+  ],
+  {
+    padding: [0, 0],
+    maxZoom: 18
+  }
+);
   }
 }
 export default MapMaske;
