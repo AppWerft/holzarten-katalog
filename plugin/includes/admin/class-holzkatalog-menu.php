@@ -125,16 +125,22 @@ class HOLZKATALOG_Menu
         }
 
         // Fundort-Editor: Bearbeitung und Neuanlage
+        // Fundort bearbeiten oder neu anlegen
         if (
             $page === 'hk_kataloge'
             && (isset($_GET['fundort_edit']) || isset($_GET['fundort_new']))
         ) {
+            $_GET['edit'] = $_GET['fundort_edit'] ?? '';
+            if (isset($_GET['fundort_new'])) {
+                $_GET['new'] = '1';
+            }
+
             HOLZKATALOG_Adminheader::render(
                 'Fundort bearbeiten',
                 'Fundortdaten und Koordinaten verwalten.'
             );
 
-            HOLZKATALOG_Settings::instance()->render_fundort_editor();
+            HOLZKATALOG_Settings::render_fundortliste();
             return;
         }
 
