@@ -1,4 +1,4 @@
-export class MapSidebar {
+export class MapSidePanel {
   constructor(options = {}) {
     Object.assign(this, options);
   }
