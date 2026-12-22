@@ -3,10 +3,10 @@ import  "../vendor/jszip.min.js";
 const JSZip = window.JSZip;
 
 class MapMaske {
-  constructor(map, latlng, endpunkt, km = 50) {
+  constructor(map, latlng, geojsonendpunkt, km = 50) {
     this.map = map;
     this.latlng = latlng;
-    this.endpunkt = endpunkt;
+    this.geojsonendpunkt = goejsonendpunkt;
     this.km = 30; //km;
 
     this.geojson = null;
@@ -25,7 +25,7 @@ class MapMaske {
       const request = indexedDB.open("MapMaskeDB", 1);
 
       request.onupgradeneeded = () => {
-        request.result.createObjectStore("geojson");
+        request.result.createObjectStore("geojsonendpoint");
       };
 
       request.onsuccess = () => {
@@ -53,14 +53,14 @@ class MapMaske {
       const request = indexedDB.open("MapMaskeDB", 1);
 
       request.onupgradeneeded = () => {
-        request.result.createObjectStore("geojson");
+        request.result.createObjectStore("geojsonendpoint");
       };
 
       request.onsuccess = () => {
         const db = request.result;
-        const transaction = db.transaction("geojson", "readwrite");
+        const transaction = db.transaction("geojsonendpoint", "readwrite");
 
-        transaction.objectStore("geojson").put(value, key);
+        transaction.objectStore("geojsonendpoint").put(value, key);
 
         transaction.oncomplete = () => {
           db.close();
@@ -87,7 +87,7 @@ class MapMaske {
   // --------------------------------------------------
 
   async load() {
-    const cacheKey = this.endpunkt+'v2';
+    const cacheKey = this.geojsonendpunkt;
     try {
       // Zuerst IndexedDB prüfen
       try {
@@ -101,7 +101,7 @@ class MapMaske {
       } catch (error) {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
       }
-      console.log('ENDPOINT: '+this.endpoint);
+      console.log('ENDPOINT: '+this.geojsonendpunkt);
       const response = await fetch(this.endpunkt+'.zip');
 
       if (!response.ok) {
