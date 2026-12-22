@@ -97,32 +97,6 @@ $renderers = [
             return;
         }
         error_log('Start wp_enqueue_scripts in origin.php');
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::LEAFLET_PROVIDERS,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET_PROVIDERS,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
-            HOLZKATALOG_VERSION,
-            true
-        );
-        error_log(HOLZKATALOG_JS::MAPMASKE);
-        /*
-        wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::MAPMASKE,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPMASKE,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET
-            ],
-            HOLZKATALOG_VERSION,
-            
-        );*/
-       /* error_log(HOLZKATALOG_JS::MAPPINGLAYER . ' eingebunden');
-        wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
-            [],
-            HOLZKATALOG_VERSION,
-           
-        );*/
         
         error_log(HOLZKATALOG_JS::HK_ORIGIN_MAP . ' eingebunden');
         wp_enqueue_script_module(
