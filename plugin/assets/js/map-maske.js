@@ -1,5 +1,5 @@
 import * as turf from "../vendor/turf.bundle.js";
-import  "../vendor/jszip.bundle.js";
+import  "../vendor/jszip.min.js";
 const JSZip = window.JSZip;
 
 class MapMaske {
