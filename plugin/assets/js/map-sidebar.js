@@ -11,7 +11,7 @@ export class MapSidebar {
 
     sidebar.innerHTML = `
       <div class="leaflet-sidebar-content">
-         SidePanel-Inhalt-zzzzzz saas
+         SidePanel-Inhalt erscheint nicht im Panel (als rechts in der Karte, sondern rechts neben der Karte)
          sasas
          sasas
 
