@@ -23,20 +23,21 @@ class MapMaske {
 
   async load() {
     const cacheKey = this.geojsonendpunkt;
-
     try {
       // Cache prüfen
-      try {
-        const cached = await this.cache.get(cacheKey);
+      let cached = null;
 
-        if (cached) {
-          this.geojson = cached;
-          console.log("GeoJSON aus IndexedDB geladen");
-          this.render();
-          return;
-        }
+      try {
+        cached = await this.cache.get(cacheKey);
       } catch (error) {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
+      }
+
+      if (cached) {
+        this.geojson = cached;
+        console.log("GeoJSON aus IndexedDB geladen");
+        this.render();
+        return;
       }
 
       // ZIP laden
@@ -241,6 +242,16 @@ class MapMaske {
 
     // Leaflet an die neue Containergröße anpassen
     this.map.invalidateSize({ pan: false });
+
+
+console.log("Bounds:", {
+  valid: bounds.isValid(),
+  southWest: bounds.getSouthWest(),
+  northEast: bounds.getNorthEast(),
+  polygons: polygons.length,
+  mapSize: this.map.getSize(),
+});
+
 
     // Geometrie in den sichtbaren Kartenausschnitt einpassen
     this.map.fitBounds(bounds, {
