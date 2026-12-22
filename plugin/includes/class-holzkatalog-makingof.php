@@ -54,15 +54,7 @@ class HOLZKATALOG_MakingOf
 
     public function add_menu()
     {
-        add_submenu_page(
-            'holzarten-katalog',
-            'Tonbewegtbilder',
-            'Tonbewegtbilder',
-            'manage_options',
-            'hk_settings_making_of',
-            [$this, 'render'],
-            HOLZKATALOG_SUBMENU::TONBEWEGTBILDER
-        );
+       
     }
 
 
