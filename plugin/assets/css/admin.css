@@ -39,6 +39,7 @@
 }
 
 #hk-origin-search-input {
+   border:1px dotted orange;
   width: 100%;
 }
 
