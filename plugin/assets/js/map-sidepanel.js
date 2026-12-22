@@ -32,7 +32,7 @@ export class MapSidePanel {
         </button>
       </div>
     `;
-    console.log(sidepanel.innerHTML)
+    //console.log(sidepanel.innerHTML)
     mapContainer.appendChild(sidepanel);
 
     if (canEdit) {
