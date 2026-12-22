@@ -102,7 +102,7 @@ class MapMaske {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
       }
       console.log('ENDPOINT: '+this.geojsonendpunkt);
-      const response = await fetch(this.endpunkt+'.zip');
+      const response = await fetch(this.geojsonendpunkt+'.zip');
 
       if (!response.ok) {
         throw new Error(`Ladefehler: ${response.status}`);
