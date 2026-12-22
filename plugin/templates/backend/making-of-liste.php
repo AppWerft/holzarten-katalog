@@ -5,11 +5,11 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
-    
+
 
     <div style="margin:10px 0">
         <a href="<?php echo esc_url(
-                        admin_url('admin.php?page=hk_settings_making_of&action=new')
+                        admin_url('admin.php?page=hk_kataloge&tab=videos&action=new')
                     ); ?>" class="page-title-action">
             Neues Bewegtbild hinzufügen
         </a>
@@ -67,15 +67,14 @@ if (!defined('ABSPATH')) {
                         <!-- Videovorschau -->
 
                         <td>
-                            <?php if (!empty($item['url'])) : 
+                            <?php if (!empty($item['url'])) :
                                 if ($provider === 'self') : ?>
                                     <div
                                         class="hk-making-of-list-preview"
                                         data-video-url="<?php echo esc_url($this->secure_url($item['url'] ?? '')); ?>"
                                         data-playbutton="<?php echo !empty($item['show_play_button']) ? '1' : '0'; ?>"
                                         data-video-url="<?php echo esc_attr(wp_make_link_relative($item['url'] ?? '')); ?>"
-                                        data-poster-url="<?php echo esc_attr(wp_make_link_relative($item['thumbnail'] ?? '')); ?>"
-                                    >
+                                        data-poster-url="<?php echo esc_attr(wp_make_link_relative($item['thumbnail'] ?? '')); ?>">
                                     </div>
 
                                 <?php else : ?>
@@ -109,10 +108,8 @@ if (!defined('ABSPATH')) {
                         <td style="text-align:center; vertical-align:middle;">
 
                             <a href="<?php echo esc_url(
-                                            admin_url(
-                                                'admin.php?page=hk_settings_making_of&edit=' .
-                                                    rawurlencode($item['id'])
-                                            )
+                                            'admin.php?page=hk_kataloge&tab=videos&edit=' .
+                                                rawurlencode($item['id'])
                                         ); ?>">
                                 <img
                                     title="Video  bearbeiten"
@@ -155,30 +152,30 @@ if (!defined('ABSPATH')) {
 
 </div>
 <style>
-   /* Video-Vorschau */
-.hk-making-of-list-preview .hk-video-preview {
-    width: 220px;
-    height: auto;
-    border-radius: 5px;
-}
+    /* Video-Vorschau */
+    .hk-making-of-list-preview .hk-video-preview {
+        width: 220px;
+        height: auto;
+        border-radius: 5px;
+    }
 
-.hk-making-of-list-preview .hk-video-poster-wrapper,
-.hk-making-of-list-preview .hk-video-preview video {
-    width: 100%;
-    height: auto;
-}
+    .hk-making-of-list-preview .hk-video-poster-wrapper,
+    .hk-making-of-list-preview .hk-video-preview video {
+        width: 100%;
+        height: auto;
+    }
 
-.hk-making-of-list-preview .hk-video-poster {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
+    .hk-making-of-list-preview .hk-video-poster {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
 
-.hk-making-of-iframe {
-    width: 220px;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    border: 0;
-    border-radius: 5px;
-}
+    .hk-making-of-iframe {
+        width: 220px;
+        height: auto;
+        aspect-ratio: 16 / 9;
+        border: 0;
+        border-radius: 5px;
+    }
 </style>
