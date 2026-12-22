@@ -213,14 +213,14 @@ class HOLZKATALOG_Settings
             default:
                 error_log($hook . ' nicht gefunden');
         }
-
+/*
         wp_enqueue_style(
             'hk-sidepanel',
             HOLZKATALOG_PLUGIN_URL . 'assets/css/hk-sidepanel.css',
             [],
             HOLZKATALOG_VERSION
         );
-    }
+  */  }
     public static function delete_fundort()
     {
         // Berechtigung prüfen
