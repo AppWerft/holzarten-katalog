@@ -1,9 +1,8 @@
-
 console.log("EINBINDUNG: hk-fundortkarte");
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
-import multiImageMarker from './multiimagemarker.js';
-import multiImageMarkerEditor from './multiimagemarkereditor.js';
+import { multiImageMarker } from "./multiimagemarker.js";
+import { multiImageMarkerEditor } from "./multiimagemarkereditor.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("hk-fundortkarte");
@@ -32,7 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
     zoomControl: false,
     scrollWheelZoom: !!Number(mapsettings.allow_zoom),
     dragging: !!editurl || !!Number(mapsettings.allow_pan),
-}).setView([53, 10], 6);
+  }).setView([53, 10], 6);
 
   map.getContainer()._leaflet_map = map;
 
@@ -64,30 +63,30 @@ document.addEventListener("DOMContentLoaded", () => {
   // Admin-Editor initialisieren
   function addEditorControl() {
     if (editorControl) {
-      console.log('schon da!');
+      console.log("schon da!");
       return;
     }
-    if (!editurl ) {
-      console.log('da fehlt editurl')
+    if (!editurl) {
+      console.log("da fehlt editurl");
       return;
     }
-    if ( !L.control.multiImageMarkerEditor) {
-      console.log('da fehlt multiImageMarkerEditor')
+    if (!multiImageMarkerEditor) {
+      console.log("Editor-Modul fehlt");
       return;
     }
     if (container.offsetWidth === 0 || container.offsetHeight === 0) {
-      console.log('offsetproblem')
+      console.log("offsetproblem");
       return;
     }
 
-    editorControl = L.control.multiImageMarkerEditor({
+    editorControl = multiImageMarkerEditor({
       position: "topright",
 
       multiimage: mapsettings.multiimage,
       nichtfundort: mapsettings.nichtfundort,
 
       onChange: (event) => {
-        // Hier deinen bisherigen vollständigen onChange-Code einsetzen
+        // Aktualisierung
       },
 
       onSave: (settings) => {
@@ -126,9 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const lat = Number(fundort.lat);
     const lng = Number(fundort.lng);
 
-    const products = Array.isArray(fundort.products)
-      ? fundort.products
-      : [];
+    const products = Array.isArray(fundort.products) ? fundort.products : [];
 
     // Ungültige Koordinaten überspringen
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
@@ -207,10 +204,7 @@ document.addEventListener("DOMContentLoaded", () => {
       multiImageMarkers.push(marker);
     } else {
       // Circlemarker für Fundorte ohne Produkte
-      const marker = L.circleMarker(
-        [lat, lng],
-        mapsettings.nichtfundort || {},
-      );
+      const marker = L.circleMarker([lat, lng], mapsettings.nichtfundort || {});
 
       marker
         .bindTooltip(fundort.name, {
