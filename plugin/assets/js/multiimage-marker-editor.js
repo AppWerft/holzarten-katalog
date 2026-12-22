@@ -24,7 +24,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
     formData.append("nonce", hkMarkerSettings.nonce);
     formData.append("settings", JSON.stringify(settings));
 
-    fetch(hkMarkerSettings.ajaxUrl, {
+    fetch(window.hkMarkerSettings.ajaxUrl, {
       method: "POST",
       body: formData,
     })
