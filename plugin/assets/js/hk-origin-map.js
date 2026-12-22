@@ -198,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // --------------------------------------------------
       // Ortssuche als Leaflet-Control
       // --------------------------------------------------
-
+/*
       const SearchControl = L.Control.extend({
         options: {
           position: "topright",
@@ -256,7 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
         },
       });
 
-      map.addControl(new SearchControl());
+      map.addControl(new SearchControl());*/
 
       // --------------------------------------------------
       // Position setzen
