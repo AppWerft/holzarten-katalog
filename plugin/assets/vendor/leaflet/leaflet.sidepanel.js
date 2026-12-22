@@ -202,4 +202,13 @@ L.control.sidebar = function (placeholder, options) {
     return new L.Control.Sidebar(placeholder, options);
 };
 
-export default L.Control.Sidebar;
+export function registerSidebar(L) {
+
+    L.Control.Sidebar = L.Control.extend({
+        // Hier bleibt dein kompletter bisheriger Code
+    });
+
+    L.control.sidebar = function (placeholder, options) {
+        return new L.Control.Sidebar(placeholder, options);
+    };
+}
