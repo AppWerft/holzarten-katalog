@@ -90,7 +90,11 @@ class MapMaske {
 
     const holes = [];
     const bounds = L.latLngBounds([]);
-
+    console.log("L:", L);
+    console.log("Bounds:", bounds);
+    console.log("Bounds-Typ:", bounds.constructor.name);
+    console.log("Bounds-Prototyp:", Object.getPrototypeOf(bounds));
+    console.log("L.latLngBounds:", L.latLngBounds);
     const features =
       geojson.type === "FeatureCollection" ? geojson.features : [geojson];
 
@@ -214,11 +218,10 @@ class MapMaske {
     // Alte Maske entfernen
     this.maskLayer?.remove();
 
-
-console.log("Leaflet-Version:", L.version);
-console.log("Map-Bounds:", this.map.getBounds());
-console.log("Bounds-Konstruktor:", bounds.constructor);
-console.log("Map-Konstruktor:", this.map.constructor);
+    console.log("Leaflet-Version:", L.version);
+    console.log("Map-Bounds:", this.map.getBounds());
+    console.log("Bounds-Konstruktor:", bounds.constructor);
+    console.log("Map-Konstruktor:", this.map.constructor);
 
     // Neue Maske zeichnen
     this.maskLayer = L.geoJSON(mask, {
@@ -249,15 +252,17 @@ console.log("Map-Konstruktor:", this.map.constructor);
     // Leaflet an die neue Containergröße anpassen
     this.map.invalidateSize({ pan: false });
 
-
-console.log("Bounds:", {
-  valid: bounds.isValid(),
-  southWest: bounds.getSouthWest(),
-  northEast: bounds.getNorthEast(),
-  polygons: polygons.length,
-  mapSize: this.map.getSize(),
-});
-
+    console.log("Bounds:", {
+      valid: bounds.isValid(),
+      southWest: bounds.getSouthWest(),
+      northEast: bounds.getNorthEast(),
+      polygons: polygons.length,
+      mapSize: this.map.getSize(),
+    });
+    console.log("dataBounds:", this.dataBounds);
+    console.log("dataBounds-Typ:", this.dataBounds.constructor.name);
+    console.log("SouthWest:", this.dataBounds.getSouthWest());
+    console.log("NorthEast:", this.dataBounds.getNorthEast());
 
     // Geometrie in den sichtbaren Kartenausschnitt einpassen
     this.map.fitBounds(bounds, {
