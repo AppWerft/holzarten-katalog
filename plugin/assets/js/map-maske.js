@@ -87,8 +87,8 @@ class MapMaske {
   // --------------------------------------------------
 
   async load() {
-    const cacheKey = this.geojsonendpunkt;
-    console.log(this.geojsonendpunkt)
+    const cacheKey = this.geojsonendpunkt+'v2';
+    console.log(this.geojsonendpunkt);
     try {
       // Zuerst IndexedDB prüfen
       try {
@@ -102,12 +102,13 @@ class MapMaske {
       } catch (error) {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
       }
+      console.log('DB fertig, nun holen')
       const response = await fetch(this.geojsonendpunkt + ".zip");
 
       if (!response.ok) {
         throw new Error(`Ladefehler: ${response.status}`);
       }
-
+      
       const zip = await JSZip.loadAsync(await response.arrayBuffer());
 
       const file = Object.values(zip.files).find(
