@@ -8,4 +8,5 @@ if (!defined('ABSPATH')) {
 
 
 ?>
+<h3>Bearbeitung des Abspielknopfes</h3>
 <div id="playbutton-preview"></div>
