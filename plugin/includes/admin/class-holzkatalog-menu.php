@@ -78,6 +78,9 @@ class HOLZKATALOG_Menu
             57  // magic: after woocommerce! 
         );
         foreach ($this->menu as $slug => $settings) {
+            if ($slug === 'hk_darstellungen') {
+                continue;
+            }
             add_submenu_page(
                 'holzarten-katalog',
                 $settings['title'],
