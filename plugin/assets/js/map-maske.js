@@ -18,10 +18,6 @@ class MapMaske {
   }
 
   // --------------------------------------------------
-  // IndexedDB Cache
-  // --------------------------------------------------
-
-  // --------------------------------------------------
   // GeoJSON laden
   // --------------------------------------------------
 
@@ -136,7 +132,7 @@ class MapMaske {
     );
 
     const ratio = width / height;
-
+    this.dataBounds = bounds;
     return {
       type: "Feature",
       properties: { ratio },
@@ -199,8 +195,13 @@ class MapMaske {
       features: polygons,
     };
 
-    const bounds = L.geoJSON(polygonCollection).getBounds();
     const mask = this.createMask(polygonCollection);
+    const bounds = this.dataBounds;
+
+    if (!bounds.isValid()) {
+      console.error("Ungültige Bounds:", polygonCollection);
+      return;
+    }
     const ratio = mask.properties.ratio;
     console.log("ratio=" + ratio);
     this.maskLayer?.remove();
