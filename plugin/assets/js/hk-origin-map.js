@@ -1,7 +1,10 @@
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 
 import MapPingLayer from "./map-pinglayer.js";
-import MapSidebar from "../vendor/leaflet/leaflet.sidepanel.js";
+import { MapSidebar } from "./map-sidebar.js";
+import { registerSidebar } from "../vendor/leaflet/leaflet.sidepanel.js";
+
+registerSidebar(L);
 import MapMaske from "./map-maske.js";
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -161,32 +164,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
-var sidebar = L.control.sidebar('sidebar', {
-    position: 'left'
+const sidebarContent = new MapSidebar({
+    L,
+    map,
+    mapPingLayer,
+    latField,
+    lngField,
+    zoomField,
+    mapContainer,
+});
+
+sidebarContent.render();
+
+const sidebar = L.control.sidebar("sidebar", {
+    position: "right",
 });
 
 map.addControl(sidebar);
-
-
-   /* const sidebarContent = new MapSidebar({
-      L,
-      map,
-      mapPingLayer,
-      latField,
-      lngField,
-      zoomField,
-      mapContainer,
-    });
-    const sidebarElement = sidebarContent.render();
-
-    console.log("Sidebar:", sidebarElement);
-
-    const sidebar = L.control.sidebar(sidebarElement, {
-      position: "right",
-    });
-
-    map.addControl(sidebar);*/
-
     const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
 
     // --------------------------------------------------

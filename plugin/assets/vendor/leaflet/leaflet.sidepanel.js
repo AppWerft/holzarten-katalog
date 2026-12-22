@@ -1,4 +1,3 @@
-import * as L from "./leaflet.esm.js";
 
 L.Control.Sidebar = L.Control.extend({
 
