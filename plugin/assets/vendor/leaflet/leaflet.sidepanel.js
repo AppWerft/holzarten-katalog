@@ -1,7 +1,5 @@
-
 export function registerSidebar(L) {
   L.Control.Sidebar = L.Control.extend({
-
     includes: L.Evented.prototype,
 
     options: {
@@ -18,14 +16,14 @@ export function registerSidebar(L) {
 
       if (!content) {
         throw new Error(
-          `Leaflet Sidebar: Element "${placeholder}" wurde nicht gefunden.`
+          `Leaflet Sidebar: Element "${placeholder}" wurde nicht gefunden.`,
         );
       }
 
       // Sidebar-Container erzeugen
       const container = (this._container = L.DomUtil.create(
         "div",
-        `leaflet-sidebar ${this.options.position}`
+        `leaflet-sidebar ${this.options.position}`,
       ));
 
       // Content verschieben
@@ -37,7 +35,7 @@ export function registerSidebar(L) {
         const close = (this._closeButton = L.DomUtil.create(
           "a",
           "close",
-          container
+          container,
         ));
 
         close.href = "#";
@@ -55,9 +53,12 @@ export function registerSidebar(L) {
         L.DomEvent.on(this._closeButton, "click", this.hide, this);
       }
 
-      L.DomEvent
-        .on(container, "transitionend", this._handleTransitionEvent, this)
-        .on(container, "webkitTransitionEnd", this._handleTransitionEvent, this);
+      L.DomEvent.on(
+        container,
+        "transitionend",
+        this._handleTransitionEvent,
+        this,
+      ).on(container, "webkitTransitionEnd", this._handleTransitionEvent, this);
 
       // Interaktionen in der Sidebar nicht an die Karte weitergeben
       const stop = L.DomEvent.stopPropagation;
@@ -95,9 +96,17 @@ export function registerSidebar(L) {
         .off(content, "scroll", stop)
         .off(content, "MozMousePixelScroll", stop);
 
-      L.DomEvent
-        .off(container, "transitionend", this._handleTransitionEvent, this)
-        .off(container, "webkitTransitionEnd", this._handleTransitionEvent, this);
+      L.DomEvent.off(
+        container,
+        "transitionend",
+        this._handleTransitionEvent,
+        this,
+      ).off(
+        container,
+        "webkitTransitionEnd",
+        this._handleTransitionEvent,
+        this,
+      );
 
       if (this._closeButton) {
         L.DomEvent.off(this._closeButton, "click", this.hide, this);
@@ -176,9 +185,9 @@ export function registerSidebar(L) {
 
       return this;
     },
-getPosition: function () {
-  return "topright";
-},
+    getPosition: function () {
+      return "topright";
+    },
     getOffset: function () {
       return this.options.position === "right"
         ? -this._container.offsetWidth
