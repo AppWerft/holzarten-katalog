@@ -37,7 +37,7 @@ L.Control.Sidebar = L.Control.extend({
         }
     },
 
-    addTo: function (map) {
+   onAdd: function (map) {
         var container = this._container;
         var content = this._contentContainer;
 
