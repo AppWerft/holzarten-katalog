@@ -10,13 +10,14 @@ export class MapSidePanel {
   }
 
   render() {
+    alert();
     const { L, mapContainer, canEdit, hasPosition } = this;
 
     const sidepanel = document.createElement("div");
     sidepanel.id = "sidepanel";
     sidepanel.className = "sidepanel sidepanel-right closed";
 
-    sidepanel.innerHTML = `XXXX
+    sidepanel.innerHTML = `
       <div class="sidepanel-inner-wrapper">
         <div class="sidepanel-content-wrapper">
           <div class="sidepanel-content">
