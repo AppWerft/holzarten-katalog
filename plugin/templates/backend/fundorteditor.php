@@ -84,7 +84,7 @@ if (!defined('ABSPATH')) {
         <?php
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::ADMIN,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::HK_ADMIN,
+            HOLZKATALOG_PLUGIN_URL . 'assets/css/fundorteditor.css',
             [],
             HOLZKATALOG_VERSION
         );
