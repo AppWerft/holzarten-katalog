@@ -176,7 +176,9 @@ export function registerSidebar(L) {
 
       return this;
     },
-
+getPosition: function () {
+  return "topright";
+},
     getOffset: function () {
       return this.options.position === "right"
         ? -this._container.offsetWidth
