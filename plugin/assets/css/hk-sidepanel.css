@@ -74,9 +74,12 @@
     min-height: 0;
     color: black;
     padding:5px;
-    background-color: #f8f8f8!important;
     font-size: 13pt!important;
     overflow-y: auto;
     overflow-x: hidden;
    
 }   
+
+#hk-origin-search-results div {
+    border-bottom:1px solid silver
+}
