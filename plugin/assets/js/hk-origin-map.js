@@ -180,6 +180,12 @@ const sidebar = L.control.sidebar("sidebar", {
     position: "right",
 });
 
+
+console.log("Sidebar-Objekt:", sidebar);
+console.log("onAdd:", sidebar.onAdd);
+console.log("addTo:", sidebar.addTo);
+console.log("Prototype:", Object.getPrototypeOf(sidebar));
+
 map.addControl(sidebar);
     const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
 
