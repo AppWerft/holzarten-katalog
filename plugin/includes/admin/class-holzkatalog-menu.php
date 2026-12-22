@@ -201,8 +201,7 @@ class HOLZKATALOG_Menu
                 <input
                     type="radio"
                     name="hk-tab"
-                    id="hk-tab-<?php echo esc_attr($page . '_' . $slug); ?>"
-                   >
+                    id="hk-tab-<?php echo esc_attr($page . '_' . $slug); ?>">
 
             <?php endforeach; ?>
 
@@ -241,16 +240,17 @@ class HOLZKATALOG_Menu
             </div>
 
         </div>
-        <script>document.addEventListener('DOMContentLoaded', () => {
-    const hash = window.location.hash;
-    const tab = hash ? hash.substring(1) : 'holz';
-    const radio = document.getElementById(
-        `hk-tab-hk_kataloge_${tab}`
-    );
-    if (radio) {
-        radio.checked = true;
-    }
-});</script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const hash = window.location.hash,
+                    tab = hash ? hash.substring(1) : 'holz',
+                    radio = document.getElementById(
+                        `hk-tab-hk_kataloge_${tab}`
+                    );
+                radio && (radio.checked = true);
+                
+            });
+        </script>
 
 <?php
     }
