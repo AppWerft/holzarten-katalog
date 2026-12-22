@@ -164,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hasPosition) {
       mapPingLayer.start();
     }
-    console.log(options);
+    console.log(options.geojsonendpunkt);
 
     const mapMaske = new MapMaske (map, [lat, lng], options.geojsonendpunkt, 20)
 
