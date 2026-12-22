@@ -10,23 +10,34 @@ class MapMaske {
     this.latlng = latlng;
     this.geojsonendpunkt = geojsonendpunkt;
     this.km = km; //km;
-
+    this.visible = true;
     this.geojson = null;
     this.maskLayer = null;
     this.maskenfarbe = "#ffffff";
     this.cache = new MapMaskeCache();
     this.load();
   }
-
-  setPosition(latlng) {
-  this.latlng = Array.isArray(latlng)
-    ? latlng
-    : [latlng.lat, latlng.lng];
-
-  if (this.geojson) {
-    this.render();
+  hide() {
+    this.visible = false;
+    this.maskLayer?.remove();
+    this.maskLayer = null;
   }
-}
+
+  show() {
+    this.visible = true;
+
+    if (this.geojson) {
+      this.render();
+    }
+  }
+  setPosition(latlng) {
+
+    this.latlng = Array.isArray(latlng) ? latlng : [latlng.lat, latlng.lng];
+this.visible = true;
+    if (this.geojson) {
+      this.render();
+    }
+  }
   // --------------------------------------------------
   // GeoJSON laden
   // --------------------------------------------------
@@ -45,7 +56,7 @@ class MapMaske {
 
       if (cached) {
         this.geojson = cached;
-       
+
         this.render();
         return;
       }
@@ -74,7 +85,6 @@ class MapMaske {
       // Cache speichern
       try {
         await this.cache.set(cacheKey, this.geojson);
-        
       } catch (error) {
         console.warn("GeoJSON konnte nicht gecacht werden:", error);
       }
@@ -100,7 +110,7 @@ class MapMaske {
 
     const holes = [];
     const bounds = L.latLngBounds([]);
-   
+
     const features =
       geojson.type === "FeatureCollection" ? geojson.features : [geojson];
 
@@ -182,6 +192,9 @@ class MapMaske {
   // --------------------------------------------------
 
   render() {
+    if (!this.visible) return;
+
+
     const point = turf.point([...this.latlng].reverse());
 
     const kreis = turf.circle(point, this.km, {
@@ -224,8 +237,6 @@ class MapMaske {
     // Alte Maske entfernen
     this.maskLayer?.remove();
 
-   
-
     // Neue Maske zeichnen
     this.maskLayer = L.geoJSON(mask, {
       style: {
@@ -255,21 +266,20 @@ class MapMaske {
     // Leaflet an die neue Containergröße anpassen
     this.map.invalidateSize({ pan: false });
 
- 
     // Geometrie in den sichtbaren Kartenausschnitt einpassen
     const sw = bounds.getSouthWest();
-const ne = bounds.getNorthEast();
+    const ne = bounds.getNorthEast();
 
-this.map.fitBounds(
-  [
-    [sw.lat, sw.lng],
-    [ne.lat, ne.lng]
-  ],
-  {
-    padding: [0, 0],
-    maxZoom: 18
-  }
-);
+    this.map.fitBounds(
+      [
+        [sw.lat, sw.lng],
+        [ne.lat, ne.lng],
+      ],
+      {
+        padding: [0, 0],
+        maxZoom: 18,
+      },
+    );
   }
 }
 export default MapMaske;
