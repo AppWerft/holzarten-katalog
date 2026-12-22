@@ -123,9 +123,9 @@
     flex: 1 1 auto;
     min-height: 0;
     color: black;
-    font-size:12pt;
+    
     background-color: #eee!important;
-    font-size: 13pt;
+    font-size: 13pt!important;
     overflow-y: auto;
     overflow-x: hidden;
 }   
