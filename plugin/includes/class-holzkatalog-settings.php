@@ -295,7 +295,7 @@ HOLZKATALOG_OPTIONS::GEOJSON=> HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN,
         ];
         $json = esc_attr(wp_json_encode($options));
 
-        echo '
+        echo 'XXXXX
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
