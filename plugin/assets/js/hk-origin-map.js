@@ -174,15 +174,11 @@ const sidebarContent = new MapSidebar({
 
 sidebarContent.render();
 
-const sidebar = L.control.sidebar("sidebar", {
+const sidePanel = new SidePanel(element, {
     position: "right",
 });
 
 
-console.log("Sidebar-Objekt:", sidebar);
-console.log("onAdd:", sidebar.onAdd);
-console.log("addTo:", sidebar.addTo);
-console.log("Prototype:", Object.getPrototypeOf(sidebar));
 
 map.addControl(sidebar);
     const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
