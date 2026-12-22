@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
-    
+
     <form method="post" action="">
         <?php wp_nonce_field('hk_save_fundort', 'hk_fundort_nonce'); ?>
         <input class="pickerfield" type="hidden" id="_hk_origin_lat" name="hk_origin_lat"
@@ -56,28 +56,26 @@ if (!defined('ABSPATH')) {
                         </p>
                     </td>
                 <tr>
-    <th scope="row">
-        <label for="hk_fundortstreetview">StreetView</label>
-    </th>
-    <td>
-        <input
-            type="url"
-            size="100%"
-            id="hk_fundortstreetview"
-            name="hk_fundortstreetview"
-            placeholder="URL der Straßensicht"
-            value="<?php echo esc_attr(trim($item['hk_fundortstreetview'] ?? '')); ?>"
-        >
+                    <th scope="row">
+                        <label for="hk_fundortstreetview">StreetView</label>
+                    </th>
+                    <td>
+                        <input
+                            type="url"
+                            size="100%"
+                            id="hk_fundortstreetview"
+                            name="hk_fundortstreetview"
+                            placeholder="URL der Straßensicht"
+                            value="<?php echo esc_attr(trim($item['hk_fundortstreetview'] ?? '')); ?>">
 
-        <iframe 
-        style="height:0"
-            src="<?php echo esc_url(trim($item['hk_fundortstreetview'] ?? '')); ?>"
-            class="hk_fundortstreetview_preview"
-            loading="lazy"
-            allowfullscreen
-        ></iframe>
-    </td>
-</tr>
+                        <iframe
+                            style="height:0"
+                            src="<?php echo esc_url(trim($item['hk_fundortstreetview'] ?? '')); ?>"
+                            class="hk_fundortstreetview_preview"
+                            loading="lazy"
+                            allowfullscreen></iframe>
+                    </td>
+                </tr>
 
 
             </tbody>
@@ -92,6 +90,14 @@ if (!defined('ABSPATH')) {
                 $item['lng'] ?? ''
             )
         );
+
+        wp_enqueue_script_module(
+            HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
+            [],
+            HOLZKATALOG_VERSION
+        );
+
         ?>
         <p class="submit">
             <a class="button"
@@ -107,5 +113,5 @@ if (!defined('ABSPATH')) {
             </button>
         </p>
     </form>
-    
+
 </div>
