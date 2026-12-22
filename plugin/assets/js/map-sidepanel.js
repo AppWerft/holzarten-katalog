@@ -64,7 +64,7 @@ export class MapSidePanel {
     this.searchInput.id = "hk-origin-search-input";
     this.searchInput.placeholder = "Ort oder Adresse suchen …";
     this.searchInput.autocomplete = "off";
-
+/*
     this.clearButton = L.DomUtil.create(
       "button",
       "hk-origin-clear",
@@ -91,7 +91,7 @@ export class MapSidePanel {
     this.clearButton.title = "Geoposition löschen";
     this.clearButton.setAttribute("aria-label", "Geoposition löschen");
     this.clearButton.hidden = !hasPosition;
-
+*/
     this.searchResults = L.DomUtil.create("div", "", searchContainer);
 
     this.searchResults.id = "hk-origin-search-results";
