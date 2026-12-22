@@ -131,8 +131,11 @@ try {
   console.warn("GeoJSON konnte nicht gecacht werden:", error);
 }
 
-this.render();
-      
+      this.render();
+
+    } catch (error) {
+      console.error("GeoJSON-Ladefehler:", error);
+    }
   }
 
   // --------------------------------------------------
