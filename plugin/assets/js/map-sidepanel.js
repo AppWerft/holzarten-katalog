@@ -4,30 +4,30 @@ export class MapSidePanel {
   }
 
   render() {
-    
-    const sidebar = document.createElement("div");
-    sidebar.id = "sidebar";
-    sidebar.className = "leaflet-sidebar";
+    const sidepanel = document.createElement("div");
+    sidepanel.id = "sidepanel";
+    sidepanel.className = "sidepanel sidepanel-right closed";
 
-    sidebar.innerHTML = `
-      <div class="leaflet-sidebar-content">
-         SidePanel-Inhalt erscheint nicht im Panel (als rechts in der Karte, sondern rechts neben der Karte)
-         sasas
-         sasas
-
-
+    sidepanel.innerHTML = `
+      <div class="sidepanel-inner-wrapper">
+        <div class="sidepanel-content-wrapper">
+          <div class="sidepanel-content">
+            SidePanel-Inhalt
+          </div>
+        </div>
       </div>
-      <div class="sidepanel-toggle-container">
-    <button
-        class="sidepanel-toggle-button"
-        type="button"
-        aria-label="Seitenleiste öffnen oder schließen">
-    </button>
-</div>
-    `;
-    console.log(this.mapContainer.parentElement)
-    this.mapContainer.parentElement.appendChild(sidebar);
 
-    return sidebar;
+      <div class="sidepanel-toggle-container">
+        <button
+          class="sidepanel-toggle-button"
+          type="button"
+          aria-label="Seitenleiste öffnen oder schließen">
+        </button>
+      </div>
+    `;
+
+    this.mapContainer.appendChild(sidepanel);
+
+    return sidepanel;
   }
 }
