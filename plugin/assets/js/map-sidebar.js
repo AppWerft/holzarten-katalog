@@ -11,11 +11,11 @@ export class MapSidebar {
 
     sidebar.innerHTML = `
       <div class="leaflet-sidebar-content">
-         Sidebar-Inhalt-zzzzzz saas
+         SidePanel-Inhalt-zzzzzz saas
          sasas
          sasas
 
-         
+
       </div>
       <div class="sidepanel-toggle-container">
     <button
