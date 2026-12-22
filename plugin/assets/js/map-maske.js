@@ -87,8 +87,7 @@ class MapMaske {
   // --------------------------------------------------
 
   async load() {
-    const cacheKey = this.endpunkt+'#';
-
+    const cacheKey = this.endpunkt+'v2';
     try {
       // Zuerst IndexedDB prüfen
       try {
@@ -102,7 +101,7 @@ class MapMaske {
       } catch (error) {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
       }
-      console.log(this.endpoint);
+      console.log('ENDPOINT: '+this.endpoint);
       const response = await fetch(this.endpunkt+'.zip');
 
       if (!response.ok) {
