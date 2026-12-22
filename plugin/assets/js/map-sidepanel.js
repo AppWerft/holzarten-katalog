@@ -64,34 +64,21 @@ export class MapSidePanel {
     this.searchInput.id = "hk-origin-search-input";
     this.searchInput.placeholder = "Ort oder Adresse suchen …";
     this.searchInput.autocomplete = "off";
-/*
+
     this.clearButton = L.DomUtil.create(
       "button",
       "hk-origin-clear",
       searchContainer,
     );
-/*
-    this.clearButton.innerHTML = `
-    <svg xmlns="http://www.w3.org/2000/svg"
-      width="19" height="19"
-      viewBox="0 0 24 24"
-      stroke="currentColor"
-      fill="none"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round">
-      <path d="M3 6h18"/>
-      <path d="M8 6V4h8v2"/>
-      <path d="M19 6l-1 14H6L5 6"/>
-      <path d="M10 11v6"/>
-      <path d="M14 11v6"/>
-    </svg>`;
+
+    this.clearButton.innerHTML = 'Fundort löschen';
 
     this.clearButton.type = "button";
+    this.clearButton.class = "button";
+    
     this.clearButton.title = "Geoposition löschen";
-    this.clearButton.setAttribute("aria-label", "Geoposition löschen");
     this.clearButton.hidden = !hasPosition;
-*/
+
     this.searchResults = L.DomUtil.create("div", "", searchContainer);
 
     this.searchResults.id = "hk-origin-search-results";
@@ -99,7 +86,7 @@ export class MapSidePanel {
     L.DomEvent.disableClickPropagation(searchContainer);
     L.DomEvent.disableScrollPropagation(searchContainer);
 
-   // L.DomEvent.on(this.clearButton, "click", () => this.onClear());
+    L.DomEvent.on(this.clearButton, "click", () => this.onClear());
 
     this.searchInput.addEventListener("input", () => {
       const searchTerm = this.searchInput.value.trim();
