@@ -3,6 +3,9 @@ export class MapSidePanel {
     Object.assign(this, options);
 
     this.searchTimer = null;
+    this.onSelect = options.onSelect;
+    this.onFound = options.onFound;
+    this.onClear=options.onClear;
     this.searchController = null;
     this.searchInput = null;
     this.searchResults = null;
@@ -38,20 +41,17 @@ export class MapSidePanel {
     //console.log(sidepanel.innerHTML)
     mapContainer.appendChild(sidepanel);
 
-   
-     
-      this.renderSearch(
-        sidepanel.querySelector(".sidepanel-content"),
-        hasPosition,
-      );
-  
+    this.renderSearch(
+      sidepanel.querySelector(".sidepanel-content"),
+      hasPosition,
+    );
 
     return sidepanel;
   }
 
   renderSearch(container, hasPosition) {
     const { L } = this;
-    console.log('renderSearch')
+    console.log("renderSearch");
     const searchContainer = L.DomUtil.create(
       "div",
       "hk-origin-search-control",
@@ -99,7 +99,7 @@ export class MapSidePanel {
     L.DomEvent.disableClickPropagation(searchContainer);
     L.DomEvent.disableScrollPropagation(searchContainer);
 
-    L.DomEvent.on(this.clearButton, "click", () => this.clearPosition());
+    L.DomEvent.on(this.clearButton, "click", () => this.onClear());
 
     this.searchInput.addEventListener("input", () => {
       const searchTerm = this.searchInput.value.trim();
@@ -123,10 +123,8 @@ export class MapSidePanel {
 
   async getPosition(searchTerm) {
     this.searchController?.abort();
-
     const controller = new AbortController();
     this.searchController = controller;
-
     this.searchResults.innerHTML = `
     <div class="hk-search-loading">
       <span class="hk-search-spinner"></span>
@@ -155,7 +153,7 @@ export class MapSidePanel {
       if (this.searchController !== controller) return;
 
       this.searchResults.innerHTML = "";
-
+      if (this.onFound) this.onFound(data.features);
       data.features.forEach((feature) => {
         const properties = feature.properties;
         const coordinates = feature.geometry.coordinates;
@@ -177,14 +175,13 @@ export class MapSidePanel {
         item.textContent = name;
 
         item.addEventListener("click", (event) => {
-          L.DomEvent.stopPropagation(event);
+          event.stopPropagation()
 
           const position = {
             lat: coordinates[1],
             lng: coordinates[0],
           };
-
-          // Hier später setPosition(position) aufrufen.
+          if (this.onSelect) this.onSelect(position);
 
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
