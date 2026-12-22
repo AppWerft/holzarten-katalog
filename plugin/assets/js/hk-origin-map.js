@@ -4,7 +4,7 @@ import MapPingLayer from "./map-pinglayer.js";
 import { MapSidebar } from "./map-sidebar.js";
 import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
 import MapMaske from "./map-maske.js";
-
+console.log(SidePanel)
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
 
