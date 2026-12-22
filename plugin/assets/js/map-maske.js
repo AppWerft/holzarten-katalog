@@ -1,6 +1,6 @@
 import * as turf from "../vendor/turf.bundle.js";
 import "../vendor/jszip.min.js";
-import MapMaskeCache from "map-masken-cache.js";
+import MapMaskeCache from "./map-masken-cache.js";
 const JSZip = window.JSZip;
 
 class MapMaske {
