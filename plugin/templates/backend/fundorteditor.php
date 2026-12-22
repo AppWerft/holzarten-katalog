@@ -95,7 +95,7 @@ if (!defined('ABSPATH')) {
         ?>
         <p class="submit">
             <a class="button"
-                href="<?php echo esc_url(admin_url('admin.php?page=hk_kataloge&tab=fundorte&saved=1')); ?>">
+                href="<?php echo esc_url(admin_url('admin.php?page=hk_kataloge&tab=fundorte#fundorte')); ?>">
                 Abbrechen, zurück zur Liste
             </a>
             <button type="submit"
