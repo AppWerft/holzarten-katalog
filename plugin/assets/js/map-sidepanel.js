@@ -100,7 +100,7 @@ export class MapSidePanel {
     L.DomEvent.disableScrollPropagation(searchContainer);
 
    // L.DomEvent.on(this.clearButton, "click", () => this.onClear());
-/*
+
     this.searchInput.addEventListener("input", () => {
       const searchTerm = this.searchInput.value.trim();
 
@@ -113,7 +113,7 @@ export class MapSidePanel {
       }
 
       this.searchTimer = setTimeout(() => this.getPosition(searchTerm), 350);
-    });*/
+    });
 
     this.searchInput.addEventListener("focus", () => {
       this.searchInput.value = "";
