@@ -107,4 +107,7 @@ if (!defined('ABSPATH')) {
             </button>
         </p>
     </form>
+    <?php 
+    HOLZKATALOG_Settings::render_geomap()
+    ?>
 </div>
