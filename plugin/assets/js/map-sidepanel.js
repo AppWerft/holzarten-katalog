@@ -1,4 +1,4 @@
-import '../css/hk-admin.css';
+//import '../css/hk-admin.css';
 
 export class MapSidePanel {
   constructor(options = {}) {
