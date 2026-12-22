@@ -146,7 +146,6 @@ class HOLZKATALOG_Menu
         // Holz-Editor: Bearbeitung und Neuanlage
         if (
             $page === 'hk_kataloge'
-            && ($_GET['tab'] ?? 'holz') === 'holz'
             && (isset($_GET['edit']) || isset($_GET['new']))
         ) {
             HOLZKATALOG_Adminheader::render(
@@ -232,7 +231,7 @@ class HOLZKATALOG_Menu
     {
         HOLZKATALOG_MakingOf::instance()->render();
     }
-
+   
     private function render_holz_darstellung() {}
     private function render_fundorte_darstellung() {}
 }
