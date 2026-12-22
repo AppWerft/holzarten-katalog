@@ -16,7 +16,7 @@ export class MapSidePanel {
     sidepanel.id = "sidepanel";
     sidepanel.className = "sidepanel sidepanel-right closed";
 
-    sidepanel.innerHTML = `
+    sidepanel.innerHTML = `XXXX
       <div class="sidepanel-inner-wrapper">
         <div class="sidepanel-content-wrapper">
           <div class="sidepanel-content">
