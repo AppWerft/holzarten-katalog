@@ -74,6 +74,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
 {
    public const GEOSETTINGS = 'holzkat-holzarten-geosettings_js';
     public const HOLZCAT_PINGLAYER = 'holzkat-ping-layer';
+     public const ORIGIN_MAP = 'hk_origin_map';
     public const HOLZARTEN_SETTINGS = 'holzkat-holzarten-settings';
     public const LEAFLET = 'leaflet';
     public const D3 = 'holzkat-d3';
