@@ -74,7 +74,7 @@ export class MapSidePanel {
     this.clearButton.innerHTML = 'Fundort löschen';
 
     this.clearButton.type = "button";
-    this.clearButton.class = "button submit";
+    this.clearButton.class = "submit";
     
     this.clearButton.title = "Geoposition löschen";
     this.clearButton.hidden = !hasPosition;
