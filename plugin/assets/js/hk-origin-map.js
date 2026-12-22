@@ -170,12 +170,12 @@ document.addEventListener("DOMContentLoaded", () => {
       zoomField,
       mapContainer,
       onFound: (features) => {
-        console.log('features',features);
+        console.log("features", features);
       },
-      onClear: () => {
-        console.log('latlng',latlng);
+      onClear: () => {},
+      onSelect: (latlng) => {
+        console.log("latlng", latlng);
       },
-      onSelect: (latlng) => {},
     });
 
     const sidePanelElement = sidePanelContent.render();
