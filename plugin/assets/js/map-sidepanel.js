@@ -20,7 +20,7 @@ export class MapSidePanel {
       <div class="sidepanel-inner-wrapper">
         <div class="sidepanel-content-wrapper">
        
-          <div class="sidepanel-content" style="margin-right:20px;width:240px;">
+          <div class="sidepanel-content" style="margin-right:20px;width:360px;">
            <h3>Navigation zum Fundort durch Ortssuche</h3>
           </div>
         </div>
