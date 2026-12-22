@@ -380,7 +380,7 @@ HOLZKATALOG_OPTIONS::GEOJSON=> HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN,
         }
 
         wp_safe_redirect(
-            admin_url('admin.php?page=hk_settings_fundorte&saved=1')
+             admin_url('admin.php?page=hk_kataloge&tab=fundorte&saved=1#fundorte')
         );
         exit;
     }

@@ -30,14 +30,14 @@
     background: #fff;
     color: black;
     padding: 10px;
-    font-size: 14pt;
+    font-size: 12pt;
     max-height: 280px;
     overflow-y: auto;
     z-index: 1001;
 }
 
 #hk-origin-search-input {
-    font-size:18pt;
+    font-size:14pt;
 
 }
 #hk-origin-search-results .hk-search-result {
