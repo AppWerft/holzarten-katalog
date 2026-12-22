@@ -149,122 +149,61 @@ document.addEventListener("DOMContentLoaded", () => {
     // --------------------------------------------------
     // PingLayer
     // --------------------------------------------------
-
-    const mapPingLayer = new MapPingLayer(map, [lat, lng], 2500, {
-      color: pingColor,
-      duration: 2500,
-      fps: 32,
-      editable: true,
-      radiusRange: [5, 130],
-    });
-    if (hasPosition) {
-      mapPingLayer.start();
-    }
-
-    const sidePanelContent = new MapSidePanel({
-      L,
-      map,
-      mapPingLayer,
-      latField,
-      lngField,
-      zoomField,
-      mapContainer,
-      onFound: (features) => {
-        console.log("features", features);
-      },
-      onClear: () => {},
-      onSelect: (latlng) => {
-        console.log("latlng", latlng);
-      },
-    });
-
-    const sidePanelElement = sidePanelContent.render();
-
-    const sidePanel = new SidePanel(sidePanelElement, {
-      panelPosition: "right",
-      hasTabs: false,
-      pushControls: true,
-    });
     if (canEdit) {
-      sidePanel.addTo(map);
-      sidePanel.open();
-    }
+      const mapPingLayer = new MapPingLayer(map, [lat, lng], 2500, {
+        color: pingColor,
+        duration: 2500,
+        fps: 32,
+        editable: true,
+        radiusRange: [5, 130],
+      });
+      if (hasPosition) {
+        mapPingLayer.start();
+      }
 
-    const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
+      const sidePanelContent = new MapSidePanel({
+        L,
+        map,
+        mapPingLayer,
+        latField,
+        lngField,
+        zoomField,
+        mapContainer,
+        onFound: (features) => {
+          console.log("features", features);
+        },
+        onClear: () => {},
+        onSelect: setPosition,
+      });
 
-    // --------------------------------------------------
-    // Ab hier ausschließlich Admin-Funktionen
-    // --------------------------------------------------
+      const sidePanelElement = sidePanelContent.render();
 
-    if (canEdit) {
+      const sidePanel = new SidePanel(sidePanelElement, {
+        panelPosition: "right",
+        hasTabs: false,
+        pushControls: true,
+      });
+      if (canEdit) {
+        sidePanel.addTo(map);
+        sidePanel.open();
+      }
+
+      const mapMaske = new MapMaske(
+        map,
+        [lat, lng],
+        options.geojsonendpunkt,
+        20,
+      );
+
+      // --------------------------------------------------
+      // Ab hier ausschließlich Admin-Funktionen
+      // --------------------------------------------------
+
       let clearButton = null;
       let searchInput = null;
       let searchResults = null;
       let searchTimer = null;
       let searchController = null;
-
-      // --------------------------------------------------
-      // Ortssuche als Leaflet-Control
-      // --------------------------------------------------
-      /*
-      const SearchControl = L.Control.extend({
-        options: {
-          position: "topright",
-        },
-        onAdd: () => {
-          const container = L.DomUtil.create("div", "hk-origin-search-control");
-
-          searchInput = L.DomUtil.create("input", "", container);
-
-          searchInput.type = "search";
-          searchInput.id = "hk-origin-search-input";
-          searchInput.placeholder = "Ort oder Adresse suchen …";
-          searchInput.autocomplete = "off";
-
-          clearButton = L.DomUtil.create(
-            "button",
-            "hk-origin-clear",
-            container,
-          );
-
-          clearButton.innerHTML = `
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                            width="19" height="19"
-                            viewBox="0 0 24 24"
-                            stroke="#c62828"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round">
-                            <path d="M3 6h18"/>
-                            <path d="M8 6V4h8v2"/>
-                            <path d="M19 6l-1 14H6L5 6"/>
-                            <path d="M10 11v6"/>
-                            <path d="M14 11v6"/>
-                        </svg>`;
-
-          clearButton.type = "button";
-          clearButton.title = "Geoposition löschen";
-
-          clearButton.setAttribute("aria-label", "Geoposition löschen");
-
-          clearButton.hidden = !hasPosition;
-
-          searchResults = L.DomUtil.create("div", "", container);
-
-          searchResults.id = "hk-origin-search-results";
-
-          L.DomEvent.disableClickPropagation(container);
-          L.DomEvent.disableScrollPropagation(container);
-
-          L.DomEvent.on(clearButton, "click", clearPosition);
-
-          return container;
-        },
-      });
-
-      map.addControl(new SearchControl());*/
 
       // --------------------------------------------------
       // Position setzen
