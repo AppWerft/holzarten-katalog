@@ -160,9 +160,15 @@ document.addEventListener("DOMContentLoaded", () => {
       mapPingLayer.start();
     }
 
-   
-   
-    const sidebarContent = new MapSidebar({
+
+var sidebar = L.control.sidebar('sidebar', {
+    position: 'left'
+});
+
+map.addControl(sidebar);
+
+
+   /* const sidebarContent = new MapSidebar({
       L,
       map,
       mapPingLayer,
@@ -171,14 +177,15 @@ document.addEventListener("DOMContentLoaded", () => {
       zoomField,
       mapContainer,
     });
-    let sidebarElement = sidebarContent.render();
-    // Sidebar an die Karte hängen
-    const sidebar = L.control.sidebar("sidebar", {
+    const sidebarElement = sidebarContent.render();
+
+    console.log("Sidebar:", sidebarElement);
+
+    const sidebar = L.control.sidebar(sidebarElement, {
       position: "right",
     });
 
-    map.addControl(sidebar);
-
+    map.addControl(sidebar);*/
 
     const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
 
