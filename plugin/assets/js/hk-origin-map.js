@@ -171,15 +171,16 @@ document.addEventListener("DOMContentLoaded", () => {
       mapContainer,
     });
 
-    sidePanelContent.render();
+    const sidePanelElement = sidePanelContent.render();
 
-    const sidePanel = new SidePanel(document.getElementById("sidebar"), {
+    const sidePanel = new SidePanel(sidePanelElement, {
       panelPosition: "right",
+      hasTabs: false,
+      pushControls: true,
     });
 
-    map.addControl(sidePanel);
+    sidePanel.addTo(map);
 
-    
     const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
 
     // --------------------------------------------------
