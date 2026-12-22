@@ -214,6 +214,12 @@ class MapMaske {
     // Alte Maske entfernen
     this.maskLayer?.remove();
 
+
+console.log("Leaflet-Version:", L.version);
+console.log("Map-Bounds:", this.map.getBounds());
+console.log("Bounds-Konstruktor:", bounds.constructor);
+console.log("Map-Konstruktor:", this.map.constructor);
+
     // Neue Maske zeichnen
     this.maskLayer = L.geoJSON(mask, {
       style: {
