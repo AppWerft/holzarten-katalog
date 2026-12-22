@@ -1,5 +1,3 @@
-import { Renderer } from "../vendor/leaflet/leaflet.esm";
-
 export class MapSidePanel {
   constructor(options = {}) {
     Object.assign(this, options);
@@ -11,14 +9,14 @@ export class MapSidePanel {
     this.clearButton = null;
   }
 
-  render() {    
+  render() {
     const { L, mapContainer, canEdit, hasPosition } = this;
+
     const sidepanel = document.createElement("div");
     sidepanel.id = "sidepanel";
     sidepanel.className = "sidepanel sidepanel-right closed";
-    console.log('sidepanel',sidepanel);
 
-    sidepanel.innerHTML = `
+    sidepanel.innerHTML = `XXXX
       <div class="sidepanel-inner-wrapper">
         <div class="sidepanel-content-wrapper">
           <div class="sidepanel-content">
@@ -38,7 +36,6 @@ export class MapSidePanel {
     mapContainer.appendChild(sidepanel);
 
     if (canEdit) {
-      console.log('kann editieren')
       this.renderSearch(
         sidepanel.querySelector(".sidepanel-content"),
         hasPosition,
@@ -50,7 +47,7 @@ export class MapSidePanel {
 
   renderSearch(container, hasPosition) {
     const { L } = this;
-    console.log('renderSearch');
+
     const searchContainer = L.DomUtil.create(
       "div",
       "hk-origin-search-control",
