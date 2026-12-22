@@ -101,36 +101,38 @@ class MapMaske {
       } catch (error) {
         console.warn("IndexedDB-Cache nicht verfügbar:", error);
       }
-      console.log('ENDPOINT: '+this.geojsonendpunkt);
-      const response = await fetch(this.geojsonendpunkt+'.zip');
+      
+      const response = await fetch(this.geojsonendpunkt + ".zip");
 
-      if (!response.ok) {
-        throw new Error(`Ladefehler: ${response.status}`);
-      }
+if (!response.ok) {
+  throw new Error(`Ladefehler: ${response.status}`);
+}
 
-      const zip = await JSZip.loadAsync(await response.arrayBuffer());
+const zip = await JSZip.loadAsync(await response.arrayBuffer());
 
-      const file = Object.values(zip.files).find(
-        (entry) =>
-          (entry.name.endsWith(".json") || entry.name.endsWith(".geojson")) &&
-          !entry.dir,
-      );
+const file = Object.values(zip.files).find(
+  (entry) =>
+    (entry.name.endsWith(".json") ||
+      entry.name.endsWith(".geojson")) &&
+    !entry.dir,
+);
 
-      this.geojson = await response.json();
+if (!file) {
+  throw new Error("Keine GeoJSON-Datei im ZIP-Archiv gefunden");
+}
 
-      // Im Cache speichern
-      try {
-        await this.setCache(cacheKey, this.geojson);
-        console.log("GeoJSON in IndexedDB gespeichert");
-      } catch (error) {
-        console.warn("GeoJSON konnte nicht gecacht werden:", error);
-      }
+// GeoJSON aus dem ZIP lesen und parsen
+this.geojson = JSON.parse(await file.async("text"));
 
-      this.render();
-    } catch (error) {
-      console.error("GeoJSON-Ladefehler:", error);
-    }
-  }
+// Im Cache speichern
+try {
+  await this.setCache(cacheKey, this.geojson);
+  console.log("GeoJSON in IndexedDB gespeichert");
+} catch (error) {
+  console.warn("GeoJSON konnte nicht gecacht werden:", error);
+}
+
+this.render();
 
   // --------------------------------------------------
   // Maske erzeugen
