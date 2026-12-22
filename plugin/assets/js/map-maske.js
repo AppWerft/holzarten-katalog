@@ -8,7 +8,7 @@ class MapMaske {
     this.map = map;
     this.latlng = latlng;
     this.geojsonendpunkt = geojsonendpunkt;
-    this.km = 30; //km;
+    this.km = km; //km;
 
     this.geojson = null;
     this.maskLayer = null;
@@ -202,18 +202,18 @@ class MapMaske {
       console.error("Ungültige Bounds:", polygonCollection);
       return;
     }
+
     const ratio = mask.properties.ratio;
-    console.log("ratio=" + ratio);
+
+    if (!Number.isFinite(ratio) || ratio <= 0) {
+      console.error("Ungültiges Seitenverhältnis:", ratio);
+      return;
+    }
+
+    // Alte Maske entfernen
     this.maskLayer?.remove();
 
-    this.maskLayer = L.geoJSON(mask, {
-      style: {
-        color: this.maskenfarbe,
-        weight: 0,
-        fillColor: this.maskenfarbe,
-        fillOpacity: 1,
-      },
-    }).addTo(this.map);
+    // Neue Maske zeichnen
     this.maskLayer = L.geoJSON(mask, {
       style: {
         color: this.maskenfarbe,
@@ -225,20 +225,24 @@ class MapMaske {
 
     const container = this.map.getContainer();
 
-    // 1. Initial ausreichend große Karte
-    container.style.width = "100%";
-    container.style.height = "999px";
-    console.log(container.style.width + "x" + container.style.height);
-    this.map.invalidateSize();
-
-    // 2. Endgültige Höhe anhand des Polygonverhältnisses
+    // Kartenbreite bestimmen
     const width = container.clientWidth;
+
+    if (!width) {
+      console.warn("Kartencontainer hat noch keine Breite");
+      return;
+    }
+
+    // Höhe anhand des Seitenverhältnisses berechnen
     const maxHeight = 900;
     const height = Math.min(width / ratio, maxHeight);
 
     container.style.height = `${height}px`;
-    //container.style.border = "1px dotted red";
-    console.log(container.style.width + "x" + container.style.height);
+
+    // Leaflet an die neue Containergröße anpassen
+    this.map.invalidateSize({ pan: false });
+
+    // Geometrie in den sichtbaren Kartenausschnitt einpassen
     this.map.fitBounds(bounds, {
       padding: [0, 0],
       maxZoom: 18,
@@ -251,7 +255,6 @@ class MapMaske {
       zoom: this.map.getZoom(),
       mapSize: this.map.getSize(),
     });
-    this.map.invalidateSize();
   }
 }
 export default MapMaske;
