@@ -174,7 +174,7 @@ document.addEventListener("DOMContentLoaded", () => {
     sidebarContent.render();
 
     const sidePanel = new SidePanel(document.getElementById("sidebar"), {
-      position: "right",
+      panelPosition: "right",
     });
 
     map.addControl(sidePanel);
