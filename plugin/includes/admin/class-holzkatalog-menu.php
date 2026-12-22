@@ -122,65 +122,52 @@ class HOLZKATALOG_Menu
 
     public function render(): void
     {
-        /*
-    Holzliste:
-    /wp-admin/admin.php?page=hk_kataloge
-    Holzeditor:
-    /wp-admin/admin.php?page=hk_kataloge&tab=holz&edit=ABAL
-    
-    Fundortliste:
-    /wp-admin/admin.php?page=hk_kataloge#fundorte
-    Fundorteditor:
-    /wp-admin/admin.php?page=hk_kataloge&tab=fundorte&edit=10637db2-3931-47ce-866a-f70922d6175e
-    
-    Videoliste:
-    /wp-admin/admin.php?page=hk_kataloge#videos
-    Videoeditor
-    /wp-admin/admin.php?page=hk_kataloge&tab=videos&edit=3a33d2a3-0dfc-4e1a-8619-f0f7c79111d9
-    
-    */
-        $tab = sanitize_key($_GET['tab'] ?? 'holz');
         $page = sanitize_key($_GET['page'] ?? '');
-        if ($page === 'hk_kataloge' && isset($_GET['edit'])) {
 
-            switch ($tab) {
-
-                case 'holz':
-                    
-                    HOLZKATALOG_Admins::instance()->admin_page();
-                    return;
-
-                case 'fundorte':
-                    
-                    HOLZKATALOG_Settings::render_fundortliste();
-                    return;
-
-                case 'videos':
-                    HOLZKATALOG_MakingOf::instance()->render();
-                    return;
-            }
-        }
-
-        $page = sanitize_key($_GET['page'] ?? '');
         if (!isset($this->menu[$page])) {
             return;
         }
-        if (
-            $page === 'hk_kataloge'
-            && (isset($_GET['edit']) || isset($_GET['new']))
-        ) {
-            $_GET['edit'] = $_GET['edit'] ?? '';
-            if (isset($_GET['new'])) {
-                $_GET['new'] = '1';
-            }
-            HOLZKATALOG_Adminheader::render(
-                'Fundort bearbeiten',
-                'Fundortdaten und Koordinaten verwalten.'
-            );
 
-            HOLZKATALOG_Settings::render_fundortliste();
-            return;
+        $tab = sanitize_key($_GET['tab'] ?? 'holz');
+
+        if ($page === 'hk_kataloge') {
+
+            $is_edit = isset($_GET['edit']);
+            $is_new  = ($_GET['action'] ?? '') === 'new';
+
+            if ($is_edit || $is_new) {
+
+                switch ($tab) {
+
+                    case 'holz':
+                        if ($is_new) {
+                            $_GET['new'] = '1';
+                        }
+
+                        HOLZKATALOG_Admins::instance()->admin_page();
+                        return;
+
+                    case 'fundorte':
+                        if ($is_new) {
+                            $_GET['new'] = '1';
+                        }
+
+                        HOLZKATALOG_Adminheader::render(
+                            'Fundort bearbeiten',
+                            'Fundortdaten und Koordinaten verwalten.'
+                        );
+
+                        HOLZKATALOG_Settings::render_fundortliste();
+                        return;
+
+                    case 'videos':
+                        HOLZKATALOG_MakingOf::instance()->render();
+                        return;
+                }
+            }
         }
+
+        // Ab hier folgt deine normale Menü- und Tab-Ausgabe.
 
         // Holz-Editor: Bearbeitung und Neuanlage
         if (
@@ -215,7 +202,7 @@ class HOLZKATALOG_Menu
                     type="radio"
                     name="hk-tab"
                     id="hk-tab-<?php echo esc_attr($page . '_' . $slug); ?>"
-                    <?php checked($slug, $first); ?>>
+                   >
 
             <?php endforeach; ?>
 
