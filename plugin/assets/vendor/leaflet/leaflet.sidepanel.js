@@ -1,3 +1,5 @@
+import * as L from "./leaflet.esm.js";
+
 L.Control.Sidebar = L.Control.extend({
 
     includes: L.Evented.prototype || L.Mixin.Events,
