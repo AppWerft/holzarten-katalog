@@ -56,16 +56,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION
             
         );*/
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::MULTIIMAGEMARKER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MULTIIMAGEMARKER,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::D3,
-                
-            ],
-            HOLZKATALOG_VERSION,
-            true
-        );
+       
         
         // D3 v5
         wp_enqueue_script(
