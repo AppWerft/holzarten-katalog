@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : null;
 
     const canEdit = isAdmin && latField && lngField;
-
+console.log("canEdit:", canEdit);
     // --------------------------------------------------
     // Einstellungen
     // --------------------------------------------------
