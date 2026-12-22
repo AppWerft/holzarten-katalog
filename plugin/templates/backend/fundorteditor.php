@@ -82,15 +82,16 @@ if (!defined('ABSPATH')) {
         </table>
 
         <?php
-        wp_enqueue_style(
-            'fundorteditor',
-            HOLZKATALOG_PLUGIN_URL . 'assets/css/fundorteditor.css',
-            [],
-            HOLZKATALOG_VERSION
-        );
+       
         wp_enqueue_style(
             'leaflet-sidebar',
             HOLZKATALOG_PLUGIN_URL . 'assets/vendor/leaflet/leaflet.sidepanel.css',
+            [],
+            HOLZKATALOG_VERSION
+        );
+         wp_enqueue_style(
+            'fundorteditor',
+            HOLZKATALOG_PLUGIN_URL . 'assets/css/fundorteditor.css',
             [],
             HOLZKATALOG_VERSION
         );
