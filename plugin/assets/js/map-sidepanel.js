@@ -19,6 +19,7 @@ export class MapSidePanel {
     sidepanel.innerHTML = `
       <div class="sidepanel-inner-wrapper">
         <div class="sidepanel-content-wrapper">
+        <h3>Navigation zum Fundort durch Ortssuche</h3>
           <div class="sidepanel-content">
           </div>
         </div>
@@ -31,7 +32,7 @@ export class MapSidePanel {
           aria-label="Seitenleiste öffnen oder schließen">
         </button>
       </div>
-      <h3>Navigation zum Fundort durch Ortssuche</h3>
+      
     `;
     //console.log(sidepanel.innerHTML)
     mapContainer.appendChild(sidepanel);
