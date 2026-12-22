@@ -178,22 +178,21 @@ class HOLZKATALOG_Settings
                 error_log(' !!!! holzartenkatalog_page_hk_kataloge');
                 HOLZKATALOG_Assets::enqueue_frontend();
                 HOLZKATALOG_Assets::enqueue_admin($hook);
-                wp_enqueue_script(
+                wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
                     [],
                     HOLZKATALOG_VERSION,
-                    true
+                   
                 );
                 break;
             case 'index.php':  // Dashboard
                 HOLZKATALOG_Assets::enqueue_frontend();
-                wp_enqueue_script(
+                wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
                     [],
-                    HOLZKATALOG_VERSION,
-                    true
+                    HOLZKATALOG_VERSION
                 );
                 break;
             case 'holzartenkatalog_page_hk_settings_fundorte':
