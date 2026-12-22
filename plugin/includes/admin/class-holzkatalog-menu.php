@@ -119,16 +119,13 @@ class HOLZKATALOG_Menu
 
         //HOLZKATALOG_ENQUEUE::add('hk-menu');
     }
+
     public function render(): void
     {
         $page = sanitize_key($_GET['page'] ?? '');
-
         if (!isset($this->menu[$page])) {
             return;
         }
-
-        // Fundort-Editor: Bearbeitung und Neuanlage
-        // Fundort bearbeiten oder neu anlegen
         if (
             $page === 'hk_kataloge'
             && (isset($_GET['fundort_edit']) || isset($_GET['fundort_new']))
@@ -137,7 +134,6 @@ class HOLZKATALOG_Menu
             if (isset($_GET['fundort_new'])) {
                 $_GET['new'] = '1';
             }
-
             HOLZKATALOG_Adminheader::render(
                 'Fundort bearbeiten',
                 'Fundortdaten und Koordinaten verwalten.'
@@ -150,6 +146,7 @@ class HOLZKATALOG_Menu
         // Holz-Editor: Bearbeitung und Neuanlage
         if (
             $page === 'hk_kataloge'
+            && ($_GET['tab'] ?? 'holz') === 'holz'
             && (isset($_GET['edit']) || isset($_GET['new']))
         ) {
             HOLZKATALOG_Adminheader::render(
@@ -235,7 +232,7 @@ class HOLZKATALOG_Menu
     {
         HOLZKATALOG_MakingOf::instance()->render();
     }
-   
+
     private function render_holz_darstellung() {}
     private function render_fundorte_darstellung() {}
 }
