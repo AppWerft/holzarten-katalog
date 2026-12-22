@@ -1,3 +1,4 @@
+import * as L from "../vendor/leaflet/leaflet.esm.js";
 import * as turf from "../vendor/turf.bundle.js";
 import "../vendor/jszip.min.js";
 import MapMaskeCache from "./map-masken-cache.js";
