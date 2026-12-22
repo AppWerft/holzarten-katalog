@@ -122,6 +122,9 @@
 #hk-origin-search-results {
     flex: 1 1 auto;
     min-height: 0;
+    color: black;
+    background-color: #eee;
+    font-size: 13pt;
     overflow-y: auto;
     overflow-x: hidden;
-}
+}   
