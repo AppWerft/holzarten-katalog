@@ -90,8 +90,6 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const MAKINGOF_PLAYER = 'hk-makingof-player';
     public const MAKINGOF_EDITOR = 'hk-makingof-editor';
     public const FRONTEND = 'hk-frontend';
-    public const MULTIIMAGEMARKER = 'multiimagemarker';
-    public const MULTIIMAGEMARKER_EDITOR = 'multiimagemarker-editor';
     public const PLAYBUTTONGENERATOR = 'playbuttongenerator';
     public const COLORPICKER = 'vendor-jscolor';
    
@@ -175,14 +173,12 @@ final class HOLZKATALOG_JS
     public const HK_MAKING_OF_PLAYER = 'assets/js/hk-makingof-player.js';
     public const HK_MAKING_OF_EDITOR = 'assets/js/hk-makingof-editor.js';
     public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
-    public const MULTIIMAGEMARKER_EDITOR = 'assets/js/multiimage-marker-editor.js';
     public const PLAYBUTTONGENERATOR = 'assets/js/playbutton-generator.js';
     public const COLORPICKER = 'assets/vendor/jscolor.js';
    
     // noch nicht genutzt:
     public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
     public const FRONTEND = 'assets/js/hk-frontend.js';
-    public const MULTIIMAGEMARKER = 'assets/js/multiimagemarker.js';
     public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';
     public const GEOJSONENDPOINTGEMEINDEN = HOLZKATALOG_PLUGIN_PATH . 'data/gemeinden.json';
    
