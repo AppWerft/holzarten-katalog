@@ -180,6 +180,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     sidePanel.addTo(map);
+    sidePanel.open();
 
     const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
 
