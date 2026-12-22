@@ -10,7 +10,7 @@ class HOLZKATALOG_Menu
 
     private $menu = [
         'hk_kataloge' => [
-            'title' => 'Kataloge (Hölzer, Fundorte und Kurzfilme)',
+            'title' => 'Kataloge',
             'position' => 1,
             'tabs' => [
                 'holz' => [
