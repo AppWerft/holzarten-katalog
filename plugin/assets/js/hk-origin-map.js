@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : null;
 
     const canEdit = isAdmin && latField && lngField;
-console.log("canEdit:", canEdit);
+    console.log("canEdit:", canEdit);
     // --------------------------------------------------
     // Einstellungen
     // --------------------------------------------------
@@ -178,9 +178,10 @@ console.log("canEdit:", canEdit);
       hasTabs: false,
       pushControls: true,
     });
-
-    sidePanel.addTo(map);
-    sidePanel.open();
+    if (canEdit) {
+      sidePanel.addTo(map);
+      sidePanel.open();
+    }
 
     const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
 
@@ -198,7 +199,7 @@ console.log("canEdit:", canEdit);
       // --------------------------------------------------
       // Ortssuche als Leaflet-Control
       // --------------------------------------------------
-/*
+      /*
       const SearchControl = L.Control.extend({
         options: {
           position: "topright",
@@ -300,8 +301,6 @@ console.log("canEdit:", canEdit);
 
         map.setView(STANDARDPOSITION, 6);
       }
-
-    
     }
 
     // --------------------------------------------------
