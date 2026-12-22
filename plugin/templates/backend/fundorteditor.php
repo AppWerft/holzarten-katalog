@@ -2,6 +2,12 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+ wp_enqueue_style(
+            'fundorteditor',
+            HOLZKATALOG_PLUGIN_URL . 'assets/css/fundorteditor.css',
+            [],
+            HOLZKATALOG_VERSION
+        );
 ?>
 
 <div class="wrap">
@@ -89,12 +95,7 @@ if (!defined('ABSPATH')) {
             [],
             HOLZKATALOG_VERSION
         );
-         wp_enqueue_style(
-            'fundorteditor',
-            HOLZKATALOG_PLUGIN_URL . 'assets/css/fundorteditor.css',
-            [],
-            HOLZKATALOG_VERSION
-        );
+        
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
