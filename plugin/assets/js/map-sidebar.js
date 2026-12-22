@@ -4,7 +4,7 @@ export class MapSidebar {
   }
 
   render() {
-    alert()
+    
     const sidebar = document.createElement("div");
     sidebar.id = "sidebar";
     sidebar.className = "leaflet-sidebar";
