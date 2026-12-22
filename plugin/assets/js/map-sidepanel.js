@@ -1,3 +1,5 @@
+import '../css/hk-admin.css';
+
 export class MapSidePanel {
   constructor(options = {}) {
     Object.assign(this, options);
