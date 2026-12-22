@@ -38,6 +38,7 @@ class HOLZKATALOG_Settings
             [self::class, 'render_fundortanzeige'],  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
             HOLZKATALOG_SUBMENU::HOLZFUNDORTE_ANZEIGE
         );
+        /*
         add_submenu_page(
             'holzarten-katalog',
             'Fundortliste',
@@ -46,7 +47,7 @@ class HOLZKATALOG_Settings
             'hk_settings_fundorte',
             [self::class, 'render_fundortliste'],
             HOLZKATALOG_SUBMENU::HOLZFUNDORTE_LISTE
-        );
+        );*/
         // Einstellungen Holzarten
         add_submenu_page(
             'holzarten-katalog',
