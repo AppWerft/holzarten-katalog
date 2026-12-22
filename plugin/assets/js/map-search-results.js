@@ -7,10 +7,9 @@ class MapSearchResults {
   }
 
   show(features) {
-    this.clear();
-
+    console.log('MapSearchResults::show')
     if (!features?.length) return;
-
+    this.clear();
     this.layer = L.geoJSON(
       {
         type: "FeatureCollection",
@@ -39,6 +38,7 @@ class MapSearchResults {
   }
 
   clear() {
+    console.log('MapSearchResults::clear');
     this.layer?.remove();
     this.layer = null;
   }

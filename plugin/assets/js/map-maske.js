@@ -17,13 +17,16 @@ class MapMaske {
     this.cache = new MapMaskeCache();
     this.load();
   }
+  // Maske weg, Karte zu sehen
   hide() {
+     console.log('Mapmaske::hide()');
     this.visible = false;
     this.maskLayer?.remove();
     this.maskLayer = null;
   }
 
   show() {
+    console.log('Mapmaske::show()');
     this.visible = true;
 
     if (this.geojson) {
@@ -31,9 +34,9 @@ class MapMaske {
     }
   }
   setPosition(latlng) {
-
     this.latlng = Array.isArray(latlng) ? latlng : [latlng.lat, latlng.lng];
-this.visible = true;ƒ
+    this.visible = true;
+    ƒ;
     if (this.geojson) {
       this.render();
     }
@@ -192,8 +195,8 @@ this.visible = true;ƒ
   // --------------------------------------------------
 
   render() {
+    console.log('Mapmaske::render()');
     if (!this.visible) return;
-
 
     const point = turf.point([...this.latlng].reverse());
 
