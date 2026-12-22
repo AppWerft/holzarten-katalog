@@ -4,6 +4,8 @@ import MapPingLayer from "./map-pinglayer.js";
 import { MapSidePanel } from "./map-sidepanel.js";
 import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
 import MapMaske from "./map-maske.js";
+import MapSearchResults from "./map-search-results.js";
+
 console.log(SidePanel);
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
@@ -160,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (hasPosition) {
         mapPingLayer.start();
       }
-
+      let mapSearchResults = null;
       const sidePanelContent = new MapSidePanel({
         L,
         map,
@@ -170,10 +172,17 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomField,
         mapContainer,
         onFound: (features) => {
+          if (!mapSearchResults) mapSearchResults == new MapSearchResults();
+          mapSearchResults.show(features);
           console.log("features", features);
         },
-        onClear: () => {},
-        onSelect: setPosition,
+        onClear: () => {
+          mapSearchResults?.clear();
+        },
+        onSelect: (latlng) => {
+          setPosition(latlng);
+          mapSearchResults?.clear();
+        },
       });
 
       const sidePanelElement = sidePanelContent.render();
@@ -194,16 +203,6 @@ document.addEventListener("DOMContentLoaded", () => {
         options.geojsonendpunkt,
         20,
       );
-
-      // --------------------------------------------------
-      // Ab hier ausschließlich Admin-Funktionen
-      // --------------------------------------------------
-
-      let clearButton = null;
-      let searchInput = null;
-      let searchResults = null;
-      let searchTimer = null;
-      let searchController = null;
 
       // --------------------------------------------------
       // Position setzen
