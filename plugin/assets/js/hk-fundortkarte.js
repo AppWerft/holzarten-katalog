@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Marker mit Produkten
     if (products.length > 0) {
-      const marker = L.multiImageMarker(
+      const marker = multiImageMarker(
         [lat, lng],
         products.map((product) => product.image || urneUrl),
         mapsettings.multiimage,
