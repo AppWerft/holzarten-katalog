@@ -73,8 +73,8 @@
     flex: 1 1 auto;
     min-height: 0;
     color: black;
-    
-    background-color: #eee!important;
+    padding:5px;
+    background-color: #f8f8f8!important;
     font-size: 13pt!important;
     overflow-y: auto;
     overflow-x: hidden;
