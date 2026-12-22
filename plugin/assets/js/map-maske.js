@@ -30,7 +30,7 @@ class MapMaske {
 
       request.onsuccess = () => {
         const db = request.result;
-        const transaction = db.transaction("geojson", "readonly");
+        const transaction = db.transaction("geojsonendpoint", "readonly");
         const getRequest = transaction.objectStore("geojson").get(key);
 
         getRequest.onsuccess = () => {
@@ -50,6 +50,7 @@ class MapMaske {
 
   async setCache(key, value) {
     return new Promise((resolve, reject) => {
+
       const request = indexedDB.open("MapMaskeDB", 1);
 
       request.onupgradeneeded = () => {
