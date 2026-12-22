@@ -64,13 +64,13 @@ export class MapSidePanel {
     this.searchInput.id = "hk-origin-search-input";
     this.searchInput.placeholder = "Ort oder Adresse suchen …";
     this.searchInput.autocomplete = "off";
-/*
+
     this.clearButton = L.DomUtil.create(
       "button",
       "hk-origin-clear",
       searchContainer,
     );
-
+/*
     this.clearButton.innerHTML = `
     <svg xmlns="http://www.w3.org/2000/svg"
       width="19" height="19"
