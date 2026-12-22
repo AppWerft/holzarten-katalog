@@ -1,8 +1,6 @@
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 
-
-
-import Sidebar from "../vendor/leaflet/leaflet.sidepanel.js";
+import MapSidebar from "../vendor/leaflet/leaflet.sidepanel.js";
 
 import MapPingLayer from "./map-pinglayer.js";
 import MapMaske from "./map-maske.js";
@@ -11,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
 
   if (typeof L === "undefined") {
-    console.log('L unbekannt')
+    console.log("L unbekannt");
     return;
   }
 
@@ -22,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-    
+
     const isAdmin = Number(options.admin) === 1;
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
@@ -129,6 +127,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }).setView([lat, lng], initialZoom);
 
     L.tileLayer.provider(tileProvider).addTo(map);
+    const sidebarContent = new MapSidebar({
+      L,
+      map,
+      mapPingLayer,
+      latField,
+      lngField,
+      zoomField,
+      mapContainer,
+    });
+
+    // Sidebar an die Karte hängen
+    const sidebar = L.control.sidebar("sidebar", {
+      position: "right",
+    });
+
+    map.addControl(sidebar);
+
+    // Inhalt und Funktionen initialisieren
+    const mapSidebar = new MapSidebar({
+      L,
+      map,
+      sidebar,
+      mapPingLayer,
+      latField,
+      lngField,
+      zoomField,
+      mapContainer,
+    });
 
     // Zoomänderung nur im Admin speichern
     // Kartenposition und Zoom im Admin speichern
@@ -162,9 +188,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hasPosition) {
       mapPingLayer.start();
     }
-    
 
-    const mapMaske = new MapMaske (map, [lat, lng], options.geojsonendpunkt, 20)
+    const mapMaske = new MapMaske(map, [lat, lng], options.geojsonendpunkt, 20);
 
     // --------------------------------------------------
     // Ab hier ausschließlich Admin-Funktionen
@@ -340,7 +365,7 @@ document.addEventListener("DOMContentLoaded", () => {
           if (searchController !== controller) return;
 
           searchResults.innerHTML = "";
-          console.log(data)
+          console.log(data);
           data.features.forEach((feature) => {
             const properties = feature.properties;
             const coordinates = feature.geometry.coordinates;
