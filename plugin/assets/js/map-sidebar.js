@@ -13,6 +13,13 @@ export class MapSidebar {
       <div class="leaflet-sidebar-content">
          Sidebar-Inhalt 
       </div>
+      <div class="sidepanel-toggle-container">
+    <button
+        class="sidepanel-toggle-button"
+        type="button"
+        aria-label="Seitenleiste öffnen oder schließen">
+    </button>
+</div>
     `;
     console.log(this.mapContainer.parentElement)
     this.mapContainer.parentElement.appendChild(sidebar);
