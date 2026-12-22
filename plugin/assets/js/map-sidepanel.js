@@ -31,17 +31,18 @@ export class MapSidePanel {
           aria-label="Seitenleiste öffnen oder schließen">
         </button>
       </div>
+      <h3>Navigation zum Fundort durch Ortssuche</h3>
     `;
     //console.log(sidepanel.innerHTML)
     mapContainer.appendChild(sidepanel);
 
-   // if (canEdit) {
-      console.log('canEdit => renderSearch')
+   
+     
       this.renderSearch(
         sidepanel.querySelector(".sidepanel-content"),
         hasPosition,
       );
-   // }
+  
 
     return sidepanel;
   }
