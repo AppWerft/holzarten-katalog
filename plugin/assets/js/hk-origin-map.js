@@ -170,10 +170,10 @@ document.addEventListener("DOMContentLoaded", () => {
       zoomField,
       mapContainer,
       onFound: (features) => {
-        console.log(features);
+        console.log('features',features);
       },
       onClear: () => {
-        console.log(latlng);
+        console.log('latlng',latlng);
       },
       onSelect: (latlng) => {},
     });
