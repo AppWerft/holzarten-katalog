@@ -36,6 +36,7 @@ export class MapSidePanel {
     mapContainer.appendChild(sidepanel);
 
     if (canEdit) {
+      console.log('canEdit => renderSearch')
       this.renderSearch(
         sidepanel.querySelector(".sidepanel-content"),
         hasPosition,
