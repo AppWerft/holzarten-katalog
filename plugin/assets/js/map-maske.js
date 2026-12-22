@@ -1,5 +1,6 @@
 import * as turf from "../vendor/turf.bundle.js";
 import JSZip from "../vendor/jszip.bundle.js";
+const JSZip = window.JSZip;
 
 class MapMaske {
   constructor(map, latlng, endpunkt, km = 50) {
