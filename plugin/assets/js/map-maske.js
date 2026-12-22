@@ -33,7 +33,7 @@ class MapMaske {
   setPosition(latlng) {
 
     this.latlng = Array.isArray(latlng) ? latlng : [latlng.lat, latlng.lng];
-this.visible = true;
+this.visible = true;ƒ
     if (this.geojson) {
       this.render();
     }

@@ -2,12 +2,12 @@
 if (!defined('ABSPATH')) {
     exit;
 }
- /*wp_enqueue_style(
+ wp_enqueue_style(
     'hk-sidepanel',
     HOLZKATALOG_PLUGIN_URL . 'assets/css/hk-sidepanel.css',
     [],
     HOLZKATALOG_VERSION
-);*/
+);
 ?>
 
 <div class="wrap">
