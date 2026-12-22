@@ -7,13 +7,11 @@ if (!defined('ABSPATH')) {
 class HOLZKATALOG_Shortcodes
 {
     private static $instance = null;
-
     public static function instance()
     {
         if (self::$instance === null) {
             self::$instance = new self();
         }
-
         return self::$instance;
     }
 
@@ -26,7 +24,6 @@ class HOLZKATALOG_Shortcodes
     }
     public function register_shortcodes()
     {
-    
         add_shortcode(
             'hk_fundortkarte',
             [HOLZKATALOG_Fundortkarte::class, 'shortcode']
