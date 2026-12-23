@@ -53,7 +53,7 @@ class HOLZKATALOG_Mediathek
 
     public static function enqueue_assets()
     {
-       $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
+        $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
         // Gemeinsame Konfiguration
         $player_config = [
             'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
@@ -63,24 +63,29 @@ class HOLZKATALOG_Mediathek
             'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
         ];
-        
+
+
+        $module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER;
+
+        error_log('MakingOf Modul-ID: ' . $module_id);
+
         wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+            $module_id,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
             [],
-            HOLZKATALOG_VERSION,
-           
+            HOLZKATALOG_VERSION
         );
-        wp_localize_script(
-            HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
-            'hkMakingOf',
-            [
-                'svgplaybutton' => $player_config
-            ]
+
+        add_filter(
+            'script_module_data_' . $module_id,
+            static function (array $data) use ($player_config): array {
+                error_log('MakingOf Modul-Datenfilter ausgeführt');
+
+                return array_merge($data, $player_config);
+            }
         );
-        error_log('wp_enqueue_script_module ' .HOLZKATALOG_JS::HK_MAKING_OF_PLAYER );
-         error_log('wp_localize_script ' . print_r($player_config,true) );
-       
-        
+
+        error_log('wp_enqueue_script_module ' . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER);
+        error_log('wp_localize_script ' . print_r($player_config, true));
     }
 }
