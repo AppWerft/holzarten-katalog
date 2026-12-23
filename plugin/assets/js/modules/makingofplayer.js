@@ -34,10 +34,10 @@ export default class HolzVideoplayer {
     this.video.style.display = "none";
 
     this.source = document.createElement("source");
-    this.source.src = videoUrl;
+    if (this.source.src) {this.source.src = videoUrl;
 
     this.video.appendChild(this.source);
-
+    }
     // Poster-Wrapper
     this.wrapper = document.createElement("div");
     this.wrapper.className = "hk-video-poster-wrapper";
