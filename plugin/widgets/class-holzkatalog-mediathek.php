@@ -27,7 +27,11 @@ class HOLZKATALOG_Mediathek
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
                     <div class="hk-mediathek-preview"
                         data-video-url="<?php echo esc_url($video['url']); ?>"
-                        data-poster-url="<?php echo esc_url($video['thumbnail']); ?>">
+                        data-poster-url="<?php echo esc_url($video['thumbnail']); ?>"
+                        data-video-id="<?php echo esc_attr($video['id']); ?>"
+                        data-width="<?php echo esc_attr($video['width']); ?>"
+                        data-height="<?php echo esc_attr($video['height']); ?>"
+                        data-ratio="<?php echo esc_attr($video['ratio']); ?>">
                     </div>
                     <div class="hk-mediathek-content">
                         <h3>
@@ -71,11 +75,16 @@ class HOLZKATALOG_Mediathek
 
         wp_enqueue_script_module(
             $module_id,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
             [],
             HOLZKATALOG_VERSION
         );
-
+        wp_enqueue_script_module(
+            'videotreemap',
+            HOLZKATALOG_PLUGIN_PATH . 'assets/js/video-treemap.js',
+            [],
+            HOLZKATALOG_VERSION
+        );               
         add_filter(
             'script_module_data_' . $module_id,
             static function (array $data) use ($player_config): array {
