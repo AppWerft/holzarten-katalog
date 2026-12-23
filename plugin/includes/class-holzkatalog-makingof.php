@@ -123,6 +123,9 @@ class HOLZKATALOG_MakingOf
 
         $is_new = ($_GET['action'] ?? '') === 'new';
 
+        $editor_module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR;
+        $player_module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER;
+
         if ($edit_id !== '' || $is_new) {
 
             // Editor-JavaScript
@@ -153,15 +156,22 @@ class HOLZKATALOG_MakingOf
             $player_config['showPlayButton'] =
                 !empty($item['show_play_button']);
             // für Generator unter Liste
-            wp_localize_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
-                'hkMakingOf',
-                $player_config
+
+            add_filter(
+                'script_module_data_' . $player_module_id,
+                static function (array $data) use ($player_config): array {
+                    error_log('MakingOf Modul-Datenfilter ausgeführt');
+
+                    return array_merge($data, $player_config);
+                }
             );
-            wp_localize_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
-                'hkMakingOf',
-                $player_config
+            add_filter(
+                'script_module_data_' . $editor_module_id,
+                static function (array $data) use ($player_config): array {
+                    error_log('MakingOf Modul-Datenfilter ausgeführt');
+
+                    return array_merge($data, $player_config);
+                }
             );
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
@@ -169,17 +179,19 @@ class HOLZKATALOG_MakingOf
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/playbuttoneditor.php';
         } else {
-            $module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER;
             wp_enqueue_script_module(
-                $module_id,
+                $player_module_id,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
                 [],
                 HOLZKATALOG_VERSION
             );
+
             add_filter(
-                'script_module_data_' . $module_id,
+                'script_module_data_' . $player_module_id,
                 static function (array $data) use ($player_config): array {
-                   return array_merge($data, $player_config);
+                    error_log('MakingOf Modul-Datenfilter ausgeführt');
+
+                    return array_merge($data, $player_config);
                 }
             );
 
