@@ -35,7 +35,7 @@ class HOLZKATALOG_Fundortkarte
 
         if (is_admin() && function_exists('get_current_screen')) {
             $screen = get_current_screen();
-            error_log('screen='.$screen->id);
+            error_log('screen=' . $screen->id);
 
             if (
                 $screen &&
@@ -102,30 +102,22 @@ class HOLZKATALOG_Fundortkarte
 
     private static function enqueue_assets()
     {
-        // Grundsätzlich immer die Frontend-Assets der Karte laden
         HOLZKATALOG_Assets::enqueue_frontend();
-
-        
-        // Im Frontend ist damit alles erledigt
-        if (!is_admin()) {
-            return;
+        if (is_admin()) {
+            wp_enqueue_style(
+                HOLZKATALOG_STYLE_HANDLES::MULTIIMAGEMARKER_EDITOR,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::MULTIIMAGEMARKER_EDITOR,
+                [],
+                HOLZKATALOG_VERSION,
+            );
+            wp_localize_script(
+                HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+                'hkMarkerSettings',
+                [
+                    'ajaxUrl' => admin_url('admin-ajax.php'),
+                    'nonce'   => wp_create_nonce('hk_marker_settings'),
+                ]
+            );
         }
-
-        // Zusätzliche Backend-Funktionen
-       
-        wp_enqueue_style(
-            HOLZKATALOG_STYLE_HANDLES::MULTIIMAGEMARKER_EDITOR,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::MULTIIMAGEMARKER_EDITOR,
-            [],
-            HOLZKATALOG_VERSION,
-        );
-        wp_localize_script(
-            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
-            'hkMarkerSettings',
-            [
-                'ajaxUrl' => admin_url('admin-ajax.php'),
-                'nonce'   => wp_create_nonce('hk_marker_settings'),
-            ]
-        );
     }
 }

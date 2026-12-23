@@ -45,17 +45,7 @@ class HOLZKATALOG_Assets
             HOLZKATALOG_VERSION,
             true
         );
-       /* wp_enqueue_script_module(
-            HOLZKATALOG_SCRIPT_HANDLES::MAPMASKE,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPMASKE,
-            [
-                HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-                HOLZKATALOG_SCRIPT_HANDLES::ZIP,
-                HOLZKATALOG_SCRIPT_HANDLES::TURF,
-            ],
-            HOLZKATALOG_VERSION
-            
-        );*/
+       
        
         
         // D3 v5
@@ -67,10 +57,8 @@ class HOLZKATALOG_Assets
             true
         );
 
-        // PingLayer
-       
-
-        // Tile Provider
+        
+        
 
        
 
@@ -137,7 +125,7 @@ class HOLZKATALOG_Assets
             [],
             HOLZKATALOG_VERSION
         );
-        // Leaflet nur auf Produktseiten
+       
 
         self::enqueue_leaflet();
     }

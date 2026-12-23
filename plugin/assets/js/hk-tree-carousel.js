@@ -1,10 +1,10 @@
 
 import { registerShortcodeInit } from "./hk-shortcode-init.js";
 
-console.log("||||||||||||  HK Tree Carousel: Script geladen");
+
 
 function initTreeCarousels(scope = document) {
-  console.log("INIT TREE CAROUSELS", scope);
+  
   // Auch dann funktionieren, wenn scope selbst ein Carousel ist.
   const carousels = [
     ...(scope.matches?.(".hk-tree-carousel") ? [scope] : []),
@@ -34,7 +34,7 @@ function initTreeCarousels(scope = document) {
     // Erst jetzt als initialisiert markieren
     carousel.dataset.initialized = "true";
 
-    console.log("Karussell " + carouselIndex, carousel);
+   
 
     let selectedTree = null;
     let index = 0;
