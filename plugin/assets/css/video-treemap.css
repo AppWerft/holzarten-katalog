@@ -30,3 +30,6 @@
     height: 104px;
     pointer-events: none;
 }
+.hk-mediathek-playbutton {
+    outline: 1px solid red;
+}
