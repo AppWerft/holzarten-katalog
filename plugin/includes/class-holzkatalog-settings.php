@@ -12,7 +12,6 @@ class HOLZKATALOG_Settings
     }
     public static function init()
     {
-        error_log('HOLZKATALOG_Settings::init');
         add_action('admin_menu', [self::class, 'add_menu']);
         add_action('admin_init', [self::class, 'register_settings']);
         add_action('admin_enqueue_scripts', [self::class, 'enqueue_scripts']);
