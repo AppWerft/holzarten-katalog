@@ -173,6 +173,7 @@ final class HOLZKATALOG_JS
     public const HK_MAKING_OF_PLAYER = 'assets/js/hk-makingof-player.js';
     public const HK_MAKING_OF_EDITOR = 'assets/js/hk-makingof-editor.js';
     public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
+     public const COLORPICKER = 'assets/vendor/jscolor.js';
  }
 
 final class HOLZKATALOG_CSS
