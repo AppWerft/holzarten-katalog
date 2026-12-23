@@ -1,40 +1,63 @@
+
+import { registerShortcodeInit } from "./hk-shortcode-init.js";
+
 console.log("HK Tree Carousel: Script geladen");
 
 function initTreeCarousels(scope = document) {
-  const carousels = scope.querySelectorAll(".hk-tree-carousel");
+
+  // Auch dann funktionieren, wenn scope selbst ein Carousel ist.
+  const carousels = [
+    ...(scope.matches?.(".hk-tree-carousel") ? [scope] : []),
+    ...scope.querySelectorAll(".hk-tree-carousel"),
+  ];
+
   carousels.forEach((carousel, carouselIndex) => {
+
     // Mehrfache Initialisierung verhindern
-    if (carousel.dataset.initialized === "true") {
-      return;
-    }
-
-    carousel.dataset.initialized = "true";
-
-    console.log("Karussell " + carouselIndex, carousel);
+    if (carousel.dataset.initialized === "true") return;
 
     const track = carousel.querySelector(".hk-tree-carousel-track");
     const viewport = carousel.querySelector(".hk-tree-carousel-viewport");
     const prev = carousel.querySelector(".hk-tree-prev");
     const next = carousel.querySelector(".hk-tree-next");
 
+    // DOM-Struktur prüfen
     if (!track || !viewport || !prev || !next || !track.children.length) {
-      console.warn("HK Tree Carousel: Unvollständiger Aufbau");
+      console.warn("HK Tree Carousel: Unvollständiger Aufbau", carousel);
       return;
     }
 
     const items = [...track.children];
 
-    let selectedTree = null;
+    if (!items.length) return;
 
+    // Erst jetzt als initialisiert markieren
+    carousel.dataset.initialized = "true";
+
+    console.log("Karussell " + carouselIndex, carousel);
+
+    let selectedTree = null;
+    let index = 0;
+
+    // --------------------------------------------------
     // Urnen filtern
+    // --------------------------------------------------
+
     const filterUrns = (treeCode) => {
-      document.querySelectorAll(".hk-urn-product").forEach(urne => 
+      // Bewusst dokumentweit: Urnen können außerhalb des
+      // Carousel-Containers im zugehörigen Shortcode stehen.
+      document.querySelectorAll(".hk-urn-product").forEach((urne) => {
         urne.style.display =
-          treeCode === null || urne.dataset.treecode === treeCode ? "" : "none"       
-      );
+          treeCode === null || urne.dataset.treecode === treeCode
+            ? ""
+            : "none";
+      });
     };
 
+    // --------------------------------------------------
     // Holzarten auswählen
+    // --------------------------------------------------
+
     items.forEach((item) => {
       item.addEventListener("click", () => {
         const treeId = item.dataset.treeid;
@@ -42,11 +65,13 @@ function initTreeCarousels(scope = document) {
 
         // Erneuter Klick hebt die Auswahl auf
         selectedTree = selectedTree === treeId ? null : treeId;
+
         // Holzarten markieren
         items.forEach((otherItem) => {
           otherItem.classList.toggle(
             "is-dimmed",
-            selectedTree !== null && otherItem.dataset.treeid !== selectedTree,
+            selectedTree !== null &&
+              otherItem.dataset.treeid !== selectedTree
           );
         });
 
@@ -66,13 +91,19 @@ function initTreeCarousels(scope = document) {
       });
     });
 
-    let index = 0;
+    // --------------------------------------------------
+    // Responsive Darstellung
+    // --------------------------------------------------
 
     function getVisibleItems() {
       if (window.innerWidth <= 450) return 1;
       if (window.innerWidth <= 700) return 2;
       return 3;
     }
+
+    // --------------------------------------------------
+    // Karussell aktualisieren
+    // --------------------------------------------------
 
     function update() {
       const visible = getVisibleItems();
@@ -81,6 +112,10 @@ function initTreeCarousels(scope = document) {
       index = Math.min(index, maxIndex);
 
       const itemWidth = items[0].getBoundingClientRect().width;
+
+      // Element kann beispielsweise in Elementor zunächst verborgen sein
+      if (!itemWidth) return;
+
       const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
 
       viewport.scrollTo({
@@ -92,7 +127,10 @@ function initTreeCarousels(scope = document) {
       next.disabled = index >= maxIndex;
     }
 
+    // --------------------------------------------------
     // Pfeile
+    // --------------------------------------------------
+
     prev.addEventListener("click", () => {
       index = Math.max(0, index - 1);
       update();
@@ -100,19 +138,27 @@ function initTreeCarousels(scope = document) {
 
     next.addEventListener("click", () => {
       const maxIndex = Math.max(0, items.length - getVisibleItems());
+
       index = Math.min(maxIndex, index + 1);
       update();
     });
 
-    // Wischen
+    // --------------------------------------------------
+    // Wischen / Pointer-Steuerung
+    // --------------------------------------------------
+
     let startX = 0;
     let startY = 0;
     let isDragging = false;
 
     viewport.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+
       startX = event.clientX;
       startY = event.clientY;
       isDragging = true;
+
+      viewport.setPointerCapture(event.pointerId);
     });
 
     viewport.addEventListener("pointerup", (event) => {
@@ -123,6 +169,7 @@ function initTreeCarousels(scope = document) {
       const diffX = event.clientX - startX;
       const diffY = event.clientY - startY;
 
+      // Kleine Bewegungen oder vertikales Wischen ignorieren
       if (Math.abs(diffX) < 40 || Math.abs(diffX) < Math.abs(diffY)) {
         return;
       }
@@ -130,7 +177,9 @@ function initTreeCarousels(scope = document) {
       const maxIndex = Math.max(0, items.length - getVisibleItems());
 
       index =
-        diffX < 0 ? Math.min(maxIndex, index + 1) : Math.max(0, index - 1);
+        diffX < 0
+          ? Math.min(maxIndex, index + 1)
+          : Math.max(0, index - 1);
 
       update();
     });
@@ -139,25 +188,22 @@ function initTreeCarousels(scope = document) {
       isDragging = false;
     });
 
+    // --------------------------------------------------
+    // Fenstergröße
+    // --------------------------------------------------
+
     window.addEventListener("resize", update);
+
+    // --------------------------------------------------
+    // Initialisieren
+    // --------------------------------------------------
 
     update();
   });
 }
 
-// Normales WordPress-Frontend
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => {
-    initTreeCarousels();
-  });
-} else {
-  initTreeCarousels();
-}
+// --------------------------------------------------
+// WordPress und Elementor
+// --------------------------------------------------
 
-// Elementor
-jQuery(window).on("elementor/frontend/init", () =>
-  elementorFrontend.hooks.addAction(
-    "frontend/element_ready/shortcode.default",
-    ($e) => initTreeCarousels($e[0]),
-  ),
-);
+registerShortcodeInit(initTreeCarousels);
