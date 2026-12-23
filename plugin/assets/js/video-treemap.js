@@ -1,56 +1,61 @@
 document.addEventListener("DOMContentLoaded", () => {
-  function layoutVideos(videos, width, gap = 4) {
-    const rows = [];
-    let row = [];
-    let rowRatio = 0;
+ function layoutVideos(videos, width, gap = 4, targetHeight = 180) {
+  const rows = [];
+  let row = [];
+  let ratioSum = 0;
 
-    // Videos nach Seitenverhältnis sortieren
-    const sorted = [...videos].sort((a, b) => b.ratio - a.ratio);
+  // Videos zunächst in ihrer ursprünglichen Reihenfolge verteilen
+  videos.forEach(video => {
+    const ratio = video.ratio || 1;
 
-    // Videos auf Zeilen verteilen
-    sorted.forEach((video) => {
-      const ratio = video.ratio || 1;
+    const currentHeight =
+      (width - gap * Math.max(0, row.length - 1)) /
+      (ratioSum || 1);
 
-      if (row.length && rowRatio + ratio > width / 180) {
-        rows.push(row);
-        row = [];
-        rowRatio = 0;
-      }
+    const nextHeight =
+      (width - gap * row.length) /
+      (ratioSum + ratio);
 
-      row.push(video);
-      rowRatio += ratio;
-    });
+    if (row.length && currentHeight < targetHeight * 1.15 &&
+        nextHeight < targetHeight * 0.85) {
+      rows.push(row);
+      row = [];
+      ratioSum = 0;
+    }
 
-    if (row.length) rows.push(row);
+    row.push(video);
+    ratioSum += ratio;
+  });
 
-    // Höhe jeder Zeile so bestimmen, dass sie die Breite ausfüllt
-    let top = 0;
+  if (row.length) rows.push(row);
 
-    rows.forEach((row) => {
-      const availableWidth = width - gap * (row.length - 1);
-      const totalRatio = row.reduce((sum, video) => sum + video.ratio, 0);
-      const height = availableWidth / totalRatio;
+  let top = 0;
 
-      let left = 0;
+  rows.forEach((row, index) => {
+    const availableWidth = width - gap * (row.length - 1);
+    const totalRatio = row.reduce((sum, video) => sum + video.ratio, 0);
+    const height = availableWidth / totalRatio;
 
-      row.forEach((video) => {
-        const itemWidth = height * video.ratio;
+    let left = 0;
 
-        Object.assign(video.element.style, {
-          left: `${left}px`,
-          top: `${top}px`,
-          width: `${itemWidth}px`,
-          height: `${height}px`,
-        });
+    row.forEach(video => {
+      const itemWidth = height * video.ratio;
 
-        left += itemWidth + gap;
+      Object.assign(video.element.style, {
+        left: `${left}px`,
+        top: `${top}px`,
+        width: `${itemWidth}px`,
+        height: `${height}px`
       });
 
-      top += height + gap;
+      left += itemWidth + gap;
     });
 
-    return top - gap;
-  }
+    top += height + gap;
+  });
+
+  return top - gap;
+}
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
 
