@@ -84,7 +84,7 @@ class HOLZKATALOG_MakingOf
 
         // Gemeinsamer Player für Liste und Editor
         wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+            HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
             [HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR],
             HOLZKATALOG_VERSION,
@@ -141,7 +141,7 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
                 [
-                    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+                    HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
                     HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR
                 ],
                 HOLZKATALOG_VERSION,
@@ -174,7 +174,7 @@ class HOLZKATALOG_MakingOf
             );
             // für Vorschau in Videohochlade (editor)
             wp_localize_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+                HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
                 'hkMakingOf',
                 $player_config
             );
@@ -190,7 +190,7 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
                 [
-                    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+                    HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
                     HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR
                 ],
                 HOLZKATALOG_VERSION,

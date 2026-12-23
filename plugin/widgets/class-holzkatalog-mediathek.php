@@ -8,10 +8,6 @@ class HOLZKATALOG_Mediathek
     public static function shortcode($atts = [], $content = null)
     {
         $atts = shortcode_atts([], $atts, 'hk_mediathek');
-
-
-        error_log('2. MEDIATHEK SHORTCODE AUFGERUFEN');
-
         return self::render();
     }
 
@@ -63,7 +59,7 @@ class HOLZKATALOG_Mediathek
     public static function enqueue_assets()
     {
 
-     $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
+       $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
 
         // Gemeinsame Konfiguration
         $player_config = [
@@ -83,7 +79,7 @@ class HOLZKATALOG_Mediathek
         );
 
         wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER,
+            HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
             [HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR],
             HOLZKATALOG_VERSION,
@@ -92,7 +88,7 @@ class HOLZKATALOG_Mediathek
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
-            [HOLZKATALOG_SCRIPT_HANDLES::MAKINGOFPLAYER],
+            [HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER],
             HOLZKATALOG_VERSION,
             true
         );
@@ -103,6 +99,6 @@ class HOLZKATALOG_Mediathek
                 'svgplaybutton' => $player_config
             ]
         );
-        error_log(HOLZKATALOG_JS::MAKINGOFPLAYER);
+        
     }
 }

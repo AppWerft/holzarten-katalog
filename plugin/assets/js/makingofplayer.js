@@ -1,164 +1,212 @@
-window.createMakingOfPlayer = (
-    videoUrl,
-    posterUrl,
-    playbuttonsettings,
-    ) => {
-      const playbutton = document.createElement('div');
-      playbutton.className = 'hk-video-playbutton';
-      const generator = new PlaybuttonGenerator(
-            playbutton,
-             {
-                settings:playbuttonsettings
-            }
-        );
-    
+import PlaybuttonGenerator from "./playbutton-generator";
 
-        let svgPlaybuttonString = generator.render(); 
+export class HolzVideoplayer {
+  static stylesAdded = false;
 
-    const style = document.createElement('style');
+  constructor(videoUrl, posterUrl, playbuttonsettings) {
+    this.videoUrl = videoUrl;
+    this.posterUrl = posterUrl;
+
+    this.addStyles();
+
+    // Playbutton erzeugen
+    this.playbutton = document.createElement("div");
+    this.playbutton.className = "hk-video-playbutton";
+
+    // Playbutton erzeugen
+    const generator = new PlaybuttonGenerator({
+      settings: playbuttonsettings,
+    });
+
+    this.playbutton = document.createElement("div");
+    this.playbutton.className = "hk-video-playbutton";
+    this.playbutton.appendChild(generator.create());
+
+    // Container
+    this.element = document.createElement("div");
+    this.element.className = "hk-video-preview";
+
+    // Video
+    this.video = document.createElement("video");
+    this.video.controls = true;
+    this.video.preload = "none";
+    this.video.style.display = "none";
+
+    this.source = document.createElement("source");
+    this.source.src = videoUrl;
+
+    this.video.appendChild(this.source);
+
+    // Poster-Wrapper
+    this.wrapper = document.createElement("div");
+    this.wrapper.className = "hk-video-poster-wrapper";
+
+    // Poster
+    this.poster = document.createElement("img");
+    this.poster.className = "hk-video-poster";
+
+    this.wrapper.appendChild(this.poster);
+    this.wrapper.appendChild(this.playbutton);
+
+    this.element.appendChild(this.video);
+    this.element.appendChild(this.wrapper);
+
+    this.addEvents();
+
+    this.setVideourl(videoUrl);
+    this.setPosterurl(posterUrl);
+  }
+
+  // --------------------------------------------------
+  // CSS nur einmal einfügen
+  // --------------------------------------------------
+
+  addStyles() {
+    if (HolzVideoplayer.stylesAdded) return;
+
+    const style = document.createElement("style");
+
     style.textContent = `
-        .hk-video-preview {
-            position: relative;
-            width: 100%;
-            max-width: 850px;
-        }
-        .hk-video-preview video {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-        .hk-video-poster-wrapper {
-            position: relative;
-            width: 100%;
-            cursor: pointer;
-            z-index: 10;
-        }
-        .hk-video-poster {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-        .hk-video-playbutton {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            object-fit: contain;
-            pointer-events: none;
-            z-index: 11;
-        }
-    `;
+            .hk-video-preview {
+                position: relative;
+                width: 100%;
+                max-width: 850px;
+            }
+
+            .hk-video-preview video {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+
+            .hk-video-poster-wrapper {
+                position: relative;
+                width: 100%;
+                cursor: pointer;
+                z-index: 10;
+            }
+
+            .hk-video-poster {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+
+            .hk-video-playbutton {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                object-fit: contain;
+                pointer-events: none;
+                z-index: 11;
+            }
+        `;
 
     document.head.appendChild(style);
-    const container = document.createElement('div');
-    container.className = 'hk-video-preview';
 
+    HolzVideoplayer.stylesAdded = true;
+  }
 
-    const video = document.createElement('video');
-    video.controls = true;
-    video.preload = 'none';
-    video.poster = posterUrl || '';
-    video.style.display = 'none';
+  // --------------------------------------------------
+  // Events
+  // --------------------------------------------------
 
-    video.addEventListener('pause', () => {
-        if (!video.ended) {
-            wrapper.style.position = 'absolute';
-            wrapper.style.inset = '0';
-            wrapper.style.display = 'block';
-        }
+  addEvents() {
+    this.video.addEventListener("pause", () => {
+      if (!this.video.ended) {
+        this.showPoster();
+      }
     });
 
-    video.addEventListener('play', () => {
-        wrapper.style.display = 'none';
+    this.video.addEventListener("play", () => {
+      this.wrapper.style.display = "none";
     });
 
-    video.addEventListener('ended', () => {
-        wrapper.style.position = 'absolute';
-        wrapper.style.inset = '0';
-        wrapper.style.display = 'block';
+    this.video.addEventListener("ended", () => {
+      this.showPoster();
     });
 
-    const source = document.createElement('source');
-    source.src = videoUrl;
-    video.appendChild(source);
-    container.appendChild(video);
-    const wrapper = document.createElement('div');
-    wrapper.className = 'hk-video-poster-wrapper';
+    this.wrapper.addEventListener("click", () => {
+      this.wrapper.style.display = "none";
+      this.video.style.display = "block";
 
-    const poster = document.createElement('img');
-    poster.className = 'hk-video-poster';
+      this.video.play().catch((error) => {
+        console.error("Video konnte nicht gestartet werden:", error);
 
-
-
-
-    // Beginn Buttonarbeit:
-   
-   // button.className = 'hk-video-playbutton';
-   // button.innerHTML = svgPlaybuttonString || '';
-   
-    wrapper.appendChild(poster);
-    wrapper.appendChild(playbutton);
-    container.appendChild(wrapper);
-
-    wrapper.addEventListener('click', () => {
-        wrapper.style.display = 'none';
-        video.style.display = 'block';
-
-        video.play().catch(error => {
-            console.error('Video konnte nicht gestartet werden:', error);
-            wrapper.style.display = 'block';
-            video.style.display = 'none';
-        });
+        this.wrapper.style.display = "block";
+        this.video.style.display = "none";
+      });
     });
+  }
 
-    const setVideourl = url => {
-        source.src = url;
-        video.load();
-    };
+  // --------------------------------------------------
+  // Poster anzeigen
+  // --------------------------------------------------
 
-    const setPosterurl = url => {
-        poster.src = url || '';
-        poster.style.display = url ? 'block' : 'none';
-        video.poster = url || '';
+  showPoster() {
+    this.wrapper.style.position = "absolute";
+    this.wrapper.style.inset = "0";
+    this.wrapper.style.display = "block";
+  }
 
-        if (url) {
-            wrapper.style.display = 'block';
-            video.style.display = 'none';
-            enablePlaybutton(playbutton);
-        } else {
-            wrapper.style.display = 'none';
-            video.style.display = 'block';
-        }
-    };
+  // --------------------------------------------------
+  // Video-URL
+  // --------------------------------------------------
 
-    const enablePlaybutton = () => {
-        if (!playbutton.querySelector('svg')) {
-            console.error('Kein SVG im Playbutton vorhanden!');
-            return;
-        }
+  setVideourl(url) {
+    this.source.src = url;
+    this.video.load();
+  }
 
-        playbutton.style.display = 'block';
-    };
+  // --------------------------------------------------
+  // Poster-URL
+  // --------------------------------------------------
 
-    const disablePlaybutton = () => {
-        playbutton.style.display = 'none';
-    };
+  setPosterurl(url) {
+    this.poster.src = url || "";
+    this.poster.style.display = url ? "block" : "none";
 
-    setVideourl(videoUrl);
-    setPosterurl(posterUrl);
+    this.video.poster = url || "";
 
-    if (playbutton) {
-        enablePlaybutton(playbutton);
+    if (url) {
+      this.wrapper.style.display = "block";
+      this.video.style.display = "none";
+
+      this.enablePlaybutton();
     } else {
-        disablePlaybutton();
+      this.wrapper.style.display = "none";
+      this.video.style.display = "block";
+    }
+  }
+
+  // --------------------------------------------------
+  // Playbutton
+  // --------------------------------------------------
+
+  enablePlaybutton() {
+    if (!this.playbutton.querySelector("svg")) {
+      console.error("Kein SVG im Playbutton vorhanden!");
+
+      return;
     }
 
-    return {
-        element: container,
-        setVideourl,
-        setPosterurl,
-        enablePlaybutton,
-        disablePlaybutton
+    this.playbutton.style.display = "block";
+  }
 
-    };
-};
+  disablePlaybutton() {
+    this.playbutton.style.display = "none";
+  }
+
+  // --------------------------------------------------
+  // Aufräumen
+  // --------------------------------------------------
+
+  destroy() {
+    this.video.pause();
+    this.video.removeAttribute("src");
+    this.video.load();
+
+    this.element.remove();
+  }
+}
