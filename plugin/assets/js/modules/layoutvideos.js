@@ -23,10 +23,7 @@ export default function layoutVideos(
     start += size;
   }
 
-  console.log(
-    "Zeilenverteilung:",
-    rows.map(row => row.map(video => video.ratio))
-  );
+  
 
   // Kacheln positionieren
   let top = 0;
