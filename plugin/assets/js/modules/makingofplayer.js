@@ -1,4 +1,4 @@
-console.log('HolzVideoplayer imports playbutton-generator ');
+console.log("HolzVideoplayer imports playbutton-generator ");
 import PlaybuttonGenerator from "./playbutton-generator.js";
 
 export default class HolzVideoplayer {
@@ -27,16 +27,16 @@ export default class HolzVideoplayer {
     this.element = document.createElement("div");
     this.element.className = "hk-video-preview";
 
-    // Video
-    this.video = document.createElement("video");
-    this.video.controls = true;
-    this.video.preload = "none";
-    this.video.style.display = "none";
+    if (videoUrl) {
+      this.source = document.createElement("source");
+      this.source.src = videoUrl;
 
-    this.source = document.createElement("source");
-    if (this.source.src) {this.source.src = videoUrl;
+      this.video = document.createElement("video");
+      this.video.controls = true;
+      this.video.preload = "none";
+      this.video.style.display = "none";
 
-    this.video.appendChild(this.source);
+      this.video.appendChild(this.source);
     }
     // Poster-Wrapper
     this.wrapper = document.createElement("div");
