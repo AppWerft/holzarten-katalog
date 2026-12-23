@@ -1,5 +1,6 @@
 import HolzPlayer from "./modules/makingofplayer.js";
-
+import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
+console.log('Buttoneditor eingebunden');
 const elements = [
     ...document.querySelectorAll('script[id^="wp-script-module-data-"]'),
   ],
@@ -30,7 +31,17 @@ document.addEventListener("DOMContentLoaded", () => {
     placeholderP = document.getElementById("hk-preview-placeholder");
 
   if (!providerSelect || !providerlogoImg || !playerpreviewDiv) return;
+  const playbuttonContainer = document.getElementById("playbutton-preview");
 
+  if (playbuttonContainer) {
+    new PlaybuttonGenerator({
+      editor: true,
+      container: playbuttonContainer,
+      settings: hkMakingOf.svgplaybutton,
+      ajaxUrl: hkMakingOf.ajaxUrl,
+      nonce: hkMakingOf.nonce,
+    });
+  }
   const logoSVGs = {
     youtube: "youtube.svg",
     rumble: "rumble.svg",
