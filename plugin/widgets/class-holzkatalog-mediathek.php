@@ -26,8 +26,9 @@ class HOLZKATALOG_Mediathek
                 <article class="hk-mediathek-item"
 
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
-                   
+
                     <div class="hk-mediathek-preview"
+                        data-id="<?php echo esc_attr($video['id']); ?>"
                         data-videourl="<?php echo esc_url($video['url']); ?>"
                         data-posterurl="<?php echo esc_url($video['thumbnail']); ?>"
                         data-width="<?php echo esc_attr($video['video_width']); ?>"
@@ -85,7 +86,7 @@ class HOLZKATALOG_Mediathek
             HOLZKATALOG_PLUGIN_PATH . 'assets/js/video-treemap.js',
             [],
             HOLZKATALOG_VERSION
-        );               
+        );
         add_filter(
             'script_module_data_' . $module_id,
             static function (array $data) use ($player_config): array {
