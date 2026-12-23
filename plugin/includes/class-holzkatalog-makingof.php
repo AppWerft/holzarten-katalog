@@ -63,7 +63,8 @@ class HOLZKATALOG_MakingOf
 
 
     public function render()
-    {   error_log('|||| HOLZKATALO_MakingOf::render');
+    {
+        error_log('|||| HOLZKATALO_MakingOf::render');
         // Colorpicker
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
@@ -74,11 +75,11 @@ class HOLZKATALOG_MakingOf
         );
 
         // Playbutton-Generator
-       
+
 
         // Gemeinsamer Player für Liste und Editor
-       
-       /* wp_add_inline_script(
+
+        /* wp_add_inline_script(
             HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
             'const generator = new PlaybuttonGenerator(document.querySelector("#playbutton-preview"),{
                 ajaxUrl: "' . admin_url('admin-ajax.php') . '",
@@ -128,11 +129,9 @@ class HOLZKATALOG_MakingOf
             wp_enqueue_script_module(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
-                [
-                   
-                ],
+                [],
                 HOLZKATALOG_VERSION,
-                
+
             );
 
             $item = $edit_id !== '' ? self::get($edit_id) : [];
@@ -170,21 +169,21 @@ class HOLZKATALOG_MakingOf
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/playbuttoneditor.php';
         } else {
-
-            // Player-JavaScript für die Liste
+            $module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER;
             wp_enqueue_script_module(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
+                $module_id,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
                 [],
-                HOLZKATALOG_VERSION,
-                
+                HOLZKATALOG_VERSION
             );
-            error_log('// Player-JavaScript für die Liste');
-            wp_localize_script(
-                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
-                'hkMakingOf',
-                $player_config
+            add_filter(
+                'script_module_data_' . $module_id,
+                static function (array $data) use ($player_config): array {
+                   return array_merge($data, $player_config);
+                }
             );
+
+
 
             $items = self::get_all();
 
