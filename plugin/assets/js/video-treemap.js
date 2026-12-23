@@ -1,6 +1,6 @@
 import layoutVideos from "./modules/layoutvideos.js";
 import { createPlaybuttonSVG } from "./modules/playbutton-generator-svg.js";
-import HolzVideoplayer from "./makingofplayer.js";
+import HolzVideoplayer from "./modules/makingofplayer.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
