@@ -639,6 +639,9 @@ class HOLZKATALOG_MakingOf
         );
         exit;
     }
+
+
+
     public static function save()
     {
         if (($_POST['hk_action'] ?? '') !== 'hk_save_making_of') {
@@ -739,43 +742,24 @@ class HOLZKATALOG_MakingOf
 
             // Neue Datei oder vorhandene Datei übernehmen
             $item['url'] = $upload ?? ($existing['url'] ?? '');
-            // Videodimensionen bei neuem Upload übernehmen
-            if (!empty($_FILES['hk_making_of_file']['name'])) {
+          
+           // Videodimensionen übernehmen
+if (
+    !empty($_POST['hk_video_width']) &&
+    !empty($_POST['hk_video_height'])
+) {
+    $item['video_width'] = absint(
+        $_POST['hk_video_width']
+    );
 
-                $item['video_width'] = absint(
-                    $_POST['hk_video_width'] ?? 0
-                );
+    $item['video_height'] = absint(
+        $_POST['hk_video_height']
+    );
 
-                $item['video_height'] = absint(
-                    $_POST['hk_video_height'] ?? 0
-                );
-
-                $item['video_ratio'] = (float) (
-                    $_POST['hk_video_ratio'] ?? 0
-                );
-            } else {
-                $item['video_width'] = 0;
-                $item['video_height'] = 0;
-                $item['video_ratio'] = 0;
-            }
-            if (empty($item['url'])) {
-                wp_die('Bitte eine Videodatei auswählen.');
-            }
-        } else {
-
-            // Bei externen Videos kein eigenes Thumbnail verwenden
-            $item['thumbnail'] = '';
-
-            $url = esc_url_raw(
-                wp_unslash($_POST['hk_making_of_url'] ?? '')
-            );
-
-            if (empty($url) || !wp_http_validate_url($url)) {
-                wp_die('Bitte eine gültige Video-URL angeben.');
-            }
-
-            $item['url'] = $url;
-        }
+    $item['video_ratio'] = (float) (
+        $_POST['hk_video_ratio'] ?? 0
+    );
+}
 
         // Datensatz speichern
         $saved_id = self::save_item($item);
