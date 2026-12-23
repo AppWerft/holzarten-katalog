@@ -1,6 +1,5 @@
 import layoutVideos from "./modules/layoutvideos";
 
-
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
@@ -12,20 +11,17 @@ document.addEventListener("DOMContentLoaded", () => {
       video_url: v.dataset.videourl,
       id: v.dataset.id,
       poster_url: v.dataset.posterurl,
-      width: parseFloat(v.dataset.width),
-      height: parseFloat(v.dataset.height),
       ratio: parseFloat(v.dataset.width) / parseFloat(v.dataset.height),
       value: 1,
     });
   });
 
-
-container.querySelector("#hk-preview-placeholder")?.remove();
+  container.querySelector("#hk-preview-placeholder")?.remove();
   if (!videos.length) return;
 
   const settings = {
     gap: 4,
-  targetHeight: 180,
+    targetHeight: 180,
   };
 
   // Mosaik-Container
@@ -39,13 +35,13 @@ container.querySelector("#hk-preview-placeholder")?.remove();
 
   // Kacheln und Poster erzeugen
   videos.forEach((video) => {
-    const item = document.createElement("div");
-    item.className = "hk-video-item";
+    const item = container.querySelector(
+      `.hk-mediathek-item[data-video-id="${CSS.escape(video.id)}"]`,
+    );
 
-    Object.assign(item.style, {
-      position: "absolute",
-      overflow: "hidden",
-    });
+    if (!item) return;
+
+    const preview = item.querySelector(".hk-mediathek-preview");
 
     const poster = document.createElement("img");
     poster.src = video.poster_url;
@@ -59,8 +55,12 @@ container.querySelector("#hk-preview-placeholder")?.remove();
       objectFit: "cover",
     });
 
-    item.appendChild(poster);
-    wall.appendChild(item);
+    preview.appendChild(poster);
+
+    Object.assign(item.style, {
+      position: "absolute",
+      overflow: "hidden",
+    });
 
     video.element = item;
   });

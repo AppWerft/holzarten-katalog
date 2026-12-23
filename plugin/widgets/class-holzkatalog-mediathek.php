@@ -31,8 +31,6 @@ class HOLZKATALOG_Mediathek
                         data-id="<?php echo esc_attr($video['id']); ?>"
                         data-videourl="<?php echo esc_url($video['url']); ?>"
                         data-posterurl="<?php echo esc_url($video['thumbnail']); ?>"
-                        data-width="<?php echo esc_attr($video['video_width']); ?>"
-                        data-height="<?php echo esc_attr($video['video_height']); ?>"
                         data-ratio="<?php echo esc_attr($video['video_ratio']); ?>">
                     </div>
                     <div class="hk-mediathek-content">
