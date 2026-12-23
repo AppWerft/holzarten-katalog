@@ -56,6 +56,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!width) return;
 console.log("Videos:", videos.length);
 console.log("Ratios:", videos.map(v => v.ratio));
+console.log(
+  "Layout-Zeilen:",
+  rows.map(row => row.map(video => video.ratio))
+);
     const height = layoutVideos(
       videos,
       width,
