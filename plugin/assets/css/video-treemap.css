@@ -30,9 +30,7 @@
     height: 104px;
     pointer-events: none;
 }
-.hk-mediathek-playbutton {
-    outline: 1px solid red;
-}
+
 .hk-mediathek-playbutton {
     position: absolute;
     top: 50%;
