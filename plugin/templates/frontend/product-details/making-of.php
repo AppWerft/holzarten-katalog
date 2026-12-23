@@ -22,7 +22,12 @@ wp_enqueue_script(
 );
 wp_localize_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
-    'hkMakingOf',['svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),]
+    'hkMakingOf',
+    [
+        'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
+        'ajaxUrl'       => admin_url('admin-ajax.php'),
+        'nonce'         => wp_create_nonce('hk_widget_options'),
+    ]
 );
 ?>
 <div class="hk-making-of-wrapper">
