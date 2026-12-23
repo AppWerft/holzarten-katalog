@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
     playbutton.innerHTML = createPlaybuttonSVG(
       window.hkPlaybuttonSettings || {},
     );
-console.log(playbutton)
+
     preview.appendChild(playbutton);
 
     Object.assign(item.style, {
