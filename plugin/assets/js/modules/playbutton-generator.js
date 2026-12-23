@@ -1,4 +1,4 @@
-import { createPlaybuttonSVG } from "./playbutton-svg.js";
+import { createPlaybuttonSVG } from "./playbutton-generator-svg.js";
 export class PlaybuttonGenerator {
   static defaults = {
     size: 100,
