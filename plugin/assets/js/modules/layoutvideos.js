@@ -51,12 +51,14 @@ export default function layoutVideos(
 
     rows.unshift(videos.slice(start, end));
     end = start;
+    console.log(
+  "Layout-Zeilen:",
+  rows.map(row => row.map(video => video.ratio))
+);
   }
 
   // Kacheln positionieren
-  console.log("Layout-Zeilen:", rows.map(row =>
-  row.map(video => video.ratio)
-));
+  
 console.log("Containerbreite:", width);
   let top = 0;
 
