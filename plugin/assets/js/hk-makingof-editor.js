@@ -217,6 +217,29 @@ document.addEventListener("DOMContentLoaded", () => {
       video.remove();
     }
   }
+  async function loadExistingVideoDimensions() {
+    const videoUrl = previewContainer?.dataset.videoUrl || "";
+
+    if (!videoUrl) return;
+
+    try {
+      const dimensions = await getVideoDimensions(videoUrl);
+
+      console.log("Vorhandenes Videoformat:", dimensions);
+
+      document.getElementById("hk_video_width").value = dimensions.width;
+
+      document.getElementById("hk_video_height").value = dimensions.height;
+
+      document.getElementById("hk_video_ratio").value =
+        dimensions.ratio.toFixed(6);
+
+      document.getElementById("hk-video-dimensions").textContent =
+        `${dimensions.width} × ${dimensions.height} px`;
+    } catch (error) {
+      console.error("Videometadaten konnten nicht gelesen werden:", error);
+    }
+  }
   function updatePreview() {
     console.log("=== Making-of Vorschau ===");
     console.log("Provider:", providerSelect.value);
@@ -231,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Selbst gehostetes Video
     if (providername === "self") {
       const file = videofileInput?.files[0];
-     let videoUrl = previewContainer?.dataset.videoUrl || "";
+      let videoUrl = previewContainer?.dataset.videoUrl || "";
       if (file) {
         if (videoObjectUrl) {
           URL.revokeObjectURL(videoObjectUrl);
@@ -384,7 +407,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
   updateProvider();
-
+  if (providerSelect.value === "self") {
+    loadExistingVideoDimensions();
+  }
   // Object-URLs beim Verlassen freigeben
   window.addEventListener("beforeunload", () => {
     if (videoObjectUrl) {
