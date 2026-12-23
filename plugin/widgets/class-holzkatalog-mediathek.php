@@ -21,7 +21,13 @@ class HOLZKATALOG_Mediathek
         self::enqueue_assets();
         ob_start();
 ?>
-        <div class="hk-mediathek">
+        <div class="hk-mediathek"
+         data-svgplaybutton="<?php
+        echo esc_attr(wp_json_encode(
+            get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
+        ));
+    ?>">
+        >
             <?php foreach ($videos as $video) : ?>
                 <article class="hk-mediathek-item"
 
@@ -76,11 +82,23 @@ class HOLZKATALOG_Mediathek
             [],
             HOLZKATALOG_VERSION
         );
+        $treemap_id = 'videotreemap';
         wp_enqueue_script_module(
-            'videotreemap',
+            $treemap_id,
             HOLZKATALOG_PLUGIN_PATH . 'assets/js/video-treemap.js',
             [],
             HOLZKATALOG_VERSION
+        );
+        add_filter(
+            'script_module_data_' . $treemap_id,
+            static function (array $data): array {
+                return array_merge($data, [
+                    'svgplaybutton' => get_option(
+                        HOLZKATALOG_OPTIONS::PLAYBUTTON,
+                        []
+                    ),
+                ]);
+            }
         );
         add_filter(
             'script_module_data_' . $module_id,
@@ -90,6 +108,7 @@ class HOLZKATALOG_Mediathek
                 return array_merge($data, $player_config);
             }
         );
+
 
         error_log('wp_enqueue_script_module ' . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER);
         error_log('wp_localize_script ' . print_r($player_config, true));
