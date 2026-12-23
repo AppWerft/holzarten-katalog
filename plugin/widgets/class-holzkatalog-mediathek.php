@@ -34,7 +34,7 @@ class HOLZKATALOG_Mediathek
                         data-ratio="<?php echo esc_attr($video['video_ratio']); ?>">
                     </div>
                     <div class="hk-mediathek-content">
-                        
+
 
                     </div>
 
@@ -64,7 +64,12 @@ class HOLZKATALOG_Mediathek
         $module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER;
 
         error_log('MakingOf Modul-ID: ' . $module_id);
-
+        wp_enqueue_style(
+            'videotreemap',
+            HOLZKATALOG_PLUGIN_PATH . 'assets/css/video-treemap.css',
+            [],
+            HOLZKATALOG_VERSION
+        );
         wp_enqueue_script_module(
             $module_id,
             HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
