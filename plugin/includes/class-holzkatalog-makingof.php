@@ -142,6 +142,7 @@ class HOLZKATALOG_MakingOf
             add_filter( // kommt nicht in JS an
                 'script_module_data_' . $editor_module_id,
                 static function (array $data) use ($player_config): array {
+                    // sichtbar im Log:
                     error_log('MakingOf Modul-Datenfilter ausgeführt (EDITOR)');
                     return array_merge($data, $player_config);
                 }
@@ -168,7 +169,21 @@ class HOLZKATALOG_MakingOf
                 }
             );
 
+wp_enqueue_script_module(
+                $editor_module_id,
+                HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
+                [],
+                HOLZKATALOG_VERSION
+            );
 
+            add_filter(
+                'script_module_data_' . $editor_module_id,
+                static function (array $data) use ($player_config): array {
+                    error_log('MakingOf Modul-Datenfilter ausgeführt');
+
+                    return array_merge($data, $player_config);
+                }
+            );
 
             $items = self::get_all();
 
