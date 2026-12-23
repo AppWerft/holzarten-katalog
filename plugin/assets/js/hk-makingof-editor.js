@@ -1,22 +1,19 @@
+import HolzPlayer from "./modules/makingofplayer.js";
+
 const elements = [
-    ...document.querySelectorAll(
-        'script[id^="wp-script-module-data-"]'
-    )
-];
-
-import HolzPlayer from './modules/makingofplayer.js'
-const dataElement = document.getElementById(
-    'wp-script-module-data-hk-makingof-player'
-);
-
-let hkMakingOf = {};
+    ...document.querySelectorAll('script[id^="wp-script-module-data-"]'),
+  ],
+  dataElement = document.getElementById(
+    "wp-script-module-data-hk-makingof-player",
+  ),
+  hkMakingOf = {};
 
 if (dataElement instanceof HTMLScriptElement) {
-    try {
-        hkMakingOf = JSON.parse(dataElement.textContent);
-    } catch (error) {
-        console.error('hkMakingOf: JSON konnte nicht gelesen werden', error);
-    }
+  try {
+    hkMakingOf = JSON.parse(dataElement.textContent);
+  } catch (error) {
+    console.error("hkMakingOf: JSON konnte nicht gelesen werden", error);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -305,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ? hkMakingOf.playbuttonUrl
         : null;
 
-      let videoPlayer = HolzPlayer(
+      let videoPlayer = new HolzPlayer(
         videoUrl,
         posterUrl,
         hkMakingOf.svgplaybutton,
@@ -439,5 +436,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-
-
