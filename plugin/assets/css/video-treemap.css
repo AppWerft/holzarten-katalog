@@ -33,3 +33,20 @@
 .hk-mediathek-playbutton {
     outline: 1px solid red;
 }
+.hk-mediathek-playbutton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hk-mediathek-playbutton svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
