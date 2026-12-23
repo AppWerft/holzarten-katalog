@@ -1,21 +1,39 @@
-alert();
 document.addEventListener("DOMContentLoaded", () => {
 
     const container = document.querySelector('.hk-mediathek');
-
     if (!container) return;
-
+    const videos = [];
     container.querySelectorAll('.hk-mediathek-preview').forEach(v => {
 
-        const settings = {
+        const video = {
             video_url: v.dataset.videoUrl,
             poster_url: v.dataset.thumbnail,
             width: parseFloat(v.dataset.width),
             height: parseFloat(v.dataset.height)
         };
 
-        console.log(settings);
-        console.log(d3)
+        videos.push(video);
+
     });
+
+    const wall = document.createElement('div');
+    wall.className = 'hk-video-wall';
+
+    videos.forEach(video => {
+
+        const item = document.createElement('div');
+        item.className = 'hk-video-item';
+
+        const poster = document.createElement('img');
+        poster.src = video.poster_url;
+        poster.alt = '';
+        poster.loading = 'lazy';
+
+        item.appendChild(poster);
+        wall.appendChild(item);
+
+    });
+
+    container.appendChild(wall);
 
 });
