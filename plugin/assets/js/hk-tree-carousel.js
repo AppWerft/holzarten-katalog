@@ -158,7 +158,7 @@ function initTreeCarousels(scope = document) {
       startY = event.clientY;
       isDragging = true;
 
-      viewport.setPointerCapture(event.pointerId);
+    //  viewport.setPointerCapture(event.pointerId);
     });
 
     viewport.addEventListener("pointerup", (event) => {
