@@ -31,10 +31,14 @@ export default function layoutVideos(
       const height = availableWidth / sum;
 
       // Kosten: Abweichung von der gewünschten Zeilenhöhe
-      const cost = Math.pow(
-        Math.log(height / targetHeight),
-        2
-      );
+      const heightCost = Math.pow(
+  Math.log(height / targetHeight),
+  2
+);
+
+const rowPenalty = 0.8;
+
+const cost = heightCost + rowPenalty;
 
       if (dp[i] + cost < dp[j + 1]) {
         dp[j + 1] = dp[i] + cost;
