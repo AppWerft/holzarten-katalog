@@ -126,11 +126,11 @@ $max_upload = wp_max_upload_size();
                                 alt="Video-Vorschaubild"
                                 style="max-width:240px;height:auto;display:block;">
                         <?php endif; ?>
-                        
+
                     </div>
                     <span class="dashicons dashicons-editor-help"
-                            title="JPG, PNG oder WebP. Das Vorschaubild wird in der Videoliste und später bei der Produktdarstellung verwendet.">
-                        </span>
+                        title="JPG, PNG oder WebP. Das Vorschaubild wird in der Videoliste und später bei der Produktdarstellung verwendet.">
+                    </span>
 
 
                 </td>
@@ -145,7 +145,22 @@ $max_upload = wp_max_upload_size();
                         id="hk_making_of_file"
                         name="hk_making_of_file"
                         accept="video/mp4,video/webm">
+                    <input type="hidden"
+                        id="hk_video_width"
+                        name="hk_video_width"
+                        value="<?php echo esc_attr($item['video_width'] ?? ''); ?>">
 
+                    <input type="hidden"
+                        id="hk_video_height"
+                        name="hk_video_height"
+                        value="<?php echo esc_attr($item['video_height'] ?? ''); ?>">
+
+                    <input type="hidden"
+                        id="hk_video_ratio"
+                        name="hk_video_ratio"
+                        value="<?php echo esc_attr($item['video_ratio'] ?? ''); ?>">
+
+                    <p id="hk-video-dimensions" class="description"></p>
                     <span class="dashicons dashicons-editor-help"
                         title="Erlaubte Formate: mp4 und webm">
                     </span>
@@ -211,16 +226,20 @@ $max_upload = wp_max_upload_size();
 
         </table>
 
-        <?php submit_button('Video speichern'); ?>
+        <div class="submit" style="display:flex; gap:10px; align-items:center;">
+
+            <button type="submit" class="button button-primary">
+                Video speichern
+            </button>
+
+            <a href="<?php echo esc_url(
+                            admin_url('admin.php?page=hk_settings_making_of')
+                        ); ?>" class="button">
+                Abbrechen
+            </a>
+
+        </div>
 
     </form>
-
-    <p>
-        <a href="<?php echo esc_url(
-                        admin_url('admin.php?page=hk_settings_making_of')
-                    ); ?>">
-            &larr; Zurück zur Videoliste
-        </a>
-    </p>
 
 </div>
