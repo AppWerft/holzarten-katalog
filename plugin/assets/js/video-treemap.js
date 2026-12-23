@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
     playbutton.className = "hk-mediathek-playbutton";
 
     playbutton.innerHTML = createPlaybuttonSVG(
-      window.hkPlaybuttonSettings || {},
+      window.hkVideoTreemap || {},
     );
 
     preview.appendChild(playbutton);
