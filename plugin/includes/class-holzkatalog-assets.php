@@ -25,13 +25,13 @@ class HOLZKATALOG_Assets
         // Leaflet CSS
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::LEAFLET,
             [],
             HOLZKATALOG_VERSION,
         );
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::COLORPICKER,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::COLORPICKER,
             [],
             HOLZKATALOG_VERSION,
             true
@@ -40,7 +40,7 @@ class HOLZKATALOG_Assets
         // leaflet
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::LEAFLET,
             [],
             HOLZKATALOG_VERSION,
             true
@@ -51,20 +51,15 @@ class HOLZKATALOG_Assets
         // D3 v5
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::D3,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::D3V5,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::D3V5,
             [],
             HOLZKATALOG_VERSION,
             true
-        );
-
-        
-        
-
-       
+        );     
 
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
             [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
 
             HOLZKATALOG_VERSION,
@@ -73,7 +68,7 @@ class HOLZKATALOG_Assets
 
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::GEOSETTINGS,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
             [],
             HOLZKATALOG_VERSION
         );
@@ -86,7 +81,7 @@ class HOLZKATALOG_Assets
     {
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::COLORPICKER,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::COLORPICKER,
             [],
             HOLZKATALOG_VERSION,
             true
@@ -94,7 +89,7 @@ class HOLZKATALOG_Assets
 
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND_HOLZARTEN,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_HOLZARTEN,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND_HOLZARTEN,
             [],
             HOLZKATALOG_VERSION
         );
@@ -121,7 +116,7 @@ class HOLZKATALOG_Assets
         // Katalog-CSS auf allen Frontend-Seiten
         wp_enqueue_style(
             'holzkat-frontend-holzarten',
-            HOLZKATALOG_PLUGIN_URL . 'assets/css/frontend-holzarten.css',
+            HOLZKATALOG_PLUGIN_PATH . 'assets/css/frontend-holzarten.css',
             [],
             HOLZKATALOG_VERSION
         );
