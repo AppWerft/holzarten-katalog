@@ -159,9 +159,8 @@ class HOLZKATALOG_MakingOf
                 'hkMakingOf',
                 $player_config
             );
-            // für Vorschau in Videohochlade (editor)
             wp_localize_script(
-                HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
+                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
                 'hkMakingOf',
                 $player_config
             );
