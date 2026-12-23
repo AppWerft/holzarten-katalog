@@ -5,8 +5,8 @@ const elements = [
   ],
   dataElement = document.getElementById(
     "wp-script-module-data-hk-makingof-player",
-  ),
-  hkMakingOf = {};
+  );
+var hkMakingOf = {};
 
 if (dataElement instanceof HTMLScriptElement) {
   try {
