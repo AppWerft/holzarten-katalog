@@ -105,6 +105,16 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_VERSION,
 
             );
+           
+            wp_localize_script(
+                HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
+                'hkMakingOf',
+                [
+                    'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
+                    'ajaxUrl'       => admin_url('admin-ajax.php'),
+                    'nonce'         => wp_create_nonce('hk_widget_options'),
+                ]
+            );
             // Player-Modul für die Videovorschau
             wp_enqueue_script_module(
                 $player_module_id,
@@ -169,7 +179,7 @@ class HOLZKATALOG_MakingOf
                 }
             );
 
-wp_enqueue_script_module(
+            wp_enqueue_script_module(
                 $editor_module_id,
                 HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
                 [],
