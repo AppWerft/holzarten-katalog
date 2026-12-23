@@ -54,7 +54,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderWall() {
     const width = container.clientWidth;
     if (!width) return;
-
+console.log("Videos:", videos.length);
+console.log("Ratios:", videos.map(v => v.ratio));
     const height = layoutVideos(
       videos,
       width,
