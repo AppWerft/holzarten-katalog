@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
         wall.appendChild(item);
 
     });
-
+    console.log(wall)
     container.appendChild(wall);
 
 });
