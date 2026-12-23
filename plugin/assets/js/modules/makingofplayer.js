@@ -113,31 +113,33 @@ export default class HolzVideoplayer {
   // --------------------------------------------------
 
   addEvents() {
-    this.video.addEventListener("pause", () => {
-      if (!this.video.ended) {
-        this.showPoster();
-      }
-    });
-
-    this.video.addEventListener("play", () => {
-      this.wrapper.style.display = "none";
-    });
-
-    this.video.addEventListener("ended", () => {
-      this.showPoster();
-    });
-
-    this.wrapper.addEventListener("click", () => {
-      this.wrapper.style.display = "none";
-      this.video.style.display = "block";
-
-      this.video.play().catch((error) => {
-        console.error("Video konnte nicht gestartet werden:", error);
-
-        this.wrapper.style.display = "block";
-        this.video.style.display = "none";
+    if (this.video) {
+      this.video.addEventListener("pause", () => {
+        if (!this.video.ended) {
+          this.showPoster();
+        }
       });
-    });
+
+      this.video.addEventListener("play", () => {
+        this.wrapper.style.display = "none";
+      });
+
+      this.video.addEventListener("ended", () => {
+        this.showPoster();
+      });
+
+      this.wrapper.addEventListener("click", () => {
+        this.wrapper.style.display = "none";
+        this.video.style.display = "block";
+
+        this.video.play().catch((error) => {
+          console.error("Video konnte nicht gestartet werden:", error);
+
+          this.wrapper.style.display = "block";
+          this.video.style.display = "none";
+        });
+      });
+    }
   }
 
   // --------------------------------------------------
