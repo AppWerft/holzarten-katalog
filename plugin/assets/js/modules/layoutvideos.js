@@ -54,6 +54,11 @@ export default function layoutVideos(
   }
 
   // Kacheln positionieren
+  console.log("Layout-Zeilen:", rows.map(row =>
+  row.map(video => video.ratio)
+));
+
+console.log("Containerbreite:", width);
   let top = 0;
 
   rows.forEach((row) => {
