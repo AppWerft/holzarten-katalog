@@ -29,10 +29,10 @@ export default function layoutVideos(
       if (availableWidth <= 0) break;
 
       const height = availableWidth / sum;
-if (i === 0) {
-  console.log(
-    `Videos ${i}-${j}: ${count} Stück, Höhe ${height.toFixed(1)} px`
-  );
+
+
+
+      
       // Kosten: Abweichung von der gewünschten Zeilenhöhe
       const heightCost = Math.pow(Math.log(height / targetHeight), 2);
 
