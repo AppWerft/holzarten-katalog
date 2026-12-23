@@ -170,8 +170,7 @@ export default class HolzVideoplayer {
   setPosterurl(url) {
     this.poster.src = url || "";
     this.poster.style.display = url ? "block" : "none";
-
-    this.video.poster = url || "";
+    if (this.video) this.video.poster = url || "";
 
     if (url) {
       this.wrapper.style.display = "block";
