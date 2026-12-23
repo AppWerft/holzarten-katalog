@@ -1,4 +1,5 @@
-console.log("EINBINDUNG: hk_makingof-player");
+import HolzPlayer from './makingofplayer.js'
+
 document.addEventListener("DOMContentLoaded", () => {
   const selector =
     ".hk-making-of-list-preview, .hk-making-of, .hk-mediathek-preview";
@@ -18,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const videoPlayer = createMakingOfPlayer(
+    const videoPlayer = new HolzPlayer(
       videoUrl,
       posterUrl,
       hkMakingOf.svgplaybutton,

@@ -70,27 +70,15 @@ class HOLZKATALOG_Mediathek
             'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
         ];
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
-            [],
-            HOLZKATALOG_VERSION,
-            true
-        );
+        
 
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
-            [HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR],
-            HOLZKATALOG_VERSION,
-            true
-        );
-        wp_enqueue_script(
+       
+        wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
             [HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER],
             HOLZKATALOG_VERSION,
-            true
+           
         );
         wp_localize_script(
             HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
