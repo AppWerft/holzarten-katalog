@@ -48,8 +48,7 @@ export default class HolzVideoplayer {
 
     this.wrapper.appendChild(this.poster);
     this.wrapper.appendChild(this.playbutton);
-
-    this.element.appendChild(this.video);
+    if (this.video) this.element.appendChild(this.video);
     this.element.appendChild(this.wrapper);
 
     this.addEvents();
