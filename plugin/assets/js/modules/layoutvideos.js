@@ -23,19 +23,14 @@ export default function layoutVideos(
     start += size;
   }
 
+  // Kacheln positionieren
   let top = 0;
 
   rows.forEach((row) => {
-    const totalRatio = row.reduce(
-      (sum, video) => sum + (video.ratio || 1),
-      0
-    );
+    const totalRatio = row.reduce((sum, video) => sum + (video.ratio || 1), 0);
 
     const availableWidth = width - gap * (row.length - 1);
     const height = availableWidth / totalRatio;
-
-    // Einheitliche Playbutton-Größe für diese Reihe
-    const playbuttonSize = height * 0.45;
 
     let left = 0;
 
@@ -50,19 +45,18 @@ export default function layoutVideos(
         height: `${height}px`,
       });
 
-      const playbutton = video.element.querySelector(
-        ".hk-mediathek-playbutton"
-      );
-
-      if (playbutton) {
-        playbutton.style.width = `${playbuttonSize}px`;
-        playbutton.style.height = `${playbuttonSize}px`;
-      }
-
       left += itemWidth + gap;
     });
 
     top += height + gap;
+    const playbutton = video.element.querySelector(
+  ".hk-mediathek-playbutton"
+);
+
+if (playbutton) {
+  playbutton.style.width = `${playbuttonSize}px`;
+  playbutton.style.height = `${playbuttonSize}px`;
+}
   });
 
   return top - gap;
