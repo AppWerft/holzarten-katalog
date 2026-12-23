@@ -1,5 +1,5 @@
 import layoutVideos from "./modules/layoutvideos.js";
-//import PlaybuttonGenerator from "./modules/playbutton-generator";
+import { createPlaybuttonSVG } from "./modules/playbutton-svg.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
@@ -35,16 +35,15 @@ document.addEventListener("DOMContentLoaded", () => {
     poster.dataset.ratio = video.ratio;
 
     preview.appendChild(poster);
+
     const playbutton = document.createElement("div");
     playbutton.className = "hk-mediathek-playbutton";
-/*
-    const generator = new PlaybuttonGenerator({
-      settings: window.hkPlaybuttonSettings || {},
-    });
 
-    playbutton.innerHTML = generator.render();
+    playbutton.innerHTML = createPlaybuttonSVG(
+      window.hkPlaybuttonSettings || {},
+    );
 
-    preview.appendChild(playbutton);*/
+    preview.appendChild(playbutton);
 
     Object.assign(item.style, {
       position: "absolute",
