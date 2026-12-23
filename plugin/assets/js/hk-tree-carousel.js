@@ -60,6 +60,7 @@ function initTreeCarousels(scope = document) {
 
     items.forEach((item) => {
       item.addEventListener("click", () => {
+         console.log("BAUM ANGEKLICKT:", item.dataset.treeid);
         const treeId = item.dataset.treeid;
         const treeCode = item.dataset.treecode;
 
