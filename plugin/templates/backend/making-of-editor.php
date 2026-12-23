@@ -215,7 +215,6 @@ $max_upload = wp_max_upload_size();
                         data-playbutton="<?php echo !empty($item['show_play_button']) ? esc_url($this->secure_url($playbutton)) : ''; ?>">
                         <div id="hk-preview-player"></div>
 
-                        
                     </div>
                 </td>
             </tr>
