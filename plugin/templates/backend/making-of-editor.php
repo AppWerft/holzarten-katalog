@@ -226,16 +226,20 @@ $max_upload = wp_max_upload_size();
 
         </table>
 
-        <?php submit_button('Video speichern'); ?>
+        <div class="submit" style="display:flex; gap:10px; align-items:center;">
 
-    </form>
+    <button type="submit" class="button button-primary">
+        Video speichern
+    </button>
 
-    <p>
-        <a href="<?php echo esc_url(
-                        admin_url('admin.php?page=hk_settings_making_of')
-                    ); ?>">
-            &larr; Zurück zur Videoliste
-        </a>
-    </p>
+    <a href="<?php echo esc_url(
+        admin_url('admin.php?page=hk_settings_making_of')
+    ); ?>" class="button">
+        Abbrechen
+    </a>
+
+</div>
+
+</form>
 
 </div>
