@@ -62,16 +62,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderWall() {
     const width = container.clientWidth;
-    if (!width) return;
+  if (!width) return;
 
-    const height = layoutVideos(
-      videos,
-      width,
-      settings.gap,
-      settings.targetHeight,
-    );
+  // Zielhöhe abhängig von der verfügbaren Breite
+  const targetHeight = Math.max(
+    110,
+    Math.min(180, width / 5)
+  );
 
-    container.style.height = `${height}px`;
+  const height = layoutVideos(
+    videos,
+    width,
+    settings.gap,
+    targetHeight
+  );
+
+  container.style.height = `${height}px`;
   }
 
   renderWall();
