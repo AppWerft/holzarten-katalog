@@ -66,7 +66,7 @@ if (!defined('ABSPATH')) {
                         </td>
                     <td>
 
-                    <?php echo print_r($item,true); ?>
+                    <?php echo $item['video_ratio']; ?>
                     </td>
                         <!-- Videovorschau -->
 
