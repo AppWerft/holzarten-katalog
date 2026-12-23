@@ -66,7 +66,7 @@ if (!defined('ABSPATH')) {
                         </td>
                     <td>
 
-                    <?php echo $item['video_width'] . 'x'.$item['video_height']; ?>
+                    <?php echo $item['video_width'] . '×'.$item['video_height']; ?>
                     </td>
                         <!-- Videovorschau -->
 
