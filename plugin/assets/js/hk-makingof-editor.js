@@ -1,6 +1,6 @@
 import HolzPlayer from "./modules/makingofplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
-console.log('Buttoneditor eingebunden');
+alert('Buttoneditor eingebunden');
 const elements = [
     ...document.querySelectorAll('script[id^="wp-script-module-data-"]'),
   ],
