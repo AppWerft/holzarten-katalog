@@ -11,8 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
       video_url: v.dataset.videourl,
       id: v.dataset.id,
       poster_url: v.dataset.posterurl,
-      ratio: parseFloat(v.dataset.width) / parseFloat(v.dataset.height),
-      value: 1,
+      ratio: parseFloat(v.dataset.ratio) || 1,
+      element: v.closest(".hk-mediathek-item"),
+      preview: v,
     });
   });
 
@@ -35,34 +36,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Kacheln und Poster erzeugen
   videos.forEach((video) => {
-    const item = container.querySelector(
-      `.hk-mediathek-item[data-video-id="${CSS.escape(video.id)}"]`,
-    );
+    const item = video.element;
+    const preview = video.preview;
 
-    if (!item) return;
+    const posterWrapper = preview.querySelector(".hk-video-poster-wrapper");
 
-    const preview = item.querySelector(".hk-mediathek-preview");
+    const poster = preview.querySelector(".hk-video-poster");
 
-    const poster = document.createElement("img");
+    if (!posterWrapper || !poster) {
+      console.warn("Poster-Element fehlt:", video.id);
+      return;
+    }
+
     poster.src = video.poster_url;
-    poster.alt = "";
-    poster.loading = "lazy";
 
-    Object.assign(poster.style, {
-      display: "block",
-      width: "100%",
-      height: "100%",
-      objectFit: "cover",
-    });
-
-    preview.appendChild(poster);
+    poster.style.display = "block";
+    posterWrapper.style.display = "block";
 
     Object.assign(item.style, {
       position: "absolute",
       overflow: "hidden",
     });
-
-    video.element = item;
   });
 
   // D3-Treemap
