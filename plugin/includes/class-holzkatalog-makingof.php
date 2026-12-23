@@ -78,7 +78,7 @@ class HOLZKATALOG_MakingOf
 
         // Gemeinsame Konfiguration
         $player_config = [
-            'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
+            'logoUrl'        => HOLZKATALOG_PLUGIN_PATH . 'assets/images/',
             'videoUrl'       => '',
             'posterUrl'      => '',
             'provider'       => 'self',
@@ -100,7 +100,7 @@ class HOLZKATALOG_MakingOf
             // Editor-JavaScript für Buttonkonfiguartion 
             wp_enqueue_script_module(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
+                HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
                 [],
                 HOLZKATALOG_VERSION,
 
@@ -108,7 +108,7 @@ class HOLZKATALOG_MakingOf
             // Player-Modul für die Videovorschau
             wp_enqueue_script_module(
                 $player_module_id,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
+                HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
                 [],
                 HOLZKATALOG_VERSION
             );
@@ -155,7 +155,7 @@ class HOLZKATALOG_MakingOf
         } else {
             wp_enqueue_script_module(
                 $player_module_id,
-                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
+                HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
                 [],
                 HOLZKATALOG_VERSION
             );
@@ -429,7 +429,7 @@ class HOLZKATALOG_MakingOf
                 30,
                 min(100, absint($settings['playbutton_size']))
             ),
-            'playbuttonUrl' => HOLZKATALOG_PLUGIN_URL
+            'playbuttonUrl' => HOLZKATALOG_PLUGIN_PATH
                 . 'assets/images/playbuttons/'
                 . $playbuttons[$design],
         ];
