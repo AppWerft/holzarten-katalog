@@ -180,24 +180,40 @@ document.addEventListener("DOMContentLoaded", () => {
 
     return null;
   }
-  async function getVideoDimensions(file) {
+  async function getVideoDimensions(source) {
     const video = document.createElement("video");
-    const url = URL.createObjectURL(file);
 
     try {
       video.preload = "metadata";
-      video.src = url;
-      await new Promise((resolve, reject) => {
-        video.onloadedmetadata = resolve;
-        video.onerror = reject;
+
+      const url = source instanceof File ? URL.createObjectURL(source) : source;
+
+      if (source instanceof File) {
+        video.src = url;
+      } else {
+        video.src = source;
+      }
+
+      const dimensions = await new Promise((resolve, reject) => {
+        video.onloadedmetadata = () =>
+          resolve({
+            width: video.videoWidth,
+            height: video.videoHeight,
+          });
+
+        video.onerror = () =>
+          reject(new Error("Videometadaten konnten nicht gelesen werden"));
       });
+
       return {
-        width: video.videoWidth,
-        height: video.videoHeight,
-        ratio: video.videoWidth / video.videoHeight,
+        ...dimensions,
+        ratio: dimensions.width / dimensions.height,
       };
     } finally {
-      URL.revokeObjectURL(url);
+      if (source instanceof File && video.src) {
+        URL.revokeObjectURL(video.src);
+      }
+
       video.remove();
     }
   }
@@ -208,7 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Selbst gehostetes Video
     if (providername === "self") {
       const file = videofileInput?.files[0];
-      let videoUrl = hkMakingOf.videoUrl;
+     let videoUrl = previewContainer?.dataset.videoUrl || "";
       if (file) {
         if (videoObjectUrl) {
           URL.revokeObjectURL(videoObjectUrl);
