@@ -12,20 +12,7 @@ $provider = $video['provider'] ?? 'self';
 if (!$video || empty($video['url'])) {
     return;
 }
-wp_enqueue_script(
-    HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
-    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
-    [],
-    HOLZKATALOG_VERSION,
-    true
-);
-wp_enqueue_script(
-    HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
-    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
-    [],
-    HOLZKATALOG_VERSION,
-    true
-);
+
 wp_enqueue_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,

@@ -74,23 +74,11 @@ class HOLZKATALOG_MakingOf
         );
 
         // Playbutton-Generator
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::PLAYBUTTONGENERATOR,
-            [HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER],
-            HOLZKATALOG_VERSION,
-            true
-        );
+       
 
         // Gemeinsamer Player für Liste und Editor
-        wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAKINGOFPLAYER,
-            [HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR],
-            HOLZKATALOG_VERSION,
-            true
-        );
-        wp_add_inline_script(
+       
+       /* wp_add_inline_script(
             HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
             'const generator = new PlaybuttonGenerator(document.querySelector("#playbutton-preview"),{
                 ajaxUrl: "' . admin_url('admin-ajax.php') . '",
@@ -115,7 +103,7 @@ class HOLZKATALOG_MakingOf
                 }
             });',
             'after'
-        );
+        );*/
         $player_settings = self::get_player_settings();
 
         // Gemeinsame Konfiguration
@@ -141,8 +129,7 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
                 [
-                    HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
-                    HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR
+                   
                 ],
                 HOLZKATALOG_VERSION,
                 true
@@ -190,8 +177,7 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
                 [
-                    HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER,
-                    HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR
+                   
                 ],
                 HOLZKATALOG_VERSION,
                 true
