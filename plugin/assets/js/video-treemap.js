@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const svgPlaybuttonSettings = JSON.parse(
     container.dataset.svgplaybutton || "{}",
   );
-  const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2000;
+  const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2500;
  
   const videos = [];
 
