@@ -172,17 +172,7 @@ public static function shortcode(array $atts): string
                         $tree_code = $tree_id
                             ? get_term_meta($tree_id, 'hk_code', true)
                             : '';
-                        error_log(
-                            sprintf(
-                                'Urne %s: Meta-ID=%s, Taxonomie-ID=%s, Code=%s',
-                                $product->get_name(),
-                                $tree_id,
-                                !is_wp_error($taxonomy_terms) && !empty($taxonomy_terms)
-                                    ? $taxonomy_terms[0]
-                                    : 'keine',
-                                $tree_code
-                            )
-                        );
+                        
 
 
                         ?>
