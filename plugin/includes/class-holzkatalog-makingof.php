@@ -52,10 +52,7 @@ class HOLZKATALOG_MakingOf
         exit;
     }
 
-    public function add_menu()
-    {
-       
-    }
+    public function add_menu() {}
 
 
     public function render()
@@ -198,7 +195,7 @@ class HOLZKATALOG_MakingOf
                 'hkMakingOf',
                 $player_config
             );
-            
+
             $items = self::get_all();
 
             include HOLZKATALOG_PLUGIN_DIR .
@@ -465,7 +462,7 @@ class HOLZKATALOG_MakingOf
 
     public static function get_all(): array
     {
-       
+
         $file = self::get_file();
 
         if (!file_exists($file)) {
@@ -683,6 +680,9 @@ class HOLZKATALOG_MakingOf
             'thumbnail'   => $existing['thumbnail'] ?? '',
             // Playbutton über dem Vorschaubild anzeigen
             'show_play_button' => !empty($_POST['hk_making_of_show_play_button']) ? 1 : 0,
+            'video_width'  => absint($existing['video_width'] ?? 0),
+            'video_height' => absint($existing['video_height'] ?? 0),
+            'video_ratio'  => (float) ($existing['video_ratio'] ?? 0),
         ];
 
         // Anbieterabhängige Verarbeitung
@@ -739,7 +739,25 @@ class HOLZKATALOG_MakingOf
 
             // Neue Datei oder vorhandene Datei übernehmen
             $item['url'] = $upload ?? ($existing['url'] ?? '');
+            // Videodimensionen bei neuem Upload übernehmen
+            if (!empty($_FILES['hk_making_of_file']['name'])) {
 
+                $item['video_width'] = absint(
+                    $_POST['hk_video_width'] ?? 0
+                );
+
+                $item['video_height'] = absint(
+                    $_POST['hk_video_height'] ?? 0
+                );
+
+                $item['video_ratio'] = (float) (
+                    $_POST['hk_video_ratio'] ?? 0
+                );
+            } else {
+                $item['video_width'] = 0;
+                $item['video_height'] = 0;
+                $item['video_ratio'] = 0;
+            }
             if (empty($item['url'])) {
                 wp_die('Bitte eine Videodatei auswählen.');
             }

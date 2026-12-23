@@ -1,4 +1,5 @@
 console.log("EINBINDUNG: hk_makingof-editor");
+
 document.addEventListener("DOMContentLoaded", () => {
   const previewContainer = document.getElementById("hk-making-of-preview"),
     providerSelect = document.getElementById("hk_making_of_provider"),
@@ -186,12 +187,10 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       video.preload = "metadata";
       video.src = url;
-
       await new Promise((resolve, reject) => {
         video.onloadedmetadata = resolve;
         video.onerror = reject;
       });
-
       return {
         width: video.videoWidth,
         height: video.videoHeight,
@@ -334,7 +333,6 @@ document.addEventListener("DOMContentLoaded", () => {
   //
   videoUrlInput?.addEventListener("input", updatePreview);
 
-  
   videofileInput?.addEventListener("change", async function () {
     const file = this.files[0];
 
@@ -345,9 +343,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
       console.log("Videoformat:", dimensions);
 
+      document.getElementById("hk_video_width").value = dimensions.width;
+
+      document.getElementById("hk_video_height").value = dimensions.height;
+
+      document.getElementById("hk_video_ratio").value =
+        dimensions.ratio.toFixed(6);
+
+      document.getElementById("hk-video-dimensions").textContent =
+        `${dimensions.width} × ${dimensions.height} px`;
+
       updatePreview();
     } catch (error) {
       console.error("Videometadaten konnten nicht gelesen werden:", error);
+
       updatePreview();
     }
   });

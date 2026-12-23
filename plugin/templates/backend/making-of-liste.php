@@ -22,6 +22,7 @@ if (!defined('ABSPATH')) {
                 <th>Name</th>
                 <th>Beschreibung</th>
                 <th>Lagerort</th>
+                <th>Dimensionen</th>
                 <th>Vorschau</th>
                 <th style="width:90px">Aktionen</th>
             </tr>
@@ -63,7 +64,10 @@ if (!defined('ABSPATH')) {
                                 height="48"
                                 style="display:block;">
                         </td>
+                    <td>
 
+                    <?php echo print_r($item,true); ?>
+                    </td>
                         <!-- Videovorschau -->
 
                         <td>
