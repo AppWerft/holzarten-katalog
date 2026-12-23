@@ -14,14 +14,11 @@ class HOLZKATALOG_Mediathek
 
     public static function render($atts = [])
     {
-
         $videos = HOLZKATALOG_MakingOf::get_all();
         if (empty($videos)) {
             return '<p>Keine Videos vorhanden.</p>';
         }
-
         self::enqueue_assets();
-
         ob_start();
 ?>
         <div class="hk-mediathek">
@@ -51,16 +48,12 @@ class HOLZKATALOG_Mediathek
 
         </div>
 <?php
-
         return ob_get_clean();
     }
 
-
     public static function enqueue_assets()
     {
-
        $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
-
         // Gemeinsame Konfiguration
         $player_config = [
             'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
@@ -72,11 +65,11 @@ class HOLZKATALOG_Mediathek
         ];
         
 
-       
+        error_log('wp_enqueue_script_module ' .HOLZKATALOG_JS::HK_MAKING_OF_PLAYER );
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
-            [HOLZKATALOG_SCRIPT_HANDLES::VIDEOPLAYER],
+            [],
             HOLZKATALOG_VERSION,
            
         );
