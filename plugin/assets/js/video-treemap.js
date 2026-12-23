@@ -1,5 +1,5 @@
-
 import layoutVideos from "./modules/layoutvideos.js";
+import PlaybuttonGenerator from "./modules/playbutton-generator";
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
       video_url: preview.dataset.videourl,
       poster_url: preview.dataset.posterurl,
       ratio: parseFloat(preview.dataset.ratio) || 1,
-      element: item
+      element: item,
     };
 
     // Artikel zunächst von bisherigen Player-Inhalten befreien
@@ -35,10 +35,20 @@ document.addEventListener("DOMContentLoaded", () => {
     poster.dataset.ratio = video.ratio;
 
     preview.appendChild(poster);
+    const playbutton = document.createElement("div");
+    playbutton.className = "hk-mediathek-playbutton";
+
+    const generator = new PlaybuttonGenerator({
+      settings: window.hkPlaybuttonSettings || {},
+    });
+
+    playbutton.innerHTML = generator.render();
+
+    preview.appendChild(playbutton);
 
     Object.assign(item.style, {
       position: "absolute",
-      overflow: "hidden"
+      overflow: "hidden",
     });
 
     videos.push(video);
@@ -48,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const settings = {
     gap: 4,
-    targetHeight: 180
+    targetHeight: 180,
   };
 
   function renderWall() {
@@ -59,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
       videos,
       width,
       settings.gap,
-      settings.targetHeight
+      settings.targetHeight,
     );
 
     container.style.height = `${height}px`;
