@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
       element.textContent = "Noch keine Videovorschau verfügbar.";
       return;
     }
-    console.log(typeof window.hkMakingOf);
+    
     const videoPlayer = new HolzPlayer(
       videoUrl,
       posterUrl,
