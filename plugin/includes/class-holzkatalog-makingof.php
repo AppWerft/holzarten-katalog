@@ -175,13 +175,11 @@ class HOLZKATALOG_MakingOf
             wp_enqueue_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
-                [
-                   
-                ],
+                [],
                 HOLZKATALOG_VERSION,
                 true
             );
-
+            error_log('// Player-JavaScript für die Liste');
             wp_localize_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
                 'hkMakingOf',
