@@ -35,10 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
 
-    if (!videoUrl || !posterUrl) {
-      element.textContent = "Noch keine Videovorschau verfügbar.";
-      return;
-    }
     
     const videoPlayer = new HolzPlayer(
       videoUrl,
