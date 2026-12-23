@@ -1,5 +1,5 @@
 import HolzPlayer from './makingofplayer.js'
-alert();
+
 document.addEventListener("DOMContentLoaded", () => {
   const selector =
     ".hk-making-of-list-preview, .hk-making-of, .hk-mediathek-preview";
