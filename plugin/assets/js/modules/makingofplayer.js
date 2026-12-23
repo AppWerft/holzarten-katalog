@@ -157,8 +157,10 @@ export default class HolzVideoplayer {
   // --------------------------------------------------
 
   setVideourl(url) {
-    this.source.src = url;
-    this.video.load();
+    if (this.source) {
+      this.source.src = url;
+      this.video.load();
+    }
   }
 
   // --------------------------------------------------
