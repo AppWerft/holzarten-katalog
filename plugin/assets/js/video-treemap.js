@@ -6,8 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
     container.querySelectorAll('.hk-mediathek-preview').forEach(v => {
 
         const video = {
-            video_url: v.dataset.videoUrl,
-            poster_url: v.dataset.posterUrl,
+            video_url: v.dataset.videourl,
+            poster_url: v.dataset.posterurl,
             width: parseFloat(v.dataset.width),
             height: parseFloat(v.dataset.height)
         };
