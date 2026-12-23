@@ -36,10 +36,6 @@ class HOLZKATALOG_Mediathek
                         data-ratio="<?php echo esc_attr($video['video_ratio']); ?>">
                     </div>
                     <div class="hk-mediathek-content">
-                        <h3>
-                            <?php echo esc_html($video['title']); ?>
-                            <?php echo esc_html($video['title']); ?>
-                        </h3>
                         <?php if (!empty($video['description'])) : ?>
                             <p>
                                 <?php echo esc_html($video['description']); ?>
