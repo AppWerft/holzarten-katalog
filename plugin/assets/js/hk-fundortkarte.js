@@ -6,7 +6,7 @@ import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 import { multiImageMarker } from "./multiimage-marker.js";
 import { multiImageMarkerEditor } from "./multiimage-marker-editor.js";
 
-console.log("EINBINDUNG: hk-fundortkarte");
+
 
 function initFundortkarten(scope = document) {
 

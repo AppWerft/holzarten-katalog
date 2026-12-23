@@ -32,14 +32,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Playbutton-Editor initialisieren
   const playbuttonContainer = document.getElementById("playbutton-preview");
-console.log("hkMakingOf:", hkMakingOf);
-console.log("Playbutton-Optionen:", {
-    ajaxUrl: hkMakingOf.ajaxUrl,
-    nonce: hkMakingOf.nonce,
-    settings: hkMakingOf.svgplaybutton
-});
+
   if (playbuttonContainer) {
-    console.log("Initialisiere Playbutton-Editor");
+   
 
     new PlaybuttonGenerator({
       editor: true,
@@ -262,7 +257,7 @@ console.log("Playbutton-Optionen:", {
     try {
       const dimensions = await getVideoDimensions(videoUrl);
 
-      console.log("Vorhandenes Videoformat:", dimensions);
+      
 
       document.getElementById("hk_video_width").value = dimensions.width;
 
@@ -278,12 +273,7 @@ console.log("Playbutton-Optionen:", {
     }
   }
   function updatePreview() {
-    console.log("=== Making-of Vorschau ===");
-    console.log("Provider:", providerSelect.value);
-    console.log("Video URL:", previewContainer?.dataset.videoUrl);
-    console.log("Poster URL:", previewContainer?.dataset.posterUrl);
-    console.log("Video-Objekt-URL:", videoObjectUrl);
-    console.log("createMakingOfPlayer:", typeof HolzPlayer);
+    
 
     const providername = providerSelect.value;
     const url = videoUrlInput?.value.trim() || "";
@@ -424,7 +414,6 @@ console.log("Playbutton-Optionen:", {
     try {
       const dimensions = await getVideoDimensions(file);
 
-      console.log("Videoformat:", dimensions);
 
       document.getElementById("hk_video_width").value = dimensions.width;
 

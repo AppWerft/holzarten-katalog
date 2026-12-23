@@ -63,7 +63,7 @@ enableDrag() {
       .style("pointer-events", "all")
       .style("cursor", this.editable ? "move" : "default")
       .on("click", () => {
-        console.log("Ping angeklickt");
+       
 
         if (that.editable) {
           that.enableDrag();

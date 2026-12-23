@@ -1,4 +1,4 @@
-console.log("HolzVideoplayer imports playbutton-generator ");
+
 import PlaybuttonGenerator from "./playbutton-generator.js";
 
 export default class HolzVideoplayer {
@@ -133,8 +133,7 @@ export default class HolzVideoplayer {
         this.video.style.display = "block";
 
         this.video.play().catch((error) => {
-          console.error("Video konnte nicht gestartet werden:", error);
-
+        
           this.wrapper.style.display = "block";
           this.video.style.display = "none";
         });
@@ -190,7 +189,7 @@ export default class HolzVideoplayer {
 
   enablePlaybutton() {
     if (!this.playbutton.querySelector("svg")) {
-      console.error("Kein SVG im Playbutton vorhanden!");
+     
 
       return;
     }

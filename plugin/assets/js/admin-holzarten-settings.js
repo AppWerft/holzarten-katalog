@@ -1,5 +1,4 @@
 
-console.log("EINBINDUNG: admin-holzarten-settings");
 document.addEventListener('DOMContentLoaded', function () {
     const lupeCheckbox = document.getElementById('hk-holzarten-lupe');
     const descriptionCheckbox = document.getElementById('hk-holzarten-description');

@@ -1,4 +1,4 @@
-console.log("EINBINDUNG: geoposition-map");
+
 jQuery(".geopositions_map").each(function () {
   const $mapContainer = jQuery(this);
   const getTileprovider = () => {
