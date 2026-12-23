@@ -37,14 +37,14 @@ document.addEventListener("DOMContentLoaded", () => {
     preview.appendChild(poster);
     const playbutton = document.createElement("div");
     playbutton.className = "hk-mediathek-playbutton";
-
+/*
     const generator = new PlaybuttonGenerator({
       settings: window.hkPlaybuttonSettings || {},
     });
 
     playbutton.innerHTML = generator.render();
 
-    preview.appendChild(playbutton);
+    preview.appendChild(playbutton);*/
 
     Object.assign(item.style, {
       position: "absolute",
