@@ -1,4 +1,16 @@
-console.log('hk-makingof-player imports HolzPlayer');
+const elements = [
+    ...document.querySelectorAll(
+        'script[id^="wp-script-module-data-"]'
+    )
+];
+
+console.log(
+    "WordPress-Modul-Datenelemente:",
+    elements.map(el => ({
+        id: el.id,
+        content: el.textContent
+    }))
+);
 import HolzPlayer from './modules/makingofplayer.js'
 const dataElement = document.getElementById(
     'wp-script-module-data-hk-makingof-player'
