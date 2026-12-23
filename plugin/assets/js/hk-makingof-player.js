@@ -1,4 +1,4 @@
-import HolzPlayer from './makingofplayer.js'
+import HolzPlayer from './modules/makingofplayer.js'
 
 document.addEventListener("DOMContentLoaded", () => {
   const selector =
@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const videoPlayer = new HolzPlayer(
       videoUrl,
       posterUrl,
-      hkMakingOf.svgplaybutton,
+      hkMakingOf?.svgplaybutton,
     );
 
     element.appendChild(videoPlayer.element);
