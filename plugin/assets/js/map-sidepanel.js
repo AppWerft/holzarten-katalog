@@ -38,7 +38,7 @@ export class MapSidePanel {
       </div>
       
     `;
-    //console.log(sidepanel.innerHTML)
+
     mapContainer.appendChild(sidepanel);
 
     this.renderSearch(
