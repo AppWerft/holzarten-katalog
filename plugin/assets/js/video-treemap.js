@@ -4,7 +4,9 @@ import { createPlaybuttonSVG } from "./modules/playbutton-generator-svg.js";
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
-
+  const svgPlaybuttonSettings = JSON.parse(
+    container.dataset.svgplaybutton || "{}",
+  );
   const videos = [];
 
   container.querySelectorAll(".hk-mediathek-item").forEach((item) => {
@@ -39,9 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const playbutton = document.createElement("div");
     playbutton.className = "hk-mediathek-playbutton";
 
-    playbutton.innerHTML = createPlaybuttonSVG(
-      window.hkVideoTreemap || {},
-    );
+    playbutton.innerHTML = createPlaybuttonSVG(svgPlaybuttonSettings || {});
 
     preview.appendChild(playbutton);
 
