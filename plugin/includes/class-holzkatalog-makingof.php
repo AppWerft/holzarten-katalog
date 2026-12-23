@@ -65,7 +65,7 @@ class HOLZKATALOG_MakingOf
     public function render()
     {
         error_log('|||| HOLZKATALO_MakingOf::render');
-        // Colorpicker
+
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::COLORPICKER,
@@ -74,37 +74,6 @@ class HOLZKATALOG_MakingOf
             true
         );
 
-        // Playbutton-Generator
-
-
-        // Gemeinsamer Player für Liste und Editor
-
-        /* wp_add_inline_script(
-            HOLZKATALOG_SCRIPT_HANDLES::PLAYBUTTONGENERATOR,
-            'const generator = new PlaybuttonGenerator(document.querySelector("#playbutton-preview"),{
-                ajaxUrl: "' . admin_url('admin-ajax.php') . '",
-                nonce: "' . wp_create_nonce('hk_widget_options') . '",
-                widget: "playbutton", 
-                editor: true,
-                canvasbackground: "' . esc_url(
-                wp_make_link_relative(
-                    plugins_url('assets/images/playbuttons/_.png', HOLZKATALOG_PLUGIN_FILE)
-                )
-            ) . '",
-                settings: {
-                    size: 150,
-                    background: "darkgreen",
-                    backgroundOpacity: 0.4,
-                    iconColor: "#ffffff",
-                    iconScale: 0.55,
-                    cornerRadius: 15,
-                    ringColor: "#555555",
-                    ringWidth: 6,
-                    iconRatio: 1
-                }
-            });',
-            'after'
-        );*/
         $player_settings = self::get_player_settings();
 
         // Gemeinsame Konfiguration
@@ -136,7 +105,13 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_VERSION,
 
             );
-
+            // Player-Modul für die Videovorschau
+            wp_enqueue_script_module(
+                $player_module_id,
+                HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
+                [],
+                HOLZKATALOG_VERSION
+            );
             $item = $edit_id !== '' ? self::get($edit_id) : [];
 
             if ($edit_id !== '' && !$item) {
@@ -176,7 +151,7 @@ class HOLZKATALOG_MakingOf
                 'templates/backend/making-of-editor.php';
 
             //include HOLZKATALOG_PLUGIN_DIR .
-             //   'templates/backend/playbuttoneditor.php';
+            //   'templates/backend/playbuttoneditor.php';
         } else {
             wp_enqueue_script_module(
                 $player_module_id,
