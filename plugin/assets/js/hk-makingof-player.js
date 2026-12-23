@@ -1,5 +1,21 @@
 console.log('hk-makingof-player imports HolzPlayer');
 import HolzPlayer from './modules/makingofplayer.js'
+const dataElement = document.getElementById(
+    'wp-script-module-data-hk-makingof-player'
+);
+
+let hkMakingOf = {};
+
+if (dataElement instanceof HTMLScriptElement) {
+    try {
+        hkMakingOf = JSON.parse(dataElement.textContent);
+    } catch (error) {
+        console.error('hkMakingOf: JSON konnte nicht gelesen werden', error);
+    }
+}
+
+console.log('hkMakingOf:', hkMakingOf);
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const selector =
