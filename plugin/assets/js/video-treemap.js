@@ -19,6 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+
+container.querySelector("#hk-preview-placeholder")?.remove();
   if (!videos.length) return;
 
   const settings = {
