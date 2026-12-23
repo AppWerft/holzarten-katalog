@@ -1,4 +1,5 @@
-import layoutVideos from "./modules/layoutvideos";
+
+import layoutVideos from "./modules/layoutvideos.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
@@ -6,90 +7,66 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const videos = [];
 
-  container.querySelectorAll(".hk-mediathek-preview").forEach((v) => {
-    videos.push({
-      video_url: v.dataset.videourl,
-      id: v.dataset.id,
-      poster_url: v.dataset.posterurl,
-      ratio: parseFloat(v.dataset.ratio) || 1,
-      element: v.closest(".hk-mediathek-item"),
-      preview: v,
+  container.querySelectorAll(".hk-mediathek-item").forEach((item) => {
+    const preview = item.querySelector(".hk-mediathek-preview");
+    if (!preview) return;
+
+    const video = {
+      id: preview.dataset.id,
+      video_url: preview.dataset.videourl,
+      poster_url: preview.dataset.posterurl,
+      ratio: parseFloat(preview.dataset.ratio) || 1,
+      element: item
+    };
+
+    // Artikel zunächst von bisherigen Player-Inhalten befreien
+    preview.replaceChildren();
+
+    // Ausschließlich das Poster erzeugen
+    const poster = document.createElement("img");
+    poster.className = "hk-video-poster";
+    poster.src = video.poster_url;
+    poster.alt = "";
+    poster.loading = "lazy";
+
+    // Videodaten für die spätere Klickbehandlung
+    poster.dataset.videoId = video.id;
+    poster.dataset.videoUrl = video.video_url;
+    poster.dataset.ratio = video.ratio;
+
+    preview.appendChild(poster);
+
+    Object.assign(item.style, {
+      position: "absolute",
+      overflow: "hidden"
     });
+
+    videos.push(video);
   });
 
-  container.querySelector("#hk-preview-placeholder")?.remove();
   if (!videos.length) return;
 
   const settings = {
     gap: 4,
-    targetHeight: 180,
+    targetHeight: 180
   };
 
-  // Mosaik-Container
-  const wall = document.createElement("div");
-  wall.className = "hk-video-wall";
-  wall.style.position = "relative";
-  wall.style.width = "100%";
-  wall.style.overflow = "hidden";
-
-  container.appendChild(wall);
-
-  // Kacheln und Poster erzeugen
-  videos.forEach((video) => {
-    const item = video.element;
-    const preview = video.preview;
-
-    const posterWrapper = preview.querySelector(".hk-video-poster-wrapper");
-
-    const poster = preview.querySelector(".hk-video-poster");
-
-    if (!posterWrapper || !poster) {
-      console.warn("Poster-Element fehlt:", video.id);
-      return;
-    }
-
-    poster.src = video.poster_url;
-
-    poster.style.display = "block";
-    posterWrapper.style.display = "block";
-
-    Object.assign(item.style, {
-      position: "absolute",
-      overflow: "hidden",
-    });
-  });
-
-  // D3-Treemap
-  const root = d3
-    .hierarchy({
-      children: videos,
-    })
-    .sum((d) => d.value)
-    .sort((a, b) => b.value - a.value);
-
-  const treemap = d3
-    .treemap()
-    .tile(d3.treemapSquarify)
-    .paddingInner(settings.gap)
-    .round(true);
-
   function renderWall() {
-    const width = wall.clientWidth;
+    const width = container.clientWidth;
     if (!width) return;
 
     const height = layoutVideos(
       videos,
       width,
       settings.gap,
-      settings.targetHeight,
+      settings.targetHeight
     );
 
-    wall.style.height = `${height}px`;
+    container.style.height = `${height}px`;
   }
 
   renderWall();
 
-  // Bei Änderungen der verfügbaren Breite neu berechnen
   const observer = new ResizeObserver(renderWall);
   observer.observe(container);
 });
