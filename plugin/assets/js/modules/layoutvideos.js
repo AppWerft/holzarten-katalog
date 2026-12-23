@@ -11,7 +11,7 @@ export default function layoutVideos(
   
   const rowCount = Math.min(
   n,
-  Math.max(1, Math.ceil(900 / width))
+  Math.max(1, Math.ceil(1500 / width))
 );
 
   const rows = [];
