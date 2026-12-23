@@ -420,3 +420,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+document.querySelector("form").addEventListener("submit", () => {
+  console.log("Dimensionen beim Speichern:", {
+    width: document.getElementById("hk_video_width").value,
+    height: document.getElementById("hk_video_height").value,
+    ratio: document.getElementById("hk_video_ratio").value,
+  });
+});
