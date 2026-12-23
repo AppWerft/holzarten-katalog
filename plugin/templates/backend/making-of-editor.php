@@ -233,7 +233,7 @@ $max_upload = wp_max_upload_size();
             </button>
 
             <a href="<?php echo esc_url(
-                            admin_url('admin.php?page=hk_kataloge&tab=videos')
+                            admin_url('admin.php?page=hk_kataloge&tab=videos#videos')
                         ); ?>" class="button">
                 Abbrechen
             </a>
