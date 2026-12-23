@@ -32,7 +32,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Playbutton-Editor initialisieren
   const playbuttonContainer = document.getElementById("playbutton-preview");
-
+console.log("hkMakingOf:", hkMakingOf);
+console.log("Playbutton-Optionen:", {
+    ajaxUrl: hkMakingOf.ajaxUrl,
+    nonce: hkMakingOf.nonce,
+    settings: hkMakingOf.svgplaybutton
+});
   if (playbuttonContainer) {
     console.log("Initialisiere Playbutton-Editor");
 
