@@ -11,58 +11,48 @@ export default function layoutVideos(
   let ratioSum = 0;
 
   // Optimale Zeilengruppierung über dynamische Programmierung
-  const n = videos.length;
-  const dp = Array(n + 1).fill(Infinity);
-  const previous = Array(n + 1).fill(-1);
+const n = videos.length;
+const dp = Array(n + 1).fill(Infinity);
+const previous = Array(n + 1).fill(-1);
 
-  dp[0] = 0;
+dp[0] = 0;
 
-  for (let i = 0; i < n; i++) {
-    let sum = 0;
+for (let i = 0; i < n; i++) {
+  let sum = 0;
 
-    for (let j = i; j < n; j++) {
-      sum += videos[j].ratio || 1;
+  for (let j = i; j < n; j++) {
+    sum += videos[j].ratio || 1;
 
-      const count = j - i + 1;
-      const availableWidth = width - gap * (count - 1);
+    const count = j - i + 1;
+    const availableWidth = width - gap * (count - 1);
 
-      if (availableWidth <= 0) break;
+    if (availableWidth <= 0) break;
 
-      const height = availableWidth / sum;
+    const height = availableWidth / sum;
 
+    const heightCost = Math.pow(
+      Math.log(height / targetHeight),
+      2
+    );
 
-if (i === 0) {
-  console.log(
-    `Videos ${i}-${j}: ${count} Stück, Höhe ${height.toFixed(1)} px`
-  );}
+    const rowPenalty = 0.8;
+    const cost = heightCost + rowPenalty;
 
-      // Kosten: Abweichung von der gewünschten Zeilenhöhe
-      const heightCost = Math.pow(Math.log(height / targetHeight), 2);
-
-      const rowPenalty = 0.8;
-
-      const cost = heightCost + rowPenalty;
-
-      if (dp[i] + cost < dp[j + 1]) {
-        dp[j + 1] = dp[i] + cost;
-        previous[j + 1] = i;
-      }
+    if (dp[i] + cost < dp[j + 1]) {
+      dp[j + 1] = dp[i] + cost;
+      previous[j + 1] = i;
     }
   }
+}
 
-  // Zeilen rekonstruieren
-  let end = n;
+// Zeilen rekonstruieren
+let end = n;
 
-  while (end > 0) {
-    const start = previous[end];
-
-    rows.unshift(videos.slice(start, end));
-    end = start;
-    console.log(
-      "Layout-Zeilen:",
-      rows.map((row) => row.map((video) => video.ratio)),
-    );
-  }
+while (end > 0) {
+  const start = previous[end];
+  rows.unshift(videos.slice(start, end));
+  end = start;
+}
 
   // Kacheln positionieren
 
