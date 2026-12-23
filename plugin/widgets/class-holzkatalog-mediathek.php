@@ -26,8 +26,8 @@ class HOLZKATALOG_Mediathek
                 <article class="hk-mediathek-item"
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
                     <div class="hk-mediathek-preview"
-                        data-video-url="<?php echo esc_url($video['url']); ?>"
-                        data-poster-url="<?php echo esc_url($video['thumbnail']); ?>"
+                        data-videourl="<?php echo esc_url($video['url']); ?>"
+                        data-posterurl="<?php echo esc_url($video['thumbnail']); ?>"
                         data-video-id="<?php echo esc_attr($video['id']); ?>"
                         data-width="<?php echo esc_attr($video['width']); ?>"
                         data-height="<?php echo esc_attr($video['height']); ?>"

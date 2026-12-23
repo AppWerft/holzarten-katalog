@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const video = {
             video_url: v.dataset.videoUrl,
-            poster_url: v.dataset.thumbnail,
+            poster_url: v.dataset.posterUrl,
             width: parseFloat(v.dataset.width),
             height: parseFloat(v.dataset.height)
         };
