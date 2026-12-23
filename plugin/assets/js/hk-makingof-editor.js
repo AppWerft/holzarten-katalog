@@ -1,4 +1,23 @@
-console.log("EINBINDUNG: hk_makingof-editor");
+const elements = [
+    ...document.querySelectorAll(
+        'script[id^="wp-script-module-data-"]'
+    )
+];
+
+import HolzPlayer from './modules/makingofplayer.js'
+const dataElement = document.getElementById(
+    'wp-script-module-data-hk-makingof-player'
+);
+
+let hkMakingOf = {};
+
+if (dataElement instanceof HTMLScriptElement) {
+    try {
+        hkMakingOf = JSON.parse(dataElement.textContent);
+    } catch (error) {
+        console.error('hkMakingOf: JSON konnte nicht gelesen werden', error);
+    }
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   const previewContainer = document.getElementById("hk-making-of-preview"),
@@ -246,7 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
     console.log("Video URL:", previewContainer?.dataset.videoUrl);
     console.log("Poster URL:", previewContainer?.dataset.posterUrl);
     console.log("Video-Objekt-URL:", videoObjectUrl);
-    console.log("createMakingOfPlayer:", typeof createMakingOfPlayer);
+    console.log("createMakingOfPlayer:", typeof HolzPlayer);
 
     const providername = providerSelect.value;
     const url = videoUrlInput?.value.trim() || "";
@@ -286,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ? hkMakingOf.playbuttonUrl
         : null;
 
-      let videoPlayer = createMakingOfPlayer(
+      let videoPlayer = HolzPlayer(
         videoUrl,
         posterUrl,
         hkMakingOf.svgplaybutton,
