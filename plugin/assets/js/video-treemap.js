@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const wall = document.createElement('div');
     wall.className = 'hk-video-wall';
-
+console.log(videos)
     videos.forEach(video => {
 
         const item = document.createElement('div');
