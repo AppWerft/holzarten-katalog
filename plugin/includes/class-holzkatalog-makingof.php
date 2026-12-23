@@ -125,14 +125,14 @@ class HOLZKATALOG_MakingOf
         if ($edit_id !== '' || $is_new) {
 
             // Editor-JavaScript
-            wp_enqueue_script(
+            wp_enqueue_script_module(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
                 [
                    
                 ],
                 HOLZKATALOG_VERSION,
-                true
+                
             );
 
             $item = $edit_id !== '' ? self::get($edit_id) : [];
@@ -172,12 +172,12 @@ class HOLZKATALOG_MakingOf
         } else {
 
             // Player-JavaScript für die Liste
-            wp_enqueue_script(
+            wp_enqueue_script_module(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
                 HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
                 [],
                 HOLZKATALOG_VERSION,
-                true
+                
             );
             error_log('// Player-JavaScript für die Liste');
             wp_localize_script(
