@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const svgPlaybuttonSettings = JSON.parse(
     container.dataset.svgplaybutton || "{}",
   );
+  const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2000;
+ 
   const videos = [];
 
   container.querySelectorAll(".hk-mediathek-item").forEach((item) => {
@@ -62,22 +64,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderWall() {
     const width = container.clientWidth;
-  if (!width) return;
+    if (!width) return;
 
-  // Zielhöhe abhängig von der verfügbaren Breite
-  const targetHeight = Math.max(
-    110,
-    Math.min(180, width / 5)
-  );
+    // Zielhöhe abhängig von der verfügbaren Breite
+    const targetHeight = Math.max(110, Math.min(180, width / 5));
 
-  const height = layoutVideos(
-    videos,
-    width,
-    settings.gap,
-    targetHeight
-  );
+    const height = layoutVideos(videos, width, settings.gap, targetHeight,breakpoint);
 
-  container.style.height = `${height}px`;
+    container.style.height = `${height}px`;
   }
 
   renderWall();

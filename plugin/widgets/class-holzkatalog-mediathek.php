@@ -22,6 +22,7 @@ class HOLZKATALOG_Mediathek
         ob_start();
 ?>
         <div class="hk-mediathek"
+         data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
          data-svgplaybutton="<?php
         echo esc_attr(wp_json_encode(
             get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])

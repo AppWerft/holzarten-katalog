@@ -2,7 +2,8 @@ export default function layoutVideos(
   videos,
   width,
   gap = 4,
-  targetHeight = 180
+  targetHeight = 180,
+  breakpoint
 ) {
   if (!videos.length || !width) return 0;
 
@@ -11,7 +12,7 @@ export default function layoutVideos(
   
   const rowCount = Math.min(
   n,
-  Math.max(1, Math.ceil(2500 / width))
+  Math.max(1, Math.ceil(breakpoint / width))
 );
 
   const rows = [];
