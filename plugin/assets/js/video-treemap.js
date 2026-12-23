@@ -1,4 +1,56 @@
 document.addEventListener("DOMContentLoaded", () => {
+  function layoutVideos(videos, width, gap = 4) {
+    const rows = [];
+    let row = [];
+    let rowRatio = 0;
+
+    // Videos nach Seitenverhältnis sortieren
+    const sorted = [...videos].sort((a, b) => b.ratio - a.ratio);
+
+    // Videos auf Zeilen verteilen
+    sorted.forEach((video) => {
+      const ratio = video.ratio || 1;
+
+      if (row.length && rowRatio + ratio > width / 180) {
+        rows.push(row);
+        row = [];
+        rowRatio = 0;
+      }
+
+      row.push(video);
+      rowRatio += ratio;
+    });
+
+    if (row.length) rows.push(row);
+
+    // Höhe jeder Zeile so bestimmen, dass sie die Breite ausfüllt
+    let top = 0;
+
+    rows.forEach((row) => {
+      const availableWidth = width - gap * (row.length - 1);
+      const totalRatio = row.reduce((sum, video) => sum + video.ratio, 0);
+      const height = availableWidth / totalRatio;
+
+      let left = 0;
+
+      row.forEach((video) => {
+        const itemWidth = height * video.ratio;
+
+        Object.assign(video.element.style, {
+          left: `${left}px`,
+          top: `${top}px`,
+          width: `${itemWidth}px`,
+          height: `${height}px`,
+        });
+
+        left += itemWidth + gap;
+      });
+
+      top += height + gap;
+    });
+
+    return top - gap;
+  }
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
 
@@ -12,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
       width: parseFloat(v.dataset.width),
       height: parseFloat(v.dataset.height),
       ratio: parseFloat(v.dataset.width) / parseFloat(v.dataset.height),
-      value: 1
+      value: 1,
     });
   });
 
@@ -20,7 +72,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const settings = {
     columns: 5,
-    gap: 4
+    gap: 4,
   };
 
   // Mosaik-Container
@@ -39,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     Object.assign(item.style, {
       position: "absolute",
-      overflow: "hidden"
+      overflow: "hidden",
     });
 
     const poster = document.createElement("img");
@@ -51,7 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
       display: "block",
       width: "100%",
       height: "100%",
-      objectFit: "cover"
+      objectFit: "cover",
     });
 
     item.appendChild(poster);
@@ -61,13 +113,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // D3-Treemap
-  const root = d3.hierarchy({
-    children: videos
-  })
-  .sum(d => d.value)
-  .sort((a, b) => b.value - a.value);
+  const root = d3
+    .hierarchy({
+      children: videos,
+    })
+    .sum((d) => d.value)
+    .sort((a, b) => b.value - a.value);
 
-  const treemap = d3.treemap()
+  const treemap = d3
+    .treemap()
     .tile(d3.treemapSquarify)
     .paddingInner(settings.gap)
     .round(true);
@@ -76,26 +130,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const width = wall.clientWidth;
     if (!width) return;
 
-    const columns = Math.min(settings.columns, videos.length);
-    const rows = Math.ceil(videos.length / columns);
-
-    const tileSize = width / columns;
-    const height = rows * tileSize;
-
+    const height = layoutVideos(videos, width, settings.gap);
     wall.style.height = `${height}px`;
-
-    treemap.size([width, height])(root);
-
-    root.leaves().forEach((leaf) => {
-      const item = leaf.data.element;
-
-      Object.assign(item.style, {
-        left: `${leaf.x0}px`,
-        top: `${leaf.y0}px`,
-        width: `${leaf.x1 - leaf.x0}px`,
-        height: `${leaf.y1 - leaf.y0}px`
-      });
-    });
   }
 
   renderWall();
