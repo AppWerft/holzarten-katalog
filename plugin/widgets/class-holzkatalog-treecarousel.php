@@ -67,9 +67,8 @@ public static function shortcode(array $atts): string
         wp_enqueue_script_module(
             'hk-tree-carousel',
             HOLZKATALOG_PLUGIN_URL . 'assets/js/hk-tree-carousel.js',
-            [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-            HOLZKATALOG_VERSION,
-            
+            [],
+            HOLZKATALOG_VERSION,          
         );
 
         ob_start();
