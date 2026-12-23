@@ -1,3 +1,4 @@
+console.log('hk-makingof-player imports HolzPlayer');
 import HolzPlayer from './modules/makingofplayer.js'
 
 document.addEventListener("DOMContentLoaded", () => {

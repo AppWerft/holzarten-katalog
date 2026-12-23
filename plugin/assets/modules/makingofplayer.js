@@ -1,3 +1,4 @@
+console.log('HolzVideoplayer imports playbutton-generator ');
 import PlaybuttonGenerator from "./playbutton-generator.js";
 
 export default class HolzVideoplayer {
