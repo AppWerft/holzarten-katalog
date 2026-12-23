@@ -139,11 +139,10 @@ class HOLZKATALOG_MakingOf
                     return array_merge($data, $player_config);
                 }
             );
-            add_filter(
+            add_filter( // kommt nicht in JS an
                 'script_module_data_' . $editor_module_id,
                 static function (array $data) use ($player_config): array {
-                    error_log('MakingOf Modul-Datenfilter ausgeführt');
-
+                    error_log('MakingOf Modul-Datenfilter ausgeführt (EDITOR)');
                     return array_merge($data, $player_config);
                 }
             );
