@@ -1,5 +1,5 @@
 import layoutVideos from "./modules/layoutvideos.js";
-import { createPlaybuttonSVG } from "./modules/playbutton-svg.js";
+import { createPlaybuttonSVG } from "./modules/playbutton-generator-svg.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
