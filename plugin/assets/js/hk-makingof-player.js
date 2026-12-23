@@ -4,13 +4,6 @@ const elements = [
     )
 ];
 
-console.log(
-    "WordPress-Modul-Datenelemente:",
-    elements.map(el => ({
-        id: el.id,
-        content: el.textContent
-    }))
-);
 import HolzPlayer from './modules/makingofplayer.js'
 const dataElement = document.getElementById(
     'wp-script-module-data-hk-makingof-player'
@@ -26,7 +19,6 @@ if (dataElement instanceof HTMLScriptElement) {
     }
 }
 
-console.log('hkMakingOf:', hkMakingOf);
 
 
 document.addEventListener("DOMContentLoaded", () => {
