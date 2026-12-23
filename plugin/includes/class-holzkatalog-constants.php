@@ -173,7 +173,9 @@ final class HOLZKATALOG_JS
     public const HK_MAKING_OF_PLAYER = 'assets/js/hk-makingof-player.js';
     public const HK_MAKING_OF_EDITOR = 'assets/js/hk-makingof-editor.js';
     public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
-     public const COLORPICKER = 'assets/vendor/jscolor.js';
+    public const COLORPICKER = 'assets/vendor/jscolor.js';
+    public const GEOJSON_GEMEINDEN = 'data/gemeinden.json';
+    
  }
 
 final class HOLZKATALOG_CSS
@@ -197,12 +199,12 @@ final class HOLZKATALOG_ENQUEUE
 {
     private static function getCSS(string $handle): string
     {
-        return HOLZKATALOG_PLUGIN_URL . 'assets/css/' . $handle . '.css';
+        return HOLZKATALOG_PLUGIN_PATH . 'assets/css/' . $handle . '.css';
     }
 
     private static function getJS(string $handle): string
     {
-        return HOLZKATALOG_PLUGIN_URL . 'assets/js/' . $handle . '.js';
+        return HOLZKATALOG_PLUGIN_PATH . 'assets/js/' . $handle . '.js';
     }
 
     public static function add(
