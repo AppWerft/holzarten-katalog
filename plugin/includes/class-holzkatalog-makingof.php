@@ -785,9 +785,15 @@ class HOLZKATALOG_MakingOf
         }
 
         wp_safe_redirect(
-            admin_url('admin.php?page=hk_settings_making_of&saved=1')
+            add_query_arg(
+                [
+                    'page'  => 'hk_kataloge',
+                    'tab'   => 'videos',
+                    'saved' => 1,
+                ],
+                admin_url('admin.php')
+            ) . '#videos'
         );
-
         exit;
     }
 
