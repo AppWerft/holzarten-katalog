@@ -8,8 +8,12 @@ export default function layoutVideos(
 
   const n = videos.length;
 
-  // Vorläufig drei Zeilen, höchstens so viele wie Videos
-  const rowCount = Math.min(3, n);
+  
+  const rowCount = Math.min(
+  n,
+  Math.max(1, Math.ceil(900 / width))
+);
+
   const rows = [];
 
   let start = 0;
