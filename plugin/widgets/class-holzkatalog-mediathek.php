@@ -64,8 +64,6 @@ class HOLZKATALOG_Mediathek
             'showPlayButton' => true,
         ];
         
-    //assets/js/playbutton-generator:1  Failed to load resource: the server responded with a status of 404 (Not Found)
-        error_log('wp_enqueue_script_module ' .HOLZKATALOG_JS::HK_MAKING_OF_PLAYER );
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
@@ -80,6 +78,9 @@ class HOLZKATALOG_Mediathek
                 'svgplaybutton' => $player_config
             ]
         );
+        error_log('wp_enqueue_script_module ' .HOLZKATALOG_JS::HK_MAKING_OF_PLAYER );
+         error_log('wp_localize_script ' . print_r($player_config,true) );
+       
         
     }
 }
