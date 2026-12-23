@@ -443,8 +443,6 @@ export class PlaybuttonGenerator {
                 width="${svgSize}"
                 height="${svgSize}"
             >
-                ${this.getStyles()}
-
                 ${getFüllkreis()}
                 ${getRingHitArea()}
                 ${getAußenring()}
