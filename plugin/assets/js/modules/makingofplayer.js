@@ -179,6 +179,7 @@ export default class HolzVideoplayer {
       this.enablePlaybutton();
     } else {
       this.wrapper.style.display = "none";
+      if (this.video)
       this.video.style.display = "block";
     }
   }
