@@ -218,6 +218,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
   function updatePreview() {
+    console.log("=== Making-of Vorschau ===");
+    console.log("Provider:", providerSelect.value);
+    console.log("Video URL:", previewContainer?.dataset.videoUrl);
+    console.log("Poster URL:", previewContainer?.dataset.posterUrl);
+    console.log("Video-Objekt-URL:", videoObjectUrl);
+    console.log("createMakingOfPlayer:", typeof createMakingOfPlayer);
+
     const providername = providerSelect.value;
     const url = videoUrlInput?.value.trim() || "";
 
