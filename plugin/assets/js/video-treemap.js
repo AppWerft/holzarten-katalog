@@ -1,5 +1,6 @@
 import layoutVideos from "./modules/layoutvideos.js";
 import { createPlaybuttonSVG } from "./modules/playbutton-generator-svg.js";
+import HolzVideoplayer from "./makingofplayer.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
@@ -8,7 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     container.dataset.svgplaybutton || "{}",
   );
   const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2500;
- 
+
   const videos = [];
 
   container.querySelectorAll(".hk-mediathek-item").forEach((item) => {
@@ -25,7 +26,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Artikel zunächst von bisherigen Player-Inhalten befreien
     preview.replaceChildren();
+    preview.addEventListener("click", () => {
+      const player = new HolzVideoplayer(
+        video.video_url,
+        video.poster_url,
+        svgPlaybuttonSettings,
+      );
 
+      preview.replaceChildren(player.element);
+
+      if (player.video) {
+        player.video.style.display = "block";
+        player.wrapper.style.display = "none";
+
+        player.video.play().catch((error) => {
+          console.warn("Video konnte nicht gestartet werden:", error);
+        });
+      }
+    });
     // Ausschließlich das Poster erzeugen
     const poster = document.createElement("img");
     poster.className = "hk-video-poster";
@@ -69,7 +87,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Zielhöhe abhängig von der verfügbaren Breite
     const targetHeight = Math.max(110, Math.min(180, width / 5));
 
-    const height = layoutVideos(videos, width, settings.gap, targetHeight,breakpoint);
+    const height = layoutVideos(
+      videos,
+      width,
+      settings.gap,
+      targetHeight,
+      breakpoint,
+    );
 
     container.style.height = `${height}px`;
   }
