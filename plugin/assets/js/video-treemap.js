@@ -1,61 +1,7 @@
+import layoutVideos from "./modules/layoutvideos";
+
+
 document.addEventListener("DOMContentLoaded", () => {
- function layoutVideos(videos, width, gap = 4, targetHeight = 180) {
-  const rows = [];
-  let row = [];
-  let ratioSum = 0;
-
-  // Videos zunächst in ihrer ursprünglichen Reihenfolge verteilen
-  videos.forEach(video => {
-    const ratio = video.ratio || 1;
-
-    const currentHeight =
-      (width - gap * Math.max(0, row.length - 1)) /
-      (ratioSum || 1);
-
-    const nextHeight =
-      (width - gap * row.length) /
-      (ratioSum + ratio);
-
-    if (row.length && currentHeight < targetHeight * 1.15 &&
-        nextHeight < targetHeight * 0.85) {
-      rows.push(row);
-      row = [];
-      ratioSum = 0;
-    }
-
-    row.push(video);
-    ratioSum += ratio;
-  });
-
-  if (row.length) rows.push(row);
-
-  let top = 0;
-
-  rows.forEach((row, index) => {
-    const availableWidth = width - gap * (row.length - 1);
-    const totalRatio = row.reduce((sum, video) => sum + video.ratio, 0);
-    const height = availableWidth / totalRatio;
-
-    let left = 0;
-
-    row.forEach(video => {
-      const itemWidth = height * video.ratio;
-
-      Object.assign(video.element.style, {
-        left: `${left}px`,
-        top: `${top}px`,
-        width: `${itemWidth}px`,
-        height: `${height}px`
-      });
-
-      left += itemWidth + gap;
-    });
-
-    top += height + gap;
-  });
-
-  return top - gap;
-}
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
 
@@ -76,8 +22,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!videos.length) return;
 
   const settings = {
-    columns: 5,
     gap: 4,
+  targetHeight: 180,
   };
 
   // Mosaik-Container
@@ -135,7 +81,13 @@ document.addEventListener("DOMContentLoaded", () => {
     const width = wall.clientWidth;
     if (!width) return;
 
-    const height = layoutVideos(videos, width, settings.gap);
+    const height = layoutVideos(
+      videos,
+      width,
+      settings.gap,
+      settings.targetHeight,
+    );
+
     wall.style.height = `${height}px`;
   }
 
