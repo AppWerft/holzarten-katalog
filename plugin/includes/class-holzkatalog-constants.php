@@ -87,7 +87,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const RELATED = 'wc-related';
     public const PRODUCT_DETAILS = 'product-details';
     public const FUNDORTKARTE = 'holzkat-fundortkarte';
-    public const VIDEOPLAYER = 'makingofplayer';
+    
     public const MAKINGOF_PLAYER = 'hk-makingof-player';
     public const MAKINGOF_EDITOR = 'hk-makingof-editor';
     public const FRONTEND = 'hk-frontend';
@@ -170,20 +170,10 @@ final class HOLZKATALOG_JS
     public const GEOPOSITION_MAP = 'assets/js/geoposition-map.js';
     public const HK_ORIGIN_MAP = 'assets/js/hk-origin-map.js';
     public const RELATED = 'assets/js/hk-related.js';
-   // public const MAKINGOFPLAYER = 'assets/js/makingofplayer.js';
     public const HK_MAKING_OF_PLAYER = 'assets/js/hk-makingof-player.js';
     public const HK_MAKING_OF_EDITOR = 'assets/js/hk-makingof-editor.js';
     public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
-   // public const PLAYBUTTONGENERATOR = 'assets/js/playbutton-generator.js';
-    public const COLORPICKER = 'assets/vendor/jscolor.js';
-   
-    // noch nicht genutzt:
-    public const FRONTEND_KATALOG = 'assets/js/frontend-katalog.js';
-    public const FRONTEND = 'assets/js/hk-frontend.js';
-    public const MAPPINGLAYER = 'assets/js/map-pinglayer.js';
-    public const GEOJSONENDPOINTGEMEINDEN = HOLZKATALOG_PLUGIN_PATH . 'data/gemeinden.json';
-   
-}
+ }
 
 final class HOLZKATALOG_CSS
 {

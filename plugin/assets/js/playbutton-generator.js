@@ -91,7 +91,7 @@ export class PlaybuttonGenerator {
       }
       this.activeColorOption = element.dataset.colorPart;
       // Walking Ants
-      this.updateSelection(element);
+     
       // Farbpicker
       const color = this.options[this.activeColorOption];
       this.colorInput.jscolor.fromString(color || "#ffffff");
@@ -240,35 +240,6 @@ export class PlaybuttonGenerator {
     colorInput.style.border = "0";
 
     return colorInput;
-  }
-
-  // --------------------------------------------------
-  // Walking Ants
-  // --------------------------------------------------
-
-  updateSelection(element = null) {
-    
-  }
-
-  getStyles() {
-    return `
-            <style>
-                @keyframes hk-walking-ants {
-                    to {
-                        stroke-dashoffset: -20;
-                    }
-                }
-
-                .hk-selection {
-                    fill: none !important;
-                    stroke: #ffffff !important;
-                    stroke-width: 2;
-                    stroke-dasharray: 6 4;
-                    animation: hk-walking-ants 0.5s linear infinite;
-                    pointer-events: none;
-                }
-            </style>
-        `;
   }
 
   // --------------------------------------------------
