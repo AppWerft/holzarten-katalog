@@ -1,5 +1,5 @@
 import layoutVideos from "./modules/layoutvideos.js";
-import PlaybuttonGenerator from "./modules/playbutton-generator";
+//import PlaybuttonGenerator from "./modules/playbutton-generator";
 
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
