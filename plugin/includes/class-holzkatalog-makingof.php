@@ -63,7 +63,7 @@ class HOLZKATALOG_MakingOf
 
 
     public function render()
-    {
+    {   error_log('|||| HOLZKATALO_MakingOf::render');
         // Colorpicker
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
