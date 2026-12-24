@@ -2,9 +2,10 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
 $video_id = $product->get_meta('_hk_making_of_id');
 if (!$video_id) {
-    print('keine ProduktID');
+    
     return;
 }
 $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
