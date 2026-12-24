@@ -12,12 +12,21 @@ $watermark_defaults = [
     'y'       => 85,
 ];
 
+
+
+
+
 $watermark_config = wp_parse_args(
     get_option(HOLZKATALOG_OPTIONS::WATERMARK, []),
     $watermark_defaults
 );
 
 ?>
+
+<div class="hk-config-editor">
+    <h3>Bearbeitung des Abspielknopfes</h3>
+    <div id="playbutton-preview"></div>
+</div>
 
 <div class="hk-config-editor">
     <h3>Bearbeitung des Watermarks im Video</h3>
