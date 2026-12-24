@@ -5,8 +5,6 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
-   
-   
     <form method="post" action="options.php">
         <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::FUNDORTE); ?>
         <fieldset class="hk-settings-section">

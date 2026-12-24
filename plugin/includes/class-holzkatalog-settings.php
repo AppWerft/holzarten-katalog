@@ -28,6 +28,7 @@ class HOLZKATALOG_Settings
     {
         error_log('add_menu in SETTINGS');
         // Einstellungen Holzfundorte
+        /*
         add_submenu_page(
             'holzarten-katalog',             // Slug der übergeordneten Admin-Menüseite, unter der das Untermenü erscheint.
             'Holzfundorteanzeige',                   // Seitentitel: Wird im Browser bzw. als Titel der Admin-Seite verwendet.
@@ -37,7 +38,7 @@ class HOLZKATALOG_Settings
             [self::class, 'render_fundortanzeige'],  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
             HOLZKATALOG_SUBMENU::HOLZFUNDORTE_ANZEIGE
         );
-        /*
+        
         add_submenu_page(
             'holzarten-katalog',
             'Fundortliste',
@@ -256,6 +257,7 @@ class HOLZKATALOG_Settings
         HOLZKATALOG_Fundorte::delete($id);
 
         // Zurück zur Fundortliste
+
         wp_safe_redirect(
             admin_url('admin.php?page=hk_settings_fundorte&deleted=1')
         );
