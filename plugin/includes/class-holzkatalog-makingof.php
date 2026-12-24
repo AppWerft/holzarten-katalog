@@ -105,11 +105,12 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_VERSION,
 
             );
-           
+            
             wp_localize_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 'hkMakingOf',
                 [
+                    'watermark' => $watermarkSettings,
                     'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
                     'ajaxUrl'       => admin_url('admin-ajax.php'),
                     'nonce'         => wp_create_nonce('hk_widget_options'),
