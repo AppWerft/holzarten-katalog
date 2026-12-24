@@ -198,7 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
     saveButton.textContent = "Speichere ...";
 
     const body = new URLSearchParams({
-      action: "hk_widget_options",
+      action: "hk_watermark_options",
       nonce: configData.nonce,
       widget: "watermark",
       options: JSON.stringify(config),

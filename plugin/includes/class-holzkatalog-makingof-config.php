@@ -19,13 +19,81 @@ class HOLZKATALOG_MakingOf_Config
         //   add_action('admin_post_hk_delete_making_of', [$this, 'handle_delete']);
         // Endpunkt für Playbuttongenerator:
         add_action(
-            'wp_ajax_hk_widget_options',
-            [$this, 'ajax_widget_options']
+            'wp_ajax_hk_watermark_options',
+            [$this, 'ajax_watermark_options']
         );
     }
 
 
+    public function ajax_watermark_options()
+    {
+        check_ajax_referer('hk_widget_options', 'nonce');
 
+        if (!current_user_can('manage_woocommerce')) {
+            wp_send_json_error('Keine Berechtigung', 403);
+        }
+
+        $option_name = HOLZKATALOG_OPTIONS::WATERMARK;
+
+        $defaults = [
+            'url'     => HOLZKATALOG_PLUGIN_PATH . 'assets/images/mike.webp',
+            'width'   => 15,
+            'opacity' => 0.7,
+            'x'       => 85,
+            'y'       => 85,
+        ];
+
+        // GET: Konfiguration laden
+        if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+            $options = wp_parse_args(
+                get_option($option_name, []),
+                $defaults
+            );
+
+            wp_send_json_success($options);
+        }
+
+        // POST: Konfiguration speichern
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            $options = json_decode(
+                wp_unslash($_POST['options'] ?? ''),
+                true
+            );
+
+            if (!is_array($options)) {
+                wp_send_json_error('Ungültige JSON-Konfiguration', 400);
+            }
+
+            $options = [
+                'url' => esc_url_raw(
+                    $options['url'] ?? $defaults['url']
+                ),
+                'width' => max(
+                    1,
+                    min(50, (float) ($options['width'] ?? $defaults['width']))
+                ),
+                'opacity' => max(
+                    0,
+                    min(1, (float) ($options['opacity'] ?? $defaults['opacity']))
+                ),
+                'x' => max(
+                    0,
+                    min(100, (float) ($options['x'] ?? $defaults['x']))
+                ),
+                'y' => max(
+                    0,
+                    min(100, (float) ($options['y'] ?? $defaults['y']))
+                ),
+            ];
+
+            update_option($option_name, $options);
+
+            wp_send_json_success($options);
+        }
+
+        wp_send_json_error('Ungültige HTTP-Methode', 405);
+    }
     public function add_menu() {}
 
 
