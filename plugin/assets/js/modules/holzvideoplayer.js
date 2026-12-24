@@ -116,7 +116,7 @@ export default class HolzVideoplayer {
                   right: 3%;
                   bottom: 0;
                   z-index: 12;
-                  width: 15%;
+                  width: 10%;
                   max-width: 100px;
                   opacity: 0.65;
                   pointer-events: none;
