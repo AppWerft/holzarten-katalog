@@ -107,8 +107,7 @@ document.addEventListener("DOMContentLoaded", () => {
     function update() {
       config[key] = Number(slider.value) / factor;
 
-      value.textContent = `${slider.value}${key === "opacity" ? " %" : " %"}`;
-
+      value.textContent = `${slider.value} %`;
       updatePreview();
       notifyChange();
     }
@@ -193,13 +192,18 @@ document.addEventListener("DOMContentLoaded", () => {
   saveButton.textContent = "Watermark speichern";
 
   saveButton.addEventListener("click", async () => {
+    console.log("Watermark-Konfiguration:", JSON.stringify(config, null, 2));
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Speichere ...";
+
     const body = new URLSearchParams({
       action: "hk_widget_options",
       nonce: configData.nonce,
       widget: "watermark",
       options: JSON.stringify(config),
     });
-console.log("Watermark-Konfiguration:", config);
+
     try {
       const response = await fetch(configData.ajaxUrl, {
         method: "POST",
@@ -219,6 +223,8 @@ console.log("Watermark-Konfiguration:", config);
     } catch (error) {
       console.error(error);
       saveButton.textContent = "Fehler beim Speichern";
+    } finally {
+      saveButton.disabled = false;
     }
   });
 
