@@ -31,18 +31,15 @@ class HOLZKATALOG_Menu
             'title' => 'Darstellungen',
             'position' => 2,
             'tabs' => [
-                'holz' => [
-                    'title' => 'Holz',
-                    'callback' => 'render_holz_darstellung',
-                ],
-                'fundorte' => [
-                    'title' => 'Fundorte',
-                    'callback' => 'render_fundorte_darstellung',
-                ],
                 'videoplayer' => [
                     'title' => 'Videoplayer',
                     'callback' => 'render_video_darstellung',
                 ],
+                'fundorte' => [
+                    'title' => 'Fundorte',
+                    'callback' => 'render_fundorte_darstellung',
+                ]
+                
             ],
         ],
     ];
