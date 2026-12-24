@@ -13,10 +13,10 @@ class HOLZKATALOG_MakingOf_Config
     }
     private function __construct()
     {
-   //     add_action('admin_menu', [$this, 'add_menu']);
-       
+        //     add_action('admin_menu', [$this, 'add_menu']);
+
         add_action('admin_init', [$this, 'save_player_settings']);
-     //   add_action('admin_post_hk_delete_making_of', [$this, 'handle_delete']);
+        //   add_action('admin_post_hk_delete_making_of', [$this, 'handle_delete']);
         // Endpunkt für Playbuttongenerator:
         add_action(
             'wp_ajax_hk_widget_options',
@@ -51,6 +51,8 @@ class HOLZKATALOG_MakingOf_Config
             'provider'       => 'self',
             'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'ajaxNonce' => wp_create_nonce('hk_widget_options'),
             'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
         ];
 
@@ -95,9 +97,9 @@ class HOLZKATALOG_MakingOf_Config
             }
         );
 
-       
 
-        
+
+
         include HOLZKATALOG_PLUGIN_DIR .
             'templates/backend/playbuttoneditor.php';
     }
