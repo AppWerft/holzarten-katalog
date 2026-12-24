@@ -5,7 +5,14 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
-    <form method="post" action="options.php">
+ 
+
+    <form
+    method="post"
+    action="<?php echo esc_url(
+        admin_url('options.php')
+    ); ?>#hk-tab-fundorte"
+>
         <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::FUNDORTE); ?>
         <fieldset class="hk-settings-section">
             <legend>Karteneinstellungen auf der öffentlichen Produktdetailseite</legend>
