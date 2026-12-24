@@ -1,10 +1,10 @@
-
 import PlaybuttonGenerator from "./playbutton-generator.js";
 
 export default class HolzVideoplayer {
   static stylesAdded = false;
 
   constructor(videoUrl, posterUrl, playbuttonsettings) {
+    this.watermarkUrl = '../../assets/images/mike.webp'
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
 
@@ -55,6 +55,15 @@ export default class HolzVideoplayer {
 
     this.setVideourl(videoUrl);
     this.setPosterurl(posterUrl);
+    this.watermark = document.createElement("div");
+    this.watermark.className = "hk-video-watermark";
+
+    const watermarkImage = document.createElement("img");
+    watermarkImage.src = this.watermarkUrl;
+    watermarkImage.alt = "";
+
+    this.watermark.appendChild(watermarkImage);
+    this.element.appendChild(this.watermark);
   }
 
   // --------------------------------------------------
@@ -133,7 +142,6 @@ export default class HolzVideoplayer {
         this.video.style.display = "block";
 
         this.video.play().catch((error) => {
-        
           this.wrapper.style.display = "block";
           this.video.style.display = "none";
         });
@@ -178,8 +186,7 @@ export default class HolzVideoplayer {
       this.enablePlaybutton();
     } else {
       this.wrapper.style.display = "none";
-      if (this.video)
-      this.video.style.display = "block";
+      if (this.video) this.video.style.display = "block";
     }
   }
 
@@ -189,8 +196,6 @@ export default class HolzVideoplayer {
 
   enablePlaybutton() {
     if (!this.playbutton.querySelector("svg")) {
-     
-
       return;
     }
 
