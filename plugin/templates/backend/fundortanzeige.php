@@ -11,7 +11,7 @@ if (!defined('ABSPATH')) {
     method="post"
     action="<?php echo esc_url(
         admin_url('options.php')
-    ); ?>#hk-tab-fundorte"
+    ); ?>#hk-tab-hk_darstellungen_fundorte"
 >
         <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::FUNDORTE); ?>
         <fieldset class="hk-settings-section">
