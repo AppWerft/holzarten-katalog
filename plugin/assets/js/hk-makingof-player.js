@@ -1,10 +1,5 @@
-const elements = [
-    ...document.querySelectorAll(
-        'script[id^="wp-script-module-data-"]'
-    )
-];
-
 import HolzPlayer from './modules/holzvideoplayer.js'
+
 const dataElement = document.getElementById(
     'wp-script-module-data-hk-makingof-player'
 );
@@ -14,15 +9,15 @@ let hkMakingOf = {};
 if (dataElement instanceof HTMLScriptElement) {
     try {
         hkMakingOf = JSON.parse(dataElement.textContent);
-        console.log(hkMakingOf)
+        console.log("Making-of Watermark:", hkMakingOf.watermark);
     } catch (error) {
         console.error('hkMakingOf: JSON konnte nicht gelesen werden', error);
     }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const selector =
-    ".hk-making-of-list-preview, .hk-making-of, .hk-mediathek-preview";
+ const selector =
+  ".hk-making-of-list-preview, .hk-making-of";
 
   document.querySelectorAll(selector).forEach((element) => {
     
