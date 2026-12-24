@@ -7,3 +7,5 @@ if (!defined('ABSPATH')) {
 ?>
 <h3>Bearbeitung des Abspielknopfes</h3>
 <div id="playbutton-preview"></div>
+<h3>Bearbeitung des Watermarks</h3>
+<div id="watermark-preview"></div>
