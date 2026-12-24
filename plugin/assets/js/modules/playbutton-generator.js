@@ -245,12 +245,13 @@ export class PlaybuttonGenerator {
   // --------------------------------------------------
 
   async load() {
+    if (!this.widget) return
     const params = new URLSearchParams({
       action: "hk_widget_options",
       nonce: this.nonce,
       widget: this.widget,
     });
-    console.log(this.nonce,this.widget)
+   
     const url = `${this.ajaxUrl}?${params}`;
     const response = await fetch(url);
     const result = await response.json();
