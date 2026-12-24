@@ -85,8 +85,8 @@ if (!defined('ABSPATH')) {
                         </span>
                     </td>
                 </tr>
-<!--
-                <tr>
+
+                <tr hidden>
                     <th scope="row">
                         <label for="hk-map-width">
                             Kartenbreite
@@ -107,7 +107,7 @@ if (!defined('ABSPATH')) {
                     </td>
                 </tr>
 
-                <tr>
+                <tr hidden>
                     <th scope="row">
                         <label for="hk-map-radius">
                             Eckenradius
@@ -128,7 +128,7 @@ if (!defined('ABSPATH')) {
                     </td>
                 </tr>
                             
-                <tr>
+                <tr hidden>
                     <th scope="row">
                         <label for="hk-map-position">
                             Ausrichtung
@@ -159,7 +159,7 @@ if (!defined('ABSPATH')) {
                         </select>
                     </td>
                 </tr>
-                            -->
+                            
                 <tr>
                     <th scope="row">
                         <label for="hk-map-priority">
@@ -202,8 +202,8 @@ if (!defined('ABSPATH')) {
                         </p>
                     </td>
                 </tr>
-                <!--
-                <tr>
+                
+                <tr hidden>
                     <th scope="row">
                         <label for="hk-map-allowzoom">
                             Karte ist zoombar
@@ -220,7 +220,7 @@ if (!defined('ABSPATH')) {
                             ); ?>>
                     </td>
                 </tr>
-                <tr>
+                <tr hidden>
                     <th scope="row">
                         <label for="hk-map-allowzoom">
                             Karte ist verschieblich
@@ -236,7 +236,7 @@ if (!defined('ABSPATH')) {
                                 !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])
                             ); ?>>
                     </td>
-                </tr>-->
+                   </tr>
                 <tr>
                     <th scope="row">
                         <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>">
