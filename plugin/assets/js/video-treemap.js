@@ -6,6 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
+  console.log(container.dataset)
   const svgPlaybuttonSettings = JSON.parse(
     container.dataset.svgplaybutton || "{}",
   );
