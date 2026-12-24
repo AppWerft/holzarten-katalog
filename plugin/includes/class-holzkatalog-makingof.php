@@ -84,7 +84,7 @@ class HOLZKATALOG_MakingOf
             'provider'       => 'self',
             'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
-            'watermark'=> HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
+            'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
         ];
 
         $edit_id = sanitize_text_field(
@@ -116,7 +116,7 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 'hkMakingOf',
                 $hkMakingOf
-                );
+            );
 
             // Player-Modul für die Videovorschau
             wp_enqueue_script_module(
@@ -153,12 +153,12 @@ class HOLZKATALOG_MakingOf
                 }
             );
             add_filter( // kommt nicht in JS an
-            // hier liegt ein Problem!!
-                'wp_script_module_data_' . $editor_module_id,
+                // hier liegt ein Problem!!
+                'script_module_data_' . $editor_module_id,
                 static function (array $data) use ($player_config): array {
-                    // sichtbar im Log:
-                    error_log('MakingOf Modul-Datenfilter ausgeführt (EDITOR)');
-                    return array_merge($data, $player_config);
+                    $data = array_merge($data, $player_config);
+                    error_log('MakingOf Modul-Daten: ' . wp_json_encode($data));
+                    return $data;
                 }
             );
             error_log('//////  script_module_data_' . $editor_module_id);
