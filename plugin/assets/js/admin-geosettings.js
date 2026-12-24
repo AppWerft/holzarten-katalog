@@ -1,4 +1,5 @@
 console.log("EINBINDUNG: admin-geosettings");
+import * as L from "../vendor/leaflet/leaflet.esm.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   const STANDARDPOSITION = [50.912125, 11.493071];
