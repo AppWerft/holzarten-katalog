@@ -66,6 +66,8 @@ require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-storage.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-catalog.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-producteditor.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-makingof.php';
+require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-makingof-config.php';
+
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-woocommerce.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-settings.php';
 require_once HOLZKATALOG_PLUGIN_DIR . 'includes/class-holzkatalog-related-products.php';
@@ -158,6 +160,7 @@ add_action('woocommerce_loaded', function () {
     HOLZKATALOG_WooCommerce::instance();
     HOLZKATALOG_WC_Origin::instance();
     HOLZKATALOG_MakingOf::instance();
+    HOLZKATALOG_MakingOf_Config::instance();
 
 }, 20);
 
