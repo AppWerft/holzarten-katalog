@@ -82,9 +82,9 @@ class HOLZKATALOG_Menu
             57  // magic: after woocommerce! 
         );
         foreach ($this->menu as $slug => $settings) {
-          //  if ($slug === 'hk_darstellungen') {
-          //      continue;
-          //  }
+            //  if ($slug === 'hk_darstellungen') {
+            //      continue;
+            //  }
             add_submenu_page(
                 'holzarten-katalog',
                 $settings['title'],
@@ -245,30 +245,22 @@ class HOLZKATALOG_Menu
 
         </div>
         <script>
-    const page = <?php echo wp_json_encode($page); ?>;
+            document.addEventListener('DOMContentLoaded', () => {
+                const hash = window.location.hash.substring(1);
+                const firstTab = <?php echo wp_json_encode('hk-tab-' . $page . '_' . $first); ?>;
 
-    document.addEventListener('DOMContentLoaded', () => {
-        const hash = window.location.hash;
-        const tab = hash ? hash.substring(1) : 'holz';
+                const radio = document.getElementById(hash || firstTab);
 
-        const radio = document.getElementById(
-            `hk-tab-${page}_${tab}`
-        );
-
-        if (radio) {
-            radio.checked = true;
-        } else {
-            // Fallback: ersten Tab aktivieren
-            const firstTab = document.getElementById(
-                `hk-tab-${page}_holz`
-            );
-
-            if (firstTab) {
-                firstTab.checked = true;
-            }
-        }
-    });
-</script>
+                if (radio && radio.type === 'radio') {
+                    radio.checked = true;
+                } else {
+                    const fallback = document.getElementById(firstTab);
+                    if (fallback) {
+                        fallback.checked = true;
+                    }
+                }
+            });
+        </script>
 
 <?php
     }
@@ -288,7 +280,8 @@ class HOLZKATALOG_Menu
 
     private function render_holz_darstellung() {}
     private function render_fundorte_darstellung() {}
-    private function render_video_darstellung() {
+    private function render_video_darstellung()
+    {
         HOLZKATALOG_MakingOf_Config::instance()->render();
     }
 }
