@@ -22,12 +22,7 @@ class HOLZKATALOG_Mediathek
         ob_start();
 
 
-        $watermarkSettings = [
-            'url'      => HOLZKATALOG_PLUGIN_URL . 'assets/images/mike.webp',
-            'opacity'  => 0.7,
-            'width'    => '15%',
-            'position' => 'bottom-right',
-        ];
+       
 ?>
         <div class="hk-mediathek"
             data-breakpoint="<?php 
@@ -37,7 +32,7 @@ class HOLZKATALOG_Mediathek
                                     get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
                                 )); ?> 
             data-watermark="<?php 
-                    echo esc_attr(wp_json_encode($watermarkSettings)); ?>"
+                    echo esc_attr(wp_json_encode(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS)); ?>"
             >
 
             <?php foreach ($videos as $video) : ?>

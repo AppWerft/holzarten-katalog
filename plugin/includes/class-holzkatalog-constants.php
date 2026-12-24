@@ -154,6 +154,12 @@ final class HOLZKATALOG_OPTIONS
     public const ONLYAREA  = 'hk-map-onlyarea';
     public const MASKENFARBE  = 'hk-map-maskenfarbe';
     public const GEOJSON = 'geojsonendpunkt';
+    public const WATERMARKSETTINGS = [
+            'url'      => HOLZKATALOG_PLUGIN_URL . 'assets/images/mike.webp',
+            'opacity'  => 0.7,
+            'width'    => '15%',
+            'position' => 'bottom-right',
+        ];
 }
 
 final class HOLZKATALOG_JS

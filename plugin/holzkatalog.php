@@ -172,9 +172,3 @@ function hk_sanitize_hex_color($color)
         : null;
 }
 
-$watermarkSettings = [
-            'url'      => HOLZKATALOG_PLUGIN_URL . 'assets/images/mike.webp',
-            'opacity'  => 0.7,
-            'width'    => '15%',
-            'position' => 'bottom-right',
-        ];
