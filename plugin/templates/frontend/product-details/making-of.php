@@ -4,8 +4,7 @@ if (!defined('ABSPATH')) {
 }
 
 $video_id = $product->get_meta('_hk_making_of_id');
-if (!$video_id) {
-    
+if (!$video_id) {   
     return;
 }
 $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
@@ -35,7 +34,7 @@ wp_localize_script(
 
 );
 ?>
-<div class="hk-making-of-wrapper">
+XXX<div class="hk-making-of-wrapper">
     <?php if ($provider === 'self') : ?>
         <div class="hk-video-preview" style="margin:50px 0 20px 0">
             <?php if (!empty($video['thumbnail'])) : ?>
