@@ -116,6 +116,7 @@ class HOLZKATALOG_MakingOf
                     'nonce'         => wp_create_nonce('hk_widget_options'),
                 ]
             );
+            print_r($watermarkSettings);
             // Player-Modul für die Videovorschau
             wp_enqueue_script_module(
                 $player_module_id,
