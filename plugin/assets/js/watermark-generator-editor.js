@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
   container.append(preview, controls);
   const saveButton = document.createElement("button");
   saveButton.type = "button";
-  saveButton.className = "submit";
+  saveButton.className = "button-primary";
   
   saveButton.textContent = "Watermark speichern";
 
