@@ -190,7 +190,7 @@ class HOLZKATALOG_Menu
         // Normale Menü- und Tab-Ausgabe
         HOLZKATALOG_Adminheader::render(
             $this->menu[$page]['title'],
-            'Hier können die Daten, die den Shop anreichern, eingepflegt werden'
+            'Hier kann das Erscheinungsbild der zusätzlichen Inhaltelemente konfiguriert werden.'
         );
 
         $tabs = $this->menu[$page]['tabs'];
