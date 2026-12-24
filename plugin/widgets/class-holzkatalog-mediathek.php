@@ -25,13 +25,13 @@ class HOLZKATALOG_Mediathek
 
 ?>
         <div class="hk-mediathek"
-            data-breakpoint="<?php
-                                echo esc_attr($atts['breakpoint']); ?>"
+            data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
             data-svgplaybutton="<?php
                                 echo esc_attr(wp_json_encode(
                                     get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
-                                )); ?> 
-           data-watermark=" <?php
+                                ));
+                                ?>"
+            data-watermark="<?php
                             echo esc_attr(wp_json_encode(
                                 HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
                             ));
