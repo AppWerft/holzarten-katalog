@@ -13,7 +13,7 @@ $watermark_defaults = [
 ];
 
 $watermark_config = wp_parse_args(
-    get_option(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS, []),
+    get_option(HOLZKATALOG_OPTIONS::WATERMARK, []),
     $watermark_defaults
 );
 
