@@ -1,0 +1,16 @@
+.hk-video-watermark {
+    position: absolute;
+    right: 3%;
+    bottom: 3%;
+    z-index: 12;
+    width: 15%;
+    max-width: 120px;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.hk-video-watermark img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
