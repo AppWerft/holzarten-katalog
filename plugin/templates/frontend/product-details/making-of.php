@@ -20,14 +20,18 @@ wp_enqueue_script(
     HOLZKATALOG_VERSION,
     true
 );
+$hkMakingOf = [
+    'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
+    'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
+    'ajaxUrl'       => admin_url('admin-ajax.php'),
+    'nonce'         => wp_create_nonce('hk_widget_options'),
+];
+error_log(print_r($hkMakingOf,true));
 wp_localize_script(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
     'hkMakingOf',
-    [   'watermark' =>HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
-        'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
-        'ajaxUrl'       => admin_url('admin-ajax.php'),
-        'nonce'         => wp_create_nonce('hk_widget_options'),
-    ]
+    $hkMakingOf
+
 );
 ?>
 <div class="hk-making-of-wrapper">
@@ -66,6 +70,6 @@ wp_localize_script(
                 allowfullscreen
                 style="width:100%; max-width:100%; aspect-ratio:16/9; border:0;">
             </iframe>
-        <?php endif; 
+    <?php endif;
     endif; ?>
 </div>
