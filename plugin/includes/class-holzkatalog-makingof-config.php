@@ -52,7 +52,7 @@ class HOLZKATALOG_MakingOf_Config
             'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
             'ajaxUrl' => admin_url('admin-ajax.php'),
-            'ajaxNonce' => wp_create_nonce('hk_widget_options'),
+            'nonce' => wp_create_nonce('hk_widget_options'),
             'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
         ];
 
