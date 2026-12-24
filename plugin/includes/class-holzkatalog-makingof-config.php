@@ -64,6 +64,14 @@ class HOLZKATALOG_MakingOf_Config
 
         $player_module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER;
 
+        $watermark_module_id = HOLZKATALOG_SCRIPT_HANDLES::WATERMARK_EDITOR;
+        wp_enqueue_script_module(
+            $watermark_module_id,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::WATERMARK_EDITOR,
+            [],
+            HOLZKATALOG_VERSION
+        );
+
 
         wp_enqueue_script_module(
             $player_module_id,

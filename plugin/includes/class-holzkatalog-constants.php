@@ -96,6 +96,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
    
   
     public const MAPPINGLAYER = 'hk-map-pinglayer';
+    public const WATERMARK_EDITOR = 'watermark-generator-editor';
     
 }
 
@@ -183,7 +184,7 @@ final class HOLZKATALOG_JS
     public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
     public const COLORPICKER = 'assets/vendor/jscolor.js';
     public const GEOJSON_GEMEINDEN = 'data/gemeinden.json';
-    
+    public const WATERMARK_EDITOR = 'assets/js/watermark-generator-editor.js';
  }
 
 final class HOLZKATALOG_CSS
