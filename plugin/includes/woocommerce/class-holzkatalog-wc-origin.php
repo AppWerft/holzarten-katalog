@@ -326,7 +326,6 @@ class HOLZKATALOG_WC_Origin
         );
         
        
-        error_log(HOLZKATALOG_JS::MAPPINGLAYER. ' eingebunden' );
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
@@ -399,7 +398,7 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_OPTIONS::POSITION  => $settings[HOLZKATALOG_OPTIONS::POSITION],
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM],
-            HOLZKATALOG_OPTIONS::GEOJSON => HOLZKATALOG_JS::GEOJSONENDPOINTGEMEINDEN
+            HOLZKATALOG_OPTIONS::GEOJSON => HOLZKATALOG_JS::GEOJSON_GEMEINDEN
        
             ];
         $json = esc_attr(wp_json_encode($options));
