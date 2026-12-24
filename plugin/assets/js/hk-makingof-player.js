@@ -20,8 +20,6 @@ if (dataElement instanceof HTMLScriptElement) {
     }
 }
 
-
-
 document.addEventListener("DOMContentLoaded", () => {
   const selector =
     ".hk-making-of-list-preview, .hk-making-of, .hk-mediathek-preview";
@@ -41,6 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
       videoUrl,
       posterUrl,
       hkMakingOf?.svgplaybutton,
+      hkMakingOf?.watermark
     );
 
     element.appendChild(videoPlayer.element);
