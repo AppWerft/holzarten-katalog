@@ -199,7 +199,7 @@ document.addEventListener("DOMContentLoaded", () => {
       widget: "watermark",
       options: JSON.stringify(config),
     });
-
+console.log("Watermark-Konfiguration:", config);
     try {
       const response = await fetch(configData.ajaxUrl, {
         method: "POST",
