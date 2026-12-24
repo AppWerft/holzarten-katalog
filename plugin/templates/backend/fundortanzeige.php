@@ -85,7 +85,7 @@ if (!defined('ABSPATH')) {
                         </span>
                     </td>
                 </tr>
-
+<!--
                 <tr>
                     <th scope="row">
                         <label for="hk-map-width">
@@ -127,7 +127,7 @@ if (!defined('ABSPATH')) {
                         </span>
                     </td>
                 </tr>
-
+                            
                 <tr>
                     <th scope="row">
                         <label for="hk-map-position">
@@ -159,7 +159,7 @@ if (!defined('ABSPATH')) {
                         </select>
                     </td>
                 </tr>
-
+                            -->
                 <tr>
                     <th scope="row">
                         <label for="hk-map-priority">
