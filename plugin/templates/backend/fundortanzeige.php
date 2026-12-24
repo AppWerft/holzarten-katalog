@@ -202,6 +202,7 @@ if (!defined('ABSPATH')) {
                         </p>
                     </td>
                 </tr>
+                <!--
                 <tr>
                     <th scope="row">
                         <label for="hk-map-allowzoom">
@@ -235,7 +236,7 @@ if (!defined('ABSPATH')) {
                                 !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])
                             ); ?>>
                     </td>
-                </tr>
+                </tr>-->
                 <tr>
                     <th scope="row">
                         <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>">
