@@ -154,7 +154,7 @@ class HOLZKATALOG_MakingOf
             );
             add_filter( // kommt nicht in JS an
             // hier liegt ein Problem!!
-                'script_module_data_' . $editor_module_id,
+                'wp_script_module_data_' . $editor_module_id,
                 static function (array $data) use ($player_config): array {
                     // sichtbar im Log:
                     error_log('MakingOf Modul-Datenfilter ausgeführt (EDITOR)');
