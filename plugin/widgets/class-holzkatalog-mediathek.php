@@ -69,6 +69,7 @@ class HOLZKATALOG_Mediathek
             'videoUrl'       => '',
             'posterUrl'      => '',
             'provider'       => 'self',
+            'watermark'=> HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
             'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
         ];

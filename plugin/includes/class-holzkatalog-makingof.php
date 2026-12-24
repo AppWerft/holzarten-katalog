@@ -84,6 +84,7 @@ class HOLZKATALOG_MakingOf
             'provider'       => 'self',
             'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
+            'watermark'=> HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
         ];
 
         $edit_id = sanitize_text_field(
@@ -116,7 +117,7 @@ class HOLZKATALOG_MakingOf
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 'hkMakingOf',
                 $hkMakingOf
-            );
+                );
 
             // Player-Modul für die Videovorschau
             wp_enqueue_script_module(
