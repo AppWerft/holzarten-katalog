@@ -8,9 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const svgPlaybuttonSettings = JSON.parse(
     container.dataset.svgplaybutton || "{}",
   );
-  const watermarkSettings = JSON.parse(
-    container.dataset.watermark || "{}",
-  );
+  const watermarkSettings = JSON.parse(container.dataset.watermark || "{}");
+  console.log('watermarkSettings',watermarkSettings);
   const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2500;
 
   const videos = [];
@@ -34,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
         video.video_url,
         video.poster_url,
         svgPlaybuttonSettings,
-        watermarkSettings
+        watermarkSettings,
       );
 
       preview.replaceChildren(player.element);
