@@ -245,16 +245,30 @@ class HOLZKATALOG_Menu
 
         </div>
         <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                const hash = window.location.hash,
-                    tab = hash ? hash.substring(1) : 'holz',
-                    radio = document.getElementById(
-                        `hk-tab-hk_kataloge_${tab}`
-                    );
-                radio && (radio.checked = true);
-                
-            });
-        </script>
+    const page = <?php echo wp_json_encode($page); ?>;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const hash = window.location.hash;
+        const tab = hash ? hash.substring(1) : 'holz';
+
+        const radio = document.getElementById(
+            `hk-tab-${page}_${tab}`
+        );
+
+        if (radio) {
+            radio.checked = true;
+        } else {
+            // Fallback: ersten Tab aktivieren
+            const firstTab = document.getElementById(
+                `hk-tab-${page}_holz`
+            );
+
+            if (firstTab) {
+                firstTab.checked = true;
+            }
+        }
+    });
+</script>
 
 <?php
     }
