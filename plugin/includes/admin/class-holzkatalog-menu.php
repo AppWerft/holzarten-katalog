@@ -39,6 +39,10 @@ class HOLZKATALOG_Menu
                     'title' => 'Fundorte',
                     'callback' => 'render_fundorte_darstellung',
                 ],
+                'videoplayer' => [
+                    'title' => 'Videoplayer',
+                    'callback' => 'render_video_darstellung',
+                ],
             ],
         ],
     ];
@@ -270,4 +274,5 @@ class HOLZKATALOG_Menu
 
     private function render_holz_darstellung() {}
     private function render_fundorte_darstellung() {}
+    private function render_video_darstellung() {}
 }
