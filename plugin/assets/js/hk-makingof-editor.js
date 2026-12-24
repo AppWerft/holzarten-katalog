@@ -1,22 +1,22 @@
 import HolzPlayer from "./modules/holzvideoplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
 
-const elements = [
-    ...document.querySelectorAll('script[id^="wp-script-module-data-"]'),
-  ],
-  dataElement = document.getElementById(
-    "wp-script-module-data-hk-makingof-player",
-  );
-var hkMakingOf = {};
+let hkMakingOf = {};
+
+const dataElement = document.getElementById(
+    "wp-script-module-data-hk-makingof-player"
+);
 
 if (dataElement instanceof HTMLScriptElement) {
-  try {
-    hkMakingOf = JSON.parse(dataElement.textContent);
-  } catch (error) {
-    console.error("hkMakingOf: JSON konnte nicht gelesen werden", error);
-  }
+    try {
+        hkMakingOf = JSON.parse(dataElement.textContent || "{}");
+    } catch (error) {
+        console.error(
+            "hkMakingOf: JSON konnte nicht gelesen werden",
+            error
+        );
+    }
 }
-
 document.addEventListener("DOMContentLoaded", () => {
   const previewContainer = document.getElementById("hk-making-of-preview"),
     providerSelect = document.getElementById("hk_making_of_provider"),

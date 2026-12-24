@@ -112,7 +112,6 @@ class HOLZKATALOG_MakingOf
                 'ajaxUrl'       => admin_url('admin-ajax.php'),
                 'nonce'         => wp_create_nonce('hk_widget_options'),
             ];
-            error_log(print_r($hkMakingOf, true));
             wp_localize_script(
                 HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR,
                 'hkMakingOf',
@@ -154,6 +153,7 @@ class HOLZKATALOG_MakingOf
                 }
             );
             add_filter( // kommt nicht in JS an
+            // hier liegt ein Pronlem!!
                 'script_module_data_' . $editor_module_id,
                 static function (array $data) use ($player_config): array {
                     // sichtbar im Log:
