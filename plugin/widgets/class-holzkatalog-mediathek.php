@@ -104,10 +104,7 @@ class HOLZKATALOG_Mediathek
                         HOLZKATALOG_OPTIONS::PLAYBUTTON,
                         []
                     ),
-                    'watermark' => get_option(
-                        HOLZKATALOG_OPTIONS::WATERMARK,
-                        []
-                    ),
+                    'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
                 ]);
             }
         );
