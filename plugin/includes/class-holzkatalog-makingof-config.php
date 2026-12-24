@@ -82,7 +82,7 @@ class HOLZKATALOG_MakingOf_Config
                 return array_merge($data, $player_config);
             }
         );
-
+  $editor_module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_EDITOR;
         wp_enqueue_script_module(
             $editor_module_id,
             HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_MAKING_OF_EDITOR,
