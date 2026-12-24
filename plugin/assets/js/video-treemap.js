@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const svgPlaybuttonSettings = JSON.parse(
     container.dataset.svgplaybutton || "{}",
   );
+  console.log(container.dataset.watermark)
   const watermarkSettings = JSON.parse(container.dataset.watermark || "{}");
   console.log('watermarkSettings',watermarkSettings);
   const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2500;
