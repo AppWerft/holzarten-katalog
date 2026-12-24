@@ -18,7 +18,7 @@ class HOLZKATALOG_MakingOf_Config
     private function __construct()
     {
         add_action('admin_menu', [$this, 'add_menu']);
-        add_action('admin_init', [$this, 'save']);
+       
         add_action('admin_init', [$this, 'save_player_settings']);
         add_action('admin_post_hk_delete_making_of', [$this, 'handle_delete']);
         // Endpunkt für Playbuttongenerator:
