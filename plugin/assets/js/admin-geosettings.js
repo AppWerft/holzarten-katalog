@@ -1,9 +1,9 @@
 console.log("EINBINDUNG: admin-geosettings");
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
-import MapMaske from "./map-maske.js";
-import MapPingLayer from "./map-pinglayer.js";
-import MapMaskeCache from "./map-masken-cache.js";
+import { multiImageMarker } from "./multiimage-marker.js";
+import { multiImageMarkerEditor } from "./multiimage-marker-editor.js";
+
 
 
 document.addEventListener("DOMContentLoaded", function () {
