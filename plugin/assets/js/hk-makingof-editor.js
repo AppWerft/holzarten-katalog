@@ -327,6 +327,8 @@ document.addEventListener("DOMContentLoaded", () => {
         videoUrl,
         posterUrl,
         hkMakingOf.svgplaybutton,
+        hkMakingOf.watermark
+        
       );
 
       playerpreviewDiv.appendChild(videoPlayer.element);
@@ -357,8 +359,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const embed = getEmbedUrl(value, url);
-
+  //  const embed = getEmbedUrl(value, url);
+const embed = getEmbedUrl(providername, url);
     if (!embed) {
       clearPreview("Die Video-URL konnte nicht erkannt werden.");
       return;
