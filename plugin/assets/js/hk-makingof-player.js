@@ -4,7 +4,7 @@ const elements = [
     )
 ];
 
-import HolzPlayer from './modules/makingofplayer.js'
+import HolzPlayer from './modules/holzvideoplayer.js'
 const dataElement = document.getElementById(
     'wp-script-module-data-hk-makingof-player'
 );
