@@ -1,33 +1,189 @@
 document.addEventListener('DOMContentLoaded', () => {
+
     const container = document.getElementById('watermark-preview');
 
     if (!container) return;
 
-    // Flex-Wrapper
-    const wrapper = document.createElement('div');
-    wrapper.style.display = 'flex';
-    wrapper.style.alignItems = 'flex-start';
-    wrapper.style.gap = '20px';
+    // --------------------------------------------------
+    // Konfiguration laden
+    // --------------------------------------------------
 
-    container.appendChild(wrapper);
+    const defaults = {
+        url: container.dataset.watermarkimage || '',
+        width: 15,
+        opacity: 0.7,
+        x: 85,
+        y: 85
+    };
 
-    // Linke Seite: Vorschau
+    let config = {};
+
+    try {
+        config = {
+            ...defaults,
+            ...JSON.parse(container.dataset.config || '{}')
+        };
+    } catch (error) {
+        console.warn('Watermark-Konfiguration ungültig:', error);
+        config = { ...defaults };
+    }
+
+    // --------------------------------------------------
+    // Vorschau
+    // --------------------------------------------------
+
+    container.innerHTML = '';
+
+    container.style.display = 'flex';
+    container.style.gap = '24px';
+    container.style.alignItems = 'flex-start';
+
     const preview = document.createElement('div');
-    preview.style.position = 'relative';
-    preview.style.flex = '0 0 320px';
-    preview.style.width = '320px';
-    preview.style.height = '180px';
-   preview.style.backgroundImage = `url("${container.dataset['background']}")`;
-    preview.style.backgroundSize = 'cover';
-    preview.style.backgroundPosition = 'center';
-    preview.style.overflow = 'hidden';
 
-    wrapper.appendChild(preview);
+    Object.assign(preview.style, {
+        position: 'relative',
+        width: '480px',
+        maxWidth: '100%',
+        aspectRatio: '16 / 9',
+        overflow: 'hidden',
+        backgroundImage: `url("${container.dataset.background}")`,
+        backgroundSize: '100% 100%',
+        backgroundPosition: 'center',
+        border: '1px solid #aaa',
+        touchAction: 'none'
+    });
 
-    // Rechte Seite: Bedienelemente
+    const watermark = document.createElement('img');
+
+    watermark.src = config.url;
+    watermark.draggable = false;
+
+    Object.assign(watermark.style, {
+        position: 'absolute',
+        width: `${config.width}%`,
+        height: 'auto',
+        left: `${config.x}%`,
+        top: `${config.y}%`,
+        transform: 'translate(-50%, -50%)',
+        opacity: config.opacity,
+        cursor: 'move',
+        userSelect: 'none',
+        maxWidth: 'none'
+    });
+
+    preview.appendChild(watermark);
+
+    // --------------------------------------------------
+    // Einsteller
+    // --------------------------------------------------
+
     const controls = document.createElement('div');
-    controls.style.flex = '1';
-    controls.style.minWidth = '250px';
 
-    wrapper.appendChild(controls);
+    Object.assign(controls.style, {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '14px',
+        minWidth: '220px'
+    });
+
+    function addSlider(title, key, min, max, step, factor = 1) {
+
+        const wrapper = document.createElement('label');
+
+        const heading = document.createElement('div');
+        heading.textContent = title;
+
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = min;
+        slider.max = max;
+        slider.step = step;
+        slider.value = config[key] * factor;
+
+        const value = document.createElement('span');
+
+        function update() {
+            config[key] = Number(slider.value) / factor;
+
+            value.textContent = `${slider.value}${key === 'opacity' ? ' %' : ' %'}`;
+
+            updatePreview();
+            notifyChange();
+        }
+
+        slider.addEventListener('input', update);
+
+        wrapper.append(heading, slider, value);
+        controls.appendChild(wrapper);
+
+        update();
+    }
+
+    function updatePreview() {
+        watermark.style.width = `${config.width}%`;
+        watermark.style.opacity = config.opacity;
+        watermark.style.left = `${config.x}%`;
+        watermark.style.top = `${config.y}%`;
+    }
+
+    function notifyChange() {
+        container.dispatchEvent(
+            new CustomEvent('watermarkchange', {
+                detail: { ...config }
+            })
+        );
+    }
+
+    addSlider('Größe', 'width', 1, 50, 1);
+    addSlider('Deckkraft', 'opacity', 0, 100, 1, 100);
+    addSlider('Horizontal', 'x', 0, 100, 1);
+    addSlider('Vertikal', 'y', 0, 100, 1);
+
+    // --------------------------------------------------
+    // Drag & Drop
+    // --------------------------------------------------
+
+    let dragging = false;
+
+    watermark.addEventListener('pointerdown', event => {
+        event.preventDefault();
+
+        dragging = true;
+        watermark.setPointerCapture(event.pointerId);
+    });
+
+    watermark.addEventListener('pointermove', event => {
+
+        if (!dragging) return;
+
+        const rect = preview.getBoundingClientRect();
+
+        config.x = Math.max(
+            0,
+            Math.min(100, (event.clientX - rect.left) / rect.width * 100)
+        );
+
+        config.y = Math.max(
+            0,
+            Math.min(100, (event.clientY - rect.top) / rect.height * 100)
+        );
+
+        updatePreview();
+        notifyChange();
+    });
+
+    watermark.addEventListener('pointerup', () => {
+        dragging = false;
+    });
+
+    watermark.addEventListener('pointercancel', () => {
+        dragging = false;
+    });
+
+    // --------------------------------------------------
+    // Zusammenbauen
+    // --------------------------------------------------
+
+    container.append(preview, controls);
+
 });
