@@ -99,7 +99,7 @@ class HOLZKATALOG_MakingOf_Config
             }
         );
 
-        $items = self::get_all();
+       
 
         
         include HOLZKATALOG_PLUGIN_DIR .
