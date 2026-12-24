@@ -3,8 +3,8 @@ import PlaybuttonGenerator from "./playbutton-generator.js";
 export default class HolzVideoplayer {
   static stylesAdded = false;
 
-  constructor(videoUrl, posterUrl, playbuttonsettings) {
-    this.watermarkUrl = '../assets/images/mike.webp'
+  constructor(videoUrl, posterUrl, playbuttonsettings, watermarksettings) {
+    this.watermarkUrl = watermarksettings.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
 

@@ -20,15 +20,26 @@ class HOLZKATALOG_Mediathek
         }
         self::enqueue_assets();
         ob_start();
+
+
+        $watermarkSettings = [
+            'url'      => HOLZKATALOG_PLUGIN_URL . 'assets/images/mike.webp',
+            'opacity'  => 0.7,
+            'width'    => '15%',
+            'position' => 'bottom-right',
+        ];
 ?>
         <div class="hk-mediathek"
-         data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
-         data-svgplaybutton="<?php
-        echo esc_attr(wp_json_encode(
-            get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
-        ));
-    ?>">
-        >
+            data-breakpoint="<?php 
+                    echo esc_attr($atts['breakpoint']); ?>"
+            data-svgplaybutton="<?php
+                    echo esc_attr(wp_json_encode(
+                                    get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
+                                )); ?> 
+            data-watermark="<?php 
+                    echo esc_attr(wp_json_encode($watermarkSettings)); ?>"
+            >
+
             <?php foreach ($videos as $video) : ?>
                 <article class="hk-mediathek-item"
 

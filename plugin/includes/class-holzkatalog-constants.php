@@ -149,6 +149,8 @@ final class HOLZKATALOG_OPTIONS
     public const DETAIL_ORDER  = 'detail_order';
     public const RELATED_SETTINGS = 'hk_related_settings';
     public const PLAYBUTTON = 'hk_playbutton_options';
+    public const WATERMARK = 'hk_watermark_options';
+
     public const ONLYAREA  = 'hk-map-onlyarea';
     public const MASKENFARBE  = 'hk-map-maskenfarbe';
     public const GEOJSON = 'geojsonendpunkt';
