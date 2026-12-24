@@ -6,7 +6,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // --------------------------------------------------
   // Konfiguration laden
   // --------------------------------------------------
-
+  const configData = {
+    ajaxUrl: container.dataset.ajaxUrl,
+    nonce: container.dataset.nonce,
+    widget: container.dataset.widget,
+  };
   const defaults = {
     url: container.dataset.watermarkimage || "",
     width: 15,
@@ -185,7 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const saveButton = document.createElement("button");
   saveButton.type = "button";
   saveButton.className = "button-primary";
-  
+
   saveButton.textContent = "Watermark speichern";
 
   saveButton.addEventListener("click", async () => {
