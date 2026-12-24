@@ -274,5 +274,7 @@ class HOLZKATALOG_Menu
 
     private function render_holz_darstellung() {}
     private function render_fundorte_darstellung() {}
-    private function render_video_darstellung() {}
+    private function render_video_darstellung() {
+        HOLZKATALOG_MakingOf_Config::instance()->render();
+    }
 }
