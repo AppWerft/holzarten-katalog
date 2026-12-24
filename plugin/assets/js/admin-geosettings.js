@@ -1,9 +1,10 @@
 console.log("EINBINDUNG: admin-geosettings");
+import * as L from "../vendor/leaflet/leaflet.esm.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 import MapMaske from "./map-maske.js";
 import MapPingLayer from "./map-pinglayer.js";
 import MapMaskeCache from "./map-masken-cache.js";
-import * as L from "../vendor/leaflet/leaflet.esm.js";
+
 
 document.addEventListener("DOMContentLoaded", function () {
   const STANDARDPOSITION = [50.912125, 11.493071];
