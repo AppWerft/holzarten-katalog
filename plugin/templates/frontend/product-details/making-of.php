@@ -4,11 +4,12 @@ if (!defined('ABSPATH')) {
 }
 
 $video_id = $product->get_meta('_hk_making_of_id');
-print_r($video_id);
+
 if (!$video_id) {   
     return;
 }
 $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
+print_r($video);
 $provider = $video['provider'] ?? 'self';
 if (!$video || empty($video['url'])) {
     return;
