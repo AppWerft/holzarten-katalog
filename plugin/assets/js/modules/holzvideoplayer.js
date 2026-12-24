@@ -64,7 +64,7 @@ export default class HolzVideoplayer {
 
     this.watermark.appendChild(watermarkImage);
     this.element.appendChild(this.watermark);
-    console.log('Watermark hinzugefügt:  ' + this.watermarkUrl)
+    console.log("Watermark hinzugefügt:  " + this.watermarkUrl);
   }
 
   // --------------------------------------------------
@@ -111,6 +111,22 @@ export default class HolzVideoplayer {
                 pointer-events: none;
                 z-index: 11;
             }
+                .hk-video-watermark {
+    position: absolute;
+    right: 3%;
+    bottom: 3%;
+    z-index: 12;
+    width: 15%;
+    max-width: 120px;
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+.hk-video-watermark img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
         `;
 
     document.head.appendChild(style);
