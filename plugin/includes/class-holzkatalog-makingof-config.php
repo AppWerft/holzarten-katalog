@@ -32,7 +32,21 @@ class HOLZKATALOG_MakingOf_Config
     public function render()
     {
 
+        $player_settings = self::get_player_settings();
+        $watermark_config = self::get_watermark_config();
 
+        // Gemeinsame Konfiguration
+        $player_config = [
+            'logoUrl'        => HOLZKATALOG_PLUGIN_PATH . 'assets/images/',
+            'videoUrl'       => '',
+            'posterUrl'      => '',
+            'provider'       => 'self',
+            'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
+            'showPlayButton' => true,
+            'ajaxUrl'        => admin_url('admin-ajax.php'),
+            'nonce'          => wp_create_nonce('hk_widget_options'),
+            'watermark'      => $watermark_config,
+        ];
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::COLORPICKER,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::COLORPICKER,
@@ -109,9 +123,25 @@ class HOLZKATALOG_MakingOf_Config
             'templates/backend/playbuttoneditor.php';
         include HOLZKATALOG_PLUGIN_DIR .
             'templates/backend/watermarkeditor.php';
+    }
+    private static function get_watermark_defaults(): array
+    {
+        return [
+            'url'     => HOLZKATALOG_PLUGIN_PATH . 'assets/images/mike.webp',
+            'width'   => 15,
+            'opacity' => 0.7,
+            'x'       => 85,
+            'y'       => 85,
+        ];
+    }
 
-            }
-
+    private static function get_watermark_config(): array
+    {
+        return wp_parse_args(
+            get_option(HOLZKATALOG_OPTIONS::WATERMARK, []),
+            self::get_watermark_defaults()
+        );
+    }
     public function ajax_widget_options()
     {
         check_ajax_referer('hk_widget_options', 'nonce');
@@ -124,7 +154,7 @@ class HOLZKATALOG_MakingOf_Config
 
         $option_name = match ($widget) {
             'playbutton' => HOLZKATALOG_OPTIONS::PLAYBUTTON,
-            'watermark'  => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
+            'watermark'  => HOLZKATALOG_OPTIONS::WATERMARK,
             default      => null,
         };
 
@@ -134,21 +164,9 @@ class HOLZKATALOG_MakingOf_Config
 
         // GET: Konfiguration laden
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-            $defaults = match ($widget) {
-                'watermark' => [
-                    'url'     => HOLZKATALOG_PLUGIN_PATH . 'assets/images/mike.webp',
-                    'width'   => 15,
-                    'opacity' => 0.7,
-                    'x'       => 85,
-                    'y'       => 85,
-                ],
-                'playbutton' => [],
-            };
-
-            $options = wp_parse_args(
-                get_option($option_name, []),
-                $defaults
-            );
+            $options = $widget === 'watermark'
+                ? self::get_watermark_config()
+                : get_option($option_name, []);
 
             wp_send_json_success($options);
         }
@@ -166,12 +184,28 @@ class HOLZKATALOG_MakingOf_Config
             }
 
             if ($widget === 'watermark') {
+                $defaults = self::get_watermark_defaults();
+
                 $options = [
-                    'url' => esc_url_raw($options['url'] ?? ''),
-                    'width' => max(1, min(100, (float) ($options['width'] ?? 15))),
-                    'opacity' => max(0, min(1, (float) ($options['opacity'] ?? 0.7))),
-                    'x' => max(0, min(100, (float) ($options['x'] ?? 85))),
-                    'y' => max(0, min(100, (float) ($options['y'] ?? 85))),
+                    'url' => esc_url_raw(
+                        $options['url'] ?? $defaults['url']
+                    ),
+                    'width' => max(
+                        1,
+                        min(50, (float) ($options['width'] ?? $defaults['width']))
+                    ),
+                    'opacity' => max(
+                        0,
+                        min(1, (float) ($options['opacity'] ?? $defaults['opacity']))
+                    ),
+                    'x' => max(
+                        0,
+                        min(100, (float) ($options['x'] ?? $defaults['x']))
+                    ),
+                    'y' => max(
+                        0,
+                        min(100, (float) ($options['y'] ?? $defaults['y']))
+                    ),
                 ];
             }
 
