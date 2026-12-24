@@ -35,6 +35,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // Vorschau
   // --------------------------------------------------
 
+  // --------------------------------------------------
+  // Vorschau mit Hintergrundvideo
+  // --------------------------------------------------
+
   container.innerHTML = "";
 
   container.style.display = "flex";
@@ -49,13 +53,31 @@ document.addEventListener("DOMContentLoaded", () => {
     maxWidth: "100%",
     aspectRatio: "16 / 9",
     overflow: "hidden",
-    backgroundImage: `url("${container.dataset.background}")`,
-    backgroundSize: "100% 100%",
-    backgroundPosition: "center",
     border: "1px solid #aaa",
     touchAction: "none",
+    background: "#222",
   });
 
+  // Hintergrundvideo
+  const backgroundVideo = document.createElement("video");
+
+  backgroundVideo.src = container.dataset.background;
+  backgroundVideo.autoplay = true;
+  backgroundVideo.muted = true;
+  backgroundVideo.loop = true;
+  backgroundVideo.playsInline = true;
+  backgroundVideo.preload = "auto";
+
+  Object.assign(backgroundVideo.style, {
+    position: "absolute",
+    inset: "0",
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    pointerEvents: "none",
+  });
+
+  // Watermark
   const watermark = document.createElement("img");
 
   watermark.src = config.url;
@@ -74,7 +96,12 @@ document.addEventListener("DOMContentLoaded", () => {
     maxWidth: "none",
   });
 
-  preview.appendChild(watermark);
+  preview.append(backgroundVideo, watermark);
+
+  // Wiedergabe sicherheitshalber starten
+  backgroundVideo.play().catch((error) => {
+    console.warn("Hintergrundvideo konnte nicht gestartet werden:", error);
+  });
 
   // --------------------------------------------------
   // Einsteller

@@ -26,7 +26,8 @@ $watermark_config = wp_parse_args(
 
     <div
         id="watermark-preview"
-        data-background="<?php echo esc_url(HOLZKATALOG_PLUGIN_PATH . 'assets/images/playbuttons/_.png'); ?>"
+        
+        data-background="<?php echo esc_url(HOLZKATALOG_PLUGIN_PATH . 'data/zerkalo.mp4'); ?>"
         data-config="<?php echo esc_attr(wp_json_encode($watermark_config)); ?>"
         data-ajax-url="<?php echo esc_url(admin_url('admin-ajax.php')); ?>"
         data-nonce="<?php echo esc_attr(wp_create_nonce('hk_widget_options')); ?>"
