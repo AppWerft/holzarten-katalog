@@ -225,7 +225,7 @@ class HOLZKATALOG_MakingOf
             $_REQUEST['widget'] ?? ''
         );
 
-        if ($widget !== 'playbutton') {
+        if (!in_array($widget, ['playbutton', 'watermark'], true)) {
             wp_send_json_error('Unbekanntes Widget.');
         }
 
