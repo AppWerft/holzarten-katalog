@@ -57,6 +57,7 @@ export default class HolzVideoplayer {
     this.setPosterurl(posterUrl);
     this.watermark = document.createElement("div");
     this.watermark.className = "hk-video-watermark";
+    this.watermark.style.display = "none";
 
     const watermarkImage = document.createElement("img");
     watermarkImage.src = this.watermarkUrl;
@@ -64,7 +65,6 @@ export default class HolzVideoplayer {
 
     this.watermark.appendChild(watermarkImage);
     this.element.appendChild(this.watermark);
-    
   }
 
   // --------------------------------------------------
@@ -140,6 +140,8 @@ export default class HolzVideoplayer {
   addEvents() {
     if (this.video) {
       this.video.addEventListener("pause", () => {
+        this.watermark.style.display = "none";
+
         if (!this.video.ended) {
           this.showPoster();
         }
@@ -147,10 +149,12 @@ export default class HolzVideoplayer {
 
       this.video.addEventListener("play", () => {
         this.wrapper.style.display = "none";
+        this.watermark.style.display = "block";
       });
 
       this.video.addEventListener("ended", () => {
         this.showPoster();
+        this.watermark.style.display = "none";
       });
 
       this.wrapper.addEventListener("click", () => {
