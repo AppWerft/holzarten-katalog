@@ -1,4 +1,5 @@
 console.log("EINBINDUNG: admin-geosettings");
+import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 
 document.addEventListener("DOMContentLoaded", function () {
