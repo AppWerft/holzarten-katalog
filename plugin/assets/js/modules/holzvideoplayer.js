@@ -114,10 +114,10 @@ export default class HolzVideoplayer {
                 .hk-video-watermark {
                   position: absolute;
                   right: 3%;
-                  bottom: 0;
+                  bottom: 0!important;
                   z-index: 12;
-                  width: 24px;
-                  opacity: 0.4;
+                  width: 24px!important;
+                  opacity: 0.4!important;
                   pointer-events: none;
               }
 
