@@ -117,112 +117,70 @@ class HOLZKATALOG_MakingOf_Config
         check_ajax_referer('hk_widget_options', 'nonce');
 
         if (!current_user_can('manage_woocommerce')) {
-            wp_send_json_error('Keine Berechtigung.', 403);
+            wp_send_json_error('Keine Berechtigung', 403);
         }
 
-        $widget = sanitize_key(
-            $_REQUEST['widget'] ?? ''
-        );
+        $widget = sanitize_key($_REQUEST['widget'] ?? '');
 
-        if ($widget !== 'playbutton') {
-            wp_send_json_error('Unbekanntes Widget.');
+        $option_name = match ($widget) {
+            'playbutton' => HOLZKATALOG_OPTIONS::PLAYBUTTON,
+            'watermark'  => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
+            default      => null,
+        };
+
+        if (!$option_name) {
+            wp_send_json_error('Unbekanntes Widget', 400);
         }
 
-        // -----------------------------------------
-        // GET: Einstellungen laden
-        // -----------------------------------------
-
+        // GET: Konfiguration laden
         if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-
-            $defaults = [
-                'size'              => 100,
-                'background'        => '#222222',
-                'backgroundOpacity' => 0.8,
-                'iconRatio'         => 1.0,
-                'iconColor'         => '#ffffff',
-                'iconScale'         => 0.7,
-                'cornerRadius'      => 5,
-                'ringColor'         => '#ffffff',
-                'ringWidth'         => 1,
-            ];
+            $defaults = match ($widget) {
+                'watermark' => [
+                    'url'     => HOLZKATALOG_PLUGIN_PATH . 'assets/images/mike.webp',
+                    'width'   => 15,
+                    'opacity' => 0.7,
+                    'x'       => 85,
+                    'y'       => 85,
+                ],
+                'playbutton' => [],
+            };
 
             $options = wp_parse_args(
-                get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
+                get_option($option_name, []),
                 $defaults
             );
+
             wp_send_json_success($options);
         }
 
-        // -----------------------------------------
-        // POST: Einstellungen speichern
-        // -----------------------------------------
+        // POST: Konfiguration speichern
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            wp_send_json_error('Ungültige HTTP-Methode.', 405);
-        }
+            $options = json_decode(
+                wp_unslash($_POST['options'] ?? ''),
+                true
+            );
 
-        $settings = isset($_POST['options'])
-            ? json_decode(wp_unslash($_POST['options']), true)
-            : null;
-        error_log('HK DECODED: ' . print_r($settings, true));
-        if (!is_array($settings)) {
-            wp_send_json_error('Ungültige Einstellungen.');
-        }
-
-        $options = [
-            'size' => max(30, min(200, (int) ($settings['size'] ?? 100))),
-
-            'background' => sanitize_text_field(
-                $settings['background'] ?? ''
-            ),
-
-            'backgroundOpacity' => max(0, min(
-                1,
-                (float) ($settings['backgroundOpacity'] ?? 0.8)
-            )),
-
-            'iconRatio' => max(0.7, min(
-                1.5,
-                (float) ($settings['iconRatio'] ?? 1.0)
-            )),
-
-            'iconColor' => sanitize_text_field(
-                $settings['iconColor'] ?? ''
-            ),
-
-            'iconScale' => max(0, min(
-                1,
-                (float) ($settings['iconScale'] ?? 0.7)
-            )),
-
-            'cornerRadius' => max(0, min(
-                100,
-                (int) ($settings['cornerRadius'] ?? 5)
-            )),
-
-            'ringColor' => sanitize_text_field(
-                $settings['ringColor'] ?? '#ffffff'
-            ),
-
-            'ringWidth' => max(0, min(
-                20,
-                (int) ($settings['ringWidth'] ?? 1)
-            )),
-        ];
-
-        // Farben prüfen
-        foreach (['background', 'iconColor', 'ringColor'] as $color) {
-            if (!preg_match(
-                '/^(#[0-9a-fA-F]{3,8}|rgba?\(\s*[\d.,%\s]+\))$/',
-                $options[$color]
-            )) {
-                wp_send_json_error('Ungültige Farbe: ' . $color);
+            if (!is_array($options)) {
+                wp_send_json_error('Ungültige JSON-Konfiguration', 400);
             }
+
+            if ($widget === 'watermark') {
+                $options = [
+                    'url' => esc_url_raw($options['url'] ?? ''),
+                    'width' => max(1, min(100, (float) ($options['width'] ?? 15))),
+                    'opacity' => max(0, min(1, (float) ($options['opacity'] ?? 0.7))),
+                    'x' => max(0, min(100, (float) ($options['x'] ?? 85))),
+                    'y' => max(0, min(100, (float) ($options['y'] ?? 85))),
+                ];
+            }
+
+            update_option($option_name, $options);
+
+            wp_send_json_success($options);
         }
 
-        update_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, $options);
-
-        wp_send_json_success($options);
+        wp_send_json_error('Ungültige HTTP-Methode', 405);
     }
 
 
