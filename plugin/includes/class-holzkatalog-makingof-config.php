@@ -105,11 +105,12 @@ class HOLZKATALOG_MakingOf_Config
             }
         );
 
+        include HOLZKATALOG_PLUGIN_DIR .
+            'templates/backend/playbuttoneditor.php';
+        include HOLZKATALOG_PLUGIN_DIR .
+            'templates/backend/watermarkeditor.php';
 
-
-
-       
-    }
+            }
 
     public function ajax_widget_options()
     {
