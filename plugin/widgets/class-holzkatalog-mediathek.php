@@ -31,9 +31,11 @@ class HOLZKATALOG_Mediathek
                                 echo esc_attr(wp_json_encode(
                                     get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
                                 )); ?> 
-            data-watermark=" <?php
-                                echo esc_attr(wp_json_encode(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS)); ?>">
-
+           data-watermark=" <?php
+                            echo esc_attr(wp_json_encode(
+                                HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
+                            ));
+                            ?>">
             <?php foreach ($videos as $video) : ?>
                 <article class="hk-mediathek-item"
 
