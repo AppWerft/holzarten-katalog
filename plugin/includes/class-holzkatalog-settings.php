@@ -210,6 +210,14 @@ class HOLZKATALOG_Settings
                     
                 );*/
                 break;
+            case 'holzartenkatalog_page_hk_darstellungen':
+                wp_enqueue_script_module(
+                    HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
+                    [],
+                    HOLZKATALOG_VERSION
+                );
+                break;    
             default:
                 error_log($hook . ' nicht gefunden');
         }
