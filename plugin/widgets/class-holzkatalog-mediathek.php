@@ -22,18 +22,17 @@ class HOLZKATALOG_Mediathek
         ob_start();
 
 
-       
+
 ?>
         <div class="hk-mediathek"
-            data-breakpoint="<?php 
-                    echo esc_attr($atts['breakpoint']); ?>"
+            data-breakpoint="<?php
+                                echo esc_attr($atts['breakpoint']); ?>"
             data-svgplaybutton="<?php
-                    echo esc_attr(wp_json_encode(
+                                echo esc_attr(wp_json_encode(
                                     get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
                                 )); ?> 
-            data-watermark="<?php 
-                    echo esc_attr(wp_json_encode(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS)); ?>"
-            >
+            data-watermark=" <?php
+                                echo esc_attr(wp_json_encode(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS)); ?>">
 
             <?php foreach ($videos as $video) : ?>
                 <article class="hk-mediathek-item"
@@ -69,7 +68,7 @@ class HOLZKATALOG_Mediathek
             'videoUrl'       => '',
             'posterUrl'      => '',
             'provider'       => 'self',
-            'watermark'=> HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
+            'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
             'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
         ];
@@ -103,6 +102,10 @@ class HOLZKATALOG_Mediathek
                 return array_merge($data, [
                     'svgplaybutton' => get_option(
                         HOLZKATALOG_OPTIONS::PLAYBUTTON,
+                        []
+                    ),
+                    'watermark' => get_option(
+                        HOLZKATALOG_OPTIONS::WATERMARK,
                         []
                     ),
                 ]);
