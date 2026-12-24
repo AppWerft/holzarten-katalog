@@ -1,4 +1,4 @@
-import HolzPlayer from "./modules/makingofplayer.js";
+import HolzPlayer from "./modules/holzvideoplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
 
 const elements = [
