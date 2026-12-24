@@ -250,6 +250,7 @@ export class PlaybuttonGenerator {
       nonce: this.nonce,
       widget: this.widget,
     });
+    console.log(params)
     const url = `${this.ajaxUrl}?${params}`;
     const response = await fetch(url);
     const result = await response.json();
