@@ -4,7 +4,7 @@ export default class HolzVideoplayer {
   static stylesAdded = false;
 
   constructor(videoUrl, posterUrl, playbuttonsettings) {
-    this.watermarkUrl = '../../assets/images/mike.webp'
+    this.watermarkUrl = '../../../assets/images/mike.webp'
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
 
