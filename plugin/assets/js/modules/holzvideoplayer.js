@@ -30,12 +30,10 @@ export default class HolzVideoplayer {
     if (videoUrl) {
       this.source = document.createElement("source");
       this.source.src = videoUrl;
-
       this.video = document.createElement("video");
       this.video.controls = true;
       this.video.preload = "none";
       this.video.style.display = "none";
-
       this.video.appendChild(this.source);
     }
     // Poster-Wrapper
@@ -51,8 +49,6 @@ export default class HolzVideoplayer {
     if (this.video) this.element.appendChild(this.video);
     this.element.appendChild(this.wrapper);
 
-    this.addEvents();
-
     this.setVideourl(videoUrl);
     this.setPosterurl(posterUrl);
     this.watermark = document.createElement("div");
@@ -65,6 +61,7 @@ export default class HolzVideoplayer {
 
     this.watermark.appendChild(watermarkImage);
     this.element.appendChild(this.watermark);
+    this.addEvents();
   }
 
   // --------------------------------------------------
