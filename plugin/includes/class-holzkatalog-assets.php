@@ -104,12 +104,12 @@ class HOLZKATALOG_Assets
             true
         );
 
-        wp_enqueue_script(
+        wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::GEOSETTINGS,
             HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
-            [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
+            [],
             HOLZKATALOG_VERSION,
-            true
+            
         );
 
         wp_enqueue_style(

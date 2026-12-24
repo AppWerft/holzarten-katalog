@@ -1,4 +1,5 @@
 console.log("EINBINDUNG: admin-geosettings");
+alert('admin-geosettings');
 document.addEventListener("DOMContentLoaded", function () {
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
