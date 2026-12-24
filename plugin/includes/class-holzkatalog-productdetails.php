@@ -41,15 +41,7 @@ class HOLZKATALOG_Productdetails
     }
     public function add_menu()
     {
-        add_submenu_page(
-            'holzarten-katalog',
-            'Produktdetail-Darstellung',
-            'Produktdetail-Darstellung',
-            'manage_woocommerce',
-            'hk_settings_product_details',
-            [self::class, 'render'],
-            HOLZKATALOG_SUBMENU::PRODUKTDETAIL_ANZEIGE
-        );
+        
     }
 
     public function register_settings()
