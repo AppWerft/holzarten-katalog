@@ -14,12 +14,12 @@ if (!$video || empty($video['url'])) {
     return;
 }
 
-wp_enqueue_script(
+wp_enqueue_script_module(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
     [],
     HOLZKATALOG_VERSION,
-    true
+   
 );
 $hkMakingOf = [
     'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
