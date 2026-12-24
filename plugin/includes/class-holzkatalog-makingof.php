@@ -153,7 +153,7 @@ class HOLZKATALOG_MakingOf
                 }
             );
             add_filter( // kommt nicht in JS an
-            // hier liegt ein Pronlem!!
+            // hier liegt ein Problem!!
                 'script_module_data_' . $editor_module_id,
                 static function (array $data) use ($player_config): array {
                     // sichtbar im Log:
@@ -161,6 +161,7 @@ class HOLZKATALOG_MakingOf
                     return array_merge($data, $player_config);
                 }
             );
+            error_log('//////  script_module_data_' . $editor_module_id);
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
 
