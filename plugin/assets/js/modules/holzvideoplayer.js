@@ -64,6 +64,7 @@ export default class HolzVideoplayer {
 
     this.watermark.appendChild(watermarkImage);
     this.element.appendChild(this.watermark);
+    console.log('Watermark hinzugefügt:  ' + this.watermarkUrl)
   }
 
   // --------------------------------------------------
