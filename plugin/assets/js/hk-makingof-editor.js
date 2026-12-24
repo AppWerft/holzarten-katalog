@@ -1,8 +1,18 @@
 import HolzPlayer from "./modules/holzvideoplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
 
-let hkMakingOf = {};
 
+for (const id of [
+    "wp-script-module-data-hk-makingof-editor",
+    "wp-script-module-data-hk-makingof-player"
+]) {
+    const el = document.getElementById(id);
+
+    console.log(id, JSON.parse(el.textContent));
+}
+
+let hkMakingOf = {};
+//   script_module_data_hk-makingof-editor
 const dataElement = document.getElementById(
     "wp-script-module-data-hk-makingof-player"
 );
