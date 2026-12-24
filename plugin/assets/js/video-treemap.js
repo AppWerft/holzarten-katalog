@@ -3,6 +3,7 @@ import { createPlaybuttonSVG } from "./modules/playbutton-generator-svg.js";
 import HolzVideoplayer from "./modules/holzvideoplayer.js";
 
 document.addEventListener("DOMContentLoaded", () => {
+  alert()
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
   const svgPlaybuttonSettings = JSON.parse(
