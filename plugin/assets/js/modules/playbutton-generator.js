@@ -28,14 +28,12 @@ export class PlaybuttonGenerator {
 
     if (this.editor) {
       this.container = config.container;
-
+      if (this.ajaxUrl) this.initializeEditor(config);
       if (!this.container) {
         throw new Error(
           "PlaybuttonGenerator: Editor benötigt einen Container.",
         );
       }
-
-      this.initializeEditor(config);
     }
   }
 
