@@ -75,8 +75,20 @@ export class PlaybuttonGenerator {
     this.container.style.display = "flex";
     this.container.style.alignItems = "center";
     this.container.style.justifyContent = "center";
-    this.container.style.width = PlaybuttonGenerator.MAXSIZE + "px";
+
+    /* this.container.style.width = PlaybuttonGenerator.MAXSIZE + "px";
     this.container.style.height = PlaybuttonGenerator.MAXSIZE + "px";
+   */
+    if (this.backgroundVideo) {
+      this.container.style.flex = "1 1 auto";
+      this.container.style.width = "100%";
+      this.container.style.height = "auto";
+      this.container.style.aspectRatio = "16 / 9";
+    } else {
+      this.container.style.flex = `0 0 ${PlaybuttonGenerator.MAXSIZE}px`;
+      this.container.style.width = PlaybuttonGenerator.MAXSIZE + "px";
+      this.container.style.height = PlaybuttonGenerator.MAXSIZE + "px";
+    }
     this.container.style.boxSizing = "border-box";
     if (!!config.canvasbackground)
       this.container.style.backgroundImage = `url("${config.canvasbackground}")`;
