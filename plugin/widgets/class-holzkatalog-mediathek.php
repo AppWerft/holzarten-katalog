@@ -98,15 +98,20 @@ class HOLZKATALOG_Mediathek
             [],
             HOLZKATALOG_VERSION
         );
+        $watermarksettings = get_option(
+            HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
+            []
+        );
+error_log(print_r($watermarksettings, true));
         add_filter(
             'script_module_data_' . $treemap_id,
-            static function (array $data): array {
+            static function (array $data) use ($watermarksettings): array {
                 return array_merge($data, [
                     'svgplaybutton' => get_option(
                         HOLZKATALOG_OPTIONS::PLAYBUTTON,
                         []
                     ),
-                    'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
+                    'watermark' => $watermarksettings,
                 ]);
             }
         );
