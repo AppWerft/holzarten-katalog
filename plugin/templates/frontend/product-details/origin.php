@@ -3,6 +3,8 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+// eingebunden von 
+
 
 // Zugeordneten Fundort laden
 $fundort_id = $product->get_meta('_hk_fundort_id');
@@ -76,7 +78,9 @@ $renderers = [
 
     // Karte
     'karte' => function () use ($settings, $fundort, $renderer) {
+    /*
 
+    */
         if (
             empty($settings[HOLZKATALOG_OPTIONS::ANZEIGEKARTE]) ||
             !is_array($fundort)
@@ -96,15 +100,12 @@ $renderers = [
         ) {
             return;
         }
-        error_log('Start wp_enqueue_scripts in origin.php');
-        
-        error_log(HOLZKATALOG_JS::HK_ORIGIN_MAP . ' eingebunden');
+      
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [],
-            HOLZKATALOG_VERSION
-            
+            HOLZKATALOG_VERSION        
         );
 
         echo wp_kses_post(

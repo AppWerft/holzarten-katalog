@@ -96,7 +96,7 @@ class HOLZKATALOG_Admins
         );
     }
 
-    
+        
     /**
      * Import- und Exportseite anzeigen.
      */
