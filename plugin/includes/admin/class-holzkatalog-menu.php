@@ -94,7 +94,7 @@ class HOLZKATALOG_Menu
         }
     }
     public function enqueue_assets(string $hook): void
-    {
+    {   error_log('enqueue_assets=hooks: ' . $hook);
         $assets = [
             // hook ist key
             'holzartenkatalog_page_hk_kataloge' => [
