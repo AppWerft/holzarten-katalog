@@ -22,6 +22,7 @@ export class PlaybuttonGenerator {
 
     this.editor = config.editor === true;
     this.ajaxUrl = config.ajaxUrl;
+    this.backgroundVideo = config.background || null;
     this.nonce = config.nonce;
     this.widget = config.widget;
     this.onChange = config.onChange;
@@ -36,7 +37,34 @@ export class PlaybuttonGenerator {
       }
     }
   }
+  initializeBackground() {
+    if (!this.backgroundVideo) return;
 
+    const video = document.createElement("video");
+
+    video.src = this.backgroundVideo;
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+
+    Object.assign(video.style, {
+      position: "absolute",
+      inset: "0",
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      pointerEvents: "none",
+      zIndex: "0",
+    });
+
+    this.container.style.position = "relative";
+    this.container.style.overflow = "hidden";
+
+    this.container.appendChild(video);
+
+    video.play().catch(() => {});
+  }
   initializeEditor(config = {}) {
     // Wrapper
     this.wrapper = this.getWrapper();
@@ -79,7 +107,16 @@ export class PlaybuttonGenerator {
       },
     });
     // SVG initialisieren
-    this.container.replaceChildren(this.create());
+    this.container.replaceChildren();
+
+    this.initializeBackground();
+
+    const svg = this.create();
+    svg.style.position = "relative";
+    svg.style.zIndex = "1";
+
+    this.container.appendChild(svg);
+
     // Rechtsklick auf SVG-Element
     this.container.addEventListener("contextmenu", (event) => {
       event.preventDefault();
@@ -245,13 +282,13 @@ export class PlaybuttonGenerator {
   // --------------------------------------------------
 
   async load() {
-    if (!this.widget) return
+    if (!this.widget) return;
     const params = new URLSearchParams({
       action: "hk_widget_options",
       nonce: this.nonce,
       widget: this.widget,
     });
-   
+
     const url = `${this.ajaxUrl}?${params}`;
     const response = await fetch(url);
     const result = await response.json();
@@ -291,7 +328,15 @@ export class PlaybuttonGenerator {
   setOption(key, value) {
     this.options[key] = value;
 
-    this.container.replaceChildren(this.create());
+    this.container.replaceChildren();
+
+    this.initializeBackground();
+
+    const svg = this.create();
+    svg.style.position = "relative";
+    svg.style.zIndex = "1";
+
+    this.container.appendChild(svg);
 
     this.updateSliderValues();
 
@@ -303,7 +348,15 @@ export class PlaybuttonGenerator {
   setOptions(options) {
     Object.assign(this.options, options);
 
-    this.container.replaceChildren(this.create());
+    this.container.replaceChildren();
+
+    this.initializeBackground();
+
+    const svg = this.create();
+    svg.style.position = "relative";
+    svg.style.zIndex = "1";
+
+    this.container.appendChild(svg);
 
     this.updateSliderValues();
 

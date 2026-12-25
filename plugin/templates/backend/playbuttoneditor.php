@@ -7,6 +7,8 @@ if (!defined('ABSPATH')) {
 ?>
 <div class="hk-config-editor">
     <h3>Bearbeitung des Abspielknopfes</h3>
-    <div id="playbutton-preview"></div>
+    <div
+       data-background = "<?php echo HOLZKATALOG_PLUGIN_PATH . 'data/zerkalo.mp4';?>" 
+       id="playbutton-preview"></div>
 </div>
 

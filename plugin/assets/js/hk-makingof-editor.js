@@ -1,31 +1,27 @@
 import HolzPlayer from "./modules/holzvideoplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
 
-
 for (const id of [
-    "wp-script-module-data-hk-makingof-editor",
-    "wp-script-module-data-hk-makingof-player"
+  "wp-script-module-data-hk-makingof-editor",
+  "wp-script-module-data-hk-makingof-player",
 ]) {
-    const el = document.getElementById(id);
+  const el = document.getElementById(id);
 
-    console.log(id, JSON.parse(el.textContent));
+  console.log(id, JSON.parse(el.textContent));
 }
 
 let hkMakingOf = {};
 //   script_module_data_hk-makingof-editor
 const dataElement = document.getElementById(
-    "wp-script-module-data-hk-makingof-player"
+  "wp-script-module-data-hk-makingof-player",
 );
 
 if (dataElement instanceof HTMLScriptElement) {
-    try {
-        hkMakingOf = JSON.parse(dataElement.textContent || "{}");
-    } catch (error) {
-        console.error(
-            "hkMakingOf: JSON konnte nicht gelesen werden",
-            error
-        );
-    }
+  try {
+    hkMakingOf = JSON.parse(dataElement.textContent || "{}");
+  } catch (error) {
+    console.error("hkMakingOf: JSON konnte nicht gelesen werden", error);
+  }
 }
 document.addEventListener("DOMContentLoaded", () => {
   const previewContainer = document.getElementById("hk-making-of-preview"),
@@ -42,16 +38,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Playbutton-Editor initialisieren
   const playbuttonContainer = document.getElementById("playbutton-preview");
-
   if (playbuttonContainer) {
-   
-
+    const backgroundmp4 = playbuttonContainer?.dataset.background;
     new PlaybuttonGenerator({
       editor: true,
       container: playbuttonContainer,
       settings: hkMakingOf.svgplaybutton,
       ajaxUrl: hkMakingOf.ajaxUrl,
       nonce: hkMakingOf.nonce,
+      ...(backgroundmp4 ? { background: backgroundmp4 } : {}),
     });
   }
 
@@ -267,8 +262,6 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const dimensions = await getVideoDimensions(videoUrl);
 
-      
-
       document.getElementById("hk_video_width").value = dimensions.width;
 
       document.getElementById("hk_video_height").value = dimensions.height;
@@ -283,8 +276,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
   function updatePreview() {
-    
-
     const providername = providerSelect.value;
     const url = videoUrlInput?.value.trim() || "";
 
@@ -327,8 +318,7 @@ document.addEventListener("DOMContentLoaded", () => {
         videoUrl,
         posterUrl,
         hkMakingOf.svgplaybutton,
-        hkMakingOf.watermark
-        
+        hkMakingOf.watermark,
       );
 
       playerpreviewDiv.appendChild(videoPlayer.element);
@@ -359,8 +349,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-  //  const embed = getEmbedUrl(value, url);
-const embed = getEmbedUrl(providername, url);
+    //  const embed = getEmbedUrl(value, url);
+    const embed = getEmbedUrl(providername, url);
     if (!embed) {
       clearPreview("Die Video-URL konnte nicht erkannt werden.");
       return;
@@ -425,7 +415,6 @@ const embed = getEmbedUrl(providername, url);
 
     try {
       const dimensions = await getVideoDimensions(file);
-
 
       document.getElementById("hk_video_width").value = dimensions.width;
 
