@@ -115,7 +115,7 @@ class HOLZKATALOG_Menu
         }
 
         foreach ($assets[$hook] as $handle) {
-            error_log('HOLZKATALOG_ENQUEUE::add: '.print_r($handle,true));
+            error_log('\nHOLZKATALOG_ENQUEUE::add:  '.print_r($handle,true));
             HOLZKATALOG_ENQUEUE::add($handle);
         }
         if ($hook !== 'holzartenkatalog_page_hk_kataloge') {
