@@ -90,12 +90,12 @@ class HOLZKATALOG_Mediathek
         );
         
        
-       // $watermarksettings = get_option(HOLZKATALOG_OPTIONS::WATERMARK);
+      //  $watermarksettings = get_option(HOLZKATALOG_OPTIONS::WATERMARK);
         error_log(gettype(HOLZKATALOG_OPTIONS::PLAYBUTTON));
         error_log(gettype(HOLZKATALOG_OPTIONS::WATERMARK));
         error_log('PLAYBUTTON: ' . print_r(HOLZKATALOG_OPTIONS::PLAYBUTTON, true));
         error_log('WATERMARK: ' . print_r(HOLZKATALOG_OPTIONS::WATERMARK, true));
-        add_filter(
+        /*add_filter(
             'script_module_data_' . $treemap_id,
             static function (array $data) use ($watermarksettings): array {
                 return array_merge($data, [
@@ -115,7 +115,7 @@ class HOLZKATALOG_Mediathek
                 return array_merge($data, $player_config);
             }
         );
-
+*/
 
         error_log('wp_enqueue_script_module ' . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER);
         error_log('wp_localize_script ' . print_r($player_config, true));
