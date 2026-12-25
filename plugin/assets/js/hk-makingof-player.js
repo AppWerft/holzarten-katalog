@@ -1,26 +1,24 @@
-import HolzPlayer from './modules/holzvideoplayer.js'
+import HolzPlayer from "./modules/holzvideoplayer.js";
 
 const dataElement = document.getElementById(
-    'wp-script-module-data-hk-makingof-player'
+  "wp-script-module-data-hk-makingof-player",
 );
 
 let hkMakingOf = {};
 
 if (dataElement instanceof HTMLScriptElement) {
-    try {
-        hkMakingOf = JSON.parse(dataElement.textContent);
-        console.log("Making-of Watermark:", hkMakingOf.watermark);
-    } catch (error) {
-        console.error('hkMakingOf: JSON konnte nicht gelesen werden', error);
-    }
+  try {
+    hkMakingOf = JSON.parse(dataElement.textContent);
+    console.log("Making-of Watermark:", hkMakingOf.watermark);
+  } catch (error) {
+    console.error("hkMakingOf: JSON konnte nicht gelesen werden", error);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
- const selector =
-  ".hk-making-of-list-preview, .hk-making-of";
+  const selector = ".hk-making-of-list-preview, .hk-making-of";
 
   document.querySelectorAll(selector).forEach((element) => {
-    
     // Keine doppelte Initialisierung
     if (element.dataset.playerInitialized === "true") {
       return;
@@ -28,13 +26,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
-
-    
+console.log('watermark=',hkMakingOf?.watermark)
     const videoPlayer = new HolzPlayer(
       videoUrl,
       posterUrl,
       hkMakingOf?.svgplaybutton,
-      hkMakingOf?.watermark
+      hkMakingOf?.watermark,
     );
 
     element.appendChild(videoPlayer.element);
@@ -74,6 +71,3 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 });
-
-
-
