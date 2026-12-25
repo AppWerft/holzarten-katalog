@@ -112,8 +112,7 @@ class HOLZKATALOG_Settings
 
             // Holzlistendarstellung
             case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG:
-                error_log('HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG');
-
+           
                 wp_enqueue_style(
                     HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,

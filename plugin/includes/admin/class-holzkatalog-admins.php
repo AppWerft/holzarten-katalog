@@ -52,22 +52,28 @@ class HOLZKATALOG_Admins
         }
 
 
-        $css_file = HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_CSS::ADMIN;
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::ADMIN,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN,
             [],
-            file_exists($css_file) ? filemtime($css_file) : '1.0.0'
+            HOLZKATALOG_VERSION,
         );
 
-        $jsfile = HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_JS::HK_KATALOG_HOLZ;
-        $jsurl = HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ;
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
-            $jsurl,
+            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
             [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
-            file_exists($jsfile) ? filemtime($jsfile) : HOLZKATALOG_VERSION,
+            HOLZKATALOG_VERSION,
             true
+        );
+        wp_localize_script(
+            HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
+            'hkAdmin',
+            [
+                'ajaxUrl' => admin_url('admin-ajax.php'),
+                'nonce'   => wp_create_nonce(HOLZKATALOG_NONCES::TOGGLE_STATUS),
+                'catalogNonce' => wp_create_nonce(HOLZKATALOG_NONCES::CAT_NONCE),
+            ]
         );
         wp_localize_script(
             HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
