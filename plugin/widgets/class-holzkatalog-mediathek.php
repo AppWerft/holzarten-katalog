@@ -99,11 +99,11 @@ class HOLZKATALOG_Mediathek
             HOLZKATALOG_VERSION
         );
          error_log(print_r(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS, true));
-        $watermarksettings = get_option(
+       /* $watermarksettings = get_option(
             HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
             []
-        );
-        error_log(print_r($watermarksettings, true));
+        );*/
+       // error_log(print_r($watermarksettings, true));
         /*add_filter(
             'script_module_data_' . $treemap_id,
             static function (array $data) use ($watermarksettings): array {
