@@ -9,7 +9,7 @@ if (!$video_id) {
     return;
 }
 $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
-print_r($video);
+// keine URL und kein Video => Abgang
 $provider = $video['provider'] ?? 'self';
 if (!$video || empty($video['url'])) {
     return;

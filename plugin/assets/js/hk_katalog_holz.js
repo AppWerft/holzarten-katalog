@@ -1,4 +1,5 @@
 
+alert();
 jQuery(document).ready(function ($) {
   $(".hk-status-toggle").on("change", function () {
     const checkbox = $(this);
