@@ -101,7 +101,7 @@ class HOLZKATALOG_Menu
             'holzartenkatalog_page_hk_kataloge' => [
                 'hk-menu',
                 'admin',
-                HOLZKATALOG_JS::HK_KATALOG_HOLZ
+                HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ
             ],
             'holzartenkatalog_page_hk_darstellungen' => [
                 'hk-menu',
