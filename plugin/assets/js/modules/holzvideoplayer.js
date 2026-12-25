@@ -7,7 +7,7 @@ export default class HolzVideoplayer {
     this.watermarkUrl = watermarksettings.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
-
+    console.log(this.watermarkUrl,this.videoUrl,this.posterUrl)
     this.addStyles();
 
     // Playbutton erzeugen
