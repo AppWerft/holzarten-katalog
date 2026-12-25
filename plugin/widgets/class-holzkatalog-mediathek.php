@@ -102,8 +102,8 @@ class HOLZKATALOG_Mediathek
             HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
             []
         );
-error_log(print_r($watermarksettings, true));
-        add_filter(
+        error_log(print_r($watermarksettings, true));
+        /*add_filter(
             'script_module_data_' . $treemap_id,
             static function (array $data) use ($watermarksettings): array {
                 return array_merge($data, [
@@ -114,7 +114,7 @@ error_log(print_r($watermarksettings, true));
                     'watermark' => $watermarksettings,
                 ]);
             }
-        );
+        );*/
         add_filter(
             'script_module_data_' . $module_id,
             static function (array $data) use ($player_config): array {
