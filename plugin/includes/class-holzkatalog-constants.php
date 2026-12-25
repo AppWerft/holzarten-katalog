@@ -167,7 +167,6 @@ final class HOLZKATALOG_JS
     public const ADMIN_HOLZARTEN_SETTINGS = 'assets/js/admin-holzarten-settings.js';
     public const HK_KATALOG_HOLZ = 'assets/js/hk_katalog_holz.js';
     public const ADMIN_GEOSETTINGS = 'assets/js/admin-geosettings.js';
-
     public const PRODUCT_DETAILS = 'assets/js/product-details.js';
     public const HK_ADMIN = 'assets/js/hk-admin.js';
     public const HOLZKATLOG_ADMIN_JS = 'assets/js/holzkatalog-admin.js';
@@ -183,7 +182,7 @@ final class HOLZKATALOG_JS
     public const HK_FUNDORTKARTE = 'assets/js/hk-fundortkarte.js';
     public const COLORPICKER = 'assets/vendor/jscolor.js';
     public const GEOJSON_GEMEINDEN = 'data/gemeinden.json';
-     public const WATERMARK_EDITOR = 'assets/js/watermark-generator-editor.js'
+    public const WATERMARK_EDITOR = 'assets/js/watermark-generator-editor.js';
  }
 
 final class HOLZKATALOG_CSS
