@@ -238,7 +238,7 @@ export class PlaybuttonGenerator {
                 `,
                   )
                   .join("")}
-        <tr><td colspan=2><i>Rechter Mausklick über Segment öffnet Farbwähler</td></tr>
+        <tr><td colspan=2><br><i>Rechter Mausklick über die Segmente des Playbuttons (Dreieck, Füllkreis oder Umrandungskreis) öffnet Farbwähler</td></tr>
             </table>
         `;
   }
