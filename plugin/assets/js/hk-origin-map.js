@@ -152,7 +152,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // --------------------------------------------------
     // PingLayer
     // --------------------------------------------------
+    console.log('Aufruf PingLayer');
     if (canEdit) {
+      console.log('canEdit')
       const mapPingLayer = new MapPingLayer(map, [lat, lng], 2500, {
         color: pingColor,
         duration: 2500,
