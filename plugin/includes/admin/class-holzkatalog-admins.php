@@ -60,8 +60,8 @@ class HOLZKATALOG_Admins
             file_exists($css_file) ? filemtime($css_file) : '1.0.0'
         );
 
-        $jsfile = HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
-        $jsurl = HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG;
+        $jsfile = HOLZKATALOG_PLUGIN_DIR . HOLZKATALOG_JS::HK_KATALOG_HOLZ;
+        $jsurl = HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ;
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
             $jsurl,

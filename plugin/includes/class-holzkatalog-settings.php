@@ -123,7 +123,7 @@ class HOLZKATALOG_Settings
 
                 wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
                     [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                     HOLZKATALOG_VERSION,
                     true
@@ -152,7 +152,7 @@ class HOLZKATALOG_Settings
 
                 wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_KATALOG,
+                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
                     [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                     HOLZKATALOG_VERSION,
                     true
