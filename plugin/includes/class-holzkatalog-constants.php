@@ -93,7 +93,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const FRONTEND = 'hk-frontend';
     public const PLAYBUTTONGENERATOR = 'playbuttongenerator';
     public const COLORPICKER = 'vendor-jscolor';
-   
+    public const HK_KATALOG_HOLZ = 'hk_katalog_holz';
   
     public const MAPPINGLAYER = 'hk-map-pinglayer';
     
