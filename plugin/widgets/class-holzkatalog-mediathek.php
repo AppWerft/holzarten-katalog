@@ -101,7 +101,9 @@ class HOLZKATALOG_Mediathek
         
        
         $watermarksettings = get_option(HOLZKATALOG_OPTIONS::WATERMARK);
-        error_log(print_r($watermarksettings, true));
+        error_log(gettype(HOLZKATALOG_OPTIONS::PLAYBUTTON));
+        error_log(gettype(HOLZKATALOG_OPTIONS::WATERMARK));
+        
         add_filter(
             'script_module_data_' . $treemap_id,
             static function (array $data) use ($watermarksettings): array {
