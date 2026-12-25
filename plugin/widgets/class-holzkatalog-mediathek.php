@@ -23,7 +23,7 @@ class HOLZKATALOG_Mediathek
             data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
             data-svgplaybutton="<?php
                                 echo esc_attr(wp_json_encode(
-                                    get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
+                                    HOLZKATALOG_OPTIONS::PLAYBUTTON,
                                 ));
                                 ?>"
             data-watermark="<?php
