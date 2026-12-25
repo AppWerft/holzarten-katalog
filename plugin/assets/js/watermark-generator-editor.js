@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("watermark-preview");
 
@@ -6,11 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
   // --------------------------------------------------
   // Konfiguration laden
   // --------------------------------------------------
+
   const configData = {
     ajaxUrl: container.dataset.ajaxUrl,
     nonce: container.dataset.nonce,
     widget: container.dataset.widget,
   };
+
   const defaults = {
     url: container.dataset.watermarkimage || "",
     width: 15,
@@ -32,52 +35,75 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // --------------------------------------------------
-  // Vorschau
-  // --------------------------------------------------
-
-  // --------------------------------------------------
-  // Vorschau mit Hintergrundvideo
+  // Container
   // --------------------------------------------------
 
   container.innerHTML = "";
 
-  container.style.display = "flex";
-  container.style.gap = "24px";
-  container.style.alignItems = "flex-start";
+  Object.assign(container.style, {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "24px",
+    alignItems: "flex-start",
+    width: "100%",
+  });
+
+  // --------------------------------------------------
+  // Vorschau 16:9
+  // --------------------------------------------------
 
   const preview = document.createElement("div");
 
   Object.assign(preview.style, {
     position: "relative",
-    width: "480px",
-    maxWidth: "100%",
+    flex: "1 1 480px",
+    width: "100%",
+    minWidth: "0",
     aspectRatio: "16 / 9",
     overflow: "hidden",
     border: "1px solid #aaa",
+    boxSizing: "border-box",
     touchAction: "none",
     background: "#222",
   });
 
+  // --------------------------------------------------
   // Hintergrundvideo
+  // --------------------------------------------------
+
   const backgroundVideo = document.createElement("video");
 
-  backgroundVideo.src = container.dataset.background;
-  backgroundVideo.autoplay = true;
-  backgroundVideo.muted = true;
-  backgroundVideo.loop = true;
-  backgroundVideo.playsInline = true;
-  backgroundVideo.preload = "auto";
+  if (container.dataset.background) {
+    backgroundVideo.src = container.dataset.background;
+    backgroundVideo.autoplay = true;
+    backgroundVideo.muted = true;
+    backgroundVideo.loop = true;
+    backgroundVideo.playsInline = true;
+    backgroundVideo.preload = "auto";
 
-  Object.assign(backgroundVideo.style, {
-    position: "absolute",
-    inset: "0",
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-    pointerEvents: "none",
-  });
+    Object.assign(backgroundVideo.style, {
+      position: "absolute",
+      inset: "0",
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      pointerEvents: "none",
+    });
 
+    preview.appendChild(backgroundVideo);
+
+    backgroundVideo.play().catch((error) => {
+      console.warn(
+        "Hintergrundvideo konnte nicht gestartet werden:",
+        error,
+      );
+    });
+  }
+
+  // --------------------------------------------------
   // Watermark
+  // --------------------------------------------------
+
   const watermark = document.createElement("img");
 
   watermark.src = config.url;
@@ -96,12 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
     maxWidth: "none",
   });
 
-  preview.append(backgroundVideo, watermark);
-
-  // Wiedergabe sicherheitshalber starten
-  backgroundVideo.play().catch((error) => {
-    console.warn("Hintergrundvideo konnte nicht gestartet werden:", error);
-  });
+  preview.appendChild(watermark);
 
   // --------------------------------------------------
   // Einsteller
@@ -111,9 +132,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   Object.assign(controls.style, {
     display: "flex",
+    flex: "0 1 220px",
     flexDirection: "column",
     gap: "14px",
-    minWidth: "220px",
+    minWidth: "200px",
+    maxWidth: "100%",
   });
 
   function addSlider(title, key, min, max, step, factor = 1) {
@@ -128,6 +151,8 @@ document.addEventListener("DOMContentLoaded", () => {
     slider.max = max;
     slider.step = step;
     slider.value = config[key] * factor;
+
+    slider.style.width = "100%";
 
     const value = document.createElement("span");
 
@@ -144,7 +169,8 @@ document.addEventListener("DOMContentLoaded", () => {
     wrapper.append(heading, slider, value);
     controls.appendChild(wrapper);
 
-    update();
+    // Anfangswert anzeigen, ohne Änderung auszulösen
+    value.textContent = `${slider.value} %`;
   }
 
   function updatePreview() {
@@ -212,14 +238,22 @@ document.addEventListener("DOMContentLoaded", () => {
   // --------------------------------------------------
 
   container.append(preview, controls);
+
+  // --------------------------------------------------
+  // Speichern
+  // --------------------------------------------------
+
   const saveButton = document.createElement("button");
+
   saveButton.type = "button";
   saveButton.className = "button-primary";
-
   saveButton.textContent = "Watermark speichern";
 
   saveButton.addEventListener("click", async () => {
-    console.log("Watermark-Konfiguration:", JSON.stringify(config, null, 2));
+    console.log(
+      "Watermark-Konfiguration:",
+      JSON.stringify(config, null, 2),
+    );
 
     saveButton.disabled = true;
     saveButton.textContent = "Speichere ...";
