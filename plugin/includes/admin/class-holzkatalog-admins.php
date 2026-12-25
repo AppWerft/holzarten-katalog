@@ -81,7 +81,7 @@ class HOLZKATALOG_Admins
             HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
             'registered'
         );
-
+        error_log('#########################');
         error_log('HK Script registriert: ' . ($script ? 'JA' : 'NEIN'));
         error_log('HK Script localized: ' . print_r(
             $script->extra['data'] ?? null,
