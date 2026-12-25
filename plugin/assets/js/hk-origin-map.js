@@ -6,12 +6,12 @@ import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
 import MapMaske from "./map-maske.js";
 import MapSearchResults from "./map-search-results.js";
 
-alert();
+
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
 
   if (typeof L === "undefined") {
-   
+    console.error('L weg');   
     return;
   }
 
@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
 
     const isAdmin = Number(options.admin) === 1;
+    console.log(options)
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
     // --------------------------------------------------
