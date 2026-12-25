@@ -368,7 +368,7 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION       
         );
     }
-
+    // wird auch im FE aufgerufen:
     public function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
     {
         $settings = wp_parse_args(
@@ -402,9 +402,8 @@ class HOLZKATALOG_WC_Origin
        
             ];
         $json = esc_attr(wp_json_encode($options));
-        error_log('///////////////////////////////////');
-        error_log($json);
-        return '
+        
+        $html = '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
@@ -412,8 +411,9 @@ class HOLZKATALOG_WC_Origin
                 data-geo="' . esc_attr($lat . ',' . $lng) . '"
                 data-options="' . $json . '"
             ></div>
-        </div>
-    ';
+        </div>';
+        error_log($html);
+        return $html;
     }
     /**
      * Herkunftskoordinaten im Produkteditor anzeigen.
