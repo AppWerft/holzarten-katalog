@@ -306,11 +306,11 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
             HOLZKATALOG_OPTIONS::ONLYAREA  => $settings[HOLZKATALOG_OPTIONS::ONLYAREA],
             HOLZKATALOG_OPTIONS::GEOJSON => HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::GEOJSON_GEMEINDEN,
-            HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
+               HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
 
-        echo '
+        $html= '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
@@ -320,6 +320,8 @@ class HOLZKATALOG_Settings
             ></div>
         </div>
     ';
+    error_log($html);
+    return $html;
     }
 
     /**Rendert Liste oder Editor der Fundorte */
