@@ -10,8 +10,6 @@ class HOLZKATALOG_Mediathek
         $atts = shortcode_atts([], $atts, 'hk_mediathek');
         return self::render();
     }
-
-
     public static function render($atts = [])
     {
         $videos = HOLZKATALOG_MakingOf::get_all();
@@ -20,9 +18,6 @@ class HOLZKATALOG_Mediathek
         }
         self::enqueue_assets();
         ob_start();
-
-
-
 ?>
         <div class="hk-mediathek"
             data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
@@ -38,9 +33,7 @@ class HOLZKATALOG_Mediathek
                             ?>">
             <?php foreach ($videos as $video) : ?>
                 <article class="hk-mediathek-item"
-
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
-
                     <div class="hk-mediathek-preview"
                         data-id="<?php echo esc_attr($video['id']); ?>"
                         data-videourl="<?php echo esc_url($video['url']); ?>"
@@ -48,12 +41,8 @@ class HOLZKATALOG_Mediathek
                         data-ratio="<?php echo esc_attr($video['video_ratio']); ?>">
                     </div>
                     <div class="hk-mediathek-content">
-
-
                     </div>
-
                 </article>
-
             <?php endforeach; ?>
 
         </div>
@@ -63,7 +52,7 @@ class HOLZKATALOG_Mediathek
 
     public static function enqueue_assets()
     {
-        $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
+      //  $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
         // Gemeinsame Konfiguration
         $player_config = [
             'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
