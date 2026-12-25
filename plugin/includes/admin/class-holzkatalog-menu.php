@@ -94,9 +94,10 @@ class HOLZKATALOG_Menu
         }
     }
     public function enqueue_assets(string $hook): void
-    {   error_log('enqueue_assets=hooks: ' . $hook);
+    {   error_log('enqueue_assets=hook: ' . $hook);
         $assets = [
             // hook ist key
+            
             'holzartenkatalog_page_hk_kataloge' => [
                 'hk-menu',
                 'admin',
@@ -109,10 +110,12 @@ class HOLZKATALOG_Menu
         ];
 
         if (!isset($assets[$hook])) {
+            error_log($hook . 'nicht in Liste' );
             return;
         }
 
         foreach ($assets[$hook] as $handle) {
+            error_log(print_r($handle,true));
             HOLZKATALOG_ENQUEUE::add($handle);
         }
         if ($hook !== 'holzartenkatalog_page_hk_kataloge') {
