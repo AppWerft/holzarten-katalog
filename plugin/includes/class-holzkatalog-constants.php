@@ -86,6 +86,7 @@ final class HOLZKATALOG_SCRIPT_HANDLES
     public const RELATED = 'wc-related';
     public const PRODUCT_DETAILS = 'product-details';
     public const FUNDORTKARTE = 'holzkat-fundortkarte';
+    public const WATERMARKEDITOR = 'hk_watermarkeditor';
     
     public const MAKINGOF_PLAYER = 'hk-makingof-player';
     public const MAKINGOF_EDITOR = 'hk-makingof-editor';
