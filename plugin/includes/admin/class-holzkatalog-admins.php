@@ -60,14 +60,14 @@ class HOLZKATALOG_Admins
         );
 
         wp_enqueue_script(
-            HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
+            HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
             [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
             HOLZKATALOG_VERSION,
             true
         );
         wp_localize_script(
-            HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
+            HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
             'hkAdmin',
             [
                 'ajaxUrl' => admin_url('admin-ajax.php'),
@@ -291,7 +291,7 @@ class HOLZKATALOG_Admins
             $item['id'] ?? ''
         );
         wp_localize_script(
-            HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
+            HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
             'hkEn13556',
             [
                 'suggestions' => $suggestions,
