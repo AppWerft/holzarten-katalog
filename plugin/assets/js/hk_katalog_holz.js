@@ -1,3 +1,6 @@
+console.log("hkAdmin:", window.hkAdmin);
+console.log("ajaxUrl:", window.hkAdmin?.ajaxUrl);
+
 jQuery(document).ready(function ($) {
   $(".hk-status-toggle").on("change", function () {
     const checkbox = $(this);
