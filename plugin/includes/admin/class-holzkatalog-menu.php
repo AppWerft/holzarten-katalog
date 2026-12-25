@@ -96,10 +96,11 @@ class HOLZKATALOG_Menu
     public function enqueue_assets(string $hook): void
     {
         $assets = [
+            // hook ist key
             'holzartenkatalog_page_hk_kataloge' => [
                 'hk-menu',
                 'admin',
-                'admin-holzarten-katalog'
+                HOLZKATALOG_JS::HK_KATALOG_HOLZ
             ],
             'holzartenkatalog_page_hk_darstellungen' => [
                 'hk-menu',
