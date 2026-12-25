@@ -98,15 +98,15 @@ class HOLZKATALOG_Mediathek
             [],
             HOLZKATALOG_VERSION
         );
-       error_log('#########################');
+        error_log('#########################');
         error_log(print_r(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS, true));
        
-         /* $watermarksettings = get_option(
-            HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
-            []
-        );*/
-       // error_log(print_r($watermarksettings, true));
-        /*add_filter(
+        $watermarksettings = 
+            HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
+            
+        ;
+        error_log(print_r($watermarksettings, true));
+        add_filter(
             'script_module_data_' . $treemap_id,
             static function (array $data) use ($watermarksettings): array {
                 return array_merge($data, [
@@ -117,7 +117,7 @@ class HOLZKATALOG_Mediathek
                     'watermark' => $watermarksettings,
                 ]);
             }
-        );*/
+        );
         add_filter(
             'script_module_data_' . $module_id,
             static function (array $data) use ($player_config): array {
