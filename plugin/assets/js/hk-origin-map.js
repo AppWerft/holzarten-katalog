@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // PingLayer
     // --------------------------------------------------
     console.log('Aufruf PingLayer');
-    if (canEdit) {
+    if (canEdit || true) {
       console.log('canEdit')
       const mapPingLayer = new MapPingLayer(map, [lat, lng], 2500, {
         color: pingColor,
@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         searchInput.value = "";
-        searchResults.innerHTML = "";
+       // searchResults.innerHTML = "";
 
         mapContainer.classList.add("is-inactive");
         clearButton.hidden = true;
