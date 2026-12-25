@@ -6,7 +6,7 @@ import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
 import MapMaske from "./map-maske.js";
 import MapSearchResults from "./map-search-results.js";
 
-
+alert();
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
 

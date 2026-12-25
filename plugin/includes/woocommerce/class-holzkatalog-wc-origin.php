@@ -412,7 +412,7 @@ class HOLZKATALOG_WC_Origin
                 data-options="' . $json . '"
             ></div>
         </div>';
-        error_log($html);
+      //  error_log($html);
         return $html;
     }
     /**
