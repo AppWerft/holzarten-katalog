@@ -44,11 +44,12 @@ class HOLZKATALOG_Admins
                 [
                     HOLZKATALOG_HOOKSUFFIXES::TOPLEVEL_PAGE_HOLZARTENKATALOG,
                     HOLZKATALOG_HOOKSUFFIXES::HOLZARTENKATALOG_PAGE_IMPORTEXPORT,
+
                 ],
                 true
             )
         ) {
-            return;
+            //return;
         }
 
 
