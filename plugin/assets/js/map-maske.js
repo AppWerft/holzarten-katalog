@@ -15,6 +15,7 @@ class MapMaske {
     this.maskLayer = null;
     this.maskenfarbe = "#ffffff";
     this.cache = new MapMaskeCache();
+    console.log(this);
     this.load();
   }
   // Maske weg, Karte zu sehen
