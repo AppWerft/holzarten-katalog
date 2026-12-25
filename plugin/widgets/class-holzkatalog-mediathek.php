@@ -98,8 +98,10 @@ class HOLZKATALOG_Mediathek
             [],
             HOLZKATALOG_VERSION
         );
-         error_log(print_r(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS, true));
-       /* $watermarksettings = get_option(
+       error_log('#########################');
+        error_log(print_r(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS, true));
+       
+         /* $watermarksettings = get_option(
             HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
             []
         );*/
