@@ -75,6 +75,18 @@ class HOLZKATALOG_Admins
                 'catalogNonce' => wp_create_nonce(HOLZKATALOG_NONCES::CAT_NONCE),
             ]
         );
+        global $wp_scripts;
+
+        $script = $wp_scripts->query(
+            HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
+            'registered'
+        );
+
+        error_log('HK Script registriert: ' . ($script ? 'JA' : 'NEIN'));
+        error_log('HK Script localized: ' . print_r(
+            $script->extra['data'] ?? null,
+            true
+        ));
         wp_localize_script(
             HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
             'hkAdmin',
@@ -90,7 +102,7 @@ class HOLZKATALOG_Admins
      * Admin-Menü registrieren.
      */
     public function register_admin_menu()
-    {  
+    {
         add_menu_page(
             'Holzarten-Katalog',
             'Holzartenkatalog',
@@ -106,7 +118,8 @@ class HOLZKATALOG_Admins
      * Fundortverwaltung anzeigen.
      */
     public function fundorte_page()
-    {   return;
+    {
+        return;
         if (!current_user_can('manage_options')) {
             wp_die('Keine Berechtigung.');
         }
