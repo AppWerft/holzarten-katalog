@@ -38,20 +38,6 @@ class HOLZKATALOG_Admins
      */
     public function enqueue_admin_assets($hook)
     {
-        if (
-            !in_array(
-                $hook,
-                [
-                    HOLZKATALOG_HOOKSUFFIXES::TOPLEVEL_PAGE_HOLZARTENKATALOG,
-                    HOLZKATALOG_HOOKSUFFIXES::HOLZARTENKATALOG_PAGE_IMPORTEXPORT,
-
-                ],
-                true
-            )
-        ) {
-            //return;
-        }
-
 
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::ADMIN,
@@ -82,12 +68,7 @@ class HOLZKATALOG_Admins
             HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
             'registered'
         );
-        error_log('#########################');
-        error_log('HK Script registriert: ' . ($script ? 'JA' : 'NEIN'));
-        error_log('HK Script localized: ' . print_r(
-            $script->extra['data'] ?? null,
-            true
-        ));
+       
         wp_localize_script(
             HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
             'hkAdmin',
@@ -115,32 +96,7 @@ class HOLZKATALOG_Admins
         );
     }
 
-    /**
-     * Fundortverwaltung anzeigen.
-     */
-    public function fundorte_page()
-    {
-        return;
-        if (!current_user_can('manage_options')) {
-            wp_die('Keine Berechtigung.');
-        }
-
-        $edit_id = isset($_GET['edit'])
-            ? sanitize_text_field(wp_unslash($_GET['edit']))
-            : '';
-
-        $item = $edit_id
-            ? HOLZKATALOG_Fundorte::get($edit_id)
-            : null;
-
-        $items = HOLZKATALOG_Fundorte::get_all();
-        error_log('fundortliste.php in ADMINS');
-        if ($item || isset($_GET['new'])) {
-            include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundorteditor.php';
-        } else {
-            include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/fundortliste.php';
-        }
-    }
+    
     /**
      * Import- und Exportseite anzeigen.
      */

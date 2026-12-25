@@ -121,7 +121,7 @@ class HOLZKATALOG_Settings
                 );
 
                 wp_enqueue_script(
-                    HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
+                    HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
                     [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                     HOLZKATALOG_VERSION,
@@ -150,7 +150,7 @@ class HOLZKATALOG_Settings
                 );
 
                 wp_enqueue_script(
-                    HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN,
+                    HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
                     [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                     HOLZKATALOG_VERSION,
@@ -310,7 +310,7 @@ class HOLZKATALOG_Settings
         ];
         $json = esc_attr(wp_json_encode($options));
 
-        echo '
+        echo 'XXXXXX
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
