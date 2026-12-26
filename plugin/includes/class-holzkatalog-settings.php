@@ -605,9 +605,10 @@ class HOLZKATALOG_Settings
             [],
             HOLZKATALOG_VERSION
         );
-         wp_enqueue_style(
-            'leaflet',
-            plugin_dir_url(__FILE__) . '../assets/leaflet/leaflet.css',
+        
+        wp_enqueue_style(
+            HOLZKATALOG_STYLE_HANDLES::LEAFLET,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::LEAFLET,
             [],
             '1.9.4'
         );
