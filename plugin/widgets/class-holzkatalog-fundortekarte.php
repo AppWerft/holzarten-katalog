@@ -46,7 +46,7 @@ class HOLZKATALOG_Fundortkarte
             }
         }
         $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
-        // hk-origin-map.js
+        echo '// hk-origin-map.js';
         echo '<div
                 id="hk-fundortkarte"
                 data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
