@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
     flexWrap: "wrap",
     gap: "24px",
     alignItems: "flex-start",
-    width: "100%",
+    width: "480px",
   });
 
   // --------------------------------------------------
