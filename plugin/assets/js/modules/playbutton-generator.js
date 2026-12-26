@@ -219,8 +219,8 @@ export class PlaybuttonGenerator {
                   .map(
                     ([text, handle, option, min, max, value, step]) => `
                     <tr>
-                        <td>${text}</td>
-                        <td>
+                        <td>${text}
+                        <br>
                             <input
                                 type="range"
                                 name="${handle}"

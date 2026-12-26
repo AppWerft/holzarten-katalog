@@ -1,7 +1,6 @@
 import HolzPlayer from "./modules/holzvideoplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
 
-
 let hkMakingOf = {};
 //   script_module_data_hk-makingof-editor
 const dataElement = document.getElementById(
@@ -315,7 +314,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
       playerpreviewDiv.appendChild(videoPlayer.element);
 
-      videoPlayer.element.style.width = "640px";
+      videoPlayer.element.style.width = "100%";
       videoPlayer.element.style.display = "block";
       videoPlayer.element.style.minHeight = "200px";
 
