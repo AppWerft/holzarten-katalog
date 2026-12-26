@@ -8,7 +8,9 @@ class MapMaske {
   constructor(map, latlng, geojsonendpunkt, km = 50) {
     this.map = map;
     this.latlng = latlng;
-    this.geojsonendpunkt = geojsonendpunkt;
+    this.geojsonendpunkt = geojsonendpunkt.endsWith(".zip")
+      ? geojsonendpunkt
+      : `${geojsonendpunkt}.zip`;
     this.km = km; //km;
     this.visible = true;
     this.geojson = null;
@@ -20,14 +22,14 @@ class MapMaske {
   }
   // Maske weg, Karte zu sehen
   hide() {
-     console.log('Mapmaske::hide()');
+    console.log("Mapmaske::hide()");
     this.visible = false;
     this.maskLayer?.remove();
     this.maskLayer = null;
   }
 
   show() {
-    console.log('Mapmaske::show()');
+    console.log("Mapmaske::show()");
     this.visible = true;
 
     if (this.geojson) {
@@ -37,7 +39,7 @@ class MapMaske {
   setPosition(latlng) {
     this.latlng = Array.isArray(latlng) ? latlng : [latlng.lat, latlng.lng];
     this.visible = true;
-   
+
     if (this.geojson) {
       this.render();
     }
@@ -66,7 +68,7 @@ class MapMaske {
       }
 
       // ZIP laden
-    
+
       const response = await fetch(this.geojsonendpunkt);
 
       if (!response.ok) {
@@ -197,7 +199,7 @@ class MapMaske {
   // --------------------------------------------------
 
   render() {
-    console.log('Mapmaske::render()');
+    console.log("Mapmaske::render()");
     if (!this.visible) return;
 
     const point = turf.point([...this.latlng].reverse());
