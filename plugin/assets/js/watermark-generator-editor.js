@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const container = document.getElementById("watermark-preview");
 
@@ -45,7 +44,7 @@ document.addEventListener("DOMContentLoaded", () => {
     flexWrap: "wrap",
     gap: "24px",
     alignItems: "flex-start",
-    width: "480px",
+    width: "100%",
   });
 
   // --------------------------------------------------
@@ -56,9 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   Object.assign(preview.style, {
     position: "relative",
-    flex: "1 1 480px",
-    width: "100%",
-    minWidth: "0",
+    flex: "0 0 480px",
+    width: "480px",
+    height: "270px",
+    minWidth: "480px",
     aspectRatio: "16 / 9",
     overflow: "hidden",
     border: "1px solid #aaa",
@@ -93,10 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     preview.appendChild(backgroundVideo);
 
     backgroundVideo.play().catch((error) => {
-      console.warn(
-        "Hintergrundvideo konnte nicht gestartet werden:",
-        error,
-      );
+      console.warn("Hintergrundvideo konnte nicht gestartet werden:", error);
     });
   }
 
@@ -250,10 +247,7 @@ document.addEventListener("DOMContentLoaded", () => {
   saveButton.textContent = "Watermark speichern";
 
   saveButton.addEventListener("click", async () => {
-    console.log(
-      "Watermark-Konfiguration:",
-      JSON.stringify(config, null, 2),
-    );
+    console.log("Watermark-Konfiguration:", JSON.stringify(config, null, 2));
 
     saveButton.disabled = true;
     saveButton.textContent = "Speichere ...";
