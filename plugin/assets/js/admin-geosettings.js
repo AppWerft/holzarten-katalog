@@ -128,6 +128,7 @@ document.addEventListener("DOMContentLoaded", function () {
     opacityRange: [0.5, 0],
     color: pingcolorInput?.value || "#555555",
   });
+  console.log(mapPinglayer)
 
   // --------------------------------------------------
   // Inhalt der Vorschau ein-/ausblenden

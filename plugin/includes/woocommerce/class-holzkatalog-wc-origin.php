@@ -375,6 +375,8 @@ class HOLZKATALOG_WC_Origin
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
                 HOLZKATALOG_OPTIONS::PINGCOLOR    => '#4285F4',
+                HOLZKATALOG_OPTIONS::PINGSIZE    => 20,
+                
                 HOLZKATALOG_OPTIONS::MASKENFARBE    => '#ffffffaa',
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,

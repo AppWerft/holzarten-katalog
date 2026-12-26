@@ -112,7 +112,7 @@ class HOLZKATALOG_Settings
 
             // Holzlistendarstellung
             case HOLZKATALOG_HOOKS::HOLZARTENKATALOG_PAGE_HK_SETTING_KATALOG:
-           
+
                 wp_enqueue_style(
                     HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
@@ -216,18 +216,19 @@ class HOLZKATALOG_Settings
                     [],
                     HOLZKATALOG_VERSION
                 );
-                break;    
+                break;
             default:
                 error_log($hook . ' nicht gefunden');
         }
-/*
+        /*
         wp_enqueue_style(
             'hk-sidepanel',
             HOLZKATALOG_PLUGIN_URL . 'assets/css/hk-sidepanel.css',
             [],
             HOLZKATALOG_VERSION
         );
-  */  }
+  */
+    }
     public static function delete_fundort()
     {
         // Berechtigung prüfen
@@ -277,6 +278,7 @@ class HOLZKATALOG_Settings
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
                 HOLZKATALOG_OPTIONS::PINGCOLOR    => '#4285F4',
+                HOLZKATALOG_OPTIONS::PINGSIZE    => 20,
                 HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeeeff',
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,
@@ -295,6 +297,8 @@ class HOLZKATALOG_Settings
         $options = [
             HOLZKATALOG_OPTIONS::ADMIN => $admin ? 1 : 0,
             HOLZKATALOG_OPTIONS::PINGCOLOR    => $settings[HOLZKATALOG_OPTIONS::PINGCOLOR],
+            HOLZKATALOG_OPTIONS::PINGSIZE    => $settings[HOLZKATALOG_OPTIONS::PINGSIZE],
+
             HOLZKATALOG_OPTIONS::MASKENFARBE  => $settings[HOLZKATALOG_OPTIONS::MASKENFARBE],
 
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $settings[HOLZKATALOG_OPTIONS::TILE_PROVIDER],
@@ -306,11 +310,11 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
             HOLZKATALOG_OPTIONS::ONLYAREA  => $settings[HOLZKATALOG_OPTIONS::ONLYAREA],
             HOLZKATALOG_OPTIONS::GEOJSON => HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::GEOJSON_GEMEINDEN,
-               HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
+            HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
 
-        $html= '
+        $html = '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
@@ -320,8 +324,8 @@ class HOLZKATALOG_Settings
             ></div>
         </div>
     ';
-    error_log($html);
-    return $html;
+        error_log($html);
+        return $html;
     }
 
     /**Rendert Liste oder Editor der Fundorte */
@@ -841,6 +845,11 @@ class HOLZKATALOG_Settings
             hk_sanitize_hex_color(
                 $input[HOLZKATALOG_OPTIONS::PINGCOLOR] ?? ''
             ) ?: '#4285F4FF',
+
+            HOLZKATALOG_OPTIONS::PINGSIZE =>
+            isset($input[HOLZKATALOG_OPTIONS::PINGSIZE])
+                ? max(1, absint($input[HOLZKATALOG_OPTIONS::PINGSIZE]))
+                : 10,
             HOLZKATALOG_OPTIONS::MASKENFARBE =>
             hk_sanitize_hex_color(
                 $input[HOLZKATALOG_OPTIONS::MASKENFARBE] ?? ''
