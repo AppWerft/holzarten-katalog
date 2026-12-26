@@ -215,7 +215,7 @@ if (!defined('ABSPATH')) {
                             max="200"
                             step="5"
                             id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>"
-                            name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::pingsize); ?>]"
+                            name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>]"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGCSIZE]); ?>">
 
                         <p class="description">
