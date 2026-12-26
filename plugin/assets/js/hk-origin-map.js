@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomField,
         hasPosition,
         mapContainer,
-        onFound: (features) => mapSearchResults.show(features),
+        onFound: (features) => {},//mapSearchResults.show(features),
         onClear: () => mapSearchResults.clear(),
         onSelect: (latlng) => {
           setPosition(latlng);
