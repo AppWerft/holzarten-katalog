@@ -16,15 +16,7 @@ import {
     select,
     timer
 } from "../../es6/ping-d3.js";
-//const d3 = globalThis.d3;       
 
-
-
-console.log("PingLayer Initialisierung:", {
-    L: globalThis.L,
-
-    scripts: [...document.scripts].map(s => s.src).filter(Boolean)
-});
 
 
 const PingLayer = L.SVG.extend({
