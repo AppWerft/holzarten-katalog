@@ -1,6 +1,4 @@
 console.log("Einbindung hk_katalog_holz.js");
-
-/*
 jQuery(document).ready(function ($) {
   $(".hk-status-toggle").on("change", function () {
     const checkbox = $(this);
@@ -488,4 +486,3 @@ jQuery(document).ready(function ($) {
     });
   });
 });
-*/
