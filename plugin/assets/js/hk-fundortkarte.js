@@ -1,3 +1,4 @@
+import * as L from "../es6/leaflet.js";
 import { registerShortcodeInit } from "./hk-shortcode-init.js";
 
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
