@@ -98,10 +98,10 @@ class MapSearch {
         item.textContent = name;
 
         item.addEventListener("click", () => {
-          this.setPosition({
+          /*this.setPosition({
             lat: coordinates[1],
             lng: coordinates[0],
-          });
+          });*/
 
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
