@@ -74,7 +74,7 @@ const PingLayer = L.SVG.extend({
 
   _initContainer() {
     L.SVG.prototype._initContainer.call(this);
-    this._d3Container = d3.select(this._container).select('g');
+    this._d3Container = select(this._container).select('g');
   },
 
   _updateContainer() {
@@ -237,7 +237,7 @@ const PingLayer = L.SVG.extend({
       this._running = true;
       this._lastUpdate = Date.now();
       const that = this;
-      d3.timer(() => that._updatePings.call(that, false));
+      timer(() => that._updatePings.call(that, false));
     }
 
     return this;
