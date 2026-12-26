@@ -597,7 +597,7 @@ class HOLZKATALOG_Settings
     public static function render_fundortanzeige()
     {   wp_enqueue_script_module(
         HOLZKATALOG_SCRIPT_HANDLES::ADMIN_GEOSETTINGS,
-        HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
+        HOLZKATALOG_PLUGIN_PATH. HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
         [],
         HOLZKATALOG_VERSION
         );
