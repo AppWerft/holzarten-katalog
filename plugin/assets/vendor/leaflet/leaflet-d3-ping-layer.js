@@ -18,12 +18,7 @@ import {
 } from "../../es6/ping-d3.js";
 //const d3 = globalThis.d3;       
 
-console.log("D3-Modul:", {
-    scalePow,
-    scaleLinear,
-    timer: timer,
-    keys: Object.keys(d3)
-});
+
 
 console.log("PingLayer Initialisierung:", {
     L: globalThis.L,
