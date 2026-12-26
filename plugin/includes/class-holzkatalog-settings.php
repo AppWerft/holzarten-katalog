@@ -210,6 +210,7 @@ class HOLZKATALOG_Settings
                 );*/
                 break;
             case 'holzartenkatalog_page_hk_darstellungen':
+                error_log('holzartenkatalog_page_hk_darstellungen bindet: '.HOLZKATALOG_JS::ADMIN_GEOSETTINGS );
                 wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
