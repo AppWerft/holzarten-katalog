@@ -67,7 +67,7 @@ if (!defined('ABSPATH')) {
                     </th>
                     <td>
                         <input
-                            type="url"
+                            type="text"
                             size="100%"
                             id="hk_fundortstreetview"
                             name="hk_fundortstreetview"
