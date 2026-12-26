@@ -210,7 +210,7 @@ class HOLZKATALOG_Settings
                 );*/
                 break;
             case 'holzartenkatalog_page_hk_darstellungen':
-                error_log('holzartenkatalog_page_hk_darstellungen bindet: '.HOLZKATALOG_JS::ADMIN_GEOSETTINGS );
+                error_log('holzartenkatalog_page_hk_darstellungen bindet: ' . HOLZKATALOG_JS::ADMIN_GEOSETTINGS);
                 wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
                     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
@@ -295,6 +295,8 @@ class HOLZKATALOG_Settings
 
             ]
         );
+        error_log('PINGSIZE-Konstante: ' . HOLZKATALOG_OPTIONS::PINGSIZE);
+        error_log('Settings: ' . print_r($settings, true));
         $options = [
             HOLZKATALOG_OPTIONS::ADMIN => $admin ? 1 : 0,
             HOLZKATALOG_OPTIONS::PINGCOLOR    => $settings[HOLZKATALOG_OPTIONS::PINGCOLOR],
@@ -596,11 +598,12 @@ class HOLZKATALOG_Settings
     }
 
     public static function render_fundortanzeige()
-    {   wp_enqueue_script_module(
-        HOLZKATALOG_SCRIPT_HANDLES::ADMIN_GEOSETTINGS,
-        HOLZKATALOG_PLUGIN_PATH. HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
-        [],
-        HOLZKATALOG_VERSION
+    {
+        wp_enqueue_script_module(
+            HOLZKATALOG_SCRIPT_HANDLES::ADMIN_GEOSETTINGS,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
+            [],
+            HOLZKATALOG_VERSION
         );
 
         $settings = array_replace_recursive(
