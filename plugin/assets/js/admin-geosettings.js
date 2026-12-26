@@ -2,15 +2,8 @@
 JS class für Vorschau auf 
 page=hk_darstellungen#hk-tab-hk_darstellungen_fundorte
 */
-console.log('Einbindung admin.geosettings.js');
-
 import * as L from "../vendor/leaflet/leaflet.esm.js";
-
-
 import MapPingLayer from "./map-pinglayer.js";
-
-console.log('Mappinglayer  importiert')
-
 import MapMaske from "./map-maske.js"
 
 document.addEventListener("DOMContentLoaded", function () {
