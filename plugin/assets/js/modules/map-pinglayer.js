@@ -11,6 +11,7 @@ class MapPingLayer {
     this.pingcolor = options.pingcolor || options.color || "#5555ff";
     this.radius = options.size || 20;
     console.log("options: ", options);
+    this.pingcolor='#ff0000';
     console.log("this.pingcolor", this.pingcolor);
     const α =
       options.color?.length === 9
