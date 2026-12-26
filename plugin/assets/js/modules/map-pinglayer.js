@@ -31,7 +31,7 @@ class MapPingLayer {
       opacityRange: [α, 0],
     };
     this.layer = pingLayer(this.options).addTo(this.map);
-    this.setColor(this.pingcolor);
+    
     if (this.options.autostart) this.start();
   }
 
