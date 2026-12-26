@@ -7,12 +7,15 @@
  *   - D3 v5 (globalThis.d3)
  */
 import * as L from "./leaflet.esm.js";
+// wir sind hier: assets/vendor/leaflet/
+// ping-d3.js liegt
+// assets/es6/
 import {
     scalePow,
     scaleLinear,
     select,
     timer
-} from "../es6/ping-d3.js";
+} from "../../es6/ping-d3.js";
 const d3 = globalThis.d3;       
 
 console.log("D3-Modul:", {
