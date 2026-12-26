@@ -10,9 +10,9 @@ import * as L from "../vendor/leaflet/leaflet.esm.js";
 import MapPingLayer from "./map-pinglayer.js";
 
 console.log('Mappinglayer  importiert')
-/*
+
 import MapMaske from "./map-maske.js"
-/*
+
 document.addEventListener("DOMContentLoaded", function () {
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
@@ -311,4 +311,4 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 });
 
-*/
+
