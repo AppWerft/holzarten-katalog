@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const providerSelect = document.getElementById("hk-tile-provider");
   const pingcolorInput = document.getElementById("hk-map-pingcolor");
   const pingsizeInput = document.getElementById("hk-map-pingsize");
-  
+  console.log(pingsizeInput)
   const kmInput = document.getElementById("hk-map-km");
   const maskenfarbeInput = document.getElementById("hk-map-maskenfarbe");
 
