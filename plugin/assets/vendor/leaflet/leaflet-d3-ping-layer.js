@@ -12,7 +12,7 @@ import {
     scaleLinear,
     select,
     timer
-} from "../assets/es6/ping-d3.js";
+} from "../es6/ping-d3.js";
 const d3 = globalThis.d3;       
 
 console.log("D3-Modul:", {
@@ -24,7 +24,7 @@ console.log("D3-Modul:", {
 
 console.log("PingLayer Initialisierung:", {
     L: globalThis.L,
-   
+
     scripts: [...document.scripts].map(s => s.src).filter(Boolean)
 });
 
