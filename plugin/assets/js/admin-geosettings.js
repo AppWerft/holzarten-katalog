@@ -1,3 +1,8 @@
+/*
+JS class für Vorschau auf 
+page=hk_darstellungen#hk-tab-hk_darstellungen_fundorte
+*/
+
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 console.log('L importiert')
 import MapPingLayer from "./map-pinglayer.js";
@@ -26,7 +31,6 @@ document.addEventListener("DOMContentLoaded", function () {
   // Vorschau-Elemente
   const previewFundortText = document.getElementById("preview-fundort-text");
   const previewFundortMap = document.getElementById("preview-fundort-map");
-
   const previewHolzText = document.getElementById("preview-holz-text");
 
   if (!previewMap || !previewWrapper || !heightInput || !widthInput) {

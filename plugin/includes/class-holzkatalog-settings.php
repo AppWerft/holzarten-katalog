@@ -595,7 +595,11 @@ class HOLZKATALOG_Settings
     }
 
     public static function render_fundortanzeige()
-    {
+    {   wp_enqueue_script_module(
+        HOLZKATALOG_SCRIPT_HANDLES::ADMIN_GEOSETTINGS,
+        HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
+        []);
+
         $settings = array_replace_recursive(
             [
                 'height'        => 200,
