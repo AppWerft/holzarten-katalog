@@ -81,7 +81,7 @@ export class PlaybuttonGenerator {
    */
     if (this.backgroundVideo) {
       this.container.style.flex = "1 1 auto";
-      this.container.style.width = "700px";
+      this.container.style.width = "640px";
       this.container.style.height = "auto";
       this.container.style.aspectRatio = "16 / 9";
     } else {
