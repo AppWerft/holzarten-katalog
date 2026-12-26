@@ -108,7 +108,7 @@ function initFundortkarten(scope = document) {
       const formData = new FormData();
 
       formData.append("action", "hk_save_multiimage_settings");
-      formData.append("nonce", hkMarkerSettings.nonce);
+      formData.append("nonce", nonce);
       formData.append("settings", JSON.stringify(settings));
 
       fetch(hkMarkerSettings.ajaxUrl, {
