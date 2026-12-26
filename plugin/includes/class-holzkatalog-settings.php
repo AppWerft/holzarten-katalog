@@ -85,7 +85,8 @@ class HOLZKATALOG_Settings
 
 
     public static function enqueue_scripts($hook)
-    {   error_log('');
+    {
+        error_log('');
         error_log('========Switch case   =========');
         error_log('========= Hook ' . $hook);
 
@@ -221,7 +222,6 @@ class HOLZKATALOG_Settings
             default:
                 error_log($hook . ' nicht gefunden');
         }
-        
     }
     public static function delete_fundort()
     {
@@ -354,6 +354,21 @@ class HOLZKATALOG_Settings
         }
         error_log('render_fundortliste  fertig');
     }
+    public static function extractiframesource(string $foo)
+    {
+        // foo= <iframe src="https://www.google.com/maps/embed?pb=!4v1798316299240!6m8!1m7!1sOCfC3FnQlVGMYByeMNooMQ!2m2!1d50.90788336967141!2d11.50231810531643!3f23.751110762381927!4f4.87237011992201!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>  
+        // bar = https://www.google.com/maps/embed?pb=!4v1798316299240!6m8!1m7!1sOCfC3FnQlVGMYByeMNooMQ!2m2!1d50.90788336967141!2d11.50231810531643!3f23.751110762381927!4f4.87237011992201!5f0.7820865974627469   
+
+        $dom = new DOMDocument();
+
+        libxml_use_internal_errors(true);
+        $dom->loadHTML($foo);
+        libxml_clear_errors();
+
+        $iframe = $dom->getElementsByTagName('iframe')->item(0);
+
+        return $iframe?->getAttribute('src') ?? '';
+    }
 
     public static function save_fundort()
     {
@@ -378,6 +393,9 @@ class HOLZKATALOG_Settings
                 : '',
             'description' => isset($_POST['hk_fundortbeschreibung'])
                 ? sanitize_textarea_field(wp_unslash($_POST['hk_fundortbeschreibung']))
+                : '',
+            'streetview' => isset($_POST['hk_fundortstreet'])
+                ? extractiframesource(wp_unslash($_POST['hk_fundortstreetview']))
                 : '',
             'lat'         => isset($_POST['hk_origin_lat'])
                 ? wp_unslash($_POST['hk_origin_lat'])
@@ -598,7 +616,7 @@ class HOLZKATALOG_Settings
             [],
             HOLZKATALOG_VERSION
         );
-        
+
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::LEAFLET,
             HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::LEAFLET,
