@@ -33,11 +33,6 @@
 }
 
 
-.ping {
-  fill: #0026ff !important;
-  stroke: #117796 !important;
-  stroke-width: 2px;
-}
 
 .hk-switch {
   display: inline-flex;
