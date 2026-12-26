@@ -315,7 +315,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
       playerpreviewDiv.appendChild(videoPlayer.element);
 
-      videoPlayer.element.style.width = "100%";
+      videoPlayer.element.style.width = "640px";
       videoPlayer.element.style.display = "block";
       videoPlayer.element.style.minHeight = "200px";
 
