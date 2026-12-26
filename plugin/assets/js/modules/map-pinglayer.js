@@ -3,15 +3,15 @@ import { pingLayer } from "../../vendor/leaflet/leaflet-d3-ping-layer.js";
 class MapPingLayer {
   constructor(map, latlng, interval = 3000, options = {}) {
     this.map = map;
-    console.log(options);
     this.editable = !!options.editable;
     this.dragMarker = null;
     this.latlng = latlng;
     this.interval = interval;
     this.timer = null;
-    this.color = options.color || "#5555ff";
+    this.pingcolor = options.color || "#5555ff";
     this.radius = options.size || 20;
     console.log('options: ',options);
+    console.log('this.pingcolor',this.pingcolor)
     const α =
       options.color?.length === 9
         ? parseInt(options.color.substring(7, 9), 16) / 255
@@ -33,11 +33,11 @@ class MapPingLayer {
 enableDrag() {
     console.log("enableDrag aufgerufen", this.latlng);
 
-    const color = this.color.substring(0, 7);
+    const color = this.pingcolor.substring(0, 7);
 
     this.dragMarker = L.circleMarker(this.latlng, {
         radius: 8,
-        color: darkenColor(this.color, 0.75),
+        color: darkenColor(this.pingcolor, 0.75),
         fillColor: color,
         fillOpacity: 1,
         opacity: 1,
@@ -94,7 +94,7 @@ enableDrag() {
     }
   }
   setPosition(latlng) {
-    console.log(latlng);
+   
 
     if (Array.isArray(latlng)) this.latlng = latlng;
     else if (typeof latlng == "object") this.latlng = [latlng.lat, latlng.lng];
@@ -104,14 +104,12 @@ enableDrag() {
     this.start();
   }
   setColor(color) {
-    this.color = color;
-
+    this.pingcolor = color;
     const α =
       color.length === 9 ? parseInt(color.substring(7, 9), 16) / 255 : 1;
 
     this.options.opacityRange = [α, 0];
     this.layer.options.opacityRange = [α, 0];
-    console.log("α", α);
     this.layer.data().forEach((ping) => {
       ping.c
         .attr("fill", color.substring(0, 7))
@@ -132,4 +130,5 @@ function darkenColor(hex, factor = 0.75) {
 
   return "#" + toHex(r) + toHex(g) + toHex(b);
 }
+
 export default MapPingLayer;
