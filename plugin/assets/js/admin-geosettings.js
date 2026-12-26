@@ -10,7 +10,7 @@ import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 console.log('tileLayerProvider',tileLayerProvider)
 
 document.addEventListener("DOMContentLoaded", function () {
-  return;
+  
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const positionSelect = document.getElementById("hk-map-position");
 
   const providerSelect = document.getElementById("hk-tile-provider");
-  const pingcolorInput = document.getElementById("hk-map-pingcolor");
+    const pingcolorInput = document.getElementById("hk-map-pingcolor");
   const kmInput = document.getElementById("hk-map-km");
   const maskenfarbeInput = document.getElementById("hk-map-maskenfarbe");
 
@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const previewFundortText = document.getElementById("preview-fundort-text");
   const previewFundortMap = document.getElementById("preview-fundort-map");
   const previewHolzText = document.getElementById("preview-holz-text");
-
+console.log(width)
   if (!previewMap || !previewWrapper || !heightInput || !widthInput) {
     return;
   }
@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const width = parseInt(widthInput.value, 10) || 100;
     const height = parseInt(heightInput.value, 10) || 200;
     const radius = parseInt(radiusInput?.value, 10) || 0;
-
+console.log('width='+width)
     previewMap.style.width = width + "%";
     previewMap.style.height = height + "px";
     previewMap.style.borderRadius = radius + "px";
