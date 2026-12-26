@@ -179,9 +179,10 @@ document.addEventListener("DOMContentLoaded", () => {
         onClear: () => mapSearchResults.clear(),
         onSelect: (latlng) => {
           setPosition(latlng);
+          sidePanel.close();
           mapSearchResults.clear();
         },
-      });
+      }); 
 
       const sidePanelElement = sidePanelContent.render();
 
@@ -194,7 +195,7 @@ document.addEventListener("DOMContentLoaded", () => {
         sidePanel.addTo(map);
         sidePanel.open();
       }
-      console.log("Aufruf MapMaske");
+      
       const mapMaske = new MapMaske(
         map,
         [lat, lng],
