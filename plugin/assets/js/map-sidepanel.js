@@ -1,11 +1,11 @@
 export class MapSidePanel {
   constructor(options = {}) {
     Object.assign(this, options);
-    this.hasPosition=options.hasPosition;
+    this.hasPosition = options.hasPosition;
     this.searchTimer = null;
     this.onSelect = options.onSelect;
     this.onFound = options.onFound;
-    this.onClear= options.onClear;
+    this.onClear = options.onClear;
     this.searchController = null;
     this.searchInput = null;
     this.searchResults = null;
@@ -13,12 +13,11 @@ export class MapSidePanel {
   }
 
   render() {
-    const { L, mapContainer, hasPosition } = this;
+    const {mapContainer, hasPosition } = this;
 
     const sidepanel = document.createElement("div");
-  sidepanel.style.setProperty("--panel-width", "300px", "important");
-sidepanel.style.setProperty("opacity", "0.7");
-    
+    sidepanel.style.setProperty("--panel-width", "300px", "important");
+    sidepanel.style.setProperty("opacity", "0.7");
     sidepanel.id = "sidepanel";
     sidepanel.className = "sidepanel sidepanel-right closed";
 
@@ -53,44 +52,51 @@ sidepanel.style.setProperty("opacity", "0.7");
   }
 
   renderSearch(container, hasPosition) {
+    const searchContainer = document.createElement("div");
+    searchContainer.className = "hk-origin-search-control";
+    container.appendChild(searchContainer);
 
-    const { L } = this;
-    console.log("renderSearch");
-    const searchContainer = L.DomUtil.create(
-      "div",
-      "hk-origin-search-control",
-      container,
-    );
-
-    this.searchInput = L.DomUtil.create("input", "", searchContainer);
-
+    // Sucheingabe
+    this.searchInput = document.createElement("input");
     this.searchInput.type = "search";
     this.searchInput.id = "hk-origin-search-input";
     this.searchInput.placeholder = "Ort oder Adresse suchen …";
     this.searchInput.autocomplete = "off";
+    searchContainer.appendChild(this.searchInput);
 
-    this.clearButton = L.DomUtil.create(
-      "button",
-      "hk-origin-clear",
-      searchContainer,
-    );
-
-    this.clearButton.innerHTML = 'Fundort löschen';
-
+    // Löschen-Button
+    this.clearButton = document.createElement("button");
+    this.clearButton.innerHTML = "Fundort löschen";
     this.clearButton.type = "button";
     this.clearButton.className = "submit";
-    
     this.clearButton.title = "Geoposition löschen";
-   this.clearButton.hidden = !hasPosition;
+    this.clearButton.hidden = !hasPosition;
+    searchContainer.appendChild(this.clearButton);
 
-    this.searchResults = L.DomUtil.create("div", "", searchContainer);
-
+    // Suchergebnisse
+    this.searchResults = document.createElement("div");
     this.searchResults.id = "hk-origin-search-results";
+    searchContainer.appendChild(this.searchResults);
 
-    L.DomEvent.disableClickPropagation(searchContainer);
-    L.DomEvent.disableScrollPropagation(searchContainer);
+    // Klicks und Scrollen nicht an übergeordnete Elemente weitergeben
+    searchContainer.addEventListener("click", (event) => {
+      event.stopPropagation();
+    });
 
-    L.DomEvent.on(this.clearButton, "click", () => this.onClear());
+    searchContainer.addEventListener("dblclick", (event) => {
+      event.stopPropagation();
+    });
+
+    searchContainer.addEventListener(
+      "wheel",
+      (event) => {
+        event.stopPropagation();
+      },
+      { passive: true },
+    );
+
+    // Ereignisse
+    this.clearButton.addEventListener("click", () => this.onClear());
 
     this.searchInput.addEventListener("input", () => {
       const searchTerm = this.searchInput.value.trim();
@@ -102,7 +108,6 @@ sidepanel.style.setProperty("opacity", "0.7");
         this.searchController?.abort();
         return;
       }
-
       this.searchTimer = setTimeout(() => this.getPosition(searchTerm), 350);
     });
 
@@ -131,7 +136,7 @@ sidepanel.style.setProperty("opacity", "0.7");
         countrycode: "DE",
       });
       let url = `https://photon.komoot.io/api/?${params}`;
-      console.log(url)
+      console.log(url);
       const response = await fetch(url, {
         signal: controller.signal,
       });
@@ -167,7 +172,7 @@ sidepanel.style.setProperty("opacity", "0.7");
         item.textContent = name;
 
         item.addEventListener("click", (event) => {
-          event.stopPropagation()
+          event.stopPropagation();
 
           const position = {
             lat: coordinates[1],

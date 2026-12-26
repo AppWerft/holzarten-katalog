@@ -167,7 +167,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const mapSearchResults = new MapSearchResults(map);
 
       const sidePanelContent = new MapSidePanel({
-        L,
         map,
         mapPingLayer,
         latField,
