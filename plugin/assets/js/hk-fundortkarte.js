@@ -87,7 +87,7 @@ function initFundortkarten(scope = document) {
         onChange: (data) => {
           if (data.group === "multiimage") {
             multiImageMarkers.forEach((marker) => {
-              marker.setStyle({
+              marker.setOptions({
                 [data.option]: data.value,
               });
             });
