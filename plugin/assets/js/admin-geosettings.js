@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const width = parseInt(widthInput.value, 10) || 100;
     const height = parseInt(heightInput.value, 10) || 200;
     const radius = parseInt(radiusInput?.value, 10) || 0;
-    console.log(height)
+    console.log('height=',height)
     previewMap.style.width = width + "%";
     previewMap.style.height = height + "px";
     previewMap.style.borderRadius = radius + "px";
@@ -100,11 +100,10 @@ document.addEventListener("DOMContentLoaded", function () {
       if (tileLayer) {
         map.removeLayer(tileLayer);
       }
-
       tileLayer = L.tileLayer.provider(provider, {
         opacity: 1,
       });
-      console.log(tileLayer)
+      
       tileLayer.addTo(map);
     };
 
@@ -134,7 +133,7 @@ document.addEventListener("DOMContentLoaded", function () {
     duration: 2500,
     autostart: true,
     fps: 32,
-    radiusRange: [5, 130],
+    radiusRange: [5, pingsizeInput.value],
     opacityRange: [0.5, 0],
     color: pingcolorInput?.value || "#555555",
   });
