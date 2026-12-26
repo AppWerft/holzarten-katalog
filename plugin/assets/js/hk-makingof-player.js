@@ -1,3 +1,4 @@
+console.log('Einbindung hk-makingof-player.js');
 import HolzPlayer from "./modules/holzvideoplayer.js";
 
 const dataElement = document.getElementById(

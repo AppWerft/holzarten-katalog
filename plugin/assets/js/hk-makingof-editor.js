@@ -1,3 +1,4 @@
+console.log('Einbindung hk-makingof-editor.js');
 import HolzPlayer from "./modules/holzvideoplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
 
