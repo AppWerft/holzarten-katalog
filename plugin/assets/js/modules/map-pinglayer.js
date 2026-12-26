@@ -11,7 +11,7 @@ class MapPingLayer {
     this.timer = null;
     this.color = options.color || "#5555ff";
     this.radius = options.size || 20;
-    console.log(options);
+    console.log('options: ',options);
     const α =
       options.color?.length === 9
         ? parseInt(options.color.substring(7, 9), 16) / 255
