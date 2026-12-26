@@ -10,6 +10,7 @@ import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 console.log('tileLayerProvider',tileLayerProvider)
 
 document.addEventListener("DOMContentLoaded", function () {
+  return;
   const STANDARDPOSITION = [50.912125, 11.493071];
   const previewMap = document.getElementById("settings-preview-map");
   const previewWrapper = document.getElementById("settings-preview-wrapper");
@@ -39,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
   let mapMaske = null;
   let maskLayer = null;
   let pingLayer = null;
-  let pingTimer = null;
+ 
   let tileLayer = null;
 
   previewWrapper.style.display = "flex";
@@ -89,6 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
   map.setTileLayerOpacity = (opacity) => {
     tileLayer.setOpacity(opacity);
   };
+
   // --------------------------------------------------
   // Kartenanbieter
   // --------------------------------------------------
@@ -111,7 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
   // Kartenmaske
   // --------------------------------------------------
 
-  const endpoint = previewFundortMap.dataset.geojson + ".zip";
+  const endpoint = previewFundortMap.dataset.geojson;
 
   mapMaske = new MapMaske(
     map,
