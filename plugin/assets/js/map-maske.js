@@ -66,7 +66,8 @@ class MapMaske {
       }
 
       // ZIP laden
-      const response = await fetch(this.geojsonendpunkt + ".zip");
+    
+      const response = await fetch(this.geojsonendpunkt);
 
       if (!response.ok) {
         throw new Error(`Ladefehler: ${response.status}`);
