@@ -6,8 +6,7 @@ console.log('Einbindung admin-geosettings.js');
 import * as L from "../es6/leaflet.js";
 import MapPingLayer from "./map-pinglayer.js";
 import MapMaske from "./map-maske.js"
-//import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
-console.log('tileLayerProvider',tileLayerProvider)
+import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 
 document.addEventListener("DOMContentLoaded", function () {
   
@@ -20,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const positionSelect = document.getElementById("hk-map-position");
 
   const providerSelect = document.getElementById("hk-tile-provider");
-    const pingcolorInput = document.getElementById("hk-map-pingcolor");
+  const pingcolorInput = document.getElementById("hk-map-pingcolor");
   const kmInput = document.getElementById("hk-map-km");
   const maskenfarbeInput = document.getElementById("hk-map-maskenfarbe");
 
@@ -103,7 +102,7 @@ document.addEventListener("DOMContentLoaded", function () {
     tileLayer = L.tileLayer.provider(provider, {
       opacity: 0,
     });
-
+    console.log(tileLayer)
     tileLayer.addTo(map);
   };
 
