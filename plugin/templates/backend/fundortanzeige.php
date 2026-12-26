@@ -216,7 +216,7 @@ if (!defined('ABSPATH')) {
                             step="5"
                             id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>]"
-                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGCSIZE]); ?>">
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGSIZE]); ?>">
 
                         <p class="description">
                             Größe des Markierungseffekts auf der Karte.
