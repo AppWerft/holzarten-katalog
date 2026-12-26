@@ -91,7 +91,7 @@ if (!defined('ABSPATH')) {
        
         wp_enqueue_style(
             'leaflet-sidebar',
-            HOLZKATALOG_PLUGIN_URL . 'assets/vendor/leaflet/leaflet.sidepanel.css',
+            HOLZKATALOG_PLUGIN_URL . 'assets/vendor/leaflet/leaflet.sidepanel.css?v1',
             [],
             HOLZKATALOG_VERSION
         );
