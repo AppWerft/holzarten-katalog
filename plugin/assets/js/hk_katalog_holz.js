@@ -1,6 +1,6 @@
 console.log("Einbindung hk_katalog_holz.js");
-return;
 
+/*
 jQuery(document).ready(function ($) {
   $(".hk-status-toggle").on("change", function () {
     const checkbox = $(this);
@@ -226,9 +226,6 @@ jQuery(document).ready(function ($) {
 });
 
 
-/*
-Adminseite für Holzarten im FE
-*/
 
 document.addEventListener("DOMContentLoaded", function () {
   const columnsField = document.querySelector(
@@ -315,9 +312,7 @@ document.addEventListener("DOMContentLoaded", function () {
   updatePreview();
 });
 
-/**
- * Autocomplete für EN 13556
- */
+
 jQuery(document).ready(function ($) {
   // PHP-Daten übernehmen
   const suggestions = window.hkEn13556?.suggestions || [];
@@ -351,9 +346,7 @@ jQuery(document).ready(function ($) {
     let matches = [];
     let activeIndex = -1;
 
-    /**
-     * Dropdown schließen
-     */
+    
     function closeResults() {
       $results.removeClass("active").empty();
 
@@ -361,9 +354,7 @@ jQuery(document).ready(function ($) {
       activeIndex = -1;
     }
 
-    /**
-     * Vorschlag übernehmen
-     */
+    
     function selectSuggestion(item) {
       $input.val(item.name);
 
@@ -377,9 +368,7 @@ jQuery(document).ready(function ($) {
       closeResults();
     }
 
-    /**
-     * Aktiven Vorschlag markieren
-     */
+    
     function setActive(index) {
       activeIndex = index;
 
@@ -398,9 +387,7 @@ jQuery(document).ready(function ($) {
       }
     }
 
-    /**
-     * Vorschläge anzeigen
-     */
+    
     function renderResults() {
       const term = String($input.val()).trim().toLocaleLowerCase();
 
@@ -501,3 +488,4 @@ jQuery(document).ready(function ($) {
     });
   });
 });
+*/
