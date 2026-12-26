@@ -46,8 +46,8 @@ class HOLZKATALOG_Fundortkarte
             }
         }
         $mapsettings = get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []);
-        echo '// hk-origin-map.js';
-        echo '<div
+        //echo '// hk-origin-map.js';
+        echo 'div
                 id="hk-fundortkarte"
                 data-fundorte="' . esc_attr(wp_json_encode($fundorte)) . '"
                 data-mapsettings="' . esc_attr(wp_json_encode($mapsettings)) . '"
@@ -55,6 +55,7 @@ class HOLZKATALOG_Fundortkarte
                 data-urne="' . esc_url(plugins_url('assets/images/urne.webp', HOLZKATALOG_PLUGIN_FILE)) . '"
                 style="height:' . esc_attr($height) . '"
             ></div>';
+
         if (is_admin()) {
             echo '<p>
             Diese Karte mit den Links zu den an den Fundorten gefertigten Urnen
