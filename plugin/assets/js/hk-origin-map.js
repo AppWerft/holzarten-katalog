@@ -1,5 +1,5 @@
-import * as L from "../vendor/leaflet/leaflet.esm.js";
-
+import * as L from "../es6/leaflet.js";
+import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 import MapPingLayer from "./map-pinglayer.js";
 import { MapSidePanel } from "./map-sidepanel.js";
 import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
