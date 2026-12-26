@@ -10,7 +10,7 @@ let hkMakingOf = {};
 if (dataElement instanceof HTMLScriptElement) {
   try {
     hkMakingOf = JSON.parse(dataElement.textContent);
-    console.log("Making-of Watermark:", hkMakingOf.watermark);
+   
   } catch (error) {
     console.error("hkMakingOf: JSON konnte nicht gelesen werden", error);
   }

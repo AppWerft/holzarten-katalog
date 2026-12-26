@@ -2,6 +2,7 @@
 JS class für Vorschau auf 
 page=hk_darstellungen#hk-tab-hk_darstellungen_fundorte
 */
+console.log('Einbindung admin-geosettings.js');
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 import MapPingLayer from "./map-pinglayer.js";
 import MapMaske from "./map-maske.js"
