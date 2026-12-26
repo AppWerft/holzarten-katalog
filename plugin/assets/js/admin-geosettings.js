@@ -1,7 +1,8 @@
+alert('');
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 console.log('L importiert')
 import MapPingLayer from "./map-pinglayer.js";
-console.log('Mappinglayer importiert')
+console.log('Mappinglayer  importiert')
 
 import MapMaske from "./map-maske.js"
 
