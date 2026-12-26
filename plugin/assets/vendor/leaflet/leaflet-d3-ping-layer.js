@@ -13,16 +13,7 @@ console.log("PingLayer Initialisierung:", {
     d3: globalThis.d3,
     scripts: [...document.scripts].map(s => s.src).filter(Boolean)
 });
-//const L = globalThis.L;
-//const d3 = globalThis.d3;
 
-if (!L) {
-  throw new Error('PingLayer: Leaflet (globalThis.L) muss vor dem Modul geladen sein.');
-}
-
-if (!d3) {
-  throw new Error('PingLayer: D3 (globalThis.d3) muss vor dem Modul geladen sein.');
-}
 
 const PingLayer = L.SVG.extend({
   includes: L.Evented || L.Mixin.Events,
@@ -258,8 +249,7 @@ const PingLayer = L.SVG.extend({
 });
 
 // Keep the familiar Leaflet API for existing callers.
-L.PingLayer = PingLayer;
-L.pingLayer = options => new PingLayer(options);
+
 
 // Named and default exports for ES-module consumers.
 export { PingLayer };
