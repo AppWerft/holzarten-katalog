@@ -55,20 +55,19 @@ class MapPingLayer {
       this.map.dragging.enable();
     });
   }
+
   ping() {
     this.layer.ping([...this.latlng].reverse(), "preview");
     const pings = this.layer.data();
     const ping = pings[pings.length - 1];
     ping.c
-      .attr("fill", this.pingcolor.substring(0, 7))
-      .attr("stroke", darkenColor(this.pingcolor, 0.75))
-      .style("pointer-events", "all")
-      .style("cursor", this.editable ? "move" : "default")
-      .on("click", () => {
-        if (this.editable) {
-          this.enableDrag();
-        }
-      });
+    .style("fill", this.pingcolor.substring(0, 7))
+    .style("stroke", darkenColor(this.pingcolor, 0.75))
+    .style("pointer-events", "all")
+    .style("cursor", this.editable ? "move" : "default")
+    .on("click", () => {
+      if (that.editable) that.enableDrag();
+    });
   }
 
   start() {
