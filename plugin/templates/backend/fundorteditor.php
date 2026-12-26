@@ -90,7 +90,7 @@ if (!defined('ABSPATH')) {
         <?php
        
         wp_enqueue_style(
-            'leaflet-sidebar',
+            HOLZKATALOG_STYLE_HANDLES::LEAFLETSIDEPANEL,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLETSIDEPANEL,
             [],
             HOLZKATALOG_VERSION
