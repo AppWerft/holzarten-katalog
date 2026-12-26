@@ -6,11 +6,10 @@ if (!defined('ABSPATH')) {
 
 <div class="wrap">
     <form
-    method="post"
-    action="<?php echo esc_url(
-        admin_url('options.php')
-    ); ?>#hk-tab-hk_darstellungen_fundorte"
->
+        method="post"
+        action="<?php echo esc_url(
+                    admin_url('options.php')
+                ); ?>#hk-tab-hk_darstellungen_fundorte">
         <?php settings_fields(HOLZKATALOG_SETTINGSGROUP::FUNDORTE); ?>
         <fieldset class="hk-settings-section">
             <legend>Karteneinstellungen auf der öffentlichen Produktdetailseite</legend>
@@ -124,7 +123,7 @@ if (!defined('ABSPATH')) {
                         </span>
                     </td>
                 </tr>
-                            
+
                 <tr hidden>
                     <th scope="row">
                         <label for="hk-map-position">
@@ -156,7 +155,7 @@ if (!defined('ABSPATH')) {
                         </select>
                     </td>
                 </tr>
-                            
+
                 <tr>
                     <th scope="row">
                         <label for="hk-map-priority">
@@ -212,13 +211,15 @@ if (!defined('ABSPATH')) {
                             step="5"
                             id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>]"
-                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGSIZE]); ?>">
+                            value="<?php echo esc_attr(
+                                        $settings[HOLZKATALOG_OPTIONS::PINGSIZE] ?? 100
+                                    ); ?>">
                         <p class="description">
                             Größe des Markierungseffekts auf der Karte.
                         </p>
                     </td>
                 </tr>
-                
+
                 <tr hidden>
                     <th scope="row">
                         <label for="hk-map-allowzoom">
@@ -252,7 +253,7 @@ if (!defined('ABSPATH')) {
                                 !empty($settings[HOLZKATALOG_OPTIONS::ALLOW_PAN])
                             ); ?>>
                     </td>
-                   </tr>
+                </tr>
                 <tr>
                     <th scope="row">
                         <label for="<?php echo esc_attr(HOLZKATALOG_OPTIONS::ONLYAREA) ?>">
@@ -399,8 +400,8 @@ if (!defined('ABSPATH')) {
         </div>
 
         <div id="preview-fundort-map"
-            data-geojson="<?php echo HOLZKATALOG_PLUGIN_PATH.HOLZKATALOG_JS::GEOJSON_GEMEINDEN ?>">
-            
+            data-geojson="<?php echo HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::GEOJSON_GEMEINDEN ?>">
+
             <div id="settings-preview-wrapper">
                 <div id="settings-preview-map"></div>
             </div>
@@ -415,5 +416,5 @@ if (!defined('ABSPATH')) {
     Ist kein Fundort angegeben, entfällt die Karte.
 </div>
 <style>
-    
+
 </style>
