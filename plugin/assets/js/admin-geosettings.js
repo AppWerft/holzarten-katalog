@@ -5,6 +5,8 @@ page=hk_darstellungen#hk-tab-hk_darstellungen_fundorte
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 import MapPingLayer from "./map-pinglayer.js";
 import MapMaske from "./map-maske.js"
+import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
+console.log(tileLayerProvider)
 
 document.addEventListener("DOMContentLoaded", function () {
   const STANDARDPOSITION = [50.912125, 11.493071];
