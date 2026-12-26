@@ -1,4 +1,4 @@
-import * as L from "./leaflet.esm.js";
+import * as L from "../../es6/leaflet.js";
 
 L.TileLayer.Provider = L.TileLayer.extend({
     initialize: function(arg, options) {
