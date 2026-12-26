@@ -38,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Playbutton-Editor initialisieren
   const playbuttonContainer = document.getElementById("playbutton-preview");
+  playbuttonContainer.style.width="640px"
   if (playbuttonContainer) {
     const backgroundmp4 = playbuttonContainer?.dataset.background;
     new PlaybuttonGenerator({
@@ -320,7 +321,6 @@ document.addEventListener("DOMContentLoaded", () => {
         hkMakingOf.svgplaybutton,
         hkMakingOf.watermark,
       );
-playerpreviewDiv.style.width="640px";
       playerpreviewDiv.appendChild(videoPlayer.element);
 
       videoPlayer.element.style.width = "100%";
