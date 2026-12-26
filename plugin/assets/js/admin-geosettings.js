@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const providerSelect = document.getElementById("hk-tile-provider");
   const pingcolorInput = document.getElementById("hk-map-pingcolor");
   const pingsizeInput = document.getElementById("hk-map-pingsize");
-  console.log(pingsizeInput)
+  
   const kmInput = document.getElementById("hk-map-km");
   const maskenfarbeInput = document.getElementById("hk-map-maskenfarbe");
 
@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const updatePreviewSize = () => {
     const width = parseInt(widthInput.value, 10) || 100;
-    const height = parseInt(heightInput.value, 10) || 200;
+    const height = parseInt(heightInput.value, 10) || 20;
     const radius = parseInt(radiusInput?.value, 10) || 0;
     console.log('height=',height)
     previewMap.style.width = width + "%";
