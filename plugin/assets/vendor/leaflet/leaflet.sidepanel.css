@@ -1,6 +1,6 @@
 :root {
   --panel-width: 320px;
-  --panel-width-left: 400px;
+  --panel-width-left: 320px;
   --panel-width-right: 320px;
 }
 .sidepanel {
