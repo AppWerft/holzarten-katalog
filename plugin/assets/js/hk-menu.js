@@ -1,4 +1,5 @@
 console.log('Einbindung hk-menu.js');
+
 document.addEventListener('DOMContentLoaded', () => {
     const tabs = document.querySelectorAll('.hk-tabs input[type="radio"]');
 
