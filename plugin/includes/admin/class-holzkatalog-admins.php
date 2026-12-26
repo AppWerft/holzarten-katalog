@@ -45,6 +45,12 @@ class HOLZKATALOG_Admins
             [],
             HOLZKATALOG_VERSION,
         );
+        wp_enqueue_style(
+            'leaflet',
+            plugin_dir_url(__FILE__) . '../assets/leaflet/leaflet.css',
+            [],
+            '1.9.4'
+        );
 
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
@@ -68,7 +74,7 @@ class HOLZKATALOG_Admins
             HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
             'registered'
         );
-       
+
         wp_localize_script(
             HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
             'hkAdmin',
@@ -96,7 +102,7 @@ class HOLZKATALOG_Admins
         );
     }
 
-        
+
     /**
      * Import- und Exportseite anzeigen.
      */
