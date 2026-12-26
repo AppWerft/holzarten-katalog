@@ -24,7 +24,7 @@ function initFundortkarten(scope = document) {
 
     const multiImageMarkers = [];
     const circleMarkers = [];
-    const ajaxUrl =container.dataset.ajaxurl;
+    const ajaxurl =container.dataset.ajaxurl;
     const nonce =container.dataset.nonce;
     
     const editurl = container.dataset.editurl
@@ -111,7 +111,7 @@ function initFundortkarten(scope = document) {
       formData.append("nonce", nonce);
       formData.append("settings", JSON.stringify(settings));
 
-      fetch(hkMarkerSettings.ajaxUrl, {
+      fetch(ajaxurl, {
         method: "POST",
         body: formData,
       })
