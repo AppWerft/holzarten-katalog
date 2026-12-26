@@ -230,8 +230,7 @@ export class PlaybuttonGenerator {
                                 max="${max}"
                                 step="${step}"
                             >
-                        </td>
-                        <td>
+                        
                             <span data-slider-value="${option}">${value}</span>
                         </td>
                     </tr>
