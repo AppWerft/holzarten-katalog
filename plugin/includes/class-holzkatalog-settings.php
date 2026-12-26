@@ -605,6 +605,12 @@ class HOLZKATALOG_Settings
             [],
             HOLZKATALOG_VERSION
         );
+         wp_enqueue_style(
+            'leaflet',
+            plugin_dir_url(__FILE__) . '../assets/leaflet/leaflet.css',
+            [],
+            '1.9.4'
+        );
 
         $settings = array_replace_recursive(
             [
