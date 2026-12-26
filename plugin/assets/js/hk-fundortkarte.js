@@ -1,6 +1,5 @@
 import { registerShortcodeInit } from "./hk-shortcode-init.js";
 
-import * as L from "../vendor/leaflet/leaflet.esm.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 import { multiImageMarker } from "./modules/multiimage-marker.js";
 import { multiImageMarkerEditor } from "./modules/multiimage-marker-editor.js";
