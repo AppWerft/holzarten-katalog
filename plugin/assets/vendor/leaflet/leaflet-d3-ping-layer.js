@@ -13,8 +13,8 @@ console.log("PingLayer Initialisierung:", {
     d3: globalThis.d3,
     scripts: [...document.scripts].map(s => s.src).filter(Boolean)
 });
-const L = globalThis.L;
-const d3 = globalThis.d3;
+//const L = globalThis.L;
+//const d3 = globalThis.d3;
 
 if (!L) {
   throw new Error('PingLayer: Leaflet (globalThis.L) muss vor dem Modul geladen sein.');
