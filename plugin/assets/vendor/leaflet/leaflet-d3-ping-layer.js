@@ -6,6 +6,8 @@
  *   - Leaflet (globalThis.L)
  *   - D3 v5 (globalThis.d3)
  */
+import * as L from "./leaflet.esm.js";
+import * as d3 from "../d3/d3v5.js";
 console.log("PingLayer Initialisierung:", {
     L: globalThis.L,
     d3: globalThis.d3,
