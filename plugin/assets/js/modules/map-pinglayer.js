@@ -107,9 +107,8 @@ class MapPingLayer {
   setColor(color) {
     this.pingcolor = color;
 
-    const α = color.length === 9
-        ? parseInt(color.substring(7, 9), 16) / 255
-        : 1;
+    const α =
+      color.length === 9 ? parseInt(color.substring(7, 9), 16) / 255 : 1;
 
     this.options.fillColor = color.substring(0, 7);
     this.options.strokeColor = darkenColor(color, 0.75);
@@ -119,12 +118,12 @@ class MapPingLayer {
     this.layer.options.strokeColor = this.options.strokeColor;
     this.layer.opacityRange([α, 0]);
 
-    this.layer.data()?.forEach(ping => {
-        ping.c
-            .attr("fill", this.options.fillColor)
-            .attr("stroke", this.options.strokeColor);
+    this.layer.data()?.forEach((ping) => {
+      ping.c
+        .attr("fill", this.options.fillColor)
+        .attr("stroke", this.options.strokeColor);
     });
-}
+  }
 }
 
 function darkenColor(hex, factor = 0.75) {
