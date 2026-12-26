@@ -22,8 +22,6 @@ class MapPingLayer {
       autostart: false,
       fps: 32,
       radiusRange: [5, this.radius],
-      fillColor: this.pingcolor.substring(0, 7),
-      strokeColor: darkenColor(this.pingcolor, 0.75),
       opacityRange: [α, 0],
       ...options,
       fillColor: this.pingcolor.substring(0, 7),
@@ -31,7 +29,6 @@ class MapPingLayer {
       opacityRange: [α, 0],
     };
     this.layer = pingLayer(this.options).addTo(this.map);
-    
     if (this.options.autostart) this.start();
   }
 
