@@ -188,7 +188,7 @@ if (!defined('ABSPATH')) {
                             type="text"
                             class="jscolor"
                             data-jscolor="{format:'hexa', alphaChannel:true}"
-                            id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGCOLOR); ?>"
+                            id="hk-map-<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGCOLOR); ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGCOLOR); ?>]"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGCOLOR]); ?>">
 
@@ -209,7 +209,7 @@ if (!defined('ABSPATH')) {
                             min="20"
                             max="200"
                             step="5"
-                            id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>"
+                            id="hk-map-<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>]"
                             value="<?php echo esc_attr(
                                         $settings[HOLZKATALOG_OPTIONS::PINGSIZE] ?? 100
