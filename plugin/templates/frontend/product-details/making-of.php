@@ -23,7 +23,7 @@ wp_enqueue_script_module(
    
 );
 $hkMakingOf = [
-     'watermark'    => get_option(HOLZKATALOG_OPTIONS::WATERMARKSETTINGS, []),
+    'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
     'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
     'ajaxUrl'       => admin_url('admin-ajax.php'),
     'nonce'         => wp_create_nonce('hk_widget_options'),

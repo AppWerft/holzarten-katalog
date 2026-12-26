@@ -24,7 +24,9 @@ function initFundortkarten(scope = document) {
 
     const multiImageMarkers = [];
     const circleMarkers = [];
-
+    const ajaxUrl =container.dataset.ajaxurl;
+    const nonce =container.dataset.nonce;
+    
     const editurl = container.dataset.editurl
       ? new URL(container.dataset.editurl)
       : null;
@@ -57,21 +59,17 @@ function initFundortkarten(scope = document) {
 
     // Kartengröße und Ansicht aktualisieren
     function refreshMap() {
-
       map.invalidateSize({
         pan: false,
         animate: false,
       });
-
       if (!hasFitted && bounds.isValid() && container.offsetWidth > 0) {
         map.fitBounds(bounds, {
           padding: [padding, padding],
           maxZoom: 12,
         });
-
         hasFitted = true;
       }
-
       addEditorControl();
     }
 
