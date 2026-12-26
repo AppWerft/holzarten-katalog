@@ -55,7 +55,7 @@ console.log(width)
     const height = parseInt(heightInput.value, 10) || 200;
     const radius = parseInt(radiusInput?.value, 10) || 0;
     
-    console.log('width= '+width,widthInput)
+    console.log('width= ',widthInput)
     previewMap.style.width = width + "%";
     previewMap.style.height = height + "px";
     previewMap.style.borderRadius = radius + "px";
