@@ -106,17 +106,28 @@ enableDrag() {
   }
   setColor(color) {
     this.pingcolor = color;
+
     const α =
-      color.length === 9 ? parseInt(color.substring(7, 9), 16) / 255 : 1;
+        color.length === 9
+            ? parseInt(color.substring(7, 9), 16) / 255
+            : 1;
 
     this.options.opacityRange = [α, 0];
     this.layer.options.opacityRange = [α, 0];
-    this.layer.data().forEach((ping) => {
-      ping.c
-        .attr("fill", color.substring(0, 7))
-        .attr("stroke", darkenColor(color, 0.75));
+
+    const pings = this.layer.data();
+
+    if (!Array.isArray(pings)) {
+        console.warn("PingLayer.data() liefert kein Array:", pings);
+        return;
+    }
+
+    pings.forEach((ping) => {
+        ping.c
+            .attr("fill", color.substring(0, 7))
+            .attr("stroke", darkenColor(color, 0.75));
     });
-  }
+}
 }
 
 function darkenColor(hex, factor = 0.75) {
