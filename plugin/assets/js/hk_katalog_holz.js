@@ -1,5 +1,5 @@
 console.log("Einbindung hk_katalog_holz.js");
-
+return;
 
 jQuery(document).ready(function ($) {
   $(".hk-status-toggle").on("change", function () {
