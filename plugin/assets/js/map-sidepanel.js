@@ -1,11 +1,7 @@
 export class MapSidePanel {
   constructor(options = {}) {
     Object.assign(this, options);
-    this.hasPosition = options.hasPosition;
     this.searchTimer = null;
-    this.onSelect = options.onSelect;
-    this.onFound = options.onFound;
-    this.onClear = options.onClear;
     this.searchController = null;
     this.searchInput = null;
     this.searchResults = null;
