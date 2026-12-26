@@ -1,5 +1,5 @@
-import pinglayer from '../vendor/leaflet/leaflet-d3-ping-layer.js';
-
+//import pinglayer from '../vendor/leaflet/leaflet-d3-ping-layer.js';
+import { pingLayer } from "../vendor/leaflet/leaflet-d3-ping-layer.js";
 class MapPingLayer {
   constructor(map, latlng, interval = 3000, options = {}) {
     this.map = map;
@@ -23,7 +23,7 @@ class MapPingLayer {
       ...options,
       opacityRange: [α, 0],
     };
-    this.layer = L.pingLayer(this.options).addTo(this.map);
+    this.layer = pingLayer(this.options).addTo(this.map);
     if (this.options.autostart) this.start();
     
   }
