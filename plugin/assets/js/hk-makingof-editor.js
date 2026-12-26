@@ -1,14 +1,6 @@
 import HolzPlayer from "./modules/holzvideoplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
 
-for (const id of [
-  "wp-script-module-data-hk-makingof-editor",
-  "wp-script-module-data-hk-makingof-player",
-]) {
-  const el = document.getElementById(id);
-
-  console.log(id, JSON.parse(el.textContent));
-}
 
 let hkMakingOf = {};
 //   script_module_data_hk-makingof-editor
@@ -38,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Playbutton-Editor initialisieren
   const playbuttonContainer = document.getElementById("playbutton-preview");
-  playbuttonContainer.style.width="640px"
+  
   if (playbuttonContainer) {
     const backgroundmp4 = playbuttonContainer?.dataset.background;
     new PlaybuttonGenerator({
