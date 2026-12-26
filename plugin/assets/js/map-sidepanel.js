@@ -127,8 +127,9 @@ export class MapSidePanel {
         lang: "de",
         countrycode: "DE",
       });
-
-      const response = await fetch(`https://photon.komoot.io/api/?${params}`, {
+      let url = `https://photon.komoot.io/api/?${params}`;
+      console.log(url)
+      const response = await fetch(url, {
         signal: controller.signal,
       });
 
