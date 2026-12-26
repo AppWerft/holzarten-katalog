@@ -199,7 +199,7 @@ final class HOLZKATALOG_CSS
     public const ADMIN = 'assets/css/admin.css';
     public const FRONTEND = 'assets/css/hk-frontend.css';
     public const HK_FUNDORTKARTE = 'assets/css/hk-fundortkarte.css';
-    public const LEAFLETSIDEPANEL = 'vendor/leaflet/leaflet.sidepanel.css';
+    public const LEAFLETSIDEPANEL = 'vendor/leaflet/leaflet.sidepanel.css?v1';
 }
 
 
