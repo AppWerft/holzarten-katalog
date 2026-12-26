@@ -94,19 +94,19 @@ document.addEventListener("DOMContentLoaded", function () {
   // Kartenanbieter
   // --------------------------------------------------
 
-  const setTileProvider = (provider) => {
-    if (tileLayer) {
-      map.removeLayer(tileLayer);
-    }
+    const setTileProvider = (provider) => {
+      if (tileLayer) {
+        map.removeLayer(tileLayer);
+      }
 
-    tileLayer = L.tileLayer.provider(provider, {
-      opacity: 0,
-    });
-    console.log(tileLayer)
-    tileLayer.addTo(map);
-  };
+      tileLayer = L.tileLayer.provider(provider, {
+        opacity: 1,
+      });
+      console.log(tileLayer)
+      tileLayer.addTo(map);
+    };
 
-  setTileProvider(providerSelect?.value || "OpenStreetMap.Mapnik");
+    setTileProvider(providerSelect?.value || "OpenStreetMap.Mapnik");
 
   // --------------------------------------------------
   // Kartenmaske
