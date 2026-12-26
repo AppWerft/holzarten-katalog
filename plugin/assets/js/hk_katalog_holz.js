@@ -1,5 +1,5 @@
-console.log("hkAdmin:", window.hkAdmin);
-console.log("ajaxUrl:", window.hkAdmin?.ajaxUrl);
+console.log("Einbindung hk_katalog_holz.js");
+
 
 jQuery(document).ready(function ($) {
   $(".hk-status-toggle").on("change", function () {
