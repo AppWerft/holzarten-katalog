@@ -55,10 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   Object.assign(preview.style, {
     position: "relative",
-    flex: "0 0 480px",
-    width: "480px",
+    flex: "0 0 640px",
+    width: "640px",
     height: "270px",
-    minWidth: "480px",
+    minWidth: "640px",
     aspectRatio: "16 / 9",
     overflow: "hidden",
     border: "1px solid #aaa",
