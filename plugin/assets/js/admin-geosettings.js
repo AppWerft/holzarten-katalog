@@ -53,9 +53,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const updatePreviewSize = () => {
     const width = parseInt(widthInput.value, 10) || 100;
-    const height = parseInt(heightInput.value, 10) || 20;
+    const height = parseInt(heightInput.value, 10) || 200;
     const radius = parseInt(radiusInput?.value, 10) || 0;
-    console.log('height=',height)
+    console.log('updatePreviewSize::height=',height)
     previewMap.style.width = width + "%";
     previewMap.style.height = height + "px";
     previewMap.style.borderRadius = radius + "px";
