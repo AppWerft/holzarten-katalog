@@ -5,8 +5,6 @@ if (!defined('ABSPATH')) {
 ?>
 
 <div class="wrap">
- 
-
     <form
     method="post"
     action="<?php echo esc_url(
@@ -215,7 +213,6 @@ if (!defined('ABSPATH')) {
                             id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>"
                             name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>]"
                             value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGSIZE]); ?>">
-
                         <p class="description">
                             Größe des Markierungseffekts auf der Karte.
                         </p>
