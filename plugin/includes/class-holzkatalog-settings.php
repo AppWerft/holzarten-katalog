@@ -598,7 +598,9 @@ class HOLZKATALOG_Settings
     {   wp_enqueue_script_module(
         HOLZKATALOG_SCRIPT_HANDLES::ADMIN_GEOSETTINGS,
         HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
-        []);
+        [],
+        HOLZKATALOG_VERSION
+        );
 
         $settings = array_replace_recursive(
             [
