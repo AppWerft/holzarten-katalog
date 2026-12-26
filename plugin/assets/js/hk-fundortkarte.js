@@ -1,22 +1,17 @@
-
 import { registerShortcodeInit } from "./hk-shortcode-init.js";
 
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
-import { multiImageMarker } from "./multiimage-marker.js";
-import { multiImageMarkerEditor } from "./multiimage-marker-editor.js";
-
-
+import { multiImageMarker } from "./modules/multiimage-marker.js";
+import { multiImageMarkerEditor } from "./modules/multiimage-marker-editor.js";
 
 function initFundortkarten(scope = document) {
-
   const containers = [
     ...(scope.matches?.("#hk-fundortkarte") ? [scope] : []),
     ...scope.querySelectorAll("#hk-fundortkarte"),
   ];
 
   containers.forEach((container) => {
-
     // Mehrfache Initialisierung verhindern
     if (container.dataset.initialized === "true") {
       return;
@@ -24,9 +19,9 @@ function initFundortkarten(scope = document) {
 
     const multiImageMarkers = [];
     const circleMarkers = [];
-    const ajaxurl =container.dataset.ajaxurl;
-    const nonce =container.dataset.nonce;
-    
+    const ajaxurl = container.dataset.ajaxurl;
+    const nonce = container.dataset.nonce;
+
     const editurl = container.dataset.editurl
       ? new URL(container.dataset.editurl)
       : null;
@@ -75,7 +70,6 @@ function initFundortkarten(scope = document) {
 
     // Admin-Editor initialisieren
     function addEditorControl() {
-
       if (editorControl || !editurl || !multiImageMarkerEditor) {
         return;
       }
@@ -90,8 +84,20 @@ function initFundortkarten(scope = document) {
         multiimage: mapsettings.multiimage,
         nichtfundort: mapsettings.nichtfundort,
 
-        onChange: () => {
-          // Aktualisierung
+        onChange: (data) => {
+          if (data.group === "multiimage") {
+            multiImageMarkers.forEach((marker) => {
+              marker.setStyle({
+                [data.option]: data.value,
+              });
+            });
+          } else if (data.group === "nichtfundort") {
+            circleMarkers.forEach((marker) => {
+              marker.setStyle({
+                [data.option]: data.value,
+              });
+            });
+          }
         },
 
         onSave: (settings) => {
@@ -104,7 +110,6 @@ function initFundortkarten(scope = document) {
 
     // Karteneinstellungen speichern
     function saveMapSettings(settings) {
-
       const formData = new FormData();
 
       formData.append("action", "hk_save_multiimage_settings");
@@ -128,13 +133,10 @@ function initFundortkarten(scope = document) {
 
     // Fundorte darstellen
     fundorte.forEach((fundort) => {
-
       const lat = Number(fundort.lat);
       const lng = Number(fundort.lng);
 
-      const products = Array.isArray(fundort.products)
-        ? fundort.products
-        : [];
+      const products = Array.isArray(fundort.products) ? fundort.products : [];
 
       if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
         console.warn("Ungültige Koordinaten:", fundort);
@@ -191,7 +193,6 @@ function initFundortkarten(scope = document) {
       `;
 
       if (products.length > 0) {
-
         const marker = multiImageMarker(
           [lat, lng],
           products.map((product) => product.image || urneUrl),
@@ -208,9 +209,7 @@ function initFundortkarten(scope = document) {
           .addTo(map);
 
         multiImageMarkers.push(marker);
-
       } else {
-
         const marker = L.circleMarker(
           [lat, lng],
           mapsettings.nichtfundort || {},
@@ -245,7 +244,6 @@ function initFundortkarten(scope = document) {
 
     // Tabwechsel: Karte neu dimensionieren
     document.addEventListener("change", (event) => {
-
       if (!event.target.matches('.hk-tabs input[type="radio"]')) {
         return;
       }
@@ -258,7 +256,6 @@ function initFundortkarten(scope = document) {
         requestAnimationFrame(refreshMap);
       });
     });
-
   });
 }
 
