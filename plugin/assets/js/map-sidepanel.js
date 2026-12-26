@@ -5,7 +5,7 @@ export class MapSidePanel {
     this.searchTimer = null;
     this.onSelect = options.onSelect;
     this.onFound = options.onFound;
-    this.onClear=options.onClear;
+    this.onClear= options.onClear;
     this.searchController = null;
     this.searchInput = null;
     this.searchResults = null;
@@ -51,7 +51,7 @@ export class MapSidePanel {
 
   renderSearch(container, hasPosition) {
 
-   // const { L } = this;
+    const { L } = this;
     console.log("renderSearch");
     const searchContainer = L.DomUtil.create(
       "div",
