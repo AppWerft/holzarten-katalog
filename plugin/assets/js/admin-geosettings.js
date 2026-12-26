@@ -2,7 +2,7 @@
 JS class für Vorschau auf 
 page=hk_darstellungen#hk-tab-hk_darstellungen_fundorte
 */
-
+alert()
 import * as L from "../vendor/leaflet/leaflet.esm.js";
 console.log('L importiert')
 import MapPingLayer from "./map-pinglayer.js";
