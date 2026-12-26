@@ -6,7 +6,11 @@
  *   - Leaflet (globalThis.L)
  *   - D3 v5 (globalThis.d3)
  */
-
+console.log("PingLayer Initialisierung:", {
+    L: globalThis.L,
+    d3: globalThis.d3,
+    scripts: [...document.scripts].map(s => s.src).filter(Boolean)
+});
 const L = globalThis.L;
 const d3 = globalThis.d3;
 
