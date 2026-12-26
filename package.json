@@ -1,9 +1,12 @@
+
 {
   "name": "holzarten-katalog",
   "version": "1.0.0",
-  "description": "Wordpressmodul, das woocommerce um die Anzeige der Holzarten und ihrer Einschlagorte erweitert.",
+  "description": "WordPressmodul, das WooCommerce um die Anzeige der Holzarten und ihrer Einschlagorte erweitert.",
   "main": "index.js",
   "scripts": {
+    "build": "npm run build:es6",
+    "build:es6": "esbuild build/*.js --bundle --format=esm --target=es2017 --outdir=plugin/assets/es6 --entry-names=[name]",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -18,11 +21,12 @@
     "url": "https://github.com/Appwerft/holzarten-katalog/issues"
   },
   "homepage": "https://github.com/Appwerft/holzarten-katalog#readme",
-  "devDependencies": {
-    "rollup": "^5.1.0"
-  },
   "dependencies": {
-    "jszip": "^3.10.2",
-    "leaflet.sidepanel": "^1.2.4"
+    "d3-scale": "2.2.2",
+    "d3-selection": "1.4.2",
+    "d3-timer": "1.0.10"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

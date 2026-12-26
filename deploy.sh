@@ -141,10 +141,33 @@ else
 fi
 
 # --------------------------------------------------
+# ES6-Module erzeugen
+# --------------------------------------------------
+
+echo "2. ES6-Module bauen ..."
+
+if [[ ! -x "$PROJECT/node_modules/.bin/esbuild" ]]; then
+    echo "FEHLER: esbuild ist nicht installiert."
+    echo "Bitte npm install im Projektverzeichnis ausführen."
+    exit 1
+fi
+
+npm run build
+
+if [[ ! -d "$SOURCE/assets/es6" ]]; then
+    echo "FEHLER: Build-Verzeichnis assets/es6 wurde nicht erzeugt."
+    exit 1
+fi
+
+echo "ES6-Module erfolgreich erzeugt:"
+ls -lh "$SOURCE/assets/es6/"
+
+
+# --------------------------------------------------
 # .gitignore aktualisieren
 # --------------------------------------------------
 
-echo "2. Gitignore prüfen ..."
+echo "3. Gitignore prüfen ..."
 
 for ENTRY in \
     ".DS_Store" \
@@ -171,7 +194,7 @@ done
 # Commit erstellen
 # --------------------------------------------------
 
-echo "3. Git-Änderungen übernehmen ..."
+echo "4. Git-Änderungen übernehmen ..."
 
 git add -A
 
@@ -195,7 +218,7 @@ fi
 # Zu GitHub übertragen
 # --------------------------------------------------
 
-echo "4. Zu GitHub übertragen ..."
+echo "5. Zu GitHub übertragen ..."
 
 git push origin main
 
@@ -203,7 +226,7 @@ git push origin main
 # ZIP-Dateien erstellen
 # --------------------------------------------------
 
-echo "5. GitHub- und WordPress-Pakete erstellen ..."
+echo "6. GitHub- und WordPress-Pakete erstellen ..."
 
 TEMP=$(mktemp -d)
 trap 'rm -rf "$TEMP"' EXIT
@@ -212,7 +235,7 @@ trap 'rm -rf "$TEMP"' EXIT
 # Lokales LocalWP-Plugin aktualisieren
 # --------------------------------------------------
 
-echo "6. Plugin nach LocalWP kopieren ..."
+echo "7. Plugin nach LocalWP kopieren ..."
 
 if [[ ! -d "$TARGET" ]]; then
     echo "FEHLER: LocalWP-Zielverzeichnis nicht gefunden:"

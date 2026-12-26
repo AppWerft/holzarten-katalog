@@ -7,7 +7,7 @@
  *   - D3 v5 (globalThis.d3)
  */
 import * as L from "./leaflet.esm.js";
-import * as d3 from "../d3v5.js";
+import * as d3 from "../d3/d3v5.js";
 
 console.log("D3-Modul:", {
     version: d3.version,
