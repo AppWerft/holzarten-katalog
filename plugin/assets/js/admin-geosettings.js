@@ -6,7 +6,7 @@ console.log('Einbindung admin-geosettings.js');
 import * as L from "../es6/leaflet.js";
 import MapPingLayer from "./map-pinglayer.js";
 import MapMaske from "./map-maske.js"
-import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
+//import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 console.log('tileLayerProvider',tileLayerProvider)
 
 document.addEventListener("DOMContentLoaded", function () {
