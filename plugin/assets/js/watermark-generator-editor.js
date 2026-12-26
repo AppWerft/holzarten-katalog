@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
     position: "relative",
     flex: "0 0 640px",
     width: "640px",
-    height: "270px",
+    height: "320px",
     minWidth: "640px",
     aspectRatio: "16 / 9",
     overflow: "hidden",
