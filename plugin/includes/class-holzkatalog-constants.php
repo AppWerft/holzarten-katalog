@@ -119,6 +119,7 @@ final class HOLZKATALOG_OPTIONS
     public const MAP_SETTINGS = 'hk_map_settings';
     public const POSITION = 'position';
     public const PINGCOLOR = 'pingcolor';
+    public const PINGSIZE = 'pingsize';
     public const WIDTH = 'width';
     public const HEIGHT = 'height';
     public const SORTIERUNG = 'sortierung';

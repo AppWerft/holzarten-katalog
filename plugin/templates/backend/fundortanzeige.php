@@ -201,6 +201,28 @@ if (!defined('ABSPATH')) {
                         </p>
                     </td>
                 </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="hk-map-pingsize">
+                            Größe des Geostandortes (Ping)
+                        </label>
+                    </th>
+                    <td>
+                       
+                        <input
+                            type="range"
+                            min="20"
+                            max="200"
+                            step="5"
+                            id="<?php echo esc_attr(HOLZKATALOG_OPTIONS::PINGSIZE); ?>"
+                            name="hk_map_settings[<?php echo esc_attr(HOLZKATALOG_OPTIONS::pingsize); ?>]"
+                            value="<?php echo esc_attr($settings[HOLZKATALOG_OPTIONS::PINGCSIZE]); ?>">
+
+                        <p class="description">
+                            Größe des Markierungseffekts auf der Karte.
+                        </p>
+                    </td>
+                </tr>
                 
                 <tr hidden>
                     <th scope="row">
