@@ -6,12 +6,11 @@ import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
 import MapMaske from "./map-maske.js";
 import MapSearchResults from "./map-search-results.js";
 
-
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
 
   if (typeof L === "undefined") {
-    console.error('L weg');   
+    console.error("L weg");
     return;
   }
 
@@ -24,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
 
     const isAdmin = Number(options.admin) === 1;
-    
+
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
     // --------------------------------------------------
@@ -36,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
       : null;
 
     const canEdit = isAdmin && latField && lngField;
-   
+
     // --------------------------------------------------
     // Einstellungen
     // --------------------------------------------------
@@ -152,9 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // --------------------------------------------------
     // PingLayer
     // --------------------------------------------------
-    console.log('Aufruf PingLayer');
+    console.log("Aufruf PingLayer");
     if (canEdit || true) {
-      console.log('canEdit')
+      console.log("canEdit");
       const mapPingLayer = new MapPingLayer(map, [lat, lng], 2500, {
         color: pingColor,
         duration: 2500,
@@ -166,6 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
         mapPingLayer.start();
       }
       const mapSearchResults = new MapSearchResults(map);
+
       const sidePanelContent = new MapSidePanel({
         L,
         map,
@@ -175,11 +175,11 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomField,
         hasPosition,
         mapContainer,
-        onFound: mapSearchResults.show,
-        onClear: () => mapSearchResults?.clear(),
+        onFound: (features) => mapSearchResults.show(features),
+        onClear: () => mapSearchResults.clear(),
         onSelect: (latlng) => {
           setPosition(latlng);
-          mapSearchResults?.clear();
+          mapSearchResults.clear();
         },
       });
 
@@ -194,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
         sidePanel.addTo(map);
         sidePanel.open();
       }
-      console.log('Aufruf MapMaske');
+      console.log("Aufruf MapMaske");
       const mapMaske = new MapMaske(
         map,
         [lat, lng],
@@ -241,7 +241,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         searchInput.value = "";
-       // searchResults.innerHTML = "";
+        // searchResults.innerHTML = "";
 
         mapContainer.classList.add("is-inactive");
         clearButton.hidden = true;
