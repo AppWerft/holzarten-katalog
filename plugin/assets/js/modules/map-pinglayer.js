@@ -11,7 +11,7 @@ class MapPingLayer {
     this.pingcolor = options.pingcolor || options.color || "#5555ff";
     this.radius = options.size || 20;
     console.log("options: ", options);
-    this.pingcolor='#ff0000';
+    this.pingcolor = "#ff0000";
     console.log("this.pingcolor", this.pingcolor);
     const α =
       options.color?.length === 9
@@ -21,9 +21,13 @@ class MapPingLayer {
       duration: 1500,
       autostart: false,
       fps: 32,
-      radiusRange: [5, 30],
+      radiusRange: [5, this.radius],
+      fillColor: this.pingcolor.substring(0, 7),
+      strokeColor: darkenColor(this.pingcolor, 0.75),
       opacityRange: [α, 0],
       ...options,
+      fillColor: this.pingcolor.substring(0, 7),
+      strokeColor: darkenColor(this.pingcolor, 0.75),
       opacityRange: [α, 0],
     };
     this.layer = pingLayer(this.options).addTo(this.map);
@@ -56,10 +60,8 @@ class MapPingLayer {
   }
   ping() {
     this.layer.ping([...this.latlng].reverse(), "preview");
-
     const pings = this.layer.data();
     const ping = pings[pings.length - 1];
-
     ping.c
       .attr("fill", this.pingcolor.substring(0, 7))
       .attr("stroke", darkenColor(this.pingcolor, 0.75))
@@ -105,25 +107,24 @@ class MapPingLayer {
   setColor(color) {
     this.pingcolor = color;
 
-    const α =
-      color.length === 9 ? parseInt(color.substring(7, 9), 16) / 255 : 1;
+    const α = color.length === 9
+        ? parseInt(color.substring(7, 9), 16) / 255
+        : 1;
 
+    this.options.fillColor = color.substring(0, 7);
+    this.options.strokeColor = darkenColor(color, 0.75);
     this.options.opacityRange = [α, 0];
-    this.layer.options.opacityRange = [α, 0];
 
-    const pings = this.layer.data();
+    this.layer.options.fillColor = this.options.fillColor;
+    this.layer.options.strokeColor = this.options.strokeColor;
+    this.layer.opacityRange([α, 0]);
 
-    if (!Array.isArray(pings)) {
-      console.warn("PingLayer.data() liefert kein Array:", pings);
-      return;
-    }
-
-    pings.forEach((ping) => {
-      ping.c
-        .attr("fill", color.substring(0, 7))
-        .attr("stroke", darkenColor(color, 0.75));
+    this.layer.data()?.forEach(ping => {
+        ping.c
+            .attr("fill", this.options.fillColor)
+            .attr("stroke", this.options.strokeColor);
     });
-  }
+}
 }
 
 function darkenColor(hex, factor = 0.75) {

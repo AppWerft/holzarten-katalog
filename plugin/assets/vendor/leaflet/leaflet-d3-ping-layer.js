@@ -107,7 +107,9 @@ const PingLayer = L.SVG.extend({
       .attr('class', cssClass != null ? `ping ${cssClass}` : 'ping')
       .attr('cx', coords.x)
       .attr('cy', coords.y)
-      .attr('r', this._fn.radiusScaleFactor.call(this, data) * this._scale.radius.range()[0]);
+      .attr('r', this._fn.radiusScaleFactor.call(this, data) * this._scale.radius.range()[0])    
+      .attr('fill', this.options.fillColor || "#5555ff")
+      .attr('stroke', this.options.strokeColor || "#4040cc");
 
     this._data.push(circle);
   },
