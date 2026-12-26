@@ -60,14 +60,24 @@ class MapPingLayer {
     this.layer.ping([...this.latlng].reverse(), "preview");
     const pings = this.layer.data();
     const ping = pings[pings.length - 1];
+    
+
+    console.log("Ping options:", this.layer.options);
+    console.log("SVG fill attribute:", ping.c.attr("fill"));
+    console.log("SVG fill style:", ping.c.style("fill"));
+    console.log("SVG stroke attribute:", ping.c.attr("stroke"));
+    console.log(
+      "Computed fill:",
+      ping.c.node() ? getComputedStyle(ping.c.node()).fill : "kein SVG-Element",
+    );
     ping.c
-    .style("fill", this.pingcolor.substring(0, 7))
-    .style("stroke", darkenColor(this.pingcolor, 0.75))
-    .style("pointer-events", "all")
-    .style("cursor", this.editable ? "move" : "default")
-    .on("click", () => {
-      if (that.editable) that.enableDrag();
-    });
+      .style("fill", this.pingcolor.substring(0, 7))
+      .style("stroke", darkenColor(this.pingcolor, 0.75))
+      .style("pointer-events", "all")
+      .style("cursor", this.editable ? "move" : "default")
+      .on("click", () => {
+        if (that.editable) that.enableDrag();
+      });
   }
 
   start() {
