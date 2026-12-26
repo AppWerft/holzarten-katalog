@@ -51,7 +51,7 @@ export class MapSidePanel {
 
   renderSearch(container, hasPosition) {
 
-    const { L } = this;
+   // const { L } = this;
     console.log("renderSearch");
     const searchContainer = L.DomUtil.create(
       "div",
