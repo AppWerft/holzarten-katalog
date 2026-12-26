@@ -1,4 +1,4 @@
-import * as L from "../vendor/leaflet/leaflet.esm.js";
+import * as L from "../es6/leaflet.js";
 
 class MapSearchResults {
   constructor(map) {
