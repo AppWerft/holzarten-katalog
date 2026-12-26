@@ -7,19 +7,24 @@
  *   - D3 v5 (globalThis.d3)
  */
 import * as L from "./leaflet.esm.js";
-import * as d3 from "../d3/d3v5.js";
+import {
+    scalePow,
+    scaleLinear,
+    select,
+    timer
+} from "../assets/es6/ping-d3.js";
+const d3 = globalThis.d3;       
 
 console.log("D3-Modul:", {
-    version: d3.version,
-    scalePow: d3.scalePow,
-    scaleLinear: d3.scaleLinear,
-    timer: d3.timer,
+    scalePow,
+    scaleLinear,
+    timer: timer,
     keys: Object.keys(d3)
 });
 
 console.log("PingLayer Initialisierung:", {
     L: globalThis.L,
-    d3: globalThis.d3,
+   
     scripts: [...document.scripts].map(s => s.src).filter(Boolean)
 });
 
@@ -44,8 +49,8 @@ const PingLayer = L.SVG.extend({
     };
 
     this._scale = {
-      radius: d3.scalePow().exponent(0.35),
-      opacity: d3.scaleLinear()
+      radius: scalePow().exponent(0.35),
+      opacity: scaleLinear()
     };
 
     this._lastUpdate = Date.now();

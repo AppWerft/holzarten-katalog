@@ -1,5 +1,7 @@
 //import pinglayer from '../vendor/leaflet/leaflet-d3-ping-layer.js';
 import { pingLayer } from "../vendor/leaflet/leaflet-d3-ping-layer.js";
+
+
 class MapPingLayer {
   constructor(map, latlng, interval = 3000, options = {}) {
     this.map = map;
@@ -63,8 +65,6 @@ enableDrag() {
       .style("pointer-events", "all")
       .style("cursor", this.editable ? "move" : "default")
       .on("click", () => {
-       
-
         if (that.editable) {
           that.enableDrag();
         }
