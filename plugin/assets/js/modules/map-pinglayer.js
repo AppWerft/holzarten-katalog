@@ -10,8 +10,8 @@ class MapPingLayer {
     this.timer = null;
     this.pingcolor = options.pingcolor || options.color || "#5555ff";
     this.radius = options.size || 20;
-    console.log('options: ',options);
-    console.log('this.pingcolor',this.pingcolor)
+    console.log("options: ", options);
+    console.log("this.pingcolor", this.pingcolor);
     const α =
       options.color?.length === 9
         ? parseInt(options.color.substring(7, 9), 16) / 255
@@ -28,46 +28,45 @@ class MapPingLayer {
     this.layer = pingLayer(this.options).addTo(this.map);
     this.setColor(this.pingcolor);
     if (this.options.autostart) this.start();
-    
   }
 
-enableDrag() {
+  enableDrag() {
     console.log("enableDrag aufgerufen", this.latlng);
 
     const color = this.pingcolor.substring(0, 7);
 
     this.dragMarker = L.circleMarker(this.latlng, {
-        radius: 8,
-        color: darkenColor(this.pingcolor, 0.75),
-        fillColor: color,
-        fillOpacity: 1,
-        opacity: 1,
-        weight: 2,
-        interactive: true,
+      radius: 8,
+      color: darkenColor(this.pingcolor, 0.75),
+      fillColor: color,
+      fillOpacity: 1,
+      opacity: 1,
+      weight: 2,
+      interactive: true,
     }).addTo(this.map);
 
     this.dragMarker.on("mousedown", () => {
-        this.map.dragging.disable();
+      this.map.dragging.disable();
     });
 
     this.dragMarker.on("mouseup", () => {
-        this.map.dragging.enable();
+      this.map.dragging.enable();
     });
-}
+  }
   ping() {
-    const that = this;
-
     this.layer.ping([...this.latlng].reverse(), "preview");
 
     const pings = this.layer.data();
     const ping = pings[pings.length - 1];
 
     ping.c
+      .attr("fill", this.pingcolor.substring(0, 7))
+      .attr("stroke", darkenColor(this.pingcolor, 0.75))
       .style("pointer-events", "all")
       .style("cursor", this.editable ? "move" : "default")
       .on("click", () => {
-        if (that.editable) {
-          that.enableDrag();
+        if (this.editable) {
+          this.enableDrag();
         }
       });
   }
@@ -95,8 +94,6 @@ enableDrag() {
     }
   }
   setPosition(latlng) {
-   
-
     if (Array.isArray(latlng)) this.latlng = latlng;
     else if (typeof latlng == "object") this.latlng = [latlng.lat, latlng.lng];
     if (this.timer !== null) {
@@ -108,9 +105,7 @@ enableDrag() {
     this.pingcolor = color;
 
     const α =
-        color.length === 9
-            ? parseInt(color.substring(7, 9), 16) / 255
-            : 1;
+      color.length === 9 ? parseInt(color.substring(7, 9), 16) / 255 : 1;
 
     this.options.opacityRange = [α, 0];
     this.layer.options.opacityRange = [α, 0];
@@ -118,16 +113,16 @@ enableDrag() {
     const pings = this.layer.data();
 
     if (!Array.isArray(pings)) {
-        console.warn("PingLayer.data() liefert kein Array:", pings);
-        return;
+      console.warn("PingLayer.data() liefert kein Array:", pings);
+      return;
     }
 
     pings.forEach((ping) => {
-        ping.c
-            .attr("fill", color.substring(0, 7))
-            .attr("stroke", darkenColor(color, 0.75));
+      ping.c
+        .attr("fill", color.substring(0, 7))
+        .attr("stroke", darkenColor(color, 0.75));
     });
-}
+  }
 }
 
 function darkenColor(hex, factor = 0.75) {
