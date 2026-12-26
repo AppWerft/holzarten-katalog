@@ -165,8 +165,7 @@ class HOLZKATALOG_MakingOf
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
 
-            //include HOLZKATALOG_PLUGIN_DIR .
-            //   'templates/backend/playbuttoneditor.php';
+            
         } else {
             wp_enqueue_script_module(
                 $player_module_id,
@@ -205,11 +204,7 @@ class HOLZKATALOG_MakingOf
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-liste.php';
 
-            /*  include HOLZKATALOG_PLUGIN_DIR .
-                'templates/backend/player-settings.php';
-*/
-            include HOLZKATALOG_PLUGIN_DIR .
-                'templates/backend/playbuttoneditor.php';
+           
         }
     }
 
