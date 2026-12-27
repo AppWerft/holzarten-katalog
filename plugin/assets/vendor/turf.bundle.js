@@ -2102,6 +2102,7 @@ function bbox(geojson, options = {}) {
   });
   return result;
 }
+var index_default5 = bbox;
 
 // node_modules/@turf/geojson-rbush/dist/esm/index.js
 function toBBox(geojson) {
@@ -2689,7 +2690,7 @@ function concatSegment(line, segment) {
   else return;
   return line;
 }
-var index_default5 = lineOverlap;
+var index_default6 = lineOverlap;
 
 // node_modules/@turf/boolean-touches/dist/esm/index.js
 function booleanTouches(feature1, feature2) {
@@ -3329,13 +3330,14 @@ function isPointOnLineEnd(point2, line) {
 function compareCoords2(pair1, pair2) {
   return pair1[0] === pair2[0] && pair1[1] === pair2[1];
 }
-var index_default6 = booleanTouches;
+var index_default7 = booleanTouches;
 export {
+  index_default5 as bbox,
   index_default3 as booleanIntersects,
   index_default as booleanPointInPolygon,
-  index_default6 as booleanTouches,
+  index_default7 as booleanTouches,
   index_default4 as circle,
-  index_default5 as lineOverlap,
+  index_default6 as lineOverlap,
   point,
   index_default2 as polygonToLine
 };
