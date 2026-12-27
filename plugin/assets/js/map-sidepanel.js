@@ -1,4 +1,3 @@
-import getNachbargemeinden from "./modules/getnachbargemeinden.js";
 
 export class MapSidePanel {
 

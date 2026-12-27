@@ -1,4 +1,4 @@
-export default function getNachbargemeinden(latlng = this.latlng) {
+export default function getNachbargemeinden(latlng) {
     console.time("100km filter");
     if (!this.geojson?.features?.length || !latlng) {
       return [];
