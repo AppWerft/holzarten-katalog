@@ -1,29 +1,28 @@
-console.log('Einbindung hk-makingof-player.js');
+console.log("Einbindung hk-makingof-player.js");
 import HolzPlayer from "./modules/holzvideoplayer.js";
 
 const dataElement = document.getElementById(
   "wp-script-module-data-hk-makingof-player",
 );
 
-
-
-
-
 document.addEventListener("DOMContentLoaded", () => {
   const selector = ".hk-making-of-list-preview, .hk-making-of";
-  
+
   document.querySelectorAll(selector).forEach((element) => {
     // Keine doppelte Initialisierung
     if (element.dataset.playerInitialized === "true") {
       return;
     }
-   
-   console.log(element.dataset)
+
     
-let hkMakingOf = JSON.parse(element.data.settings);
+    const hkMakingOf = JSON.parse(element.data.hkMakingOf);
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
-console.log('watermark=',hkMakingOf?.watermark)
+    
+    console.log(hkMakingOf);
+
+    console.log("watermark=", hkMakingOf?.watermark);
+    
     const videoPlayer = new HolzPlayer(
       videoUrl,
       posterUrl,
