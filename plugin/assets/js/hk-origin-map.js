@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
       boxZoom: allowZoom,
       keyboard: allowZoom,
       dragging: allowPan,
-      zoomControl: allowZoom,
+      zoomControl: true//allowZoom,
     }).setView([lat, lng], initialZoom);
 
     L.tileLayer.provider(tileProvider).addTo(map);
