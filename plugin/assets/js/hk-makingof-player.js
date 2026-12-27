@@ -5,26 +5,19 @@ const dataElement = document.getElementById(
   "wp-script-module-data-hk-makingof-player",
 );
 
-let hkMakingOf = {};
 
-if (dataElement instanceof HTMLScriptElement) {
-  try {
-    hkMakingOf = JSON.parse(dataElement.textContent);
-   
-  } catch (error) {
-    console.error("hkMakingOf: JSON konnte nicht gelesen werden", error);
-  }
-}
+
+
 
 document.addEventListener("DOMContentLoaded", () => {
   const selector = ".hk-making-of-list-preview, .hk-making-of";
-
+  
   document.querySelectorAll(selector).forEach((element) => {
     // Keine doppelte Initialisierung
     if (element.dataset.playerInitialized === "true") {
       return;
     }
-
+let hkMakingOf = element.data.settings;
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
 console.log('watermark=',hkMakingOf?.watermark)
