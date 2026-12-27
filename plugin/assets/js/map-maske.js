@@ -3,6 +3,9 @@ import * as turf from "../vendor/turf.bundle.js";
 
 import "../vendor/jszip.min.js";
 import MapMaskeCache from "./map-masken-cache.js";
+
+console.log("Turf-Exporte:", Object.keys(turf).sort());
+
 const JSZip = window.JSZip;
 
 class MapMaske {
