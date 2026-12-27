@@ -25,7 +25,6 @@ class HOLZKATALOG_Mediathek
         ];
 ?>
         <div class="hk-mediathek"
-            data-settings="<?php echo esc_attr(wp_json_encode($settings)); ?>"
             data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
             data-svgplaybutton="<?php
                                 echo esc_attr(wp_json_encode(
@@ -41,6 +40,16 @@ class HOLZKATALOG_Mediathek
                 <article class="hk-mediathek-item"
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
                     <div class="hk-mediathek-preview"
+                        data-svgplaybutton="<?php
+                                            echo esc_attr(wp_json_encode(
+                                                HOLZKATALOG_OPTIONS::PLAYBUTTON,
+                                            ));
+                                            ?>"
+                        data-watermark="<?php
+                                        echo esc_attr(wp_json_encode(
+                                            HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
+                                        ));
+                                        ?>"
                         data-id="<?php echo esc_attr($video['id']); ?>"
                         data-settings="<?php echo esc_attr($video['id']); ?>"
                         data-videourl="<?php echo esc_url($video['url']); ?>"
