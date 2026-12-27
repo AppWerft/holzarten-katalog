@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     
     console.log(settings);
 
-    console.log("watermark=", settings?.watermark);
+    console.log("watermark=", settings  ?.watermark);
     
     const videoPlayer = new HolzPlayer(
       videoUrl,

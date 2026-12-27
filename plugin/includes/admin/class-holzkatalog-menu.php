@@ -39,9 +39,9 @@ class HOLZKATALOG_Menu
                     'title' => 'Fundorte',
                     'callback' => 'render_fundorte_darstellung',
                 ],
-                'similars'=> [
+                'related'=> [
                     'title' => 'Ähnliche Produkte',
-                    'callback' => 'render_similars_darstellung',
+                    'callback' => 'render_related_darstellung',
                 ]
                 
             ],
@@ -291,8 +291,8 @@ class HOLZKATALOG_Menu
     {
         HOLZKATALOG_MakingOf_Config::instance()->render();
     }
-    private function render_similars_darstellung()
+    private function render_related_darstellung()
     {
-        
+       HOLZKATALOG_Settings::render_related()
     }
 }
