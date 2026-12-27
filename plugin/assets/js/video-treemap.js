@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!container) return;
   console.log(container.dataset)
   const playersettings = JSON.parse(container.dataset.playersettings);
-  console.log(playersettigs)
+  console.log(playersettings)
   const svgPlaybuttonSettings = playersettings.svgplaybutton
   
   const watermarkSettings = playersettings.watermark || "{}";
