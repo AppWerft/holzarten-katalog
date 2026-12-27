@@ -18,13 +18,15 @@ class HOLZKATALOG_Mediathek
         }
         self::enqueue_assets();
         ob_start();
+        $watermark = get_option(HOLZKATALOG_OPTIONS::WATERMARK, []);
 
+        error_log('WATERMARK: ' . print_r($watermark, true));
         $settings = [
             'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK),
             'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
         ];
-        error_log(print_r($settings,true));
-?>  
+        error_log(print_r($settings, true));
+?>
         <div class="hk-mediathek"
             data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
             data-playersettings="<?php
