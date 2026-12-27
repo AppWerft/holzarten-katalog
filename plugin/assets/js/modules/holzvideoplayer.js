@@ -1,5 +1,4 @@
 import PlaybuttonGenerator from "./playbutton-generator.js";
-alert();
 
 export default class HolzVideoplayer {
   static stylesAdded = false;
