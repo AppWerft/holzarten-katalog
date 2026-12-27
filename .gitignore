@@ -6,4 +6,5 @@ plugin/vendor/*
 holzarten-katalog-wordpress.zip
 # Node.js
 node_modules/
-npm-debug.log*
+npm-debug.log*holzarten-katalog-github-release.zip
+holzarten-katalog-github-release.zip
