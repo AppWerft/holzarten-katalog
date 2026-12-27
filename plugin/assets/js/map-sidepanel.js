@@ -1,12 +1,12 @@
 export class MapSidePanel {
-  constructor(mapMaske,options = {}) {
+  constructor(mapMaske, options = {}) {
     Object.assign(this, options);
     this.searchTimer = null;
     this.searchController = null;
     this.searchInput = null;
     this.searchResults = null;
     this.clearButton = null;
-    this.mapMaske=mapMaske;
+    this.mapMaske = mapMaske;
   }
 
   render() {
@@ -114,8 +114,34 @@ export class MapSidePanel {
     });
   }
   renderNachbargemeinden(nachbarn) {
-    nachbarn.forEach(n=>console.log(n));
+    // Vorherige Liste entfernen
+    this.neighborContainer?.remove();
 
+    this.neighborContainer = document.createElement("div");
+    this.neighborContainer.className = "hk-neighbor-municipalities";
+
+    const heading = document.createElement("h4");
+    heading.textContent = "Angrenzende Gemeinden";
+    this.neighborContainer.appendChild(heading);
+
+    nachbarn.forEach((feature) => {
+      const properties = feature.properties;
+
+      const label = document.createElement("label");
+      label.className = "hk-neighbor-item";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.value = properties.AGS;
+
+      const name = document.createElement("span");
+      name.textContent = properties.GEN ?? "Unbekannte Gemeinde";
+
+      label.append(checkbox, name);
+      this.neighborContainer.appendChild(label);
+    });
+
+    this.searchResults.after(this.neighborContainer);
   }
   async getPosition(searchTerm) {
     this.searchController?.abort();
@@ -181,7 +207,7 @@ export class MapSidePanel {
           if (this.onSelect) {
             this.onSelect(position);
           }
-          console.log(this.mapMaske)
+          console.log(this.mapMaske);
           const nachbarn = this.mapMaske.getNachbargemeinden(position);
           this.renderNachbargemeinden(nachbarn);
           this.searchInput.value = name;
