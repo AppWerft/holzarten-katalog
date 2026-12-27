@@ -79,7 +79,7 @@ export default class HolzVideoplayer {
             .hk-video-preview {
                 position: relative;
                 width: 100%;
-                max-width: 850px;
+                max-width: 640px;
             }
 
             .hk-video-preview video {
