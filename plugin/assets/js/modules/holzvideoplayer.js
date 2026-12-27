@@ -2,8 +2,13 @@ import PlaybuttonGenerator from "./playbutton-generator.js";
 
 export default class HolzVideoplayer {
   static stylesAdded = false;
-  constructor(videoUrl, posterUrl, playbuttonsettings, watermarksettings,maxwidth=640) {
-    console.log(  )
+  constructor(
+    videoUrl,
+    posterUrl,
+    playbuttonsettings,
+    watermarksettings,
+    maxwidth = 640,
+  ) {
     this.watermarkUrl = watermarksettings?.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
@@ -50,6 +55,7 @@ export default class HolzVideoplayer {
 
     this.setVideourl(videoUrl);
     this.setPosterurl(posterUrl);
+
     this.watermark = document.createElement("div");
     this.watermark.className = "hk-video-watermark";
     this.watermark.style.display = "none";
@@ -60,6 +66,8 @@ export default class HolzVideoplayer {
 
     this.watermark.appendChild(watermarkImage);
     this.element.appendChild(this.watermark);
+
+    this.setWatermarkSettings(watermarksettings);
     this.addEvents();
   }
 
@@ -128,7 +136,20 @@ export default class HolzVideoplayer {
     document.head.appendChild(style);
     HolzVideoplayer.stylesAdded = true;
   }
+  setWatermarkSettings(settings = {}) {
+    const { width = 15, opacity = 0.7, x = 85, y = 85 } = settings;
 
+    Object.assign(this.watermark.style, {
+      position: "absolute",
+      left: `${x}%`,
+      top: `${y}%`,
+      width: `${width}%`,
+      opacity: opacity,
+      transform: "translate(-50%, -50%)",
+      zIndex: "12",
+      pointerEvents: "none",
+    });
+  }
   // --------------------------------------------------
   // Events
   // --------------------------------------------------
