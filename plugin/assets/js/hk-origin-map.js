@@ -8,12 +8,6 @@ import MapSearchResults from "./map-search-results.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
-
-  if (typeof L === "undefined") {
-    console.error("L weg");
-    return;
-  }
-
   // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
   document
     .querySelectorAll(".hk-origin-map, #hk-origin-map")
@@ -117,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --------------------------------------------------
     // Karte initialisieren
     // --------------------------------------------------
-
+mapContainer.style.visibility = "hidden";
     const map = L.map(mapContainer, {
       scrollWheelZoom: allowZoom,
       doubleClickZoom: allowZoom,
@@ -219,7 +213,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         mapMaske.setPosition([position.lat, position.lng]);
-
+        mapContainer.style.visibility = "";
         requestAnimationFrame(() => {
           mapPingLayer.setPosition(position);
           mapPingLayer.start();
