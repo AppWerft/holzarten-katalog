@@ -27,7 +27,6 @@ class HOLZKATALOG_Mediathek
 ?>  
         <div class="hk-mediathek"
             data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
-
             data-playersettings="<?php
                                     echo esc_attr(wp_json_encode(
                                         $settings
