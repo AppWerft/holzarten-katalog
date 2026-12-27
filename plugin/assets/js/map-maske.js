@@ -268,6 +268,7 @@ class MapMaske {
   // --------------------------------------------------
 
   render() {
+    ender() {
   if (!this.visible) return;
 
   console.time("render gesamt");
@@ -290,7 +291,78 @@ class MapMaske {
   console.timeEnd("Polygonfilter");
 
   console.log("Polygone:", polygons.length);
+    if (!polygons.length) {
+      console.warn("Kein Polygon gefunden für:", this.latlng);
+      this.maskLayer?.remove();
+      return;
+    }
 
-  // Ab hier deinen bisherigen Code unverändert lassen
+    const polygonCollection = {
+      type: "FeatureCollection",
+      features: polygons,
+    };
+
+    const mask = this.createMask(polygonCollection);
+    const bounds = this.dataBounds;
+
+    if (!bounds.isValid()) {
+      console.error("Ungültige Bounds:", polygonCollection);
+      return;
+    }
+
+    const ratio = mask.properties.ratio;
+
+    if (!Number.isFinite(ratio) || ratio <= 0) {
+      console.error("Ungültiges Seitenverhältnis:", ratio);
+      return;
+    }
+
+    // Alte Maske entfernen
+    this.maskLayer?.remove();
+
+    // Neue Maske zeichnen
+    this.maskLayer = L.geoJSON(mask, {
+      style: {
+        color: this.maskenfarbe,
+        weight: 0,
+        fillColor: this.maskenfarbe,
+        fillOpacity: 1,
+      },
+    }).addTo(this.map);
+
+    const container = this.map.getContainer();
+
+    // Kartenbreite bestimmen
+    const width = container.clientWidth;
+
+    if (!width) {
+      console.warn("Kartencontainer hat noch keine Breite");
+      return;
+    }
+
+    // Höhe anhand des Seitenverhältnisses berechnen
+    const maxHeight = 900;
+    const height = Math.min(width / ratio, maxHeight);
+
+    container.style.height = `${height}px`;
+
+    // Leaflet an die neue Containergröße anpassen
+    this.map.invalidateSize({ pan: false });
+
+    // Geometrie in den sichtbaren Kartenausschnitt einpassen
+    const sw = bounds.getSouthWest();
+    const ne = bounds.getNorthEast();
+
+    this.map.fitBounds(
+      [
+        [sw.lat, sw.lng],
+        [ne.lat, ne.lng],
+      ],
+      {
+        padding: [0, 0],
+        maxZoom: 18,
+      },
+    );
+  }
 }
 export default MapMaske;
