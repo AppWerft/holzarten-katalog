@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) {
     exit;
 }
- wp_enqueue_style(
+wp_enqueue_style(
     'hk-sidepanel',
     HOLZKATALOG_PLUGIN_URL . 'assets/css/hk-sidepanel.css',
     [],
@@ -68,18 +68,18 @@ if (!defined('ABSPATH')) {
                     <td>
                         <input
                             type="text"
-                            size="100%"
+                            size="100"
                             id="hk_fundortstreetview"
                             name="hk_fundortstreetview"
-                            placeholder="URL der Straßensicht"
-                            value="<?php echo esc_attr(trim($item['hk_fundortstreetview'] ?? '')); ?>">
+                            placeholder="URL der Straßensicht oder iframe-Code"
+                            value="<?php echo esc_attr(trim($item['streetview'] ?? '')); ?>">
 
                         <iframe
-                            style="height:0"
-                            src="<?php echo esc_url(trim($item['hk_fundortstreetview'] ?? '')); ?>"
                             class="hk_fundortstreetview_preview"
+                            style="display:none; width:100%; max-width:600px; height:340px; border:0; margin-top:12px;"
                             loading="lazy"
-                            allowfullscreen></iframe>
+                            allowfullscreen>
+                        </iframe>
                     </td>
                 </tr>
 
@@ -88,14 +88,14 @@ if (!defined('ABSPATH')) {
         </table>
 
         <?php
-       
+
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::LEAFLETSIDEPANEL,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLETSIDEPANEL,
             [],
             HOLZKATALOG_VERSION
         );
-        
+
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,

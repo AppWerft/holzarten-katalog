@@ -354,20 +354,44 @@ class HOLZKATALOG_Settings
         }
         error_log('render_fundortliste  fertig');
     }
-    public static function extractiframesource(string $foo)
+    private static function extractiframesource(string $foo): string
     {
-        // foo= <iframe src="https://www.google.com/maps/embed?pb=!4v1798316299240!6m8!1m7!1sOCfC3FnQlVGMYByeMNooMQ!2m2!1d50.90788336967141!2d11.50231810531643!3f23.751110762381927!4f4.87237011992201!5f0.7820865974627469" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>  
-        // bar = https://www.google.com/maps/embed?pb=!4v1798316299240!6m8!1m7!1sOCfC3FnQlVGMYByeMNooMQ!2m2!1d50.90788336967141!2d11.50231810531643!3f23.751110762381927!4f4.87237011992201!5f0.7820865974627469   
+        if (empty($foo)) {
+            return '';
+        }
 
         $dom = new DOMDocument();
 
-        libxml_use_internal_errors(true);
-        $dom->loadHTML($foo);
+        $previous = libxml_use_internal_errors(true);
+
+        $dom->loadHTML(
+            '<?xml encoding="UTF-8">' . $foo,
+            LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD
+        );
+
         libxml_clear_errors();
+        libxml_use_internal_errors($previous);
 
         $iframe = $dom->getElementsByTagName('iframe')->item(0);
 
-        return $iframe?->getAttribute('src') ?? '';
+        if (!$iframe) {
+            return '';
+        }
+
+        $src = trim($iframe->getAttribute('src'));
+
+        // Nur Google-Maps-Embed-URLs zulassen
+        $url = wp_parse_url($src);
+
+        if (
+            ($url['scheme'] ?? '') !== 'https' ||
+            ($url['host'] ?? '') !== 'www.google.com' ||
+            ($url['path'] ?? '') !== '/maps/embed'
+        ) {
+            return '';
+        }
+
+        return esc_url_raw($src);
     }
 
     public static function save_fundort()
@@ -394,8 +418,8 @@ class HOLZKATALOG_Settings
             'description' => isset($_POST['hk_fundortbeschreibung'])
                 ? sanitize_textarea_field(wp_unslash($_POST['hk_fundortbeschreibung']))
                 : '',
-            'streetview' => isset($_POST['hk_fundortstreet'])
-                ? extractiframesource(wp_unslash($_POST['hk_fundortstreetview']))
+            'streetview' => isset($_POST['hk_fundortstreetview'])
+                ? self::extractiframesource(wp_unslash($_POST['hk_fundortstreetview']))
                 : '',
             'lat'         => isset($_POST['hk_origin_lat'])
                 ? wp_unslash($_POST['hk_origin_lat'])

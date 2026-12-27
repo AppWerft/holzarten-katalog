@@ -21,10 +21,16 @@
   },
   "homepage": "https://github.com/Appwerft/holzarten-katalog#readme",
   "dependencies": {
+    "@turf/boolean-intersects": "^7.5.1",
+    "@turf/boolean-point-in-polygon": "^7.5.1",
+    "@turf/circle": "^7.5.1",
+    "@turf/helpers": "^7.5.1",
     "d3-scale": "2.2.2",
     "d3-selection": "1.4.2",
     "d3-timer": "1.0.10",
-    "leaflet": "1.9.4"
+    "jszip": "^3.10.2",
+    "leaflet": "1.9.4",
+    "turf": "^3.0.14"
   },
   "devDependencies": {
     "esbuild": "0.28.2"
