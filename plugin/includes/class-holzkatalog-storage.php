@@ -76,6 +76,97 @@ class HOLZKATALOG_Storage
         return $wp_filesystem;
     }
     /**
+     * Lädt das Gemeinde-GeoJSON-Archiv von GitHub herunter.
+     */
+    public static function download_gemeinden_json()
+    {
+        $target = self::directory() . 'data/gemeinden.json.zip';
+
+        // Vorhandene Datei nicht überschreiben.
+        if (file_exists($target) && filesize($target) > 0) {
+            return true;
+        }
+
+        if (!wp_mkdir_p(self::directory())) {
+            return new WP_Error(
+                'data/gemeinden_directory',
+                'Das Datenverzeichnis konnte nicht angelegt werden.'
+            );
+        }
+
+        $url = 'https://github.com/AppWerft/holzarten-katalog/raw/refs/heads/main/gemeinden.json.zip';
+
+        $response = wp_remote_get($url, [
+            'timeout'     => 60,
+            'redirection' => 5,
+        ]);
+
+        if (is_wp_error($response)) {
+            return $response;
+        }
+
+        if (wp_remote_retrieve_response_code($response) !== 200) {
+            return new WP_Error(
+                'gemeinden_download',
+                'Das Gemeinde-Archiv konnte nicht heruntergeladen werden.'
+            );
+        }
+
+        $body = wp_remote_retrieve_body($response);
+
+        if (empty($body)) {
+            return new WP_Error(
+                'gemeinden_empty',
+                'Das heruntergeladene Gemeinde-Archiv ist leer.'
+            );
+        }
+
+        // ZIP-Datei zunächst temporär speichern.
+        $temp = $target . '.tmp';
+
+        if (file_put_contents($temp, $body) === false) {
+            return new WP_Error(
+                'gemeinden_write',
+                'Das Gemeinde-Archiv konnte nicht gespeichert werden.'
+            );
+        }
+
+        // Archiv auf Gültigkeit prüfen.
+        if (!class_exists('ZipArchive')) {
+            @unlink($temp);
+
+            return new WP_Error(
+                'zip_missing',
+                'Die PHP-Erweiterung ZipArchive fehlt.'
+            );
+        }
+
+        $zip = new ZipArchive();
+        $result = $zip->open($temp);
+
+        if ($result !== true) {
+            @unlink($temp);
+
+            return new WP_Error(
+                'gemeinden_invalid_zip',
+                'Das heruntergeladene Archiv ist ungültig.'
+            );
+        }
+
+        $zip->close();
+
+        if (!rename($temp, $target)) {
+            @unlink($temp);
+
+            return new WP_Error(
+                'gemeinden_rename',
+                'Das Gemeinde-Archiv konnte nicht übernommen werden.'
+            );
+        }
+
+        return true;
+    }
+    /**
      * Initialisierung bei der Plugin-Aktivierung.
      *
      * Der mitgelieferte Katalog wird nur importiert,
@@ -88,10 +179,6 @@ class HOLZKATALOG_Storage
         // Bildverzeichnisse innerhalb von data/
         wp_mkdir_p($base . 'data/' . self::WOOD_IMAGE_DIR);
         wp_mkdir_p($base . 'data/' . self::TREE_IMAGE_DIR);
-        error_log('HK Storage base: ' . $base);
-        error_log('HK Holzbild-Verzeichnis: ' . $base . 'data/' . self::WOOD_IMAGE_DIR);
-        error_log('HK Holzbild angelegt: ' . (is_dir($base . 'data/' . self::WOOD_IMAGE_DIR) ? 'ja' : 'nein'));
-        error_log('HK Baumbild angelegt: ' . (is_dir($base . 'data/' . self::TREE_IMAGE_DIR) ? 'ja' : 'nein'));
         // Backup-Verzeichnis
         wp_mkdir_p($base . 'backups/');
 
@@ -129,6 +216,15 @@ class HOLZKATALOG_Storage
             if (!file_exists($path)) {
                 self::write_json($path, $default);
             }
+        }
+        // Gemeinde-GeoJSON bereitstellen.
+        $result = self::download_gemeinden_json();
+
+        if (is_wp_error($result)) {
+            error_log(
+                'Holzkatalog Gemeinde-Archiv: '
+                    . $result->get_error_message()
+            );
         }
     }
 
