@@ -1,4 +1,7 @@
+import getNachbargemeinden from "./modules/getnachbargemeinden.js";
+
 export class MapSidePanel {
+
   constructor(mapMaske, options = {}) {
     Object.assign(this, options);
     this.searchTimer = null;
