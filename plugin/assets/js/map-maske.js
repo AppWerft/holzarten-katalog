@@ -23,7 +23,9 @@ class MapMaske {
     this.cache = new MapMaskeCache();
     this.ready = this.load();
   }
-
+  getNachbargemeinden(latlng = this.latlng) {
+    return getNachbargemeinden.call(this, latlng);
+  }
   // Maske weg, Karte zu sehen
   hide() {
     this.visible = false;
@@ -200,8 +202,6 @@ class MapMaske {
   // --------------------------------------------------
   // Unmittelbar angrenzende Gemeinden ermitteln
   // --------------------------------------------------
-
-  
 
   // --------------------------------------------------
   // Darstellung
