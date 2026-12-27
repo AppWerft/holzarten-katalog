@@ -177,12 +177,15 @@ document.addEventListener("DOMContentLoaded", () => {
         ? hkMakingOf.playbuttonUrl
         : null;
 
+      // Videoplayer mit 100%x100% Ausdehnung:
       let videoPlayer = new HolzPlayer(
         videoUrl,
         posterUrl,
         hkMakingOf.svgplaybutton,
         hkMakingOf.watermark,
       );
+      playerpreviewDiv.style.width = "640px";
+playerpreviewDiv.style.maxWidth = "100%";
       playerpreviewDiv.appendChild(videoPlayer.element);
 
       videoPlayer.element.style.width = "640px";
