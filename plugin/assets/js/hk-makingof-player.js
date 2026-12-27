@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     
-    const hkMakingOf = JSON.parse(element.data.hkMakingOf);
+    const hkMakingOf = JSON.parse(element.dataset.hkMakingOf);
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
     
