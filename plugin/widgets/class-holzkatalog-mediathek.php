@@ -20,18 +20,19 @@ class HOLZKATALOG_Mediathek
         ob_start();
 
         $settings = [
-            'svgplaybutton' => get_options(HOLZKATALOG_OPTIONS::PLAYBUTTON),
-            'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK)
+            'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK),
+            'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
+
         ];
 ?>
         <div class="hk-mediathek"
             data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
-            
+
             data-playersettings="<?php
-                            echo esc_attr(wp_json_encode(
-                                $settings
-                            ));
-                            ?>">
+                                    echo esc_attr(wp_json_encode(
+                                        $settings
+                                    ));
+                                    ?>">
             <?php foreach ($videos as $video) : ?>
                 <article class="hk-mediathek-item"
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
