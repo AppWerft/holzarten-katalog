@@ -184,8 +184,11 @@ document.addEventListener("DOMContentLoaded", () => {
         hkMakingOf.svgplaybutton,
         hkMakingOf.watermark,
       );
+      // Container begrenzen:
       playerpreviewDiv.style.width = "640px";
-playerpreviewDiv.style.maxWidth = "100%";
+      playerpreviewDiv.style.border = "3px dotted red";
+      
+      playerpreviewDiv.style.maxWidth = "100%";
       playerpreviewDiv.appendChild(videoPlayer.element);
 
       videoPlayer.element.style.width = "640px";
