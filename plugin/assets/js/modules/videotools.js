@@ -94,3 +94,41 @@
 
     return null;
   }
+  
+  export async function getVideoDimensions(source) {
+    const video = document.createElement("video");
+
+    try {
+      video.preload = "metadata";
+
+      const url = source instanceof File ? URL.createObjectURL(source) : source;
+
+      if (source instanceof File) {
+        video.src = url;
+      } else {
+        video.src = source;
+      }
+
+      const dimensions = await new Promise((resolve, reject) => {
+        video.onloadedmetadata = () =>
+          resolve({
+            width: video.videoWidth,
+            height: video.videoHeight,
+          });
+
+        video.onerror = () =>
+          reject(new Error("Videometadaten konnten nicht gelesen werden"));
+      });
+
+      return {
+        ...dimensions,
+        ratio: dimensions.width / dimensions.height,
+      };
+    } finally {
+      if (source instanceof File && video.src) {
+        URL.revokeObjectURL(video.src);
+      }
+
+      video.remove();
+    }
+  }
