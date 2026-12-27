@@ -26,61 +26,8 @@ class HOLZKATALOG_Settings
 
     public static function add_menu()
     {
-        error_log('add_menu in SETTINGS');
-        // Einstellungen Holzfundorte
-        /*
-        add_submenu_page(
-            'holzarten-katalog',             // Slug der übergeordneten Admin-Menüseite, unter der das Untermenü erscheint.
-            'Holzfundorteanzeige',                   // Seitentitel: Wird im Browser bzw. als Titel der Admin-Seite verwendet.
-            'Holzfundorteanzeige',                   // Menütext: Bezeichnung des Untermenüpunkts in der WordPress-Administration.
-            'manage_options',                 // Erforderliche Berechtigung: Nur Benutzer mit dieser Fähigkeit dürfen die Seite aufrufen (standardmäßig Administratoren).
-            'hk_settings_fundortanzeige',           // Eindeutiger Slug der Untermenüseite, über den WordPress sie intern identifiziert.
-            [self::class, 'render_fundortanzeige'],  // Callback: Statische Methode render_fundorte() dieser Klasse, die den Seiteninhalt ausgibt.
-            HOLZKATALOG_SUBMENU::HOLZFUNDORTE_ANZEIGE
-        );
-        
-        add_submenu_page(
-            'holzarten-katalog',
-            'Fundortliste',
-            'Fundortliste',
-            'manage_options',
-            'hk_settings_fundorte',
-            [self::class, 'render_fundortliste'],
-            HOLZKATALOG_SUBMENU::HOLZFUNDORTE_LISTE
-        );*/
-        // Einstellungen Holzarten
-       /* add_submenu_page(
-            'holzarten-katalog',
-            'Holzartenanzeige',
-            'Holzartenanzeige',
-            'manage_options',
-            'hk_settings_holzarten',
-            [self::class, 'render_holzarten'],
-            HOLZKATALOG_SUBMENU::HOLZARTEN_ANZEIGE
-        );
-        add_submenu_page(
-            'holzarten-katalog',
-            'Holzlistendarstellung',
-            'Holzlistendarstellung',
-            'manage_options',
-            'hk_settings_katalog',
-            [self::class, 'render_katalog'],
-            HOLZKATALOG_SUBMENU::HOLZLISTEN_ANZEIGE
-        );
-        add_submenu_page(
-            'holzarten-katalog',
-            'Ähnliche Produkte',
-            'Ähnliche Produkte',
-            'manage_options',
-            'hk_related',
-            [self::class, 'render_related'],
-            HOLZKATALOG_SUBMENU::ÄHNLICHEPRODUKTE
-        );*/
-        // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
-        /* if (isset($submenu['holzarten-katalog'][0])) {
-            $submenu['holzarten-katalog'][0][0] = 'Holzartenliste';
-        }*/
+     
     }
 
 
