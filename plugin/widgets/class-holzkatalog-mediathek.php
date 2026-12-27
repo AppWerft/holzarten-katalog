@@ -51,7 +51,11 @@ class HOLZKATALOG_Mediathek
                                         ));
                                         ?>"
                         data-id="<?php echo esc_attr($video['id']); ?>"
-                        data-settings="<?php echo esc_attr($video['id']); ?>"
+                        data-settings="<?php
+                                        echo esc_attr(wp_json_encode(
+                                            $settings
+                                        ));
+                                        ?>"
                         data-videourl="<?php echo esc_url($video['url']); ?>"
                         data-posterurl="<?php echo esc_url($video['thumbnail']); ?>"
                         data-ratio="<?php echo esc_attr($video['video_ratio']); ?>">
