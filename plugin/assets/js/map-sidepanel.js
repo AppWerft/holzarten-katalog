@@ -174,6 +174,7 @@ export class MapSidePanel {
       if (this.searchController !== controller) return;
       this.searchResults.innerHTML = "";
       if (this.onFound) this.onFound(data.features);
+
       data.features.forEach((feature) => {
         const properties = feature.properties;
         const coordinates = feature.geometry.coordinates;
@@ -195,6 +196,7 @@ export class MapSidePanel {
         item.textContent = name;
 
         item.addEventListener("click", (event) => {
+          console.time("Start clickroutine");
           event.stopPropagation();
 
           const position = {
@@ -213,6 +215,7 @@ export class MapSidePanel {
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
           console.timeEnd("render");
+          console.timeEnd("Start clickroutine");
         });
 
         this.searchResults.appendChild(item);
