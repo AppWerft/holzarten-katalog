@@ -84,8 +84,8 @@ document.addEventListener("DOMContentLoaded", () => {
     Object.assign(backgroundVideo.style, {
       position: "absolute",
       inset: "0",
-      width: "100%",
-      height: "100%",
+      width: "640px",
+      height: "360px",
       objectFit: "cover",
       pointerEvents: "none",
     });
