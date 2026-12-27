@@ -18,7 +18,7 @@ export default function getNachbargemeinden(latlng) {
 
   const latDelta = 100 / 111.32;
   const lngDelta = 100 / (111.32 * Math.cos((latlng.lat * Math.PI) / 180));
- console.time("100km filter");
+ 
   const bbox = {
     minLat: latlng.lat - latDelta,
     maxLat: latlng.lat + latDelta,
@@ -37,12 +37,7 @@ export default function getNachbargemeinden(latlng) {
     );
   });
 
-  console.log(
-    "Gemeinden gesamt:",
-    this.geojson.features.length,
-    "Kandidaten:",
-    kandidaten.length,
-  );
+ 
 
   // Gemeinde bestimmen, in der der Fundort liegt
   const gemeinden = kandidaten.filter((feature) =>
@@ -53,9 +48,8 @@ export default function getNachbargemeinden(latlng) {
     console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
     return [];
   }
-  console.timeEnd("100km filter");
-  // Unmittelbar angrenzende Gemeinden ermitteln
-  console.time("Nachbarschaftsprüfung");
+  
+ 
 
   const nachbarn = kandidaten.filter((kandidat) => {
     if (gemeinden.includes(kandidat)) {
@@ -76,9 +70,6 @@ export default function getNachbargemeinden(latlng) {
     return angrenzend;
   });
 
-  console.timeEnd("Nachbarschaftsprüfung");
-
-  console.log("Gefundene Nachbargemeinden:", nachbarn.length);
-
+  
   return nachbarn;
 }
