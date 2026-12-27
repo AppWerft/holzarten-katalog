@@ -18,8 +18,14 @@ class HOLZKATALOG_Mediathek
         }
         self::enqueue_assets();
         ob_start();
+
+        $settings = [
+            'svgplaybutton' => get_options(HOLZKATALOG_OPTIONS::PLAYBUTTON),
+            'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK)
+        ];
 ?>
         <div class="hk-mediathek"
+            data-settings="<?php echo esc_attr(wp_json_encode($settings)); ?>"
             data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
             data-svgplaybutton="<?php
                                 echo esc_attr(wp_json_encode(
@@ -36,6 +42,7 @@ class HOLZKATALOG_Mediathek
                     data-video-id="<?php echo esc_attr($video['id']); ?>">
                     <div class="hk-mediathek-preview"
                         data-id="<?php echo esc_attr($video['id']); ?>"
+                        data-settings="<?php echo esc_attr($video['id']); ?>"
                         data-videourl="<?php echo esc_url($video['url']); ?>"
                         data-posterurl="<?php echo esc_url($video['thumbnail']); ?>"
                         data-ratio="<?php echo esc_attr($video['video_ratio']); ?>">
@@ -52,9 +59,9 @@ class HOLZKATALOG_Mediathek
 
     public static function enqueue_assets()
     {
-      //  $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
+        //  $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
         // Gemeinsame Konfiguration
-        
+
         $player_config = [
             'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
             'videoUrl'       => '',
@@ -88,9 +95,9 @@ class HOLZKATALOG_Mediathek
             [],
             HOLZKATALOG_VERSION
         );
-        
-       
-      //  $watermarksettings = get_option(HOLZKATALOG_OPTIONS::WATERMARK);
+
+
+        //  $watermarksettings = get_option(HOLZKATALOG_OPTIONS::WATERMARK);
         error_log(gettype(HOLZKATALOG_OPTIONS::PLAYBUTTON));
         error_log(gettype(HOLZKATALOG_OPTIONS::WATERMARK));
         error_log('PLAYBUTTON: ' . print_r(HOLZKATALOG_OPTIONS::PLAYBUTTON, true));
@@ -119,6 +126,5 @@ class HOLZKATALOG_Mediathek
 
         error_log('wp_enqueue_script_module ' . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER);
         error_log('wp_localize_script ' . print_r($player_config, true));
-   
-        }
+    }
 }

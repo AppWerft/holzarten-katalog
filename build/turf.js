@@ -5,6 +5,7 @@ import { point } from "@turf/helpers";
 import polygonToLine from "@turf/polygon-to-line";
 import lineOverlap from "@turf/line-overlap";
 import booleanTouches from "@turf/boolean-touches";
+import bbox from "@turf/bbox";
 export {
   booleanIntersects,
   booleanPointInPolygon,
@@ -13,11 +14,9 @@ export {
   point,
   polygonToLine,
   lineOverlap,
+  bbox 
 };
-import bbox from "@turf/bbox";
 
-export { bbox };
 
-import { LoremIpsum } from "lorem-ipsum";
 
-export { LoremIpsum };
+
