@@ -8,6 +8,12 @@ wp_enqueue_style(
     [],
     HOLZKATALOG_VERSION
 );
+wp_enqueue_style(
+    'hk-streetview-preview',
+    HOLZKATALOG_PLUGIN_URL . 'assets/js/hk-streetview-preview.js',
+    [],
+    HOLZKATALOG_VERSION
+);
 ?>
 
 <div class="wrap">
@@ -66,20 +72,16 @@ wp_enqueue_style(
                         <label for="hk_fundortstreetview">StreetView</label>
                     </th>
                     <td>
-                        <input
-                            type="text"
-                            size="100"
+                        <textarea
                             id="hk_fundortstreetview"
                             name="hk_fundortstreetview"
-                            placeholder="URL der Straßensicht oder iframe-Code"
-                            value="<?php echo esc_attr(trim($item['streetview'] ?? '')); ?>">
+                            rows="3"
+                            class="large-text"
+                            placeholder="Google-Maps-iframe-Code oder Embed-URL einfügen"><?php echo esc_textarea($item['streetview'] ?? ''); ?></textarea>
 
-                        <iframe
-                            class="hk_fundortstreetview_preview"
-                            style="display:none; width:100%; max-width:600px; height:340px; border:0; margin-top:12px;"
-                            loading="lazy"
-                            allowfullscreen>
-                        </iframe>
+                        <div id="hk-streetview-preview"
+                            style="margin-top:12px; max-width:600px;">
+                        </div>
                     </td>
                 </tr>
 
