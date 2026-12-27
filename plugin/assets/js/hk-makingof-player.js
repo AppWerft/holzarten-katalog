@@ -13,15 +13,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (element.dataset.playerInitialized === "true") {
       return;
     }
-
+    let settings=null;
     console.log(element.dataset)
-    const settings = JSON.parse(element.dataset.settings);
+    if (element.dataset.settings)
+      settings = JSON.parse(element.dataset.settings);
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
     
-    console.log(settings);
-
-    console.log("watermark=", settings  ?.watermark);
+   
     
     const videoPlayer = new HolzPlayer(
       videoUrl,
