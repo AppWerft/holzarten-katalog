@@ -9,7 +9,7 @@ import MapSearchResults from "./map-search-results.js";
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
   // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
-   document
+  document
     .querySelectorAll(".hk-origin-map, #hk-origin-map")
     .forEach(initOriginMap);
 
@@ -112,8 +112,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Karte initialisieren
     // --------------------------------------------------
     mapContainer.style.visibility = "hidden";
-    allowZoom=false;
-    allowPan=false;
+    allowZoom = false;
+    allowPan = false;
     const map = L.map(mapContainer, {
       scrollWheelZoom: allowZoom,
       doubleClickZoom: allowZoom,
@@ -161,8 +161,13 @@ document.addEventListener("DOMContentLoaded", () => {
         mapPingLayer.start();
       }
       const mapSearchResults = new MapSearchResults(map);
-
-      const sidePanelContent = new MapSidePanel({
+      const mapMaske = new MapMaske(
+        map,
+        [lat, lng],
+        options.geojsonendpunkt,
+        20,
+      );
+      const sidePanelContent = new MapSidePanel(mapMaske, {
         map,
         mapPingLayer,
         latField,
@@ -191,13 +196,6 @@ document.addEventListener("DOMContentLoaded", () => {
         sidePanel.open();
       }
 
-      const mapMaske = new MapMaske(
-        map,
-        [lat, lng],
-        options.geojsonendpunkt,
-        20,
-      );
-
       function showMap() {
         requestAnimationFrame(() => {
           map.invalidateSize({ pan: false });
@@ -207,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       mapMaske.ready.then(showMap).catch((error) => {
         console.error("MapMaske konnte nicht geladen werden:", error);
-        setTimeout(showMap,1500);
+        setTimeout(showMap, 1500);
       });
 
       // --------------------------------------------------

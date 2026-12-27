@@ -1,11 +1,12 @@
 export class MapSidePanel {
-  constructor(options = {}) {
+  constructor(mapMaske,options = {}) {
     Object.assign(this, options);
     this.searchTimer = null;
     this.searchController = null;
     this.searchInput = null;
     this.searchResults = null;
     this.clearButton = null;
+    this.mapMaske=mapMaske;
   }
 
   render() {
