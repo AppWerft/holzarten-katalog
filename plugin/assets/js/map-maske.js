@@ -204,7 +204,7 @@ class MapMaske {
     if (!this.geojson?.features?.length || !latlng) {
       return [];
     }
-
+console.log ('len=',this.geojson?.features?.length)
     const point = turf.point([latlng.lng, latlng.lat]);
 
     // Gemeinde bestimmen, in der der Fundort liegt
