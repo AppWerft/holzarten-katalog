@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --------------------------------------------------
     // Karte initialisieren
     // --------------------------------------------------
-mapContainer.style.visibility = "hidden";
+    mapContainer.style.visibility = "hidden";
     const map = L.map(mapContainer, {
       scrollWheelZoom: allowZoom,
       doubleClickZoom: allowZoom,
@@ -168,14 +168,14 @@ mapContainer.style.visibility = "hidden";
         zoomField,
         hasPosition,
         mapContainer,
-        onFound: (features) => {},//mapSearchResults.show(features),
+        onFound: (features) => {}, //mapSearchResults.show(features),
         onClear: () => mapSearchResults.clear(),
         onSelect: (latlng) => {
           setPosition(latlng);
           sidePanel.close();
           mapSearchResults.clear();
         },
-      }); 
+      });
 
       const sidePanelElement = sidePanelContent.render();
 
@@ -188,13 +188,25 @@ mapContainer.style.visibility = "hidden";
         sidePanel.addTo(map);
         sidePanel.open();
       }
-      
+
       const mapMaske = new MapMaske(
         map,
         [lat, lng],
         options.geojsonendpunkt,
         20,
       );
+
+      function showMap() {
+        requestAnimationFrame(() => {
+          map.invalidateSize({ pan: false });
+          mapContainer.style.visibility = "";
+        });
+      }
+
+      mapMaske.ready.then(showMap).catch((error) => {
+        console.error("MapMaske konnte nicht geladen werden:", error);
+        showMap();
+      });
 
       // --------------------------------------------------
       // Position setzen
@@ -213,7 +225,7 @@ mapContainer.style.visibility = "hidden";
         });
 
         mapMaske.setPosition([position.lat, position.lng]);
-        mapContainer.style.visibility = "";
+
         requestAnimationFrame(() => {
           mapPingLayer.setPosition(position);
           mapPingLayer.start();
