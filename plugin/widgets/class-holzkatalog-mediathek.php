@@ -31,6 +31,11 @@ class HOLZKATALOG_Mediathek
                                     HOLZKATALOG_OPTIONS::PLAYBUTTON,
                                 ));
                                 ?>"
+            data-settings="<?php
+                            echo esc_attr(wp_json_encode(
+                                $settings
+                            ));
+                            ?>"
             data-watermark="<?php
                             echo esc_attr(wp_json_encode(
                                 HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
