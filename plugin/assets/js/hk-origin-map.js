@@ -9,8 +9,8 @@ import MapSearchResults from "./map-search-results.js";
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
   // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
-  document
-    .querySelectorAll(".download_gemeinden_json, #download_gemeinden_json")
+   document
+    .querySelectorAll(".hk-origin-map, #hk-origin-map")
     .forEach(initOriginMap);
 
   function initOriginMap(mapContainer) {
