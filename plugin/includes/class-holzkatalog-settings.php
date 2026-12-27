@@ -596,12 +596,7 @@ class HOLZKATALOG_Settings
 
 ?>
         <div class="wrap">
-            <?php
-            HOLZKATALOG_Adminheader::render(
-                'Ähnliche Produkte (gleiches Holz oder Fundort)',
-                'Anzeige auf Produktdetailseiten'
-            );
-            ?>
+            
 
             <form method="post" action="options.php">
                 <?php
