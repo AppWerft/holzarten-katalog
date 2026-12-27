@@ -18,7 +18,7 @@ export default function getNachbargemeinden(latlng) {
 
   const latDelta = 100 / 111.32;
   const lngDelta = 100 / (111.32 * Math.cos((latlng.lat * Math.PI) / 180));
-
+ console.timer("100km filter");
   const bbox = {
     minLat: latlng.lat - latDelta,
     maxLat: latlng.lat + latDelta,
