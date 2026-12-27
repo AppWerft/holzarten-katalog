@@ -105,8 +105,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Interaktivität
     // --------------------------------------------------
 
-    const allowZoom = isAdmin || Number(options.allow_zoom) === 1;
-    const allowPan = isAdmin || Number(options.allow_pan) === 1;
+    let allowZoom = isAdmin || Number(options.allow_zoom) === 1;
+    let allowPan = isAdmin || Number(options.allow_pan) === 1;
 
     // --------------------------------------------------
     // Karte initialisieren
