@@ -189,20 +189,6 @@ document.addEventListener("DOMContentLoaded", () => {
       videoPlayer.element.style.display = "block";
       videoPlayer.element.style.minHeight = "200px";
 
-videoPlayer.element.style.width = "640px";
-videoPlayer.element.style.maxWidth = "640px";
-videoPlayer.element.style.minWidth = "0";
-videoPlayer.element.style.flex = "0 0 640px";
-videoPlayer.element.style.boxSizing = "border-box";
-videoPlayer.element.style.display = "block";
-videoPlayer.element.style.minHeight = "200px";
-const video = videoPlayer.element.querySelector("video");
-
-if (video) {
-    video.style.width = "100%";
-    video.style.maxWidth = "100%";
-    video.style.height = "auto";
-}
 
 
       const wrapper = videoPlayer.element.querySelector(

@@ -3,7 +3,7 @@ import PlaybuttonGenerator from "./playbutton-generator.js";
 export default class HolzVideoplayer {
   static stylesAdded = false;
 
-  constructor(videoUrl, posterUrl, playbuttonsettings, watermarksettings) {
+  constructor(videoUrl, posterUrl, playbuttonsettings, watermarksettings,width=640) {
     this.watermarkUrl = watermarksettings.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
@@ -26,6 +26,8 @@ export default class HolzVideoplayer {
     // Container
     this.element = document.createElement("div");
     this.element.className = "hk-video-preview";
+    this.element.style.width = `${width}px`;
+    this.element.style.maxWidth = `${width}px`;
 
     if (videoUrl) {
       this.source = document.createElement("source");
