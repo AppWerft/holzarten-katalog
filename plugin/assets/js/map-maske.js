@@ -1,4 +1,5 @@
-import * as L from "../vendor/leaflet/leaflet.esm.js";
+//import * as L from "../vendor/leaflet/leaflet.esm.js";
+import * as L from "../es6/leaflet.js";
 import * as turf from "../vendor/turf.bundle.js";
 
 import "../vendor/jszip.min.js";
