@@ -216,7 +216,7 @@ class MapMaske {
     const kandidaten = this.geojson.features.filter((feature) =>
       turf.booleanIntersects(feature, suchkreis),
     );
-    
+
     console.log(
       "Gemeinden gesamt:",
       this.geojson.features.length,
@@ -235,15 +235,32 @@ class MapMaske {
     }
 
     // Unmittelbar angrenzende Gemeinden ermitteln
-    return kandidaten.filter((kandidat) => {
+    console.time("Nachbarschaftsprüfung");
+
+    const nachbarn = kandidaten.filter((kandidat) => {
       if (gemeinden.includes(kandidat)) {
         return false;
       }
 
-      return gemeinden.some((gemeinde) =>
+      const angrenzend = gemeinden.some((gemeinde) =>
         turf.booleanTouches(gemeinde, kandidat),
       );
+
+      if (angrenzend) {
+        console.log("Nachbar:", {
+          name: kandidat.properties.GEN,
+          ags: kandidat.properties.AGS,
+        });
+      }
+
+      return angrenzend;
     });
+
+    console.timeEnd("Nachbarschaftsprüfung");
+
+    console.log("Gefundene Nachbargemeinden:", nachbarn.length);
+
+    return nachbarn;
   }
 
   // --------------------------------------------------
