@@ -8,15 +8,25 @@ export default function getNachbargemeinden(latlng) {
 
   const point = turf.point([latlng.lng, latlng.lat]);
 
-  // Vorauswahl: Gemeinden im Umkreis von 100 km
-  const suchkreis = turf.circle(point, 100, {
-    units: "kilometers",
-    steps: 32,
-  });
+  // Vorauswahl: Gemeinden in Boundingbox 200km Kantenlänge
+  const latDelta = 100 / 111.32;
+  const lngDelta = 100 / (111.32 * Math.cos((latlng.lat * Math.PI) / 180));
 
-  const kandidaten = this.geojson.features.filter((feature) =>
-    turf.booleanIntersects(feature, suchkreis),
-  );
+  const bbox = {
+    minLat: latlng.lat - latDelta,
+    maxLat: latlng.lat + latDelta,
+    minLng: latlng.lng - lngDelta,
+    maxLng: latlng.lng + lngDelta,
+  };
+  const kandidaten = this.geojson.features.filter((feature) => {
+    const b = feature._bounds;
+    return (
+      b.maxLat >= bbox.minLat &&
+      b.minLat <= bbox.maxLat &&
+      b.maxLng >= bbox.minLng &&
+      b.minLng <= bbox.maxLng
+    );
+  });
 
   console.log(
     "Gemeinden gesamt:",
