@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
    console.log(element)
-   console.log(element.data)
+   console.log(element.dataset)
     
 let hkMakingOf = element.data.settings;
     const videoUrl = element.dataset.videoUrl;
