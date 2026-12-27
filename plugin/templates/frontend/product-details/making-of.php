@@ -23,7 +23,7 @@ wp_enqueue_script_module(
    
 );
 $hkMakingOf = [
-    'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
+    'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK),
     'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
     'ajaxUrl'       => admin_url('admin-ajax.php'),
     'nonce'         => wp_create_nonce('hk_widget_options'),
@@ -43,6 +43,7 @@ wp_localize_script(
             <?php if (!empty($video['thumbnail'])) : ?>
                 <div
                     class="hk-making-of"
+                    data-watermark="<?php ?>"
                     data-video-url="<?php echo esc_url(
                                         wp_make_link_relative($video['url'])
                                     ); ?>"
