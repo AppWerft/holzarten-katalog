@@ -196,12 +196,12 @@ document.addEventListener("DOMContentLoaded", () => {
         overflow: "hidden",
       });
 
-      playerpreviewDiv.style.maxWidth = "100%";
+     // playerpreviewDiv.style.maxWidth = "100%";
       playerpreviewDiv.appendChild(videoPlayer.element);
 
-      videoPlayer.element.style.width = "640px";
-      videoPlayer.element.style.display = "block";
-      videoPlayer.element.style.minHeight = "200px";
+      //videoPlayer.element.style.width = "640px";
+      //videoPlayer.element.style.display = "block";
+      //videoPlayer.element.style.minHeight = "200px";
 
       const wrapper = videoPlayer.element.querySelector(
         ".hk-video-poster-wrapper",
