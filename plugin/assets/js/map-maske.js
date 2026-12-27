@@ -18,7 +18,6 @@ class MapMaske {
     this.maskLayer = null;
     this.maskenfarbe = "#ffffff";
     this.cache = new MapMaskeCache();
-
     this.ready = this.load();
   }
 
