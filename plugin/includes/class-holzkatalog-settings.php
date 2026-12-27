@@ -543,14 +543,11 @@ class HOLZKATALOG_Settings
 
 ?>
         <div class="wrap">
-            
-
-            <form method="post" action="options.php">
+            <form method="post" action="options.php#abc">
                 <?php
                 settings_fields('hk_related_group');
                 include HOLZKATALOG_PLUGIN_DIR . 'templates/backend/related-products.php';
                 ?>
-
             </form>
         </div>
 <?php
