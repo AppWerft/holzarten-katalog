@@ -293,6 +293,6 @@ class HOLZKATALOG_Menu
     }
     private function render_related_darstellung()
     {
-       HOLZKATALOG_Settings::render_related()
+       HOLZKATALOG_Settings::render_related();
     }
 }
