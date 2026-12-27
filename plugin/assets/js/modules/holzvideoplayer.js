@@ -1,8 +1,8 @@
 import PlaybuttonGenerator from "./playbutton-generator.js";
+alert();
 
 export default class HolzVideoplayer {
   static stylesAdded = false;
-
   constructor(videoUrl, posterUrl, playbuttonsettings, watermarksettings,maxwidth=640) {
     this.watermarkUrl = watermarksettings.url || "";
     this.videoUrl = videoUrl;
@@ -124,7 +124,7 @@ export default class HolzVideoplayer {
               }
         `;
 
-//    document.head.appendChild(style);
+    document.head.appendChild(style);
     HolzVideoplayer.stylesAdded = true;
   }
 
