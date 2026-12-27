@@ -210,8 +210,6 @@ class MapMaske {
   render() {
     if (!this.visible || !this.geojson?.features?.length) return;
 
-    console.time("MapMaske.render");
-
     const features = this.geojson.features;
 
     // --------------------------------------------------
@@ -242,7 +240,6 @@ class MapMaske {
     // Räumliche Vorauswahl über Bounding-Boxen
     // --------------------------------------------------
 
-    console.time("Bounding-Box-Filter");
 
     const kandidaten = features.filter((feature) => {
       const [minLng, minLat, maxLng, maxLat] = feature._bounds;
@@ -255,20 +252,11 @@ class MapMaske {
       );
     });
 
-    console.timeEnd("Bounding-Box-Filter");
-
-    console.log(
-      "Gemeinden gesamt:",
-      features.length,
-      "Kandidaten:",
-      kandidaten.length,
-    );
 
     // --------------------------------------------------
     // Exakte geometrische Prüfung
     // --------------------------------------------------
 
-    console.time("Geometrieprüfung");
 
     const polygons = kandidaten.filter(
       (feature) =>
@@ -276,15 +264,13 @@ class MapMaske {
         turf.booleanIntersects(feature, kreis),
     );
 
-    console.timeEnd("Geometrieprüfung");
 
-    console.log("Gefundene Gemeinden:", polygons.length);
 
     if (!polygons.length) {
       console.warn("Kein Polygon gefunden für:", this.latlng);
       this.maskLayer?.remove();
       this.maskLayer = null;
-      console.timeEnd("MapMaske.render");
+     
       return;
     }
 
@@ -302,7 +288,7 @@ class MapMaske {
 
     if (!bounds.isValid()) {
       console.error("Ungültige Bounds:", polygonCollection);
-      console.timeEnd("MapMaske.render");
+     
       return;
     }
 
@@ -310,7 +296,7 @@ class MapMaske {
 
     if (!Number.isFinite(ratio) || ratio <= 0) {
       console.error("Ungültiges Seitenverhältnis:", ratio);
-      console.timeEnd("MapMaske.render");
+      
       return;
     }
 
@@ -344,7 +330,7 @@ class MapMaske {
 
     if (!width) {
       console.warn("Kartencontainer hat noch keine Breite");
-      console.timeEnd("MapMaske.render");
+     
       return;
     }
 
@@ -373,7 +359,7 @@ class MapMaske {
       },
     );
 
-    console.timeEnd("MapMaske.render");
+   
   }
 }
 export default MapMaske;
