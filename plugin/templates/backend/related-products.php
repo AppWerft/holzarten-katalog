@@ -184,7 +184,7 @@ if (!defined('ABSPATH')) {
 
 <p class="submit">
     <a class="button"
-        href="<?php echo esc_url(admin_url('admin.php?page=hk_darstellungen#hk-tab-hk_darstellungen_related')); ?>">
+        href="<?php echo esc_url(admin_url('admin.php?page=hk_darstellungen#related')); ?>">
         Abbrechen
     </a>
     <button type="submit"
