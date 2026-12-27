@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    
+    console.log(element.dataset)
     const settings = JSON.parse(element.dataset.settings);
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
