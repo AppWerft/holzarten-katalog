@@ -14,7 +14,7 @@ class MapMaske {
     this.geojsonendpunkt = geojsonendpunkt.endsWith(".zip")
       ? geojsonendpunkt
       : `${geojsonendpunkt}.zip`;
-    this.km = 10;//km;
+    this.km = 10; //km;
     this.visible = true;
     this.geojson = null;
     this.maskLayer = null;
@@ -204,11 +204,28 @@ class MapMaske {
     if (!this.geojson?.features?.length || !latlng) {
       return [];
     }
-console.log ('len=',this.geojson?.features?.length)
+
     const point = turf.point([latlng.lng, latlng.lat]);
 
+    // Vorauswahl: Gemeinden im Umkreis von 100 km
+    const suchkreis = turf.circle(point, 100, {
+      units: "kilometers",
+      steps: 32,
+    });
+
+    const kandidaten = this.geojson.features.filter((feature) =>
+      turf.booleanIntersects(feature, suchkreis),
+    );
+    
+    console.log(
+      "Gemeinden gesamt:",
+      this.geojson.features.length,
+      "Kandidaten:",
+      kandidaten.length,
+    );
+
     // Gemeinde bestimmen, in der der Fundort liegt
-    const gemeinden = this.geojson.features.filter((feature) =>
+    const gemeinden = kandidaten.filter((feature) =>
       turf.booleanPointInPolygon(point, feature),
     );
 
@@ -218,7 +235,7 @@ console.log ('len=',this.geojson?.features?.length)
     }
 
     // Unmittelbar angrenzende Gemeinden ermitteln
-    return this.geojson.features.filter((kandidat) => {
+    return kandidaten.filter((kandidat) => {
       if (gemeinden.includes(kandidat)) {
         return false;
       }
@@ -234,7 +251,6 @@ console.log ('len=',this.geojson?.features?.length)
   // --------------------------------------------------
 
   render() {
-    
     if (!this.visible) return;
 
     const point = turf.point([...this.latlng].reverse());
