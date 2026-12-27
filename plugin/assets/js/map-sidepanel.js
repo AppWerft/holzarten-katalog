@@ -1,6 +1,4 @@
-
 export class MapSidePanel {
-
   constructor(mapMaske, options = {}) {
     Object.assign(this, options);
     this.searchTimer = null;
@@ -206,14 +204,15 @@ export class MapSidePanel {
           if (this.onSelect) {
             this.onSelect(position);
           }
-         
+          console.time("getter");
           const nachbarn = this.mapMaske.getNachbargemeinden(position);
-          console.time('render')
+          console.timeEnd("getter");
+          console.time("render");
           this.renderNachbargemeinden(nachbarn);
-          console.timeEnd('render')
-          
+
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
+          console.timeEnd("render");
         });
 
         this.searchResults.appendChild(item);
