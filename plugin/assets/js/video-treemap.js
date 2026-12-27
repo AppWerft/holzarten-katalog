@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (error) {
     console.error("Ungültige Player-Einstellungen:", error);
   }
-
+  console.log(playersettings.svgplaybutton,playersettings.watermark)
   const svgPlaybuttonSettings = playersettings.svgplaybutton;
   const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2500;
   const videos = [];
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
       ratio: parseFloat(preview.dataset.ratio) || 1,
       element: item,
     };
-    console.log(playersettings.svgplaybutton,playersettings.watermark)
+  
     // Artikel zunächst von bisherigen Player-Inhalten befreien
     preview.replaceChildren();
     preview.addEventListener("click", () => {
