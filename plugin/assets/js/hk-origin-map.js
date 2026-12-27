@@ -3,7 +3,7 @@ import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 import MapPingLayer from "./modules/map-pinglayer.js";
 import { MapSidePanel } from "./map-sidepanel.js";
 import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
-import MapMaske from "./map-maske.js";
+import MapMaske from "./modules/map-maske.js";
 import MapSearchResults from "./map-search-results.js";
 
 document.addEventListener("DOMContentLoaded", () => {
