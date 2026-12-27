@@ -205,7 +205,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       mapMaske.ready.then(showMap).catch((error) => {
         console.error("MapMaske konnte nicht geladen werden:", error);
-        setTimeout(showMap,500);
+        setTimeout(showMap,1500);
       });
 
       // --------------------------------------------------
