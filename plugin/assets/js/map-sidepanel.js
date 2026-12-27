@@ -207,7 +207,7 @@ export class MapSidePanel {
           if (this.onSelect) {
             this.onSelect(position);
           }
-          console.log(this.mapMaske);
+         
           const nachbarn = this.mapMaske.getNachbargemeinden(position);
           this.renderNachbargemeinden(nachbarn);
           this.searchInput.value = name;
