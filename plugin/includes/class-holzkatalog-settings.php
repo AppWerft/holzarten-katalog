@@ -66,7 +66,7 @@ class HOLZKATALOG_Settings
             'hk_settings_katalog',
             [self::class, 'render_katalog'],
             HOLZKATALOG_SUBMENU::HOLZLISTEN_ANZEIGE
-        );*/
+        );
         add_submenu_page(
             'holzarten-katalog',
             'Ähnliche Produkte',
@@ -75,7 +75,7 @@ class HOLZKATALOG_Settings
             'hk_related',
             [self::class, 'render_related'],
             HOLZKATALOG_SUBMENU::ÄHNLICHEPRODUKTE
-        );
+        );*/
         // Automatischen ersten Menüpunkt umbenennen
         global $submenu;
         /* if (isset($submenu['holzarten-katalog'][0])) {
