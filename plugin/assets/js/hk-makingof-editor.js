@@ -187,21 +187,14 @@ document.addEventListener("DOMContentLoaded", () => {
         hkMakingOf.watermark,
       );
       // Container begrenzen:
-      Object.assign(document.getElementById('playbutton-preview').style, {
+      Object.assign(playerpreviewDiv.style, {
         width: "640px",
+        maxWidth: "100%",
         minWidth: "0",
-        maxWidth: "640px",
-        flex: "0 0 640px",
         boxSizing: "border-box",
         overflow: "hidden",
       });
-
-     // playerpreviewDiv.style.maxWidth = "100%";
       playerpreviewDiv.appendChild(videoPlayer.element);
-
-      //videoPlayer.element.style.width = "640px";
-      //videoPlayer.element.style.display = "block";
-      //videoPlayer.element.style.minHeight = "200px";
 
       const wrapper = videoPlayer.element.querySelector(
         ".hk-video-poster-wrapper",

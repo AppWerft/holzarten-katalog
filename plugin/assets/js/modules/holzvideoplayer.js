@@ -72,11 +72,12 @@ export default class HolzVideoplayer {
     const style = document.createElement("style");
 
     style.textContent = `
-            .hk-video-preview {
-                position: relative;
-                width: 100%;
-                max-width: 850px;
-            }
+            hk-video-preview {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
 
             .hk-video-preview video {
                 display: block;
