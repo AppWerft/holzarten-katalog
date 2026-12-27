@@ -201,6 +201,7 @@ class MapMaske {
   // --------------------------------------------------
 
   getNachbargemeinden(latlng = this.latlng) {
+    console.time("100km filter");
     if (!this.geojson?.features?.length || !latlng) {
       return [];
     }
@@ -216,7 +217,7 @@ class MapMaske {
     const kandidaten = this.geojson.features.filter((feature) =>
       turf.booleanIntersects(feature, suchkreis),
     );
-    
+
     console.log(
       "Gemeinden gesamt:",
       this.geojson.features.length,
@@ -233,34 +234,34 @@ class MapMaske {
       console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
       return [];
     }
-
+ console.timeEnd("100km filter");
     // Unmittelbar angrenzende Gemeinden ermitteln
     console.time("Nachbarschaftsprüfung");
 
-const nachbarn = kandidaten.filter((kandidat) => {
-  if (gemeinden.includes(kandidat)) {
-    return false;
-  }
+    const nachbarn = kandidaten.filter((kandidat) => {
+      if (gemeinden.includes(kandidat)) {
+        return false;
+      }
 
-  const angrenzend = gemeinden.some((gemeinde) =>
-    turf.booleanTouches(gemeinde, kandidat),
-  );
+      const angrenzend = gemeinden.some((gemeinde) =>
+        turf.booleanTouches(gemeinde, kandidat),
+      );
 
-  if (angrenzend) {
-    console.log("Nachbar:", {
-      name: kandidat.properties.GEN,
-      ags: kandidat.properties.AGS,
+      if (angrenzend) {
+        console.log("Nachbar:", {
+          name: kandidat.properties.GEN,
+          ags: kandidat.properties.AGS,
+        });
+      }
+
+      return angrenzend;
     });
-  }
 
-  return angrenzend;
-});
+    console.timeEnd("Nachbarschaftsprüfung");
 
-console.timeEnd("Nachbarschaftsprüfung");
+    console.log("Gefundene Nachbargemeinden:", nachbarn.length);
 
-console.log("Gefundene Nachbargemeinden:", nachbarn.length);
-
-return nachbarn;
+    return nachbarn;
   }
 
   // --------------------------------------------------
