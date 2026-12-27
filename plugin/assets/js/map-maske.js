@@ -9,13 +9,13 @@ console.log("Turf-Exporte:", Object.keys(turf).sort());
 const JSZip = window.JSZip;
 
 class MapMaske {
-  constructor(map, latlng, geojsonendpunkt, km = 50) {
+  constructor(map, latlng, geojsonendpunkt, km = 10) {
     this.map = map;
     this.latlng = latlng;
     this.geojsonendpunkt = geojsonendpunkt.endsWith(".zip")
       ? geojsonendpunkt
       : `${geojsonendpunkt}.zip`;
-    this.km = km;
+    this.km = 10;//km;
     this.visible = true;
     this.geojson = null;
     this.maskLayer = null;
