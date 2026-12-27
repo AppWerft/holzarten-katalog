@@ -22,9 +22,9 @@ class HOLZKATALOG_Mediathek
         $settings = [
             'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK),
             'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
-
         ];
-?>
+        error_log(print_r($settings,true));
+?>  
         <div class="hk-mediathek"
             data-breakpoint="<?php echo esc_attr($atts['breakpoint']); ?>"
 
