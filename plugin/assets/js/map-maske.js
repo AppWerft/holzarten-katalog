@@ -12,15 +12,16 @@ class MapMaske {
     this.geojsonendpunkt = geojsonendpunkt.endsWith(".zip")
       ? geojsonendpunkt
       : `${geojsonendpunkt}.zip`;
-    this.km = km; //km;
+    this.km = km;
     this.visible = true;
     this.geojson = null;
     this.maskLayer = null;
     this.maskenfarbe = "#ffffff";
     this.cache = new MapMaskeCache();
-   
-    this.load();
+
+    this.ready = this.load();
   }
+
   // Maske weg, Karte zu sehen
   hide() {
     console.log("Mapmaske::hide()");
@@ -100,6 +101,7 @@ class MapMaske {
       this.render();
     } catch (error) {
       console.error("GeoJSON-Ladefehler:", error);
+      throw error;
     }
   }
 
