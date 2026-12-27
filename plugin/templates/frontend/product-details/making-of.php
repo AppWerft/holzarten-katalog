@@ -38,7 +38,7 @@ error_log(print_r($hkMakingOf, true));
             <?php if (!empty($video['thumbnail'])) : ?>
                 <div
                     class="hk-making-of"
-                    data-hkMakingOf="<?php echo esc_attr(wp_json_encode($hkMakingOf)); ?>"
+                    data-settings="<?php echo esc_attr(wp_json_encode($hkMakingOf)); ?>"
 
                     data-watermark="<?php echo esc_attr(wp_json_encode(
                                         get_option(HOLZKATALOG_OPTIONS::WATERMARK, [])

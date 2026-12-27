@@ -15,19 +15,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     
-    const hkMakingOf = JSON.parse(element.dataset.hkMakingOf);
+    const settings = JSON.parse(element.dataset.settings);
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
     
-    console.log(hkMakingOf);
+    console.log(settings);
 
-    console.log("watermark=", hkMakingOf?.watermark);
+    console.log("watermark=", settings?.watermark);
     
     const videoPlayer = new HolzPlayer(
       videoUrl,
       posterUrl,
-      hkMakingOf?.svgplaybutton,
-      hkMakingOf?.watermark,
+      settings?.svgplaybutton,
+      settings?.watermark,
     );
 
     element.appendChild(videoPlayer.element);
