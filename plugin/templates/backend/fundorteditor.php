@@ -10,7 +10,7 @@ wp_enqueue_style(
 );
 wp_enqueue_style(
     'hk-streetview-preview',
-    HOLZKATALOG_PLUGIN_URL . 'assets/js/hk-streetview-preview.js    ',
+    HOLZKATALOG_PLUGIN_URL . 'assets/js/hk-streetview-livepreview.js    ',
     [],
     HOLZKATALOG_VERSION
 );
