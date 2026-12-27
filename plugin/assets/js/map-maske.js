@@ -216,7 +216,7 @@ class MapMaske {
     const kandidaten = this.geojson.features.filter((feature) =>
       turf.booleanIntersects(feature, suchkreis),
     );
-
+    
     console.log(
       "Gemeinden gesamt:",
       this.geojson.features.length,
@@ -237,30 +237,30 @@ class MapMaske {
     // Unmittelbar angrenzende Gemeinden ermitteln
     console.time("Nachbarschaftsprüfung");
 
-    const nachbarn = kandidaten.filter((kandidat) => {
-      if (gemeinden.includes(kandidat)) {
-        return false;
-      }
+const nachbarn = kandidaten.filter((kandidat) => {
+  if (gemeinden.includes(kandidat)) {
+    return false;
+  }
 
-      const angrenzend = gemeinden.some((gemeinde) =>
-        turf.booleanTouches(gemeinde, kandidat),
-      );
+  const angrenzend = gemeinden.some((gemeinde) =>
+    turf.booleanTouches(gemeinde, kandidat),
+  );
 
-      if (angrenzend) {
-        console.log("Nachbar:", {
-          name: kandidat.properties.GEN,
-          ags: kandidat.properties.AGS,
-        });
-      }
-
-      return angrenzend;
+  if (angrenzend) {
+    console.log("Nachbar:", {
+      name: kandidat.properties.GEN,
+      ags: kandidat.properties.AGS,
     });
+  }
 
-    console.timeEnd("Nachbarschaftsprüfung");
+  return angrenzend;
+});
 
-    console.log("Gefundene Nachbargemeinden:", nachbarn.length);
+console.timeEnd("Nachbarschaftsprüfung");
 
-    return nachbarn;
+console.log("Gefundene Nachbargemeinden:", nachbarn.length);
+
+return nachbarn;
   }
 
   // --------------------------------------------------
@@ -268,29 +268,21 @@ class MapMaske {
   // --------------------------------------------------
 
   render() {
-    ender() {
-  if (!this.visible) return;
+    if (!this.visible) return;
 
-  console.time("render gesamt");
+    const point = turf.point([...this.latlng].reverse());
 
-  const point = turf.point([...this.latlng].reverse());
+    const kreis = turf.circle(point, this.km, {
+      units: "kilometers",
+      steps: 64,
+    });
 
-  console.time("Kreis");
-  const kreis = turf.circle(point, this.km, {
-    units: "kilometers",
-    steps: 64,
-  });
-  console.timeEnd("Kreis");
+    const polygons = this.geojson.features.filter(
+      (feature) =>
+        turf.booleanPointInPolygon(point, feature) ||
+        turf.booleanIntersects(feature, kreis),
+    );
 
-  console.time("Polygonfilter");
-  const polygons = this.geojson.features.filter(
-    (feature) =>
-      turf.booleanPointInPolygon(point, feature) ||
-      turf.booleanIntersects(feature, kreis),
-  );
-  console.timeEnd("Polygonfilter");
-
-  console.log("Polygone:", polygons.length);
     if (!polygons.length) {
       console.warn("Kein Polygon gefunden für:", this.latlng);
       this.maskLayer?.remove();
