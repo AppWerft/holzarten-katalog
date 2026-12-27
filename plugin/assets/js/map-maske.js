@@ -208,7 +208,25 @@ class MapMaske {
   // --------------------------------------------------
 
   render() {
-    if (!this.visible) return;
+    if (!this.visible || !this.geojson?.features?.length) return;
+
+    console.time("MapMaske.render");
+
+    const features = this.geojson.features;
+
+    // --------------------------------------------------
+    // Bounding-Boxen einmalig vorbereiten
+    // --------------------------------------------------
+
+    features.forEach((feature) => {
+      if (!feature._bounds) {
+        feature._bounds = turf.bbox(feature);
+      }
+    });
+
+    // --------------------------------------------------
+    // Suchkreis erstellen
+    // --------------------------------------------------
 
     const point = turf.point([...this.latlng].reverse());
 
@@ -217,17 +235,62 @@ class MapMaske {
       steps: 64,
     });
 
-    const polygons = this.geojson.features.filter(
+    // Bounding-Box des Suchkreises
+    const kreisBounds = turf.bbox(kreis);
+
+    // --------------------------------------------------
+    // Räumliche Vorauswahl über Bounding-Boxen
+    // --------------------------------------------------
+
+    console.time("Bounding-Box-Filter");
+
+    const kandidaten = features.filter((feature) => {
+      const [minLng, minLat, maxLng, maxLat] = feature._bounds;
+
+      return (
+        maxLng >= kreisBounds[0] &&
+        minLng <= kreisBounds[2] &&
+        maxLat >= kreisBounds[1] &&
+        minLat <= kreisBounds[3]
+      );
+    });
+
+    console.timeEnd("Bounding-Box-Filter");
+
+    console.log(
+      "Gemeinden gesamt:",
+      features.length,
+      "Kandidaten:",
+      kandidaten.length,
+    );
+
+    // --------------------------------------------------
+    // Exakte geometrische Prüfung
+    // --------------------------------------------------
+
+    console.time("Geometrieprüfung");
+
+    const polygons = kandidaten.filter(
       (feature) =>
         turf.booleanPointInPolygon(point, feature) ||
         turf.booleanIntersects(feature, kreis),
     );
 
+    console.timeEnd("Geometrieprüfung");
+
+    console.log("Gefundene Gemeinden:", polygons.length);
+
     if (!polygons.length) {
       console.warn("Kein Polygon gefunden für:", this.latlng);
       this.maskLayer?.remove();
+      this.maskLayer = null;
+      console.timeEnd("MapMaske.render");
       return;
     }
+
+    // --------------------------------------------------
+    // Maskengeometrie erstellen
+    // --------------------------------------------------
 
     const polygonCollection = {
       type: "FeatureCollection",
@@ -239,6 +302,7 @@ class MapMaske {
 
     if (!bounds.isValid()) {
       console.error("Ungültige Bounds:", polygonCollection);
+      console.timeEnd("MapMaske.render");
       return;
     }
 
@@ -246,13 +310,21 @@ class MapMaske {
 
     if (!Number.isFinite(ratio) || ratio <= 0) {
       console.error("Ungültiges Seitenverhältnis:", ratio);
+      console.timeEnd("MapMaske.render");
       return;
     }
 
+    // --------------------------------------------------
     // Alte Maske entfernen
-    this.maskLayer?.remove();
+    // --------------------------------------------------
 
+    this.maskLayer?.remove();
+    this.maskLayer = null;
+
+    // --------------------------------------------------
     // Neue Maske zeichnen
+    // --------------------------------------------------
+
     this.maskLayer = L.geoJSON(mask, {
       style: {
         color: this.maskenfarbe,
@@ -262,26 +334,31 @@ class MapMaske {
       },
     }).addTo(this.map);
 
+    // --------------------------------------------------
+    // Kartenhöhe anpassen
+    // --------------------------------------------------
+
     const container = this.map.getContainer();
 
-    // Kartenbreite bestimmen
     const width = container.clientWidth;
 
     if (!width) {
       console.warn("Kartencontainer hat noch keine Breite");
+      console.timeEnd("MapMaske.render");
       return;
     }
 
-    // Höhe anhand des Seitenverhältnisses berechnen
     const maxHeight = 900;
     const height = Math.min(width / ratio, maxHeight);
 
     container.style.height = `${height}px`;
 
-    // Leaflet an die neue Containergröße anpassen
+    // --------------------------------------------------
+    // Leaflet aktualisieren
+    // --------------------------------------------------
+
     this.map.invalidateSize({ pan: false });
 
-    // Geometrie in den sichtbaren Kartenausschnitt einpassen
     const sw = bounds.getSouthWest();
     const ne = bounds.getNorthEast();
 
@@ -295,6 +372,8 @@ class MapMaske {
         maxZoom: 18,
       },
     );
+
+    console.timeEnd("MapMaske.render");
   }
 }
 export default MapMaske;
