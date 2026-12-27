@@ -4,10 +4,11 @@ import circle from "@turf/circle";
 import { point } from "@turf/helpers";
 import polygonToLine from "@turf/polygon-to-line";
 import lineOverlap from "@turf/line-overlap";
-
+import booleanTouches from "@turf/boolean-touches";
 export {
   booleanIntersects,
   booleanPointInPolygon,
+  booleanTouches,
   circle,
   point,
   polygonToLine,
