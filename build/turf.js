@@ -17,3 +17,7 @@ export {
 import bbox from "@turf/bbox";
 
 export { bbox };
+
+import { LoremIpsum } from "lorem-ipsum";
+
+export { LoremIpsum };

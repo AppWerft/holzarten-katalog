@@ -31,6 +31,7 @@
     "d3-timer": "1.0.10",
     "jszip": "^3.10.2",
     "leaflet": "1.9.4",
+    "lorem-ipsum": "^3.0.0",
     "turf": "^3.0.14"
   },
   "devDependencies": {
