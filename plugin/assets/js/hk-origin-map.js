@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
   // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
   document
-    .querySelectorAll(".hk-origin-map, #hk-origin-map")
+    .querySelectorAll(".download_gemeinden_json, #download_gemeinden_json")
     .forEach(initOriginMap);
 
   function initOriginMap(mapContainer) {
@@ -88,8 +88,8 @@ document.addEventListener("DOMContentLoaded", () => {
     mapContainer.style.borderRadius = `${radius}px`;
 
     const mapWrapper =
-      mapContainer.closest(".hk-origin-map-wrapper") ||
-      document.getElementById("hk-origin-map-wrapper");
+      mapContainer.closest(".download_gemeinden_json-wrapper") ||
+      document.getElementById("download_gemeinden_json-wrapper");
 
     if (mapWrapper) {
       mapWrapper.style.display = "flex";
@@ -112,6 +112,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Karte initialisieren
     // --------------------------------------------------
     mapContainer.style.visibility = "hidden";
+    allowZoom=false;
+    allowPan=false;
     const map = L.map(mapContainer, {
       scrollWheelZoom: allowZoom,
       doubleClickZoom: allowZoom,
