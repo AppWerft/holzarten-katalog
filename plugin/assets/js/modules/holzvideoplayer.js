@@ -4,7 +4,7 @@ export default class HolzVideoplayer {
   static stylesAdded = false;
   constructor(videoUrl, posterUrl, playbuttonsettings, watermarksettings,maxwidth=640) {
     console.log(  )
-    this.watermarkUrl = watermarksettings.url || "";
+    this.watermarkUrl = watermarksettings?.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
     this.addStyles();
