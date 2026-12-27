@@ -228,7 +228,7 @@ class MapMaske {
 
     const point = turf.point([...this.latlng].reverse());
 
-    const kreis = turf.circle(point, 0.1, {
+    const kreis = turf.circle(point, 5.0, {
       units: "kilometers",
       steps: 64,
     });
