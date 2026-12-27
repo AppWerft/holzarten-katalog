@@ -1,3 +1,5 @@
+import * as turf from "../vendor/turf.bundle.js";
+
 export default function getNachbargemeinden(latlng) {
   console.time("100km filter");
   if (!this.geojson?.features?.length || !latlng) {
