@@ -16,7 +16,7 @@ export class MapSidePanel {
     sidepanel.style.setProperty("--panel-width", "300px", "important");
     sidepanel.style.setProperty("opacity", "0.7");
     sidepanel.id = "sidepanel";
-    //sidepanel.className = "sidepanel sidepanel-right closed";
+    sidepanel.className = "sidepanel sidepanel-right closed";
 
     sidepanel.innerHTML = `
       <div class="sidepanel-inner-wrapper">
