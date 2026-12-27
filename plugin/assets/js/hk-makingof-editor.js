@@ -1,7 +1,11 @@
-console.log('Einbindung hk-making.js');
+console.log("Einbindung hk-making.js");
 import HolzPlayer from "./modules/holzvideoplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
-import {getYouTubeId,getEmbedUrl,getVideoDimensions} from './modules/videotools.js';
+import {
+  getYouTubeId,
+  getEmbedUrl,
+  getVideoDimensions,
+} from "./modules/videotools.js";
 
 let hkMakingOf = {};
 //   script_module_data_hk-makingof-editor
@@ -31,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Playbutton-Editor initialisieren
   const playbuttonContainer = document.getElementById("playbutton-preview");
-  
+
   if (playbuttonContainer) {
     const backgroundmp4 = playbuttonContainer?.dataset.background;
     new PlaybuttonGenerator({
@@ -115,8 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
     placeholderP.hidden = false;
   }
 
- 
-  
   async function loadExistingVideoDimensions() {
     const videoUrl = previewContainer?.dataset.videoUrl || "";
 
@@ -185,17 +187,21 @@ document.addEventListener("DOMContentLoaded", () => {
         hkMakingOf.watermark,
       );
       // Container begrenzen:
-      playerpreviewDiv.style.width = "640px";
-      playerpreviewDiv.style.border = "3px dotted red";
-      
+      Object.assign(playerpreviewDiv.style, {
+        width: "640px",
+        minWidth: "0",
+        maxWidth: "640px",
+        flex: "0 0 640px",
+        boxSizing: "border-box",
+        overflow: "hidden",
+      });
+
       playerpreviewDiv.style.maxWidth = "100%";
       playerpreviewDiv.appendChild(videoPlayer.element);
 
       videoPlayer.element.style.width = "640px";
       videoPlayer.element.style.display = "block";
       videoPlayer.element.style.minHeight = "200px";
-
-
 
       const wrapper = videoPlayer.element.querySelector(
         ".hk-video-poster-wrapper",
