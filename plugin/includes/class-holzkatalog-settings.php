@@ -49,7 +49,7 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_SUBMENU::HOLZFUNDORTE_LISTE
         );*/
         // Einstellungen Holzarten
-        add_submenu_page(
+       /* add_submenu_page(
             'holzarten-katalog',
             'Holzartenanzeige',
             'Holzartenanzeige',
@@ -66,7 +66,7 @@ class HOLZKATALOG_Settings
             'hk_settings_katalog',
             [self::class, 'render_katalog'],
             HOLZKATALOG_SUBMENU::HOLZLISTEN_ANZEIGE
-        );
+        );*/
         add_submenu_page(
             'holzarten-katalog',
             'Ähnliche Produkte',
