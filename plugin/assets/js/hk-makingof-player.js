@@ -17,6 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (element.dataset.playerInitialized === "true") {
       return;
     }
+   console.log(element)
+   console.log(element.data)
+    
 let hkMakingOf = element.data.settings;
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
