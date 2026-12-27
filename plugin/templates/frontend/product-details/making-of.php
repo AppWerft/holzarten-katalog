@@ -5,7 +5,7 @@ if (!defined('ABSPATH')) {
 
 $video_id = $product->get_meta('_hk_making_of_id');
 
-if (!$video_id) {   
+if (!$video_id) {
     return;
 }
 $video = HOLZKATALOG_MakingOf::get_video_by_id($video_id);
@@ -20,7 +20,7 @@ wp_enqueue_script_module(
     HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
     [],
     HOLZKATALOG_VERSION,
-   
+
 );
 $hkMakingOf = [
     'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK),
@@ -29,13 +29,8 @@ $hkMakingOf = [
     'nonce'         => wp_create_nonce('hk_widget_options'),
 ];
 error_log('');
-error_log(print_r($hkMakingOf,true));
-wp_localize_script(
-    HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
-    'hkMakingOf',
-    $hkMakingOf
+error_log(print_r($hkMakingOf, true));
 
-);
 ?>
 <div class="hk-making-of-wrapper">
     <?php if ($provider === 'self') : ?>
@@ -43,7 +38,11 @@ wp_localize_script(
             <?php if (!empty($video['thumbnail'])) : ?>
                 <div
                     class="hk-making-of"
-                    data-watermark="<?php ?>"
+                    data-settings="<?php echo esc_attr(wp_json_encode($hkMakingOf)); ?>"
+
+                    data-watermark="<?php echo esc_attr(wp_json_encode(
+                                        get_option(HOLZKATALOG_OPTIONS::WATERMARK, [])
+                                    )); ?>"
                     data-video-url="<?php echo esc_url(
                                         wp_make_link_relative($video['url'])
                                     ); ?>"
