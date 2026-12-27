@@ -172,11 +172,8 @@ export class MapSidePanel {
       if (!response.ok) {
         throw new Error(`HTTP-Fehler: ${response.status}`);
       }
-
       const data = await response.json();
-
       if (this.searchController !== controller) return;
-
       this.searchResults.innerHTML = "";
       if (this.onFound) this.onFound(data.features);
       data.features.forEach((feature) => {
@@ -211,7 +208,10 @@ export class MapSidePanel {
           }
          
           const nachbarn = this.mapMaske.getNachbargemeinden(position);
+          console.time('render')
           this.renderNachbargemeinden(nachbarn);
+          console.timeEnd('render')
+          
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
         });
