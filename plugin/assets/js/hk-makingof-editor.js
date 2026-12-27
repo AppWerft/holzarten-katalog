@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", () => {
         hkMakingOf.watermark,
       );
       // Container begrenzen:
-      Object.assign(playerpreviewDiv.style, {
+      Object.assign(document.getElementById('playbutton-preview').style, {
         width: "640px",
         minWidth: "0",
         maxWidth: "640px",
