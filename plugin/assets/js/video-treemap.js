@@ -7,14 +7,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
   
-  const svgPlaybuttonSettings = JSON.parse(
-    container.dataset.svgplaybutton || "{}",
-  );
+  const playersettings = JSON.parse(container.dataset.settings);
   
-  const watermarkSettings = JSON.parse(container.dataset.watermark || "{}");
-  console.log(watermarkSettings)
+  const svgPlaybuttonSettings = playersettings.svgplaybutton
+  
+  const watermarkSettings = playersettings.watermark || "{}";
+  console.log(svgPlaybuttonSettings,watermarkSettings)
 
-console.log("Mediathek Watermark:", watermarkSettings);
+ 
   const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2500;
 
   const videos = [];
