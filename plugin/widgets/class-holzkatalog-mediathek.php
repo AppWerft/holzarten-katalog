@@ -18,19 +18,13 @@ class HOLZKATALOG_Mediathek
         }
         self::enqueue_assets();
         ob_start();
-        $watermark = get_option(HOLZKATALOG_OPTIONS::WATERMARK, []);
-        $watermark = get_option(HOLZKATALOG_OPTIONS::WATERMARK, []);
-
-        error_log('WATERMARK-KEY: ' . HOLZKATALOG_OPTIONS::WATERMARK);
-        error_log('WATERMARK-WERT: ' . print_r($watermark, true));
-
         $settings = [
-            'watermark' => $watermark,
-            'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
-        ];
+    'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK, []),
+    'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
+];
 
-        error_log('PLAYER-SETTINGS: ' . print_r($settings, true));
-        error_log('WATERMARK: ' . print_r($watermark, true));
+error_log('PLAYER-SETTINGS: ' . print_r($settings, true));
+       
         $settings = [
             'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK),
             'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
