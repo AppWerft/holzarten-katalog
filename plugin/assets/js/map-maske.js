@@ -23,14 +23,14 @@ class MapMaske {
 
   // Maske weg, Karte zu sehen
   hide() {
-    console.log("Mapmaske::hide()");
+   
     this.visible = false;
     this.maskLayer?.remove();
     this.maskLayer = null;
   }
 
   show() {
-    console.log("Mapmaske::show()");
+   
     this.visible = true;
 
     if (this.geojson) {
@@ -195,6 +195,52 @@ class MapMaske {
       });
     }
   }
+
+// --------------------------------------------------
+// Unmittelbar angrenzende Gemeinden ermitteln
+// --------------------------------------------------
+
+getNachbargemeinden() {
+  if (!this.geojson?.features?.length || !this.latlng) {
+    return [];
+  }
+
+  const point = turf.point([...this.latlng].reverse());
+
+  // Gemeinde(n) bestimmen, in denen der Fundort liegt
+  const gemeinden = this.geojson.features.filter((feature) =>
+    turf.booleanPointInPolygon(point, feature),
+  );
+
+  if (!gemeinden.length) {
+    console.warn("Keine Gemeinde am Fundort gefunden:", this.latlng);
+    return [];
+  }
+
+  // Grenzlinien der Ausgangsgemeinden vorbereiten
+  const grenzen = gemeinden.map((feature) =>
+    turf.polygonToLine(feature),
+  );
+
+  // Nur Gemeinden mit gemeinsamer Grenzlinie zurückgeben
+  return this.geojson.features.filter((kandidat) => {
+    if (gemeinden.includes(kandidat)) {
+      return false;
+    }
+
+    const kandidatGrenze = turf.polygonToLine(kandidat);
+
+    return grenzen.some((grenze) => {
+      const overlap = turf.lineOverlap(
+        grenze,
+        kandidatGrenze,
+        { tolerance: 0 },
+      );
+
+      return overlap.features.length > 0;
+    });
+  });
+}
 
   // --------------------------------------------------
   // Darstellung

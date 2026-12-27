@@ -1,7 +1,7 @@
 export class MapSidePanel {
   constructor(options = {}) {
     Object.assign(this, options);
-    this.searchTimer = null;  
+    this.searchTimer = null;
     this.searchController = null;
     this.searchInput = null;
     this.searchResults = null;
@@ -9,7 +9,7 @@ export class MapSidePanel {
   }
 
   render() {
-    const {mapContainer, hasPosition } = this;
+    const { mapContainer, hasPosition } = this;
 
     const sidepanel = document.createElement("div");
     sidepanel.style.setProperty("--panel-width", "300px", "important");
@@ -112,7 +112,10 @@ export class MapSidePanel {
       this.searchResults.innerHTML = "";
     });
   }
+  renderNachbargemeinden(nachbarn) {
+    nachbarn.forEach(n=>console.log(n));
 
+  }
   async getPosition(searchTerm) {
     this.searchController?.abort();
     const controller = new AbortController();
@@ -132,7 +135,7 @@ export class MapSidePanel {
         countrycode: "DE",
       });
       let url = `https://photon.komoot.io/api/?${params}`;
-      console.log(url);
+
       const response = await fetch(url, {
         signal: controller.signal,
       });
@@ -174,8 +177,11 @@ export class MapSidePanel {
             lat: coordinates[1],
             lng: coordinates[0],
           };
-          if (this.onSelect) this.onSelect(position);
-
+          if (this.onSelect) {
+            this.onSelect(position);
+          }
+          const nachbarn = this.mapMaske.getNachbargemeinden(position);
+          this.renderNachbargemeinden(nachbarn);
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
         });
