@@ -13,22 +13,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (element.dataset.playerInitialized === "true") {
       return;
     }
-    let settings=null;
-    console.log(element.dataset)
+    let settings = null;
     if (element.dataset.settings)
       settings = JSON.parse(element.dataset.settings);
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
-    
-   
-    
+
     const videoPlayer = new HolzPlayer(
       videoUrl,
       posterUrl,
       settings?.svgplaybutton,
       settings?.watermark,
     );
-
     element.appendChild(videoPlayer.element);
     element.dataset.playerInitialized = "true";
   });
