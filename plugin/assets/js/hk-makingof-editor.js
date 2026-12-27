@@ -1,7 +1,8 @@
 console.log('Einbindung hk-making.js');
 import HolzPlayer from "./modules/holzvideoplayer.js";
 import { PlaybuttonGenerator } from "./modules/playbutton-generator.js";
-import {getYouTubeId,getEmbedUrl} from './modules/videotools.js';
+import {getYouTubeId,getEmbedUrl,getVideoDimensions} from './modules/videotools.js';
+
 let hkMakingOf = {};
 //   script_module_data_hk-makingof-editor
 const dataElement = document.getElementById(
@@ -115,43 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
  
-  async function getVideoDimensions(source) {
-    const video = document.createElement("video");
-
-    try {
-      video.preload = "metadata";
-
-      const url = source instanceof File ? URL.createObjectURL(source) : source;
-
-      if (source instanceof File) {
-        video.src = url;
-      } else {
-        video.src = source;
-      }
-
-      const dimensions = await new Promise((resolve, reject) => {
-        video.onloadedmetadata = () =>
-          resolve({
-            width: video.videoWidth,
-            height: video.videoHeight,
-          });
-
-        video.onerror = () =>
-          reject(new Error("Videometadaten konnten nicht gelesen werden"));
-      });
-
-      return {
-        ...dimensions,
-        ratio: dimensions.width / dimensions.height,
-      };
-    } finally {
-      if (source instanceof File && video.src) {
-        URL.revokeObjectURL(video.src);
-      }
-
-      video.remove();
-    }
-  }
+  
   async function loadExistingVideoDimensions() {
     const videoUrl = previewContainer?.dataset.videoUrl || "";
 
