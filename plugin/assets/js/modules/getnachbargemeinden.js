@@ -1,14 +1,21 @@
 import * as turf from "../../vendor/turf.bundle.js";
 
 export default function getNachbargemeinden(latlng) {
-  console.time("100km filter");
   if (!this.geojson?.features?.length || !latlng) {
     return [];
   }
 
+  const features = this.geojson.features;
+
+  // Bounding-Boxen einmalig berechnen und zwischenspeichern
+  features.forEach((feature) => {
+    if (!feature._bounds) {
+      feature._bounds = turf.bbox(feature);
+    }
+  });
+
   const point = turf.point([latlng.lng, latlng.lat]);
 
-  // Vorauswahl: Gemeinden in Boundingbox 200km Kantenlänge
   const latDelta = 100 / 111.32;
   const lngDelta = 100 / (111.32 * Math.cos((latlng.lat * Math.PI) / 180));
 
@@ -18,13 +25,15 @@ export default function getNachbargemeinden(latlng) {
     minLng: latlng.lng - lngDelta,
     maxLng: latlng.lng + lngDelta,
   };
-  const kandidaten = this.geojson.features.filter((feature) => {
-    const b = feature._bounds;
+
+  const kandidaten = features.filter((feature) => {
+    const [minLng, minLat, maxLng, maxLat] = feature._bounds;
+
     return (
-      b.maxLat >= bbox.minLat &&
-      b.minLat <= bbox.maxLat &&
-      b.maxLng >= bbox.minLng &&
-      b.minLng <= bbox.maxLng
+      maxLat >= bbox.minLat &&
+      minLat <= bbox.maxLat &&
+      maxLng >= bbox.minLng &&
+      minLng <= bbox.maxLng
     );
   });
 
