@@ -3,11 +3,10 @@ import PlaybuttonGenerator from "./playbutton-generator.js";
 export default class HolzVideoplayer {
   static stylesAdded = false;
 
-  constructor(videoUrl, posterUrl, playbuttonsettings, watermarksettings,width=640) {
+  constructor(videoUrl, posterUrl, playbuttonsettings, watermarksettings,maxwidth=640) {
     this.watermarkUrl = watermarksettings.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
-    console.log(this.watermarkUrl,this.videoUrl,this.posterUrl)
     this.addStyles();
 
     // Playbutton erzeugen
@@ -26,8 +25,6 @@ export default class HolzVideoplayer {
     // Container
     this.element = document.createElement("div");
     this.element.className = "hk-video-preview";
-    this.element.style.width = `${width}px`;
-    this.element.style.maxWidth = `${width}px`;
 
     if (videoUrl) {
       this.source = document.createElement("source");
@@ -79,13 +76,11 @@ export default class HolzVideoplayer {
             .hk-video-preview {
                 position: relative;
                 width: 100%;
-                
-                max-width: 640px;
+                max-width: 850px;
             }
 
             .hk-video-preview video {
                 display: block;
-                 max-width: 640px;
                 width: 100%;
                 height: auto;
             }
@@ -93,7 +88,6 @@ export default class HolzVideoplayer {
             .hk-video-poster-wrapper {
                 position: relative;
                 width: 100%;
-                 max-width: 640px;
                 cursor: pointer;
                 z-index: 10;
             }
@@ -130,8 +124,7 @@ export default class HolzVideoplayer {
               }
         `;
 
-    document.head.appendChild(style);
-
+//    document.head.appendChild(style);
     HolzVideoplayer.stylesAdded = true;
   }
 
