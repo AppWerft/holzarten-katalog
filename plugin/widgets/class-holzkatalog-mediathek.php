@@ -21,7 +21,7 @@ class HOLZKATALOG_Mediathek
 
         $playersettings = [
             'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK, []),
-            'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
+            'svgplaybut ton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
         ];
 ?>
 

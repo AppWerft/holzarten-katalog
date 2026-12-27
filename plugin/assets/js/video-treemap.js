@@ -3,22 +3,20 @@ import { createPlaybuttonSVG } from "./modules/playbutton-generator-svg.js";
 import HolzVideoplayer from "./modules/holzvideoplayer.js";
 
 document.addEventListener("DOMContentLoaded", () => {
-  
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
-  
-  const playersettings = JSON.parse(container.dataset.playersettings);
-  
-  const svgPlaybuttonSettings = playersettings.svgplaybutton
-  
-  const watermarkSettings = playersettings.watermark || "{}";
-  console.log(svgPlaybuttonSettings,watermarkSettings)
 
- 
+  let playersettings = {};
+
+  try {
+    playersettings = JSON.parse(container.dataset.playersettings || "{}");
+  } catch (error) {
+    console.error("Ungültige Player-Einstellungen:", error);
+  }
+
+  const svgPlaybuttonSettings = playersettings.svgplaybutton;
   const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2500;
-
   const videos = [];
-
   container.querySelectorAll(".hk-mediathek-item").forEach((item) => {
     const preview = item.querySelector(".hk-mediathek-preview");
     if (!preview) return;
@@ -37,8 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const player = new HolzVideoplayer(
         video.video_url,
         video.poster_url,
-        svgPlaybuttonSettings,
-        watermarkSettings,
+        playersettings.svgplaybutton || {},
+        playersettings.watermark || {},
       );
 
       preview.replaceChildren(player.element);
