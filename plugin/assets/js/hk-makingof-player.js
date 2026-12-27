@@ -17,10 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (element.dataset.playerInitialized === "true") {
       return;
     }
-   console.log(element)
+   
    console.log(element.dataset)
     
-let hkMakingOf = element.data.settings;
+let hkMakingOf = JSON.parse(element.data.settings);
     const videoUrl = element.dataset.videoUrl;
     const posterUrl = element.dataset.posterUrl;
 console.log('watermark=',hkMakingOf?.watermark)
