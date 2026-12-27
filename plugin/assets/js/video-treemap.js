@@ -6,9 +6,9 @@ document.addEventListener("DOMContentLoaded", () => {
   
   const container = document.querySelector(".hk-mediathek");
   if (!container) return;
-  
-  const playersettings = JSON.parse(container.dataset.settings);
-  
+  console.log(container.dataset)
+  const playersettings = JSON.parse(container.dataset.playersettings);
+  console.log(playersettigs)
   const svgPlaybuttonSettings = playersettings.svgplaybutton
   
   const watermarkSettings = playersettings.watermark || "{}";
