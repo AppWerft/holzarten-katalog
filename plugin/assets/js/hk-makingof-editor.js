@@ -185,7 +185,7 @@ document.addEventListener("DOMContentLoaded", () => {
       );
       playerpreviewDiv.appendChild(videoPlayer.element);
 
-      videoPlayer.element.style.width = "100%";
+      videoPlayer.element.style.width = "640px";
       videoPlayer.element.style.display = "block";
       videoPlayer.element.style.minHeight = "200px";
 
@@ -272,26 +272,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
   videofileInput?.addEventListener("change", async function () {
     const file = this.files[0];
-
     if (!file) return;
-
     try {
       const dimensions = await getVideoDimensions(file);
-
       document.getElementById("hk_video_width").value = dimensions.width;
-
       document.getElementById("hk_video_height").value = dimensions.height;
-
       document.getElementById("hk_video_ratio").value =
         dimensions.ratio.toFixed(6);
-
       document.getElementById("hk-video-dimensions").textContent =
         `${dimensions.width} × ${dimensions.height} px`;
-
       updatePreview();
     } catch (error) {
       console.error("Videometadaten konnten nicht gelesen werden:", error);
-
       updatePreview();
     }
   });
