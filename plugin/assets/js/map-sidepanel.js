@@ -1,7 +1,7 @@
 export class MapSidePanel {
   constructor(options = {}) {
     Object.assign(this, options);
-    this.searchTimer = null;
+    this.searchTimer = null;  
     this.searchController = null;
     this.searchInput = null;
     this.searchResults = null;
