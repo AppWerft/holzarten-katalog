@@ -58,7 +58,7 @@ class HOLZKATALOG_Menu
     public function __construct()
     {
 
-        HOLZKATALOG_Storage::download_gemeinden_json();
+       // HOLZKATALOG_Storage::download_gemeinden_json();
         add_action('admin_menu', [$this, 'register_menu']);
         add_action(
             'admin_enqueue_scripts',
