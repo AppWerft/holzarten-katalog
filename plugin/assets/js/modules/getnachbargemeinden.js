@@ -62,7 +62,7 @@ export default function getNachbargemeinden(latlng) {
     }
 
     return zentralgemeinden.some((gemeinde) => {
-      const overlap = turf.lineOverlap(gemeinde, kandidat,{tolerance: 0.005});
+      const overlap = turf.lineOverlap(gemeinde, kandidat,{tolerance: 0.05});
 
       return overlap.features.length > 0;
     });
