@@ -139,14 +139,14 @@ export default class HolzVideoplayer {
   setWatermarkSettings(settings = {}) {
     const { width = 96, opacity = 0.7, x = 85, y = 85 } = settings;
 
-    /*const horizontal =
+    const horizontal =
       settings.horizontal ??
       (x < 33.333 ? "left" : x > 66.666 ? "right" : "center");
 
     const vertical =
       settings.vertical ??
       (Number(y) < 33.333 ? "top" : Number(y) > 66.666 ? "bottom" : "center");
-*/
+
     console.log("Watermark Settings:", settings);
    
 
