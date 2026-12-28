@@ -1,3 +1,5 @@
+import * as turf from "../vendor/turf.bundle.js";
+
 export default function getGemeindePolygon(latlng,km=1){
 const point = turf.point([latlng].reverse());
 
