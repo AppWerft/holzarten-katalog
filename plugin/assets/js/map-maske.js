@@ -342,42 +342,84 @@ class MapMaske {
   }
 
   renderMask(polygons) {
-    if (!polygons?.length) return;
+  if (!polygons?.length) return;
 
-    const polygonCollection = {
-      type: "FeatureCollection",
-      features: polygons,
-    };
+  const polygonCollection = {
+    type: "FeatureCollection",
+    features: polygons,
+  };
 
-    const mask = this.createMask(polygonCollection);
-    const bounds = this.dataBounds;
+  const mask = this.createMask(polygonCollection);
+  const bounds = this.dataBounds;
 
-    if (!bounds.isValid()) {
-      console.error("Ungültige Bounds:", polygonCollection);
-      return;
-    }
-
-    const ratio = mask.properties.ratio;
-
-    if (!Number.isFinite(ratio) || ratio <= 0) {
-      console.error("Ungültiges Seitenverhältnis:", ratio);
-      return;
-    }
-
-    // Alte Maske entfernen
-    this.maskLayer?.remove();
-    this.maskLayer = null;
-
-    // Neue Maske zeichnen
-    this.maskLayer = L.geoJSON(mask, {
-      style: {
-        color: this.maskenfarbe,
-        weight: 0,
-        fillColor: this.maskenfarbe,
-        fillOpacity: 1,
-      },
-    }).addTo(this.map);
+  if (!bounds.isValid()) {
+    console.error("Ungültige Bounds:", polygonCollection);
+    return;
   }
+
+  const ratio = mask.properties.ratio;
+
+  if (!Number.isFinite(ratio) || ratio <= 0) {
+    console.error("Ungültiges Seitenverhältnis:", ratio);
+    return;
+  }
+
+  // Alte Maske entfernen
+  this.maskLayer?.remove();
+  this.maskLayer = null;
+
+  // Neue Maske zeichnen
+  this.maskLayer = L.geoJSON(mask, {
+    style: {
+      color: this.maskenfarbe,
+      weight: 0,
+      fillColor: this.maskenfarbe,
+      fillOpacity: 1,
+    },
+  }).addTo(this.map);
+
+  // --------------------------------------------------
+  // Kartenhöhe anpassen
+  // --------------------------------------------------
+
+  const container = this.map.getContainer();
+  const width = container.clientWidth;
+
+  if (!width) {
+    console.warn("Kartencontainer hat noch keine Breite");
+    return;
+  }
+
+  const minHeight = 350;
+  const maxHeight = 900;
+
+  const height = Math.max(
+    minHeight,
+    Math.min(width / ratio, maxHeight)
+  );
+
+  container.style.height = `${height}px`;
+
+  // --------------------------------------------------
+  // Leaflet aktualisieren
+  // --------------------------------------------------
+
+  this.map.invalidateSize({ pan: false });
+
+  const sw = bounds.getSouthWest();
+  const ne = bounds.getNorthEast();
+
+  this.map.fitBounds(
+    [
+      [sw.lat, sw.lng],
+      [ne.lat, ne.lng],
+    ],
+    {
+      padding: [0, 0],
+      maxZoom: 18,
+    }
+  );
+}
 }
 
 export default MapMaske;
