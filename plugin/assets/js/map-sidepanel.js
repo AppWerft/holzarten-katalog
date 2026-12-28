@@ -287,15 +287,14 @@ export class MapSidePanel {
           };
           if (this.onSelect) this.onSelect(position);
           const features = this.mapMaske.getNachbargemeinden(position);
-          this.neighborMap = L.map(mapContainer, {
-            zoomControl: false,
-            attributionControl: false,
-            dragging: false,
-            scrollWheelZoom: false,
-            doubleClickZoom: false,
-            boxZoom: false,
-            keyboard: false,
-          });
+          if (this.onSelect) this.onSelect(position);
+
+          const nachbarn = this.mapMaske.getNachbargemeinden(position);
+
+          this.renderNachbargemeinden(nachbarn);
+
+          this.searchInput.value = name;
+          this.searchResults.innerHTML = "";
 
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
