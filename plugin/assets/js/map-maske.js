@@ -62,8 +62,8 @@ if (!this.map.getPane("nachbarnPane")) {
         pane: "nachbarnPane",
 
         style: {
-          color: "#3388ff",
-          weight: 2,
+          color: "red",
+          weight: 1,
           fillOpacity: 0.1,
         },
 
