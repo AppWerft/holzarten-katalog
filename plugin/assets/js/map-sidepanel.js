@@ -196,33 +196,18 @@ export class MapSidePanel {
         item.textContent = name;
 
         item.addEventListener("click", (event) => {
-          console.time("Clickroutine");
           event.stopPropagation();
-
           const position = {
             lat: coordinates[1],
             lng: coordinates[0],
           };
-
-          console.time("onSelect");
-          if (this.onSelect) {
-            this.onSelect(position);
-          }
-          console.timeEnd("onSelect");
-
-          console.time("getter");
+          if (this.onSelect) this.onSelect(position);
           const nachbarn = this.mapMaske.getNachbargemeinden(position);
-          console.timeEnd("getter");
-
-          console.time("render");
           this.renderNachbargemeinden(nachbarn);
 
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
-          console.timeEnd("render");
-
-          console.timeEnd("Clickroutine");
-        });
+          });
 
         this.searchResults.appendChild(item);
       });

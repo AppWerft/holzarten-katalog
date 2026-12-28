@@ -18,7 +18,7 @@ export default function getNachbargemeinden(latlng) {
 
   const latDelta = 100 / 111.32;
   const lngDelta = 100 / (111.32 * Math.cos((latlng.lat * Math.PI) / 180));
- 
+
   const bbox = {
     minLat: latlng.lat - latDelta,
     maxLat: latlng.lat + latDelta,
@@ -37,8 +37,6 @@ export default function getNachbargemeinden(latlng) {
     );
   });
 
- 
-
   // Gemeinde bestimmen, in der der Fundort liegt
   const gemeinden = kandidaten.filter((feature) =>
     turf.booleanPointInPolygon(point, feature),
@@ -48,17 +46,16 @@ export default function getNachbargemeinden(latlng) {
     console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
     return [];
   }
-  
- 
 
   const nachbarn = kandidaten.filter((kandidat) => {
     if (gemeinden.includes(kandidat)) {
       return false;
     }
 
-    const angrenzend = gemeinden.some((gemeinde) =>
-      turf.booleanTouches(gemeinde, kandidat),
-    );
+    const angrenzend = gemeinden.some((gemeinde) => {
+      const overlap = turf.lineOverlap(gemeinde, kandidat);
+      return overlap.features.length > 0;
+    });
 
     if (angrenzend) {
       console.log("Nachbar:", {
@@ -70,6 +67,5 @@ export default function getNachbargemeinden(latlng) {
     return angrenzend;
   });
 
-  
   return nachbarn;
 }

@@ -24,7 +24,56 @@ class MapMaske {
     this.ready = this.load();
   }
   getNachbargemeinden(latlng = this.latlng) {
-    return getNachbargemeinden.call(this, latlng);
+    if (!latlng) return [];
+
+    const key = `${Number(latlng.lat)},${Number(latlng.lng)}`;
+
+    // Bereits für diese Position berechnet?
+    if (this._nachbarCache?.key === key) {
+      return this._nachbarCache.features;
+    }
+
+    // Nachbarn einmalig ermitteln
+    const features = getNachbargemeinden.call(this, latlng);
+
+    this._nachbarCache = {
+      key,
+      features,
+    };
+
+    this.nachbarFeatures = features;
+    this.renderNachbarn(this.nachbarFeatures);
+    return features;
+  }
+  renderNachbarn(nachbarfeatures = []) {
+    // Alte Nachbarpolygone entfernen
+    this.nachbarnLayer?.remove();
+    // Eigenen Pane für Nachbargemeinden erstellen
+if (!this.map.getPane("nachbarnPane")) {
+  this.map.createPane("nachbarnPane");
+  this.map.getPane("nachbarnPane").style.zIndex = "450";
+}
+    this.nachbarnLayer = L.geoJSON(
+      {
+        type: "FeatureCollection",
+        features: nachbarfeatures,
+      },
+      {
+        pane: "nachbarnPane",
+
+        style: {
+          color: "#3388ff",
+          weight: 2,
+          fillOpacity: 0.1,
+        },
+
+        onEachFeature: (feature, layer) => {
+          layer.on("click", () => {
+            console.log(feature.properties.GEN);
+          });
+        },
+      },
+    ).addTo(this.map);
   }
   // Maske weg, Karte zu sehen
   hide() {
@@ -228,7 +277,7 @@ class MapMaske {
 
     const point = turf.point([...this.latlng].reverse());
 
-    const kreis = turf.circle(point,  15.0, {
+    const kreis = turf.circle(point, 15.0, {
       units: "kilometers",
       steps: 64,
     });
@@ -239,7 +288,6 @@ class MapMaske {
     // --------------------------------------------------
     // Räumliche Vorauswahl über Bounding-Boxen
     // --------------------------------------------------
-
 
     const kandidaten = features.filter((feature) => {
       const [minLng, minLat, maxLng, maxLat] = feature._bounds;
@@ -252,11 +300,9 @@ class MapMaske {
       );
     });
 
-
     // --------------------------------------------------
     // Exakte geometrische Prüfung
     // --------------------------------------------------
-
 
     const polygons = kandidaten.filter(
       (feature) =>
@@ -264,13 +310,11 @@ class MapMaske {
         turf.booleanIntersects(feature, kreis),
     );
 
-
-
     if (!polygons.length) {
       console.warn("Kein Polygon gefunden für:", this.latlng);
       this.maskLayer?.remove();
       this.maskLayer = null;
-     
+
       return;
     }
 
@@ -288,7 +332,7 @@ class MapMaske {
 
     if (!bounds.isValid()) {
       console.error("Ungültige Bounds:", polygonCollection);
-     
+
       return;
     }
 
@@ -296,7 +340,7 @@ class MapMaske {
 
     if (!Number.isFinite(ratio) || ratio <= 0) {
       console.error("Ungültiges Seitenverhältnis:", ratio);
-      
+
       return;
     }
 
@@ -330,7 +374,7 @@ class MapMaske {
 
     if (!width) {
       console.warn("Kartencontainer hat noch keine Breite");
-     
+
       return;
     }
 
@@ -358,8 +402,7 @@ class MapMaske {
         maxZoom: 18,
       },
     );
-
-   
   }
 }
+
 export default MapMaske;
