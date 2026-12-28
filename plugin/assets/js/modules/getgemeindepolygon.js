@@ -1,6 +1,7 @@
 import * as turf from "../../vendor/turf.bundle.js";
 
 export default function getGemeindePolygon(latlng,km=1){
+  console.log(latlng)
 const point = turf.point([latlng].reverse());
 
     const kreis = turf.circle(point, 1, {
