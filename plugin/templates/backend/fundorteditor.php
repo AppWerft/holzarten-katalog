@@ -62,12 +62,10 @@ wp_enqueue_style(
                             name="hk_fundortbeschreibung"
                             placeholder="Beschreibung des Holzeinschlagplatzes"
                             class="large-text pickerfield"
-                            rows="5"><?php echo esc_textarea(trim($item['description'] ?? '')); ?></textarea>
-                        <p class="description">
-                            Beschreibung und nähere Angaben zum Fundort.
-                        </p>
+                            rows="3"><?php echo esc_textarea(trim($item['description'] ?? '')); ?></textarea>
+                        
                     </td>
-                <tr>
+                <tr hidden>
                     <th scope="row">
                         <label for="hk_fundortstreetview">StreetView</label>
                     </th>
