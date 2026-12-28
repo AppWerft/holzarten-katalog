@@ -32,16 +32,31 @@ document.addEventListener("DOMContentLoaded", () => {
     // Artikel zunächst von bisherigen Player-Inhalten befreien
     preview.replaceChildren();
 
-    preview.addEventListener("click", () => {
-      const player = new HolzVideoplayer(
-        video.video_url,
-        video.poster_url,
-        playersettings.svgplaybutton || {},
-        playersettings.watermark || {},
-      );
+    preview.addEventListener(
+      "click",
+      () => {
+        const player = new HolzVideoplayer(
+          video.video_url,
+          video.poster_url,
+          playersettings.svgplaybutton || {},
+          playersettings.watermark || {},
+        );
 
-      preview.replaceChildren(player.element);
-    });
+        preview.replaceChildren(player.element);
+
+        if (player.video) {
+          player.video.style.display = "block";
+          player.wrapper.style.display = "none";
+
+          player.video.play().catch((error) => {
+            console.warn("Video konnte nicht gestartet werden:", error);
+            player.wrapper.style.display = "block";
+            player.video.style.display = "none";
+          });
+        }
+      },
+      { once: true },
+    );
     // Ausschließlich das Poster erzeugen
     const poster = document.createElement("img");
     poster.className = "hk-video-poster";
