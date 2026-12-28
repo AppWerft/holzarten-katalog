@@ -72,7 +72,7 @@ class HOLZKATALOG_Mediathek
             'videoUrl'       => '',
             'posterUrl'      => '',
             'provider'       => 'self',
-            'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
+            'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMAR)||,
             'svgplaybutton'  => HOLZKATALOG_OPTIONS::PLAYBUTTON,
             'showPlayButton' => true,
         ];
@@ -100,36 +100,5 @@ class HOLZKATALOG_Mediathek
             [],
             HOLZKATALOG_VERSION
         );
-
-
-        //  $watermarksettings = get_option(HOLZKATALOG_OPTIONS::WATERMARK);
-        error_log(gettype(HOLZKATALOG_OPTIONS::PLAYBUTTON));
-        error_log(gettype(HOLZKATALOG_OPTIONS::WATERMARK));
-        error_log('PLAYBUTTON: ' . print_r(HOLZKATALOG_OPTIONS::PLAYBUTTON, true));
-        error_log('WATERMARK: ' . print_r(HOLZKATALOG_OPTIONS::WATERMARK, true));
-        /*add_filter(
-            'script_module_data_' . $treemap_id,
-            static function (array $data) use ($watermarksettings): array {
-                return array_merge($data, [
-                    'svgplaybutton' => get_option(
-                        HOLZKATALOG_OPTIONS::PLAYBUTTON,
-                        []
-                    ),
-                    'watermark' => $watermarksettings,
-                ]);
-            }
-        );
-        add_filter(
-            'script_module_data_' . $module_id,
-            static function (array $data) use ($player_config): array {
-                error_log('MakingOf Modul-Datenfilter ausgeführt');
-
-                return array_merge($data, $player_config);
-            }
-        );
-*/
-
-        error_log('wp_enqueue_script_module ' . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER);
-        error_log('wp_localize_script ' . print_r($player_config, true));
     }
 }

@@ -23,7 +23,7 @@ wp_enqueue_script_module(
 
 );
 $playersettings = [
-    'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK),
+    'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK,[]),
     'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
     'ajaxUrl'       => admin_url('admin-ajax.php'),
     'nonce'         => wp_create_nonce('hk_widget_options'),
