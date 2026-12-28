@@ -76,6 +76,22 @@ export class MapSidePanel {
     this.searchResults = document.createElement("div");
     this.searchResults.id = "hk-origin-search-results";
     searchContainer.appendChild(this.searchResults);
+    // --------------------------------------------------
+    // Minikarte für Nachbargemeinden
+    // --------------------------------------------------
+
+    this.neighborMapContainer = document.createElement("div");
+    this.neighborMapContainer.id = "hk-neighbor-map";
+    this.neighborMapContainer.className = "hk-neighbor-map";
+
+    searchContainer.appendChild(this.neighborMapContainer);
+
+    Object.assign(this.neighborMapContainer.style, {
+      width: "100%",
+      height: "260px",
+      marginTop: "15px",
+      background: "#fff",
+    });
 
     // Klicks und Scrollen nicht an übergeordnete Elemente weitergeben
     searchContainer.addEventListener("click", (event) => {
