@@ -218,8 +218,8 @@ export class MapSidePanel {
 
     if (bounds.isValid()) {
       this.neighborMap.fitBounds(bounds, {
-        padding: [15, 15],
-        maxZoom: 10,
+        padding: [0,0],
+        maxZoom: 14,
       });
     }
 
