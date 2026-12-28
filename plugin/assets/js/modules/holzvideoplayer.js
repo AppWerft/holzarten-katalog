@@ -135,9 +135,7 @@ export default class HolzVideoplayer {
   }
 
   setWatermarkSettings(settings = {}) {
-    console.log("Watermark Settings:", settings);
-    console.log("Anker:", horizontal, vertical);
-    console.log("Transform:", this.watermark.style.transform);
+   
     const {
       width = 96,
       opacity = 0.7,
@@ -176,6 +174,9 @@ export default class HolzVideoplayer {
       pointerEvents: "none",
       boxSizing: "border-box",
     });
+     console.log("Watermark Settings:", settings);
+    console.log("Anker:", horizontal, vertical);
+    console.log("Transform:", this.watermark.style.transform);
   }
 
   // --------------------------------------------------
