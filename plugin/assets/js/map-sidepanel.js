@@ -82,6 +82,8 @@ export class MapSidePanel {
     this.neighborMapContainer = document.createElement("div");
     this.neighborMapContainer.id = "hk-neighbor-map";
     this.neighborMapContainer.className = "hk-neighbor-map";
+    this.neighborMapContainer.style = "border:1px dotted red";
+    
 
     searchContainer.appendChild(this.neighborMapContainer);
     this.neighborMap = L.map(this.neighborMapContainer, {
