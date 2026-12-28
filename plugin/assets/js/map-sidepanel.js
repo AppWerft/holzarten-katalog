@@ -283,9 +283,11 @@ export class MapSidePanel {
         item.addEventListener("click", (event) => {
           event.stopPropagation();
           const position = {
+            
             lat: coordinates[1],
             lng: coordinates[0],
           };
+          console.log('item.addEventListener',coordinates[1]);
           if (this.onSelect) this.onSelect(position);
 
           const { zentralgemeinden, nachbarn } =

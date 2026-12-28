@@ -130,10 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Kartenposition und Zoom im Admin speichern
 
     if (canEdit) {
-      function updateMapFields() {
-        const center = map.getCenter();
-        latField.value = center.lat.toFixed(6);
-        lngField.value = center.lng.toFixed(6);
+      function updateMapFields() {   
         zoomField.value = map.getZoom();
         if (typeof window.updateSaveButton === "function") {
           window.updateSaveButton();
