@@ -2,6 +2,7 @@ import PlaybuttonGenerator from "./playbutton-generator.js";
 
 export default class HolzVideoplayer {
   static stylesAdded = false;
+  
   constructor(
     videoUrl,
     posterUrl,
@@ -9,7 +10,7 @@ export default class HolzVideoplayer {
     watermarksettings,
     maxwidth = 640,
   ) {
-    console.log("watermarksettings?.url", watermarksettings?.url);
+    console.clear();
     this.watermarkUrl = watermarksettings?.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
