@@ -72,3 +72,23 @@
 #hk-origin-search-results div {
     border:1px solid silver;padding:5px
 }
+/* Inhalt des SidePanels vollständig ausnutzen */
+#sidepanel .sidepanel-inner-wrapper,
+#sidepanel .sidepanel-content-wrapper {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+#sidepanel .sidepanel-content-wrapper .sidepanel-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    width: auto !important;
+    max-width: none;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 1rem;
+    box-sizing: border-box;
+}
