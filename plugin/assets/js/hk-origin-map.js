@@ -177,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
         onSelect: (latlng) => {
           setPosition(latlng);
           mapMaske.latlng = position;
-          sidePanel.close();
+         
           mapSearchResults.clear();
         },
       });
