@@ -15,7 +15,7 @@ export class MapSidePanel {
     const { mapContainer, hasPosition } = this;
 
     const sidepanel = document.createElement("div");
-    sidepanel.style.setProperty("opacity", "0.7");
+   
     sidepanel.id = "sidepanel";
     sidepanel.className = "sidepanel sidepanel-right closed";
 
