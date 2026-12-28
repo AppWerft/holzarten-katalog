@@ -51,7 +51,8 @@ class HOLZKATALOG_MakingOf_Config
                 get_option($option_name, []),
                 $defaults
             );
-
+            error_log('GETajax');
+            error_log(print_r($options,true));
             wp_send_json_success($options);
         }
 
@@ -99,7 +100,8 @@ class HOLZKATALOG_MakingOf_Config
                     true
                 ) ? $options['vertical'] : 'center',
             ];
-
+ error_log('POSTajax');
+            error_log(print_r($options,true));
             update_option($option_name, $options);
 
             wp_send_json_success($options);
