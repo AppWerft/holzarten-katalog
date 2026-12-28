@@ -1,6 +1,6 @@
 //import * as L from "../vendor/leaflet/leaflet.esm.js";
 import * as L from "../es6/leaflet.js";
-import * as turf from "../vendor/turf.bundle.js";
+import * as turf from "../../vendor/turf.bundle.js";
 import getNachbargemeinden from "./modules/getnachbargemeinden.js";
 import  getGemeindePolygon  from "./modules/getgemeindepolygon.js";
 import "../vendor/jszip.min.js";
