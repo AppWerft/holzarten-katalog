@@ -189,11 +189,11 @@ export class MapSidePanel {
         style: getStyle,
 
         onEachFeature: (feature, layer) => {
-          layer.bindTooltip(feature.properties.GEN ?? "", {
+          /*layer.bindTooltip(feature.properties.GEN ?? "", {
             permanent: true,
             direction: "center",
             className: "hk-neighbor-map-label",
-          });
+          });*/
 
           layer.on("click", () => {
             const ags = String(feature.properties.AGS);
