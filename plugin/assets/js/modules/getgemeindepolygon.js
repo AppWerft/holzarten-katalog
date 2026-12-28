@@ -4,14 +4,14 @@ export default function getGemeindePolygon(latlng, km = 1) {
   console.log(latlng);
   const point = turf.point([latlng].reverse());
   console.log(point);
-  const kreis = turf.circle(point, 1, {
+  const kreis = turf.circle(point, 2, {
     units: "kilometers",
     steps: 32,
   });
 
   // Bounding-Box des Suchkreises
   const kreisBounds = turf.bbox(kreis);
-
+  console.log(kreisBounds)
   // --------------------------------------------------
   // Räumliche Vorauswahl über Bounding-Boxen
   // --------------------------------------------------
