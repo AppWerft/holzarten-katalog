@@ -143,8 +143,9 @@ export class MapSidePanel {
   }
   renderNachbargemeinden(nachbarn) {
     const basisGemeinden = this.mapMaske.basisGemeinden || [];
-
     if (!basisGemeinden.length) {
+      this.neighborLayer?.remove();
+      this.neighborLayer = null;
       console.warn("Keine Ausgangsgemeinde vorhanden");
       return;
     }
