@@ -138,7 +138,6 @@ export default class HolzVideoplayer {
     HolzVideoplayer.stylesAdded = true;
   }
   setWatermarkSettings(settings = {}) {
-    console.log("setWatermarkSettings");
     const { width = 15, opacity = 0.7, x = 85, y = 85 } = settings;
 
     Object.assign(this.watermark.style, {
@@ -146,10 +145,13 @@ export default class HolzVideoplayer {
       left: `${x}%`,
       top: `${y}%`,
       width: `${width}%`,
+      maxWidth: "100%",
+      maxHeight: "100%",
       opacity: opacity,
       transform: "translate(-50%, -50%)",
       zIndex: "12",
       pointerEvents: "none",
+      boxSizing: "border-box",
     });
   }
   // --------------------------------------------------
