@@ -24,60 +24,37 @@ class MapMaske {
     this.ready = this.load();
   }
   getNachbargemeinden(latlng = this.latlng) {
-    if (!latlng) return [];
+    if (!latlng) {
+      return {
+        zentralgemeinden: [],
+        nachbarn: [],
+      };
+    }
 
     const key = `${Number(latlng.lat)},${Number(latlng.lng)}`;
 
-    // Bereits für diese Position berechnet?
+    // Cache prüfen
+    let result;
+
     if (this._nachbarCache?.key === key) {
-      return this._nachbarCache.features;
+      result = this._nachbarCache.result;
+    } else {
+      // Beide Ergebnisse gemeinsam ermitteln
+      result = getNachbargemeinden.call(this, latlng);
+
+      this._nachbarCache = {
+        key,
+        result,
+      };
     }
 
-    // Nachbarn einmalig ermitteln
-    const features = getNachbargemeinden.call(this, latlng);
+    // Ergebnisse in MapMaske verfügbar machen
+    this.basisGemeinden = result.zentralgemeinden;
+    this.nachbarFeatures = result.nachbarn;
 
-    this._nachbarCache = {
-      key,
-      features,
-    };
-
-    this.nachbarFeatures = features;
-    this.renderNachbarn(this.nachbarFeatures);
-    return features;
+    return result;
   }
-  renderNachbarn(nachbarfeatures = []) {
-    return;
-    // Alte Nachbarpolygone entfernen
-    this.nachbarnLayer?.remove();
-    // Eigenen Pane für Nachbargemeinden erstellen
-    if (!this.map.getPane("nachbarnPane")) {
-      this.map.createPane("nachbarnPane");
-      this.map.getPane("nachbarnPane").style.zIndex = "450";
-    }
-    this.nachbarnLayer = L.geoJSON(
-      {
-        type: "FeatureCollection",
-        features: nachbarfeatures,
-      },
-      {
-        pane: "nachbarnPane",
 
-        style: {
-          color: "red",
-          weight: 1,
-          fillOpacity: 0.3,
-          dashArray: "1, 5",
-          lineCap: "round",
-        },
-
-        onEachFeature: (feature, layer) => {
-          layer.on("click", () => {
-            console.log(feature.properties.GEN);
-          });
-        },
-      },
-    ).addTo(this.map);
-  }
   // Maske weg, Karte zu sehen
   hide() {
     this.visible = false;
@@ -250,14 +227,6 @@ class MapMaske {
       });
     }
   }
-
-  // --------------------------------------------------
-  // Unmittelbar angrenzende Gemeinden ermitteln
-  // --------------------------------------------------
-
-  // --------------------------------------------------
-  // Darstellung
-  // --------------------------------------------------
 
   render() {
     if (!this.visible || !this.geojson?.features?.length) return;

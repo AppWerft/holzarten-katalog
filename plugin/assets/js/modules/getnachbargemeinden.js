@@ -2,7 +2,10 @@ import * as turf from "../../vendor/turf.bundle.js";
 
 export default function getNachbargemeinden(latlng) {
   if (!this.geojson?.features?.length || !latlng) {
-    return [];
+    return {
+      zentralgemeinden: [],
+      nachbarn: [],
+    };
   }
 
   const features = this.geojson.features;
@@ -17,7 +20,8 @@ export default function getNachbargemeinden(latlng) {
   const point = turf.point([latlng.lng, latlng.lat]);
 
   const latDelta = 100 / 111.32;
-  const lngDelta = 100 / (111.32 * Math.cos((latlng.lat * Math.PI) / 180));
+  const lngDelta =
+    100 / (111.32 * Math.cos((latlng.lat * Math.PI) / 180));
 
   const bbox = {
     minLat: latlng.lat - latDelta,
@@ -37,35 +41,34 @@ export default function getNachbargemeinden(latlng) {
     );
   });
 
-  // Gemeinde bestimmen, in der der Fundort liegt
-  const gemeinden = kandidaten.filter((feature) =>
+  // Zentralgemeinde bestimmen
+  const zentralgemeinden = kandidaten.filter((feature) =>
     turf.booleanPointInPolygon(point, feature),
   );
 
-  if (!gemeinden.length) {
+  if (!zentralgemeinden.length) {
     console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
-    return [];
+
+    return {
+      zentralgemeinden: [],
+      nachbarn: [],
+    };
   }
 
+  // Nachbargemeinden bestimmen
   const nachbarn = kandidaten.filter((kandidat) => {
-    if (gemeinden.includes(kandidat)) {
+    if (zentralgemeinden.includes(kandidat)) {
       return false;
     }
 
-    const angrenzend = gemeinden.some((gemeinde) => {
+    return zentralgemeinden.some((gemeinde) => {
       const overlap = turf.lineOverlap(gemeinde, kandidat);
       return overlap.features.length > 0;
     });
-
-    if (angrenzend) {
-      console.log("Nachbar:", {
-        name: kandidat.properties.GEN,
-        ags: kandidat.properties.AGS,
-      });
-    }
-
-    return angrenzend;
   });
 
-  return nachbarn;
+  return {
+    zentralgemeinden,
+    nachbarn,
+  };
 }
