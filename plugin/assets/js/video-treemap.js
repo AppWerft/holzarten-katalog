@@ -41,7 +41,38 @@ document.addEventListener("DOMContentLoaded", () => {
           playersettings.svgplaybutton || {},
           playersettings.watermark || {},
         );
+        // Player an die Größe der Videowall-Kachel anpassen
+        Object.assign(player.element.style, {
+          position: "relative",
+          width: "100%",
+          height: "100%",
+          maxWidth: "none",
+          overflow: "hidden",
+          boxSizing: "border-box",
+        });
 
+        // Video füllt die Kachel und wird bei Bedarf beschnitten
+        if (player.video) {
+          Object.assign(player.video.style, {
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          });
+        }
+
+        // Poster ebenfalls auf die Kachelgröße bringen
+        Object.assign(player.wrapper.style, {
+          position: "absolute",
+          inset: "0",
+          width: "100%",
+          height: "100%",
+        });
+
+        Object.assign(player.poster.style, {
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+        });
         preview.replaceChildren(player.element);
 
         if (player.video) {
