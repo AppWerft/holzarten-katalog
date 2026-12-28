@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const defaults = {
     url: container.dataset.watermarkimage || "",
-    width: 15,
+    width: 96,
     opacity: 0.7,
     x: 85,
     y: 85,
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   Object.assign(watermark.style, {
     position: "absolute",
-    width: `${config.width}%`,
+    width: `${config.width}px`,
     height: "auto",
     left: `${config.x}%`,
     top: `${config.y}%`,
@@ -156,7 +156,8 @@ document.addEventListener("DOMContentLoaded", () => {
     function update() {
       config[key] = Number(slider.value) / factor;
 
-      value.textContent = `${slider.value} %`;
+      value.textContent =
+        key === "width" ? `${slider.value} px` : `${slider.value} %`;
       updatePreview();
       notifyChange();
     }
@@ -171,7 +172,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updatePreview() {
-    watermark.style.width = `${config.width}%`;
+    watermark.style.width = `${config.width}px`;
     watermark.style.opacity = config.opacity;
     watermark.style.left = `${config.x}%`;
     watermark.style.top = `${config.y}%`;
@@ -185,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
   }
 
-  addSlider("Größe", "width", 1, 50, 1);
+  addSlider("Größe", "width", 20, 200, 5);
   addSlider("Deckkraft", "opacity", 0, 100, 1, 100);
   addSlider("Horizontal", "x", 0, 100, 1);
   addSlider("Vertikal", "y", 0, 100, 1);
