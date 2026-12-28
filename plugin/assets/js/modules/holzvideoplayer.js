@@ -140,7 +140,7 @@ export default class HolzVideoplayer {
       position: "absolute",
       left: `${x}%`,
       top: `${y}%`,
-      width: `${width}%`,
+      width: `${width}px`,
       maxWidth: "100%",
       maxHeight: "100%",
       opacity: opacity,
