@@ -2,7 +2,7 @@
 import * as L from "../es6/leaflet.js";
 import * as turf from "../vendor/turf.bundle.js";
 import getNachbargemeinden from "./modules/getnachbargemeinden.js";
-
+import { LoadGemeinden } from "./modules/loadgemeinden.js";
 import "../vendor/jszip.min.js";
 import MapMaskeCache from "./map-masken-cache.js";
 
@@ -21,7 +21,12 @@ class MapMaske {
     this.maskLayer = null;
     this.maskenfarbe = "#ffffff";
     this.cache = new MapMaskeCache();
-    this.ready = this.load();
+    this.loadGemeinden = new LoadGemeinden(this.geojsonendpunkt,this.cache)
+    this.ready = this.loadGemeinden.ready.then((geojson) => {
+      this.geojson = geojson;
+    return geojson;
+});;
+
   }
   getNachbargemeinden(latlng = this.latlng) {
     if (!latlng) return [];
@@ -49,10 +54,10 @@ class MapMaske {
     // Alte Nachbarpolygone entfernen
     this.nachbarnLayer?.remove();
     // Eigenen Pane für Nachbargemeinden erstellen
-if (!this.map.getPane("nachbarnPane")) {
-  this.map.createPane("nachbarnPane");
-  this.map.getPane("nachbarnPane").style.zIndex = "450";
-}
+    if (!this.map.getPane("nachbarnPane")) {
+      this.map.createPane("nachbarnPane");
+      this.map.getPane("nachbarnPane").style.zIndex = "450";
+    }
     this.nachbarnLayer = L.geoJSON(
       {
         type: "FeatureCollection",
@@ -66,7 +71,7 @@ if (!this.map.getPane("nachbarnPane")) {
           weight: 2,
           fillOpacity: 0.3,
           dashArray: "1, 5",
-  lineCap: "round", 
+          lineCap: "round",
         },
 
         onEachFeature: (feature, layer) => {
@@ -103,60 +108,7 @@ if (!this.map.getPane("nachbarnPane")) {
   // GeoJSON laden
   // --------------------------------------------------
 
-  async load() {
-    const cacheKey = this.geojsonendpunkt;
-    try {
-      // Cache prüfen
-      let cached = null;
-
-      try {
-        cached = await this.cache.get(cacheKey);
-      } catch (error) {
-        console.warn("IndexedDB-Cache nicht verfügbar:", error);
-      }
-
-      if (cached) {
-        this.geojson = cached;
-
-        this.render();
-        return;
-      }
-
-      // ZIP laden
-
-      const response = await fetch(this.geojsonendpunkt);
-
-      if (!response.ok) {
-        throw new Error(`Ladefehler: ${response.status}`);
-      }
-
-      const zip = await JSZip.loadAsync(await response.arrayBuffer());
-
-      const file = Object.values(zip.files).find(
-        (entry) =>
-          (entry.name.endsWith(".json") || entry.name.endsWith(".geojson")) &&
-          !entry.dir,
-      );
-
-      if (!file) {
-        throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
-      }
-
-      this.geojson = JSON.parse(await file.async("text"));
-
-      // Cache speichern
-      try {
-        await this.cache.set(cacheKey, this.geojson);
-      } catch (error) {
-        console.warn("GeoJSON konnte nicht gecacht werden:", error);
-      }
-
-      this.render();
-    } catch (error) {
-      console.error("GeoJSON-Ladefehler:", error);
-      throw error;
-    }
-  }
+  
 
   // --------------------------------------------------
   // Maske erzeugen
