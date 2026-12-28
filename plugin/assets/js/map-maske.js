@@ -280,7 +280,7 @@ if (!this.map.getPane("nachbarnPane")) {
 
     const point = turf.point([...this.latlng].reverse());
 
-    const kreis = turf.circle(point, 15.0, {
+    const kreis = turf.circle(point, 0.5, {
       units: "kilometers",
       steps: 64,
     });
