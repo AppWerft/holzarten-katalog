@@ -9,7 +9,7 @@ import MapMaskeCache from "./map-masken-cache.js";
 const JSZip = window.JSZip;
 
 class MapMaske {
-  constructor(map, latlng, geojsonendpunkt, km = 10) {
+  constructor(map, latlng, geojsonendpunkt, km = 20) {
     this.map = map;
     this.latlng = latlng;
     this.basisGemeinden = [];
@@ -19,7 +19,7 @@ class MapMaske {
     this.geojsonendpunkt = geojsonendpunkt.endsWith(".zip")
       ? geojsonendpunkt
       : `${geojsonendpunkt}.zip`;
-    this.km = 5; //km;
+    this.km = km;
     this.visible = true;
     this.geojson = null;
     this.maskLayer = null;
