@@ -160,13 +160,14 @@ export default class HolzVideoplayer {
     if (this.video) {
       this.video.addEventListener("pause", () => {
         this.watermark.style.display = "none";
-
+        console.log('PAUSE');
         if (!this.video.ended) {
           this.showPoster();
         }
       });
 
       this.video.addEventListener("play", () => {
+         console.log('PLAY');
         this.wrapper.style.display = "none";
         this.watermark.style.display = "block";
       });
@@ -177,6 +178,7 @@ export default class HolzVideoplayer {
       });
 
       this.wrapper.addEventListener("click", () => {
+         console.log('CKICKed');
         this.wrapper.style.display = "none";
         this.video.style.display = "block";
 
