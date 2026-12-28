@@ -9,7 +9,7 @@ export default class HolzVideoplayer {
     watermarksettings,
     maxwidth = 640,
   ) {
-    console.log('watermarksettings?.url',watermarksettings?.url)
+    console.log("watermarksettings?.url", watermarksettings?.url);
     this.watermarkUrl = watermarksettings?.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
@@ -83,11 +83,11 @@ export default class HolzVideoplayer {
 
     style.textContent = `
             .hk-video-preview {
-    position: relative;
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-}
+              position: relative;
+              width: 100%;
+              max-width: 100%;
+              box-sizing: border-box;
+          }
 
             .hk-video-preview video {
                 display: block;
@@ -122,8 +122,8 @@ export default class HolzVideoplayer {
                   right: 3%;
                   bottom: 0!important;
                   z-index: 12;
-                  width: 64px!important;
-                  opacity: 0.2!important;
+                  width: 64px;
+                  opacity: 0.2;
                   pointer-events: none;
               }
 
@@ -138,7 +138,7 @@ export default class HolzVideoplayer {
     HolzVideoplayer.stylesAdded = true;
   }
   setWatermarkSettings(settings = {}) {
-    console.log('setWatermarkSettings')
+    console.log("setWatermarkSettings");
     const { width = 15, opacity = 0.7, x = 85, y = 85 } = settings;
 
     Object.assign(this.watermark.style, {
@@ -160,14 +160,14 @@ export default class HolzVideoplayer {
     if (this.video) {
       this.video.addEventListener("pause", () => {
         this.watermark.style.display = "none";
-        console.log('PAUSE');
+        console.log("PAUSE");
         if (!this.video.ended) {
           this.showPoster();
         }
       });
 
       this.video.addEventListener("play", () => {
-         console.log('PLAY');
+        console.log("PLAY");
         this.wrapper.style.display = "none";
         this.watermark.style.display = "block";
       });
@@ -178,7 +178,7 @@ export default class HolzVideoplayer {
       });
 
       this.wrapper.addEventListener("click", () => {
-         console.log('CKICKed');
+        console.log("CKICKed");
         this.wrapper.style.display = "none";
         this.video.style.display = "block";
 
