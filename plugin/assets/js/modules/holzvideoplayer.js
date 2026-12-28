@@ -82,7 +82,42 @@ export default class HolzVideoplayer {
     const style = document.createElement("style");
 
     style.textContent = `
-           .hk-video-watermark {
+            .hk-video-preview {
+              position: relative;
+              width: 100%;
+              max-width: 100%;
+              box-sizing: border-box;
+          }
+
+            .hk-video-preview video {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+
+            .hk-video-poster-wrapper {
+                position: relative;
+                width: 100%;
+                cursor: pointer;
+                z-index: 10;
+            }
+
+            .hk-video-poster {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+
+            .hk-video-playbutton {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                object-fit: contain;
+                pointer-events: none;
+                z-index: 11;
+            }
+                .hk-video-watermark {
     position: absolute;
     z-index: 12;
     pointer-events: none;
