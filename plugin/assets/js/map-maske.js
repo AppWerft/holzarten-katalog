@@ -2,7 +2,7 @@
 import * as L from "../es6/leaflet.js";
 import * as turf from "../vendor/turf.bundle.js";
 import getNachbargemeinden from "./modules/getnachbargemeinden.js";
-import  getGemeindePolygon  from "./modules/getgemeindepolygon.js";
+
 import "../vendor/jszip.min.js";
 import MapMaskeCache from "./map-masken-cache.js";
 
@@ -50,10 +50,10 @@ class MapMaske {
     // Alte Nachbarpolygone entfernen
     this.nachbarnLayer?.remove();
     // Eigenen Pane für Nachbargemeinden erstellen
-    if (!this.map.getPane("nachbarnPane")) {
-      this.map.createPane("nachbarnPane");
-      this.map.getPane("nachbarnPane").style.zIndex = "450";
-    }
+if (!this.map.getPane("nachbarnPane")) {
+  this.map.createPane("nachbarnPane");
+  this.map.getPane("nachbarnPane").style.zIndex = "450";
+}
     this.nachbarnLayer = L.geoJSON(
       {
         type: "FeatureCollection",
@@ -67,7 +67,7 @@ class MapMaske {
           weight: 1,
           fillOpacity: 0.3,
           dashArray: "1, 5",
-          lineCap: "round",
+  lineCap: "round", 
         },
 
         onEachFeature: (feature, layer) => {
@@ -144,7 +144,7 @@ class MapMaske {
       }
 
       this.geojson = JSON.parse(await file.async("text"));
-      console.log(this.geojson)
+
       // Cache speichern
       try {
         await this.cache.set(cacheKey, this.geojson);
@@ -277,8 +277,49 @@ class MapMaske {
     // --------------------------------------------------
     // Suchkreis erstellen
     // --------------------------------------------------
-    let polygons = getGemeindePolygon(features,this.latlng,1)
-   
+
+    const point = turf.point([...this.latlng].reverse());
+
+    const kreis = turf.circle(point, 15.0, {
+      units: "kilometers",
+      steps: 64,
+    });
+
+    // Bounding-Box des Suchkreises
+    const kreisBounds = turf.bbox(kreis);
+
+    // --------------------------------------------------
+    // Räumliche Vorauswahl über Bounding-Boxen
+    // --------------------------------------------------
+
+    const kandidaten = features.filter((feature) => {
+      const [minLng, minLat, maxLng, maxLat] = feature._bounds;
+
+      return (
+        maxLng >= kreisBounds[0] &&
+        minLng <= kreisBounds[2] &&
+        maxLat >= kreisBounds[1] &&
+        minLat <= kreisBounds[3]
+      );
+    });
+
+    // --------------------------------------------------
+    // Exakte geometrische Prüfung
+    // --------------------------------------------------
+
+    const polygons = kandidaten.filter(
+      (feature) =>
+        turf.booleanPointInPolygon(point, feature) ||
+        turf.booleanIntersects(feature, kreis),
+    );
+
+    if (!polygons.length) {
+      console.warn("Kein Polygon gefunden für:", this.latlng);
+      this.maskLayer?.remove();
+      this.maskLayer = null;
+
+      return;
+    }
 
     // --------------------------------------------------
     // Maskengeometrie erstellen
@@ -316,19 +357,6 @@ class MapMaske {
     // --------------------------------------------------
     // Neue Maske zeichnen
     // --------------------------------------------------
-
-console.log("Ausgewählte Polygon-Features:", polygons);
-
-console.log(
-  "Bounds der ausgewählten Gemeinden:",
-  turf.bbox(polygonCollection)
-);
-
-
-
-console.log("Erzeugte Maskengeometrie:", mask);
-
-
 
     this.maskLayer = L.geoJSON(mask, {
       style: {
