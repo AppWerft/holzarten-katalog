@@ -277,7 +277,7 @@ class MapMaske {
     // --------------------------------------------------
     // Suchkreis erstellen
     // --------------------------------------------------
-    let polygons =getGemeindePolygon(this.latlng,1)
+    let polygons =getGemeindePolygon(features,this.latlng,1)
    
 
     // --------------------------------------------------
