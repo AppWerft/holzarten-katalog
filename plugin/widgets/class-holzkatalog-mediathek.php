@@ -64,23 +64,21 @@ class HOLZKATALOG_Mediathek
 
     public static function enqueue_assets()
     {
-        //  $player_settings = HOLZKATALOG_MakingOf::get_player_settings();
-        // Gemeinsame Konfiguration
-
-        $player_config = [
+       
+        /*$player_config = [
             'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
             'videoUrl'       => '',
             'posterUrl'      => '',
             'provider'       => 'self',
-            'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMAR)||,
-            'svgplaybutton'  => HOLZKATALOG_OPTIONS::PLAYBUTTON,
+            'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK,[]),
+            'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
         ];
-
+*/
 
         $module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER;
 
-        error_log('MakingOf Modul-ID: ' . $module_id);
+       
         wp_enqueue_style(
             'videotreemap',
             HOLZKATALOG_PLUGIN_PATH . 'assets/css/video-treemap.css',
