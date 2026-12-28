@@ -211,6 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // --------------------------------------------------
 
       function setPosition(position) {
+        mapMaske.setFundort(latlng);
         mapPingLayer.stop();
 
         latField.value = position.lat.toFixed(5);

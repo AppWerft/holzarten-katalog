@@ -19,7 +19,7 @@ class MapMaske {
     this.geojsonendpunkt = geojsonendpunkt.endsWith(".zip")
       ? geojsonendpunkt
       : `${geojsonendpunkt}.zip`;
-    this.km = 50;//km;
+    this.km = 50; //km;
     this.visible = true;
     this.geojson = null;
     this.maskLayer = null;
@@ -231,7 +231,46 @@ class MapMaske {
       });
     }
   }
+  setNachbarAuswahl(feature, selected) {
+    const ags = String(feature.properties.AGS);
 
+    if (selected) {
+      this.ausgewaehlteNachbarn.set(ags, feature);
+    } else {
+      this.ausgewaehlteNachbarn.delete(ags);
+    }
+
+    // Zentralgemeinde + ausgewählte Nachbarn
+    this.maskFeatures = this.getMaskFeatures();
+
+    // Bestehende Maske neu erzeugen
+    this.renderMask(this.maskFeatures);
+  }
+  setFundort(latlng) {
+    const position = {
+      lat: Number(latlng.lat),
+      lng: Number(latlng.lng),
+    };
+
+    const changed =
+      !this.latlng ||
+      this.latlng.lat !== position.lat ||
+      this.latlng.lng !== position.lng;
+
+    this.latlng = position;
+
+    if (!changed) return;
+
+    // Alte Gemeindeauswahl zurücksetzen
+    this._nachbarCache = null;
+    this.basisGemeinden = [];
+    this.nachbarFeatures = [];
+    this.ausgewaehlteNachbarn.clear();
+    this.maskFeatures = [];
+  }
+  getMaskFeatures() {
+    return [...this.basisGemeinden, ...this.ausgewaehlteNachbarn.values()];
+  }
   render() {
     if (!this.visible || !this.geojson?.features?.length) return;
 
