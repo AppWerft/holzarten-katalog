@@ -54,7 +54,7 @@ export default function getNachbargemeinden(latlng) {
       nachbarn: [],
     };
   }
-
+  
   // Nachbargemeinden bestimmen
   const nachbarn = kandidaten.filter((kandidat) => {
     if (zentralgemeinden.includes(kandidat)) {
@@ -62,7 +62,8 @@ export default function getNachbargemeinden(latlng) {
     }
 
     return zentralgemeinden.some((gemeinde) => {
-      const overlap = turf.lineOverlap(gemeinde, kandidat);
+      const overlap = turf.lineOverlap(gemeinde, kandidat,{tolerance: 0.005});
+
       return overlap.features.length > 0;
     });
   });
