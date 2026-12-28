@@ -32,7 +32,10 @@ document.addEventListener("DOMContentLoaded", () => {
     console.warn("Watermark-Konfiguration ungültig:", error);
     config = { ...defaults };
   }
+  config.horizontal ||= "right";
+  config.vertical ||= "bottom";
 
+  detectQuadrant();
   // --------------------------------------------------
   // Container
   // --------------------------------------------------
@@ -172,10 +175,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updatePreview() {
+    const translateX = {
+      left: "0%",
+      center: "-50%",
+      right: "-100%",
+    };
+
+    const translateY = {
+      top: "0%",
+      center: "-50%",
+      bottom: "-100%",
+    };
+
     watermark.style.width = `${config.width}px`;
     watermark.style.opacity = config.opacity;
     watermark.style.left = `${config.x}%`;
     watermark.style.top = `${config.y}%`;
+
+    watermark.style.transform = `translate(${translateX[config.horizontal]}, ${translateY[config.vertical]})`;
   }
 
   function notifyChange() {
@@ -194,13 +211,34 @@ document.addEventListener("DOMContentLoaded", () => {
   // --------------------------------------------------
   // Drag & Drop
   // --------------------------------------------------
+  function detectQuadrant() {
+    config.horizontal =
+      config.x < 33.333 ? "left" : config.x > 66.666 ? "right" : "center";
 
+    config.vertical =
+      config.y < 33.333 ? "top" : config.y > 66.666 ? "bottom" : "center";
+  }
   let dragging = false;
 
   watermark.addEventListener("pointerdown", (event) => {
     event.preventDefault();
 
     dragging = true;
+
+    const rect = watermark.getBoundingClientRect();
+
+    config.x =
+      ((rect.left + rect.width / 2 - preview.getBoundingClientRect().left) /
+        preview.clientWidth) *
+      100;
+
+    config.y =
+      ((rect.top + rect.height / 2 - preview.getBoundingClientRect().top) /
+        preview.clientHeight) *
+      100;
+
+    detectQuadrant();
+
     watermark.setPointerCapture(event.pointerId);
   });
 
@@ -209,15 +247,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const rect = preview.getBoundingClientRect();
 
-    config.x = Math.max(
+    config.x = round(Math.max(
       0,
       Math.min(100, ((event.clientX - rect.left) / rect.width) * 100),
-    );
+    ),1);
 
-    config.y = Math.max(
+    config.y = round(Math.max(
       0,
       Math.min(100, ((event.clientY - rect.top) / rect.height) * 100),
-    );
+    ),1);
+    detectQuadrant();
 
     updatePreview();
     notifyChange();
