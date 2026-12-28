@@ -39,13 +39,13 @@ class HOLZKATALOG_Mediathek
                                             ?>"
                         data-watermark="<?php
                                         echo esc_attr(wp_json_encode(
-                                            HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
+                                            get_option(HOLZKATALOG_OPTIONS::WATERMARK)||[]
                                         ));
                                         ?>"
                         data-id="<?php echo esc_attr($video['id']); ?>"
-                        data-settings="<?php
+                        data-playersettings="<?php
                                         echo esc_attr(wp_json_encode(
-                                            $settings
+                                            $playersettings
                                         ));
                                         ?>"
                         data-videourl="<?php echo esc_url($video['url']); ?>"

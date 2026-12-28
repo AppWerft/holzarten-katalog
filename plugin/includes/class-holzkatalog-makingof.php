@@ -84,7 +84,7 @@ class HOLZKATALOG_MakingOf
             'provider'       => 'self',
             'svgplaybutton'  => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
             'showPlayButton' => true,
-            'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
+            'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK,[])
         ];
 
         $edit_id = sanitize_text_field(
@@ -107,7 +107,7 @@ class HOLZKATALOG_MakingOf
 
             );
             $hkMakingOf = [
-                'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS,
+                'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK,[]),
                 'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
                 'ajaxUrl'       => admin_url('admin-ajax.php'),
                 'nonce'         => wp_create_nonce('hk_widget_options'),
