@@ -12,6 +12,10 @@ class MapMaske {
   constructor(map, latlng, geojsonendpunkt, km = 10) {
     this.map = map;
     this.latlng = latlng;
+    this.basisGemeinden = [];
+    this.nachbarFeatures = [];
+    this.ausgewaehlteNachbarn = new Map();
+    this._nachbarCache = null;
     this.geojsonendpunkt = geojsonendpunkt.endsWith(".zip")
       ? geojsonendpunkt
       : `${geojsonendpunkt}.zip`;
