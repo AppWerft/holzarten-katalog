@@ -64,7 +64,9 @@ if (!this.map.getPane("nachbarnPane")) {
         style: {
           color: "red",
           weight: 1,
-          fillOpacity: 0.1,
+          fillOpacity: 0,
+          dashArray: "1, 5",
+  lineCap: "round",
         },
 
         onEachFeature: (feature, layer) => {
