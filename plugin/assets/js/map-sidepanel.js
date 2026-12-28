@@ -1,3 +1,5 @@
+import * as L from "../es6/leaflet.js";
+
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
     Object.assign(this, options);
@@ -114,34 +116,56 @@ export class MapSidePanel {
     });
   }
   renderNachbargemeinden(nachbarn) {
-    // Vorherige Liste entfernen
-    this.neighborContainer?.remove();
+    this.neighborLayer = L.geoJSON(
+      {
+        type: "FeatureCollection",
+        features: [...basisGemeinden, ...nachbarn],
+      },
+      {
+        style: (feature) => {
+          const ags = String(feature.properties.AGS);
 
-    this.neighborContainer = document.createElement("div");
-    this.neighborContainer.className = "hk-neighbor-municipalities";
+          const isBase = basisGemeinden.some(
+            (f) => String(f.properties.AGS) === ags,
+          );
 
-    const heading = document.createElement("h4");
-    heading.textContent = "Angrenzende Gemeinden";
-    this.neighborContainer.appendChild(heading);
+          const selected = this.mapMaske.ausgewaehlteNachbarn.has(ags);
 
-    nachbarn.forEach((feature) => {
-      const properties = feature.properties;
+          return {
+            color: isBase ? "#287A4C" : "#547B9B",
+            weight: 1.5,
+            dashArray: isBase ? null : "2, 3",
+            fillColor: isBase ? "#55A978" : selected ? "#77A9D4" : "#DCE8F5",
+            fillOpacity: 1,
+          };
+        },
 
-      const label = document.createElement("label");
-      label.className = "hk-neighbor-item";
+        onEachFeature: (feature, layer) => {
+          layer.bindTooltip(feature.properties.GEN, {
+            permanent: true,
+            direction: "center",
+            className: "hk-neighbor-map-label",
+          });
 
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.value = properties.AGS;
+          layer.on("click", () => {
+            const ags = String(feature.properties.AGS);
 
-      const name = document.createElement("span");
-      name.textContent = properties.GEN ?? "Unbekannte Gemeinde";
+            if (basisGemeinden.some((f) => String(f.properties.AGS) === ags))
+              return;
 
-      label.append(checkbox, name);
-      this.neighborContainer.appendChild(label);
+            const selected = !this.mapMaske.ausgewaehlteNachbarn.has(ags);
+
+            this.mapMaske.setNachbarAuswahl(feature, selected);
+
+            this.neighborLayer.setStyle(this.neighborLayer.options.style);
+          });
+        },
+      },
+    ).addTo(this.neighborMap);
+
+    this.neighborMap.fitBounds(this.neighborLayer.getBounds(), {
+      padding: [15, 15],
     });
-
-    this.searchResults.after(this.neighborContainer);
   }
   async getPosition(searchTerm) {
     this.searchController?.abort();
@@ -202,12 +226,20 @@ export class MapSidePanel {
             lng: coordinates[0],
           };
           if (this.onSelect) this.onSelect(position);
-          const nachbarn = this.mapMaske.getNachbargemeinden(position);
-          this.renderNachbargemeinden(nachbarn);
+          const features = this.mapMaske.getNachbargemeinden(position);
+          this.neighborMap = L.map(mapContainer, {
+            zoomControl: false,
+            attributionControl: false,
+            dragging: false,
+            scrollWheelZoom: false,
+            doubleClickZoom: false,
+            boxZoom: false,
+            keyboard: false,
+          });
 
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
-          });
+        });
 
         this.searchResults.appendChild(item);
       });
