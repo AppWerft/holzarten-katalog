@@ -287,11 +287,14 @@ export class MapSidePanel {
             lng: coordinates[0],
           };
           if (this.onSelect) this.onSelect(position);
-          const features = this.mapMaske.getNachbargemeinden(position);
+
+          const { zentralgemeinden, nachbarn } =
+            this.mapMaske.getNachbargemeinden(position);
+
+          this.renderNachbargemeinden(nachbarn);
           if (this.onSelect) this.onSelect(position);
 
-          const nachbarn = this.mapMaske.getNachbargemeinden(position);
-
+         
           this.renderNachbargemeinden(nachbarn);
 
           this.searchInput.value = name;
