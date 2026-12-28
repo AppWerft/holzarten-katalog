@@ -144,7 +144,7 @@ class MapMaske {
       }
 
       this.geojson = JSON.parse(await file.async("text"));
-
+      console.log(this.geojson)
       // Cache speichern
       try {
         await this.cache.set(cacheKey, this.geojson);
