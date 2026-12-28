@@ -1,49 +1,38 @@
 import * as turf from "../../vendor/turf.bundle.js";
 
-export default function getGemeindePolygon(latlng, km = 1) {
-  console.log(latlng);
-  const point = turf.point([latlng].reverse());
-  console.log(point);
-  const kreis = turf.circle(point, 2, {
-    units: "kilometers",
-    steps: 32,
-  });
+export default function getGemeindePolygon(features, latlng) {
 
-  // Bounding-Box des Suchkreises
-  const kreisBounds = turf.bbox(kreis);
-  console.log(kreisBounds)
-  // --------------------------------------------------
+  if (!features?.length || !latlng) return [];
+  let point = null;
+  if (Array.isArray(latlng)) point = turf.point([latlng].reverse());
+  else point = turf.point([latlng.lng, latlng.lat]);
+
   // Räumliche Vorauswahl über Bounding-Boxen
-  // --------------------------------------------------
-
   const kandidaten = features.filter((feature) => {
-    console.log(feature)
-    const [minLng, minLat, maxLng, maxLat] = feature._bounds;
+    const [minLng, minLat, maxLng, maxLat] =
+      feature._bounds || turf.bbox(feature);
 
     return (
-      maxLng >= kreisBounds[0] &&
-      minLng <= kreisBounds[2] &&
-      maxLat >= kreisBounds[1] &&
-      minLat <= kreisBounds[3]
+      latlng.lng >= minLng &&
+      latlng.lng <= maxLng &&
+      latlng.lat >= minLat &&
+      latlng.lat <= maxLat
     );
   });
 
-  // --------------------------------------------------
-  // Exakte geometrische Prüfung
-  // --------------------------------------------------
-
-  const polygons = kandidaten.filter(
-    (feature) =>
-      turf.booleanPointInPolygon(point, feature) ||
-      turf.booleanIntersects(feature, kreis),
+  // Tatsächliche Gemeinde bestimmen
+  const polygons = kandidaten.filter((feature) =>
+    turf.booleanPointInPolygon(point, feature)
   );
 
   if (!polygons.length) {
-    console.warn("Kein Polygon gefunden für:", this.latlng);
+    console.warn("Keine Gemeinde gefunden:", latlng);
+
     this.maskLayer?.remove();
     this.maskLayer = null;
 
-    return;
+    return [];
   }
+
   return polygons;
 }
