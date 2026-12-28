@@ -59,7 +59,7 @@ export default class HolzVideoplayer {
 
     this.watermark = document.createElement("div");
     this.watermark.className = "hk-video-watermark";
-    this.watermark.style.display = "none";
+   // this.watermark.style.display = "none";
 
     const watermarkImage = document.createElement("img");
     watermarkImage.src = this.watermarkUrl;
