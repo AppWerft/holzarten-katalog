@@ -64,7 +64,7 @@ class MapPingLayer {
       .style("pointer-events", "all")
       .style("cursor", this.editable ? "move" : "default")
       .on("click", () => {
-        if (that.editable) that.enableDrag();
+       // if (that.editable) that.enableDrag();
       });
   }
 
