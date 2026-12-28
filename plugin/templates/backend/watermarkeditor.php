@@ -19,8 +19,6 @@ $watermark_config = wp_parse_args(
 
 ?>
 
-
-
 <div class="hk-config-editor">
     <h3>Bearbeitung des Watermarks im Video</h3>
 
