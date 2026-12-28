@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   } catch (error) {
     console.error("Ungültige Player-Einstellungen:", error);
   }
-  console.log(playersettings.svgplaybutton,playersettings.watermark)
+  console.log(playersettings.svgplaybutton, playersettings.watermark);
   const svgPlaybuttonSettings = playersettings.svgplaybutton;
   const breakpoint = parseInt(container.dataset.breakpoint, 10) || 2500;
   const videos = [];
@@ -28,9 +28,10 @@ document.addEventListener("DOMContentLoaded", () => {
       ratio: parseFloat(preview.dataset.ratio) || 1,
       element: item,
     };
-  
+
     // Artikel zunächst von bisherigen Player-Inhalten befreien
     preview.replaceChildren();
+
     preview.addEventListener("click", () => {
       const player = new HolzVideoplayer(
         video.video_url,
@@ -40,15 +41,6 @@ document.addEventListener("DOMContentLoaded", () => {
       );
 
       preview.replaceChildren(player.element);
-
-      if (player.video) {
-        player.video.style.display = "block";
-        player.wrapper.style.display = "none";
-
-        player.video.play().catch((error) => {
-          console.warn("Video konnte nicht gestartet werden:", error);
-        });
-      }
     });
     // Ausschließlich das Poster erzeugen
     const poster = document.createElement("img");
