@@ -164,8 +164,6 @@ class HOLZKATALOG_MakingOf
             error_log('//////  script_module_data_' . $editor_module_id);
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
-
-            
         } else {
             wp_enqueue_script_module(
                 $player_module_id,
@@ -203,8 +201,6 @@ class HOLZKATALOG_MakingOf
 
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-liste.php';
-
-           
         }
     }
 
@@ -272,24 +268,24 @@ class HOLZKATALOG_MakingOf
                 $settings['background'] ?? ''
             ),
 
-            'backgroundOpacity' => max(0, min(
+            'backgroundOpacity' => round(max(0, min(
                 1,
                 (float) ($settings['backgroundOpacity'] ?? 0.8)
-            )),
+            )), 2),
 
-            'iconRatio' => max(0.7, min(
+            'iconRatio' => round(max(0.7, min(
                 1.5,
                 (float) ($settings['iconRatio'] ?? 1.0)
-            )),
+            )), 2),
 
             'iconColor' => sanitize_text_field(
                 $settings['iconColor'] ?? ''
             ),
 
-            'iconScale' => max(0, min(
+            'iconScale' => round(max(0, min(
                 1,
                 (float) ($settings['iconScale'] ?? 0.7)
-            )),
+            )), 2),
 
             'cornerRadius' => max(0, min(
                 100,
