@@ -650,9 +650,9 @@ class HOLZKATALOG_Settings
 
         $nichtfundort = [
             'fillColor' => sanitize_hex_color($blind['fillColor'] ?? ''),
-            'opacity'   => max(0, min(1, (float) ($blind['opacity'] ?? 1))),
+            'opacity'   => round(max(0, min(1, (float) ($blind['opacity'] ?? 1))),2),
             'radius'    => max(5, min(50, (int) ($blind['radius'] ?? 10))),
-            'weight'    => max(0, min(5, (int) ($blind['weight'] ?? 1))),
+            'weight'    =>  max(0, min(5, (int) ($blind['weight'] ?? 1))),
         ];
 
         if (
