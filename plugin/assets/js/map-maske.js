@@ -46,13 +46,14 @@ class MapMaske {
     return features;
   }
   renderNachbarn(nachbarfeatures = []) {
+    return;
     // Alte Nachbarpolygone entfernen
     this.nachbarnLayer?.remove();
     // Eigenen Pane für Nachbargemeinden erstellen
-if (!this.map.getPane("nachbarnPane")) {
-  this.map.createPane("nachbarnPane");
-  this.map.getPane("nachbarnPane").style.zIndex = "450";
-}
+    if (!this.map.getPane("nachbarnPane")) {
+      this.map.createPane("nachbarnPane");
+      this.map.getPane("nachbarnPane").style.zIndex = "450";
+    }
     this.nachbarnLayer = L.geoJSON(
       {
         type: "FeatureCollection",
@@ -66,7 +67,7 @@ if (!this.map.getPane("nachbarnPane")) {
           weight: 1,
           fillOpacity: 0.3,
           dashArray: "1, 5",
-  lineCap: "round", 
+          lineCap: "round",
         },
 
         onEachFeature: (feature, layer) => {
