@@ -292,7 +292,7 @@ export class MapSidePanel {
             this.mapMaske.getNachbargemeinden(position);
 
           this.renderNachbargemeinden(nachbarn);
-          if (this.onSelect) this.onSelect(position);
+         
 
          
           this.renderNachbargemeinden(nachbarn);

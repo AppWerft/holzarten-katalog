@@ -179,6 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
         onClear: () => mapSearchResults.clear(),
         onSelect: (latlng) => {
           setPosition(latlng);
+          mapMaske.latlng = position;
           sidePanel.close();
           mapSearchResults.clear();
         },
@@ -215,8 +216,8 @@ document.addEventListener("DOMContentLoaded", () => {
       function setPosition(position) {
         mapPingLayer.stop();
 
-        latField.value = position.lat.toFixed(6);
-        lngField.value = position.lng.toFixed(6);
+        latField.value = position.lat.toFixed(5);
+        lngField.value = position.lng.toFixed(5);
 
         mapContainer.classList.remove("is-inactive");
 
