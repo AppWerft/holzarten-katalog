@@ -103,6 +103,7 @@ class HOLZKATALOG_MakingOf_Config
             error_log('POSTajax=' . $option_name);
             error_log(print_r($options,true));
             update_option($option_name, $options);
+            update_option(HOLZKATALOG_OPTIONS::WATERMARK, $options);
                  error_log(print_r(get_option($option_name),true));
             wp_send_json_success($options);
         }
