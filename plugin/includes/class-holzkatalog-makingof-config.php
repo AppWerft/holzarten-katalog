@@ -100,7 +100,7 @@ class HOLZKATALOG_MakingOf_Config
                     true
                 ) ? $options['vertical'] : 'center',
             ];
- error_log('POSTajax' . $option_name);
+            error_log('POSTajax=' . $option_name);
             error_log(print_r($options,true));
             update_option($option_name, $options);
                  error_log(print_r(get_option($option_name),true));
