@@ -27,7 +27,6 @@ class HOLZKATALOG_Settings
     public static function add_menu()
     {
         global $submenu;
-     
     }
 
 
@@ -643,9 +642,9 @@ class HOLZKATALOG_Settings
 
         $multiimage = [
             'fillColor'     => sanitize_hex_color($multi['fillColor'] ?? ''),
-            'fillOpacity'   => max(0, min(1, (float) ($multi['fillOpacity'] ?? 0.8))),
+            'fillOpacity'   => round(max(0, min(1, (float) ($multi['fillOpacity'] ?? 0.8))), 2),
             'strokeColor'   => sanitize_hex_color($multi['strokeColor'] ?? ''),
-            'strokeOpacity' => max(0, min(1, (float) ($multi['strokeOpacity'] ?? 1))),
+            'strokeOpacity' => round(max(0, min(1, (float) ($multi['strokeOpacity'] ?? 1))), 2),
             'ringSize'      => max(50, min(200, (int) ($multi['ringSize'] ?? 100))),
         ];
 
