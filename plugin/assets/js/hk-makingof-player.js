@@ -13,17 +13,15 @@ document.addEventListener("DOMContentLoaded", () => {
     if (element.dataset.playerInitialized === "true") {
       return;
     }
-    let settings = null;
+    let playersettings = null;
     if (element.dataset.playersettings)
-      settings = JSON.parse(element.dataset.playersettings);
-    const videoUrl = element.dataset.videoUrl;
-    const posterUrl = element.dataset.posterUrl;
-
+      playersettings = JSON.parse(element.dataset.playersettings);
+    console.log('Player auf Produkthomepage')
     const videoPlayer = new HolzPlayer(
-      videoUrl,
-      posterUrl,
-      settings?.svgplaybutton,
-      settings?.watermark,
+      element.dataset.videoUrl,
+      element.dataset.posterUrl,
+      playersettings?.svgplaybutton,
+      playersettings?.watermark,
     );
     element.appendChild(videoPlayer.element);
     element.dataset.playerInitialized = "true";
