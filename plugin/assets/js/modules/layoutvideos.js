@@ -40,8 +40,11 @@ export default function layoutVideos(
     );
 
     const availableWidth = width - gap * (row.length - 1);
-    const height = availableWidth / totalRatio;
-
+    //const height = availableWidth / totalRatio;
+const height = Math.min(
+  targetHeight,
+  availableWidth / totalRatio
+);
     let left = 0;
 
     row.forEach(video => {

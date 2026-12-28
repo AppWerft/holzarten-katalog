@@ -69,22 +69,22 @@ class HOLZKATALOG_MakingOf_Config
                 'url' => esc_url_raw(
                     $options['url'] ?? $defaults['url']
                 ),
-                'width' => max(
+                'width' => round(max(
                     1,
                     min(50, (float) ($options['width'] ?? $defaults['width']))
-                ),
-                'opacity' => max(
+                ), 2),
+                'opacity' => round(max(
                     0,
                     min(1, (float) ($options['opacity'] ?? $defaults['opacity']))
-                ),
-                'x' => max(
+                ), 2),
+                'x' => round(max(
                     0,
                     min(100, (float) ($options['x'] ?? $defaults['x']))
-                ),
-                'y' => max(
+                ), 2),
+                'y' => round(max(
                     0,
                     min(100, (float) ($options['y'] ?? $defaults['y']))
-                ),
+                ), 2),
             ];
 
             update_option($option_name, $options);
@@ -135,7 +135,7 @@ class HOLZKATALOG_MakingOf_Config
             'showPlayButton' => true,
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('hk_widget_options'),
-            'watermark' => HOLZKATALOG_OPTIONS::WATERMARKSETTINGS
+            'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK,[])
         ];
 
         $edit_id = sanitize_text_field(
@@ -258,21 +258,21 @@ class HOLZKATALOG_MakingOf_Config
                     'url' => esc_url_raw(
                         $options['url'] ?? $defaults['url']
                     ),
-                    'width' => max(
+                    'width' => round(max(
                         1,
-                        min(50, (float) ($options['width'] ?? $defaults['width']))
+                        min(50, (float) ($options['width'] ?? $defaults['width'])),2)
                     ),
-                    'opacity' => max(
+                    'opacity' => round(max(
                         0,
-                        min(1, (float) ($options['opacity'] ?? $defaults['opacity']))
+                        min(1, (float) ($options['opacity'] ?? $defaults['opacity'])),2)
                     ),
-                    'x' => max(
+                    'x' => round(max(
                         0,
-                        min(100, (float) ($options['x'] ?? $defaults['x']))
+                        min(100, (float) ($options['x'] ?? $defaults['x'])),2)
                     ),
-                    'y' => max(
+                    'y' => round(max(
                         0,
-                        min(100, (float) ($options['y'] ?? $defaults['y']))
+                        min(100, (float) ($options['y'] ?? $defaults['y'])),2)
                     ),
                 ];
             }
