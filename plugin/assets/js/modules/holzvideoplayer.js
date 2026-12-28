@@ -178,7 +178,7 @@ export default class HolzVideoplayer {
       });
 
       this.wrapper.addEventListener("click", () => {
-        console.log("CKICKed");
+        console.log("CLICK");
         this.wrapper.style.display = "none";
         this.video.style.display = "block";
 
