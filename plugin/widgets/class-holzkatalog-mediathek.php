@@ -2,7 +2,7 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-
+// Videowand:
 class HOLZKATALOG_Mediathek
 {
     public static function shortcode($atts = [], $content = null)
@@ -23,6 +23,7 @@ class HOLZKATALOG_Mediathek
             'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK, []),
             'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, [])
         ];
+        error_log(print_r($playersettings,true))
 ?>
 
         <div class="hk-mediathek"
