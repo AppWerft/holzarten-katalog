@@ -11,7 +11,7 @@ export default class HolzVideoplayer {
     maxwidth = 640,
   ) {
     console.clear();
-    console.log(watermarksettings)
+    console.log(watermarksettings);
     this.watermarkUrl = watermarksettings?.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
@@ -119,7 +119,7 @@ export default class HolzVideoplayer {
                 pointer-events: none;
                 z-index: 11;
             }
-                .hk-video-watermark {
+           .hk-video-watermark {
     position: absolute;
     z-index: 12;
     pointer-events: none;
@@ -148,7 +148,6 @@ export default class HolzVideoplayer {
       (Number(y) < 33.333 ? "top" : Number(y) > 66.666 ? "bottom" : "center");
 
     console.log("Watermark Settings:", settings);
-   
 
     const translateX = {
       left: "0%",
@@ -166,6 +165,8 @@ export default class HolzVideoplayer {
       position: "absolute",
       left: `${x}%`,
       top: `${y}%`,
+      right: "auto",
+      bottom: "auto",
       width: `${width}px`,
       height: "auto",
       opacity,
