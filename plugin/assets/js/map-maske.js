@@ -19,7 +19,7 @@ class MapMaske {
     this.geojsonendpunkt = geojsonendpunkt.endsWith(".zip")
       ? geojsonendpunkt
       : `${geojsonendpunkt}.zip`;
-    this.km = km;
+    this.km = 20;//km;
     this.visible = true;
     this.geojson = null;
     this.maskLayer = null;
