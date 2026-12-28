@@ -85,6 +85,16 @@ export class MapSidePanel {
     this.neighborMapContainer.className = "hk-neighbor-map";
 
     searchContainer.appendChild(this.neighborMapContainer);
+    this.neighborMap = L.map(this.neighborMapContainer, {
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      keyboard: false,
+      touchZoom: false,
+    });
 
     Object.assign(this.neighborMapContainer.style, {
       width: "100%",
@@ -132,32 +142,54 @@ export class MapSidePanel {
     });
   }
   renderNachbargemeinden(nachbarn) {
+    const basisGemeinden = this.mapMaske.basisGemeinden || [];
+
+    if (!basisGemeinden.length) {
+      console.warn("Keine Ausgangsgemeinde vorhanden");
+      return;
+    }
+
+    // Alten Layer entfernen
+    this.neighborLayer?.remove();
+
+    // Features zusammenführen und Duplikate vermeiden
+    const features = [
+      ...new Map(
+        [...basisGemeinden, ...nachbarn].map((feature) => [
+          String(feature.properties.AGS),
+          feature,
+        ]),
+      ).values(),
+    ];
+
+    const basisIds = new Set(
+      basisGemeinden.map((f) => String(f.properties.AGS)),
+    );
+
+    const getStyle = (feature) => {
+      const ags = String(feature.properties.AGS);
+      const isBase = basisIds.has(ags);
+      const selected = this.mapMaske.ausgewaehlteNachbarn.has(ags);
+
+      return {
+        color: isBase ? "#287A4C" : "#547B9B",
+        weight: 1.5,
+        dashArray: isBase ? null : "2, 3",
+        fillColor: isBase ? "#55A978" : selected ? "#77A9D4" : "#DCE8F5",
+        fillOpacity: 1,
+      };
+    };
+
     this.neighborLayer = L.geoJSON(
       {
         type: "FeatureCollection",
-        features: [...basisGemeinden, ...nachbarn],
+        features,
       },
       {
-        style: (feature) => {
-          const ags = String(feature.properties.AGS);
-
-          const isBase = basisGemeinden.some(
-            (f) => String(f.properties.AGS) === ags,
-          );
-
-          const selected = this.mapMaske.ausgewaehlteNachbarn.has(ags);
-
-          return {
-            color: isBase ? "#287A4C" : "#547B9B",
-            weight: 1.5,
-            dashArray: isBase ? null : "2, 3",
-            fillColor: isBase ? "#55A978" : selected ? "#77A9D4" : "#DCE8F5",
-            fillOpacity: 1,
-          };
-        },
+        style: getStyle,
 
         onEachFeature: (feature, layer) => {
-          layer.bindTooltip(feature.properties.GEN, {
+          layer.bindTooltip(feature.properties.GEN ?? "", {
             permanent: true,
             direction: "center",
             className: "hk-neighbor-map-label",
@@ -166,21 +198,33 @@ export class MapSidePanel {
           layer.on("click", () => {
             const ags = String(feature.properties.AGS);
 
-            if (basisGemeinden.some((f) => String(f.properties.AGS) === ags))
-              return;
+            // Ausgangsgemeinde nicht auswählbar
+            if (basisIds.has(ags)) return;
 
             const selected = !this.mapMaske.ausgewaehlteNachbarn.has(ags);
 
             this.mapMaske.setNachbarAuswahl(feature, selected);
 
-            this.neighborLayer.setStyle(this.neighborLayer.options.style);
+            // Farben aktualisieren
+            this.neighborLayer.eachLayer((item) => {
+              item.setStyle(getStyle(item.feature));
+            });
           });
         },
       },
     ).addTo(this.neighborMap);
 
-    this.neighborMap.fitBounds(this.neighborLayer.getBounds(), {
-      padding: [15, 15],
+    const bounds = this.neighborLayer.getBounds();
+
+    if (bounds.isValid()) {
+      this.neighborMap.fitBounds(bounds, {
+        padding: [15, 15],
+        maxZoom: 10,
+      });
+    }
+
+    requestAnimationFrame(() => {
+      this.neighborMap.invalidateSize();
     });
   }
   async getPosition(searchTerm) {
