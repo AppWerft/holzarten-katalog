@@ -133,23 +133,51 @@ export default class HolzVideoplayer {
     document.head.appendChild(style);
     HolzVideoplayer.stylesAdded = true;
   }
+
   setWatermarkSettings(settings = {}) {
-    const { width = 15, opacity = 0.7, x = 85, y = 85 } = settings;
+    console.log("Watermark Settings:", settings);
+    console.log("Anker:", horizontal, vertical);
+    console.log("Transform:", this.watermark.style.transform);
+    const {
+      width = 96,
+      opacity = 0.7,
+      x = 85,
+      y = 85,
+      horizontal = "center",
+      vertical = "center",
+    } = settings;
+
+    const translateX = {
+      left: "0%",
+      center: "-50%",
+      right: "-100%",
+    };
+
+    const translateY = {
+      top: "0%",
+      center: "-50%",
+      bottom: "-100%",
+    };
 
     Object.assign(this.watermark.style, {
       position: "absolute",
-      left: `${x}%`,
-      top: `${y}%`,
-      width: `${width}px`,
-      maxWidth: "100%",
-      maxHeight: "100%",
-      opacity: opacity,
-      transform: "translate(-50%, -50%)",
+      left: `${Number(x)}%`,
+      top: `${Number(y)}%`,
+      right: "auto",
+      bottom: "auto",
+      width: `${Number(width)}px`,
+      height: "auto",
+      opacity: Number(opacity),
+      transform: `translate(
+      ${translateX[horizontal] || "-50%"},
+      ${translateY[vertical] || "-50%"}
+    )`,
       zIndex: "12",
       pointerEvents: "none",
       boxSizing: "border-box",
     });
   }
+
   // --------------------------------------------------
   // Events
   // --------------------------------------------------
