@@ -22,14 +22,13 @@ wp_enqueue_script_module(
     HOLZKATALOG_VERSION,
 
 );
-$hkMakingOf = [
+$playersettings = [
     'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK),
     'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
     'ajaxUrl'       => admin_url('admin-ajax.php'),
     'nonce'         => wp_create_nonce('hk_widget_options'),
 ];
-error_log('');
-error_log(print_r($hkMakingOf, true));
+
 
 ?>
 <div class="hk-making-of-wrapper">
@@ -38,7 +37,7 @@ error_log(print_r($hkMakingOf, true));
             <?php if (!empty($video['thumbnail'])) : ?>
                 <div
                     class="hk-making-of"
-                    data-settings="<?php echo esc_attr(wp_json_encode($hkMakingOf)); ?>"
+                    data-playersettings="<?php echo esc_attr(wp_json_encode($playersettings)); ?>"
 
                     data-watermark="<?php echo esc_attr(wp_json_encode(
                                         get_option(HOLZKATALOG_OPTIONS::WATERMARK, [])
