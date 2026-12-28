@@ -44,13 +44,7 @@
     display: block;
 }
 
-/* Panel-Inhalt */
-.sidepanel-content {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-}
+
 
 /* Suchbereich */
 .hk-origin-search-control {
