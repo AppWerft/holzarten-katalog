@@ -9,6 +9,7 @@ export default class HolzVideoplayer {
     watermarksettings,
     maxwidth = 640,
   ) {
+    console.log('watermarksettings?.url',watermarksettings?.url)
     this.watermarkUrl = watermarksettings?.url || "";
     this.videoUrl = videoUrl;
     this.posterUrl = posterUrl;
