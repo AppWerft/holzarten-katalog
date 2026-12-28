@@ -358,6 +358,19 @@ class MapMaske {
     // Neue Maske zeichnen
     // --------------------------------------------------
 
+console.log("Ausgewählte Polygon-Features:", polygons);
+
+console.log(
+  "Bounds der ausgewählten Gemeinden:",
+  turf.bbox(polygonCollection)
+);
+
+
+
+console.log("Erzeugte Maskengeometrie:", mask);
+
+
+
     this.maskLayer = L.geoJSON(mask, {
       style: {
         color: this.maskenfarbe,
