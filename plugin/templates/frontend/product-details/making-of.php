@@ -23,7 +23,7 @@ wp_enqueue_script_module(
 
 );
 $playersettings = [
-    'watermark' => get_options(HOLZKATALOG_OPTIONS::WATERMARK),
+    'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK),
     'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
     'ajaxUrl'       => admin_url('admin-ajax.php'),
     'nonce'         => wp_create_nonce('hk_widget_options'),
@@ -39,7 +39,9 @@ $playersettings = [
                     class="hk-making-of"
                     data-playersettings="<?php echo esc_attr(wp_json_encode($playersettings)); ?>"
 
-                    
+                    data-watermark="<?php echo esc_attr(wp_json_encode(
+                                        get_option(HOLZKATALOG_OPTIONS::WATERMARK, [])
+                                    )); ?>"
                     data-video-url="<?php echo esc_url(
                                         wp_make_link_relative($video['url'])
                                     ); ?>"
