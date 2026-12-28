@@ -247,15 +247,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const rect = preview.getBoundingClientRect();
 
-    config.x = round(Math.max(
-      0,
-      Math.min(100, ((event.clientX - rect.left) / rect.width) * 100),
-    ),1);
+    config.x = Number(
+  Math.max(
+    0,
+    Math.min(100, ((event.clientX - rect.left) / rect.width) * 100)
+  ).toFixed(1)
+);
 
-    config.y = round(Math.max(
+    config.y = Math.max(
       0,
       Math.min(100, ((event.clientY - rect.top) / rect.height) * 100),
-    ),1);
+    ).toFixed(1);
     detectQuadrant();
 
     updatePreview();
