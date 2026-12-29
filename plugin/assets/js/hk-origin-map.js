@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-
+console.log(options)
     const isAdmin = Number(options.admin) === 1;
 
     // --------------------------------------------------
