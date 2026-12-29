@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --------------------------------------------------
     // Karte initialisieren
     // --------------------------------------------------
-    mapContainer.style.visibility = "hidden";
+   // mapContainer.style.visibility = "hidden";
     allowZoom = false;
     allowPan = false;
     const map = L.map(mapContainer, {
