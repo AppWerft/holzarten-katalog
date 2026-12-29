@@ -1,6 +1,7 @@
 import MapMaskeCache from "./mapmaske-cache.js";
+import * as turf from "../../vendor/turf.bundle.js";
 
-export default class GemeindeRepository {
+class GemeindeRepository {
   constructor() {
     this.cache = new MapMaskeCache();
 
@@ -13,65 +14,184 @@ export default class GemeindeRepository {
     this.travelDescByAGS = new Map();
     this.nachbarnByAGS = new Map();
   }
+  buildIndex() {
+    if (this.indexed || !this.geojson) return;
 
-
-  // Laden und Cache
-  async init(endpunkt) {
-    if (this.initialized) return;
-
-    const response = await fetch(endpunkt);
-
-    if (!response.ok) {
-      throw new Error(
-        `Fehler beim Laden der Gemeindedaten: ${response.status}`,
-      );
-    }
-
-    this.geojson = await response.json();
-
-    if (
-      !this.geojson ||
-      this.geojson.type !== "FeatureCollection" ||
-      !Array.isArray(this.geojson.features)
-    ) {
-      throw new Error("Ungültiges Gemeinde-GeoJSON");
-    }
-
-    this.initialized = true;
-  }
-
-  // Indizes aufbauen
-  buildIndexes() {
-    if (!this.geojson) {
-      throw new Error("Gemeindedaten wurden nicht geladen.");
-    }
-    this.featuresByAGS.clear();
-    this.genByAGS.clear();
-    this.travelDescByAGS.clear();
     for (const feature of this.geojson.features) {
       const properties = feature.properties;
-      const ags = properties?.AGS;
+      const ags = String(properties.AGS ?? "");
+
       if (!ags) continue;
+
       this.featuresByAGS.set(ags, feature);
-      if (properties.GEN) {
-        this.genByAGS.set(ags, properties.GEN);
-      }
-      const travelDesc = properties.destatis?.travel_desc;
-      if (travelDesc) {
-        this.travelDescByAGS.set(ags, travelDesc);
-      }
+
+      this.genByAGS.set(ags, properties.GEN ?? null);
+
+      this.travelDescByAGS.set(ags, properties.TravelDesc ?? null);
     }
+
     this.indexed = true;
   }
+  async init(endpunkt) {
+    if (this.loaded) return;
 
-  // Zugriff auf Gemeinden
-  getFeatureByAGS(ags) {}
-  getGENByAGS(ags) {}
-  getTravelDesc(ags) {}
+    let geojson = await this.cache.get(endpunkt);
+
+    if (!geojson) {
+      const response = await fetch(endpunkt);
+
+      if (!response.ok) {
+        throw new Error(
+          `Gemeindedaten konnten nicht geladen werden: ${response.status}`,
+        );
+      }
+
+      geojson = await response.json();
+
+      if (
+        geojson?.type !== "FeatureCollection" ||
+        !Array.isArray(geojson.features)
+      ) {
+        throw new Error("Ungültiges Gemeinde-GeoJSON");
+      }
+
+      await this.cache.set(endpunkt, geojson);
+    }
+
+    this.geojson = geojson;
+    this.buildIndex();
+    this.loaded = true;
+  }
+  // GEN = Ortsnamen
+  getOrtsname(ags) {
+    if (Array.isArray(ags)) {
+      return ags.map((id) => this.genByAGS.get(id) ?? null);
+    }
+
+    return this.genByAGS.get(ags) ?? null;
+  }
+
+  // TravelDesc = Reisegebiet
+  getReisegebiet(ags) {
+    if (Array.isArray(ags)) {
+      return ags.map((id) => this.travelDescByAGS.get(id) ?? null);
+    }
+    return this.travelDescByAGS.get(ags) ?? null;
+  }
 
   // Nachbarschaft
-  getNachbarnByAGS(ags) {}
+  getNachbarnByAGS(ags) {
+    return this.nachbarnByAGS.get(ags) ?? [];
+  }
 
-  // Mehrere Gemeinden
-  getFeaturesByAGS(agsList) {}
+  getNachbargemeinden(latlng) {
+    if (!this.geojson?.features?.length || !latlng) {
+      return {
+        zentralgemeinden: [],
+        nachbarn: [],
+      };
+    }
+
+    const features = this.geojson.features;
+
+    // Bounding-Boxen einmalig berechnen und zwischenspeichern
+    features.forEach((feature) => {
+      if (!feature._bounds) {
+        feature._bounds = turf.bbox(feature);
+      }
+    });
+
+    const point = turf.point([latlng.lng, latlng.lat]);
+
+    const latDelta = 100 / 111.32;
+    const lngDelta = 100 / (111.32 * Math.cos((latlng.lat * Math.PI) / 180));
+
+    const bbox = {
+      minLat: latlng.lat - latDelta,
+      maxLat: latlng.lat + latDelta,
+      minLng: latlng.lng - lngDelta,
+      maxLng: latlng.lng + lngDelta,
+    };
+
+    const kandidaten = features.filter((feature) => {
+      const [minLng, minLat, maxLng, maxLat] = feature._bounds;
+
+      return (
+        maxLat >= bbox.minLat &&
+        minLat <= bbox.maxLat &&
+        maxLng >= bbox.minLng &&
+        minLng <= bbox.maxLng
+      );
+    });
+
+    // Zentralgemeinde bestimmen
+    const zentralgemeinden = kandidaten.filter((feature) =>
+      turf.booleanPointInPolygon(point, feature),
+    );
+
+    if (!zentralgemeinden.length) {
+      console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
+
+      return {
+        zentralgemeinden: [],
+        nachbarn: [],
+      };
+    }
+
+    // Nachbargemeinden bestimmen
+    const nachbarn = kandidaten.filter((kandidat) => {
+      if (zentralgemeinden.includes(kandidat)) {
+        return false;
+      }
+      return zentralgemeinden.some((gemeinde) => {
+        const overlap = turf.lineOverlap(gemeinde, kandidat, {
+          tolerance: 0.5,
+        });
+
+        return overlap.features.length > 0;
+      });
+    });
+    // Nachbarschaften bidirektional speichern
+    for (const gemeinde of zentralgemeinden) {
+      const ags = String(gemeinde.properties.AGS);
+      const ids = new Set(this.nachbarnByAGS.get(ags) ?? []);
+      for (const nachbar of nachbarn) {
+        ids.add(String(nachbar.properties.AGS));
+      }
+
+      this.nachbarnByAGS.set(ags, [...ids]);
+    }
+    return {
+      zentralgemeinden,
+      nachbarn,
+    };
+  }
+
+  getAGByPosition(latlng) {
+    if (!this.loaded || !this.geojson) {
+      throw new Error("Gemeindedaten sind noch nicht geladen.");
+    }
+    const lat = Number(Array.isArray(latlng) ? latlng[0] : latlng?.lat);
+    const lng = Number(Array.isArray(latlng) ? latlng[1] : latlng?.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+      console.warn("Ungültige Fundortkoordinaten:", latlng);
+      return [];
+    }
+    const point = turf.point([lng, lat]);
+    const features = this.geojson.features;
+    const kandidaten = features.filter((feature) => {
+      if (!feature._bounds) {
+        feature._bounds = turf.bbox(feature);
+      }
+      const [minLng, minLat, maxLng, maxLat] = feature._bounds;
+      return lng >= minLng && lng <= maxLng && lat >= minLat && lat <= maxLat;
+    });
+    return kandidaten.filter((feature) =>
+      turf.booleanPointInPolygon(point, feature),
+    );
+  }
 }
+
+const gemeindeRepository = new GemeindeRepository();
+
+export default gemeindeRepository;
