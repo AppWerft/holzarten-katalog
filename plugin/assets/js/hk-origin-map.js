@@ -16,24 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-console.log(options)
-    //// REPOTEST 
-    await gemeindeRepository.init(options.geojsonendpunkt);
-    console.log("Geladen:", gemeindeRepository.loaded);
-    console.log("Indexiert:", gemeindeRepository.indexed);
-    console.log("Gemeinden:", gemeindeRepository.featuresByAGS.size);
-    console.log("Ortsname:", gemeindeRepository.getOrtsname("02000000"));
-const gemeinden = gemeindeRepository.getAGByPosition({
-  lat: 53.5511,
-  lng: 9.9937
-});
 
-console.table(
-  gemeinden.map(f => ({
-    AGS: f.properties.AGS,
-    Name: f.properties.GEN
-  }))
-);
     const isAdmin = Number(options.admin) === 1;
 
     // --------------------------------------------------

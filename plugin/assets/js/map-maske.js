@@ -1,57 +1,80 @@
-//import * as L from "../vendor/leaflet/leaflet.esm.js";
+
+
 import * as L from "../es6/leaflet.js";
-import * as turf from "../vendor/turf.bundle.js";
-import getNachbargemeinden from "./modules/getnachbargemeinden.js";
-
-import "../vendor/jszip.min.js";
-import MapMaskeCache from "./map-masken-cache.js";
-
-const JSZip = window.JSZip;
+import gemeindeRepository from "./gemeinderepository.js";
 
 class MapMaske {
-  constructor(map, latlng, geojsonendpunkt, km = 20) {
+  constructor(map, latlng, geojsonendpunkt) {
     this.map = map;
-    this.latlng = latlng;
+    this.latlng = this.normalizeLatLng(latlng);
+
     this.basisGemeinden = [];
     this.nachbarFeatures = [];
     this.ausgewaehlteNachbarn = new Map();
-    this._nachbarCache = null;
-    this.geojsonendpunkt = geojsonendpunkt.endsWith(".zip")
-      ? geojsonendpunkt
-      : `${geojsonendpunkt}.zip`;
-    this.km = 50; //km;
-    this.visible = true;
-    this.geojson = null;
+
+    this.maskFeatures = [];
     this.maskLayer = null;
+
+    this.visible = true;
     this.maskenfarbe = "#ffffff";
-    this.cache = new MapMaskeCache();
-    this.ready = this.load();
+
+    this.ready = this.init(geojsonendpunkt);
   }
+
+  // --------------------------------------------------
+  // Initialisierung
+  // --------------------------------------------------
+
+  async init(endpunkt) {
+    await gemeindeRepository.init(endpunkt);
+    this.render();
+  }
+
+  normalizeLatLng(latlng) {
+    if (!latlng) return null;
+
+    return {
+      lat: Number(Array.isArray(latlng) ? latlng[0] : latlng.lat),
+      lng: Number(Array.isArray(latlng) ? latlng[1] : latlng.lng),
+    };
+  }
+
+  // --------------------------------------------------
+  // Gemeindeermittlung
+  // --------------------------------------------------
+
   getNachbargemeinden(latlng = this.latlng) {
-    if (!latlng) {
+    const position = this.normalizeLatLng(latlng);
+
+    if (
+      !position ||
+      !Number.isFinite(position.lat) ||
+      !Number.isFinite(position.lng)
+    ) {
       return {
         zentralgemeinden: [],
         nachbarn: [],
       };
     }
-    const key = `${Number(latlng.lat)},${Number(latlng.lng)}`;
-    let result;
-    if (this._nachbarCache?.key === key) {
-      result = this._nachbarCache.result;
-    } else {
-      result = getNachbargemeinden.call(this, latlng);
 
-      this._nachbarCache = {
-        key,
-        result,
-      };
-    }
+    const result = gemeindeRepository.getNachbargemeinden(position);
+
     this.basisGemeinden = result.zentralgemeinden;
     this.nachbarFeatures = result.nachbarn;
+
     return result;
   }
 
-  // Maske weg, Karte zu sehen
+  getAGByPosition(latlng = this.latlng) {
+    return gemeindeRepository.getAGByPosition(
+      this.normalizeLatLng(latlng)
+    );
+  }
+
+  // --------------------------------------------------
+  // Sichtbarkeit
+  // --------------------------------------------------
+
   hide() {
     this.visible = false;
     this.maskLayer?.remove();
@@ -60,80 +83,62 @@ class MapMaske {
 
   show() {
     this.visible = true;
-
-    if (this.geojson) {
-      this.render();
-    }
+    this.render();
   }
+
   setPosition(latlng) {
-    this.latlng = Array.isArray(latlng) ? latlng : [latlng.lat, latlng.lng];
+    this.latlng = this.normalizeLatLng(latlng);
     this.visible = true;
 
-    if (this.geojson) {
-      this.render();
-    }
+    this.render();
   }
-  // --------------------------------------------------
-  // GeoJSON laden
-  // --------------------------------------------------
 
-  async load() {
-    const cacheKey = this.geojsonendpunkt;
-    try {
-      // Cache prüfen
-      let cached = null;
+  setFundort(latlng) {
+    const position = this.normalizeLatLng(latlng);
 
-      try {
-        cached = await this.cache.get(cacheKey);
-      } catch (error) {
-        console.warn("IndexedDB-Cache nicht verfügbar:", error);
-      }
+    if (!position) return;
 
-      if (cached) {
-        this.geojson = cached;
+    const changed =
+      !this.latlng ||
+      this.latlng.lat !== position.lat ||
+      this.latlng.lng !== position.lng;
 
-        this.render();
-        return;
-      }
+    this.latlng = position;
 
-      // ZIP laden
+    if (!changed) return;
 
-      const response = await fetch(this.geojsonendpunkt);
-
-      if (!response.ok) {
-        throw new Error(`Ladefehler: ${response.status}`);
-      }
-
-      const zip = await JSZip.loadAsync(await response.arrayBuffer());
-
-      const file = Object.values(zip.files).find(
-        (entry) =>
-          (entry.name.endsWith(".json") || entry.name.endsWith(".geojson")) &&
-          !entry.dir,
-      );
-
-      if (!file) {
-        throw new Error("Keine GeoJSON-Datei im ZIP gefunden");
-      }
-
-      this.geojson = JSON.parse(await file.async("text"));
-
-      // Cache speichern
-      try {
-        await this.cache.set(cacheKey, this.geojson);
-      } catch (error) {
-        console.warn("GeoJSON konnte nicht gecacht werden:", error);
-      }
-
-      this.render();
-    } catch (error) {
-      console.error("GeoJSON-Ladefehler:", error);
-      throw error;
-    }
+    this.basisGemeinden = [];
+    this.nachbarFeatures = [];
+    this.ausgewaehlteNachbarn.clear();
+    this.maskFeatures = [];
   }
 
   // --------------------------------------------------
-  // Maske erzeugen
+  // Maskenauswahl
+  // --------------------------------------------------
+
+  getMaskFeatures() {
+    return [
+      ...this.basisGemeinden,
+      ...this.ausgewaehlteNachbarn.values(),
+    ];
+  }
+
+  setNachbarAuswahl(feature, selected) {
+    const ags = String(feature.properties.AGS);
+
+    if (selected) {
+      this.ausgewaehlteNachbarn.set(ags, feature);
+    } else {
+      this.ausgewaehlteNachbarn.delete(ags);
+    }
+
+    this.maskFeatures = this.getMaskFeatures();
+    this.renderMask(this.maskFeatures);
+  }
+
+  // --------------------------------------------------
+  // Maskengeometrie erzeugen
   // --------------------------------------------------
 
   createMask(geojson) {
@@ -149,7 +154,9 @@ class MapMaske {
     const bounds = L.latLngBounds([]);
 
     const features =
-      geojson.type === "FeatureCollection" ? geojson.features : [geojson];
+      geojson.type === "FeatureCollection"
+        ? geojson.features
+        : [geojson];
 
     features.forEach(({ geometry }) => {
       if (!geometry) return;
@@ -162,6 +169,7 @@ class MapMaske {
             bounds.extend([lat, lng]);
           });
         });
+
       } else if (geometry.type === "MultiPolygon") {
         geometry.coordinates.forEach((polygon) => {
           holes.push(...polygon);
@@ -175,22 +183,27 @@ class MapMaske {
       }
     });
 
-    // Boundingbox in Meter umrechnen
+    this.dataBounds = bounds;
+
+    if (!bounds.isValid()) {
+      throw new Error("Keine gültigen Gemeindegeometrien");
+    }
+
     const sw = bounds.getSouthWest();
     const ne = bounds.getNorthEast();
 
     const width = L.CRS.EPSG3857.distance(
       L.latLng(sw.lat, sw.lng),
-      L.latLng(sw.lat, ne.lng),
+      L.latLng(sw.lat, ne.lng)
     );
 
     const height = L.CRS.EPSG3857.distance(
       L.latLng(sw.lat, sw.lng),
-      L.latLng(ne.lat, sw.lng),
+      L.latLng(ne.lat, sw.lng)
     );
 
-    const ratio = width / height;
-    this.dataBounds = bounds;
+    const ratio = height > 0 ? width / height : 1;
+
     return {
       type: "Feature",
       properties: { ratio },
@@ -205,14 +218,6 @@ class MapMaske {
   // Einstellungen
   // --------------------------------------------------
 
-  setKm(km) {
-    this.km = Number(km);
-
-    if (this.geojson) {
-      this.render();
-    }
-  }
-
   setMaskenfarbe(farbe) {
     this.maskenfarbe = farbe;
 
@@ -223,101 +228,21 @@ class MapMaske {
       });
     }
   }
-  setNachbarAuswahl(feature, selected) {
-    const ags = String(feature.properties.AGS);
 
-    if (selected) {
-      this.ausgewaehlteNachbarn.set(ags, feature);
-    } else {
-      this.ausgewaehlteNachbarn.delete(ags);
-    }
-
-    // Zentralgemeinde + ausgewählte Nachbarn
-    this.maskFeatures = this.getMaskFeatures();
-
-    // Bestehende Maske neu erzeugen
-    this.renderMask(this.maskFeatures);
-  }
-  setFundort(latlng) {
-    const position = {
-      lat: Number(latlng.lat),
-      lng: Number(latlng.lng),
-    };
-
-    const changed =
-      !this.latlng ||
-      this.latlng.lat !== position.lat ||
-      this.latlng.lng !== position.lng;
-
-    this.latlng = position;
-
-    if (!changed) return;
-
-    // Alte Gemeindeauswahl zurücksetzen
-    this._nachbarCache = null;
-    this.basisGemeinden = [];
-    this.nachbarFeatures = [];
-    this.ausgewaehlteNachbarn.clear();
-    this.maskFeatures = [];
-  }
-  getMaskFeatures() {
-    return [...this.basisGemeinden, ...this.ausgewaehlteNachbarn.values()];
-  }
+  // --------------------------------------------------
+  // Rendering
+  // --------------------------------------------------
 
   render() {
-    if (!this.visible || !this.geojson?.features?.length) return;
-
-    // Koordinaten normalisieren:
-    // Leaflet-Array: [lat, lng]
-    // Objekt: { lat, lng }
-    const lat = Number(
-      Array.isArray(this.latlng) ? this.latlng[0] : this.latlng?.lat,
-    );
-    const lng = Number(
-      Array.isArray(this.latlng) ? this.latlng[1] : this.latlng?.lng,
-    );
-
-    if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-      console.warn("Ungültige Fundortkoordinaten:", this.latlng);
+    if (
+      !this.visible ||
+      !gemeindeRepository.loaded ||
+      !this.latlng
+    ) {
       return;
     }
 
-    const features = this.geojson.features;
-
-    // Bounding-Boxen einmalig vorbereiten
-    features.forEach((feature) => {
-      if (!feature._bounds) {
-        feature._bounds = turf.bbox(feature);
-      }
-    });
-
-    // Fundortpunkt (Turf erwartet [lng, lat])
-    const point = turf.point([lng, lat]);
-
-    // Suchkreis zur räumlichen Vorauswahl
-    const kreis = turf.circle(point, 0.5, {
-      units: "kilometers",
-      steps: 64,
-    });
-
-    const kreisBounds = turf.bbox(kreis);
-
-    // Kandidaten anhand der Bounding-Box
-    const kandidaten = features.filter((feature) => {
-      const [minLng, minLat, maxLng, maxLat] = feature._bounds;
-
-      return (
-        maxLng >= kreisBounds[0] &&
-        minLng <= kreisBounds[2] &&
-        maxLat >= kreisBounds[1] &&
-        minLat <= kreisBounds[3]
-      );
-    });
-
-    // Tatsächliche Zentralgemeinde bestimmen
-    this.basisGemeinden = kandidaten.filter((feature) =>
-      turf.booleanPointInPolygon(point, feature),
-    );
+    this.basisGemeinden = this.getAGByPosition();
 
     if (!this.basisGemeinden.length) {
       console.warn("Keine Gemeinde gefunden:", this.latlng);
@@ -326,10 +251,8 @@ class MapMaske {
       return;
     }
 
-    // Zentralgemeinde + ausgewählte Nachbarn
     this.maskFeatures = this.getMaskFeatures();
 
-    // Maske erzeugen
     this.renderMask(this.maskFeatures);
   }
 
@@ -344,11 +267,6 @@ class MapMaske {
     const mask = this.createMask(polygonCollection);
     const bounds = this.dataBounds;
 
-    if (!bounds.isValid()) {
-      console.error("Ungültige Bounds:", polygonCollection);
-      return;
-    }
-
     const ratio = mask.properties.ratio;
 
     if (!Number.isFinite(ratio) || ratio <= 0) {
@@ -358,7 +276,6 @@ class MapMaske {
 
     // Alte Maske entfernen
     this.maskLayer?.remove();
-    this.maskLayer = null;
 
     // Neue Maske zeichnen
     this.maskLayer = L.geoJSON(mask, {
@@ -370,10 +287,7 @@ class MapMaske {
       },
     }).addTo(this.map);
 
-    // --------------------------------------------------
     // Kartenhöhe anpassen
-    // --------------------------------------------------
-
     const container = this.map.getContainer();
     const width = container.clientWidth;
 
@@ -385,14 +299,14 @@ class MapMaske {
     const minHeight = 350;
     const maxHeight = 900;
 
-    const height = Math.max(minHeight, Math.min(width / ratio, maxHeight));
+    const height = Math.max(
+      minHeight,
+      Math.min(width / ratio, maxHeight)
+    );
 
     container.style.height = `${height}px`;
 
-    // --------------------------------------------------
     // Leaflet aktualisieren
-    // --------------------------------------------------
-
     this.map.invalidateSize({ pan: false });
 
     const sw = bounds.getSouthWest();
@@ -406,10 +320,10 @@ class MapMaske {
       {
         padding: [0, 0],
         maxZoom: 18,
-      },
+      }
     );
-    // Karte und SidePanel sichtbar machen
-    this.map.getContainer().style.visibility = "visible";
+
+    container.style.visibility = "visible";
   }
 }
 
