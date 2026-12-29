@@ -298,7 +298,7 @@ export class MapSidePanel {
             try {
               console.log(latlng);
               const waelder = await this.overpassapi.getWaldgebiete(latlng, {
-                radius: 20*1000,   // km
+                radius: 2*1000,   // km
                 minarea: 50*10000, // ha
               });
 
