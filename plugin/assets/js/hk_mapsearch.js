@@ -73,6 +73,7 @@ class MapSearch {
 
       const data = await response.json();
  console.log('ANZAHL=',data)
+ alert()
       if (this.searchController !== controller) return;
 
       this.searchResults.innerHTML = "";
@@ -114,7 +115,7 @@ class MapSearch {
         console.error("Fehler bei der Ortssuche:", error);
 
         if (this.searchController === controller) {
-          this.searchResults.textContent = "Die Suche 1 ist fehlgeschlagen.";
+          this.searchResults.textContent = "Die Suche ist fehlgeschlagen.";
         }
       }
     } finally {
