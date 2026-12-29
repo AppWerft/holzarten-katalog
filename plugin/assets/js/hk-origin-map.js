@@ -5,6 +5,7 @@ import { MapSidePanel } from "./map-sidepanel.js";
 import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
 import MapMaske from "./map-maske.js";
 import MapSearchResults from "./map-search-results.js";
+import gemeindeRepository from "./modules/gemeinderepository.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
@@ -13,9 +14,16 @@ document.addEventListener("DOMContentLoaded", () => {
     .querySelectorAll(".hk-origin-map, #hk-origin-map")
     .forEach(initOriginMap);
 
-  function initOriginMap(mapContainer) {
+  async function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-console.log(options)
+
+    //// REPOTEST
+    await gemeindeRepository.init(options.endpunkt);
+    console.log("Geladen:", gemeindeRepository.loaded);
+    console.log("Indexiert:", gemeindeRepository.indexed);
+    console.log("Gemeinden:", gemeindeRepository.featuresByAGS.size);
+    console.log("Ortsname:", gemeindeRepository.getOrtsname("02000000"));
+
     const isAdmin = Number(options.admin) === 1;
 
     // --------------------------------------------------
@@ -207,7 +215,6 @@ console.log(options)
 
       mapMaske.ready
         .then(() => {
-          
           console.log("4. MapMaske bereit");
           console.log("GeoJSON-Features:", mapMaske.geojson?.features?.length);
           console.log("Fundort:", mapMaske.latlng);
@@ -223,13 +230,13 @@ console.log(options)
             ? { lat: raw[0], lng: raw[1] }
             : { lat: raw.lat, lng: raw.lng };
 
-          const { zentralgemeinden, nachbarn } = mapMaske.getNachbargemeinden(position);
+          const { zentralgemeinden, nachbarn } =
+            mapMaske.getNachbargemeinden(position);
 
-          
           console.log("Zentralgemeinden:", zentralgemeinden);
           console.log("Nachbarn:", nachbarn);
 
-         sidePanelContent.renderNachbargemeinden(zentralgemeinden,nachbarn);
+          sidePanelContent.renderNachbargemeinden(zentralgemeinden, nachbarn);
 
           requestAnimationFrame(() => {
             sidePanelContent.neighborMap.invalidateSize();
