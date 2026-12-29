@@ -76,7 +76,7 @@ class MapSearch {
       if (this.searchController !== controller) return;
 
       this.searchResults.innerHTML = "";
-      console.log('ANZAHL=',this.searchResults.length)
+      console.log('ANZAHL=',data.features)
       data.features.forEach((feature) => {
         const properties = feature.properties;
         const coordinates = feature.geometry.coordinates;
