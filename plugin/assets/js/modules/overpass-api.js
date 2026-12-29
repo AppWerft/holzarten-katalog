@@ -47,6 +47,7 @@ export default class OverpassAPI {
    * Variante 2: getWaldgebiete(polygon)
    */
   async getWaldgebiete(gebiet, radius) {
+    console.log(gebiet)
     let filter;
 
     if (radius !== undefined) {
