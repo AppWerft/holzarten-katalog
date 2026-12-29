@@ -14,6 +14,7 @@ WP_ZIP="$PROJECT/holzarten-katalog-wordpress.zip"
 TARGET="$HOME/Local Sites/Holzurne/app/public/wp-content/plugins/holzarten-katalog"
 
 VERSION="${1:-}"
+COMMIT_MESSAGE="${2:-}"
 RELEASE=false
 TEMP=""
 
@@ -29,14 +30,16 @@ cleanup() {
 
 trap cleanup EXIT
 
+
+
 # --------------------------------------------------
 # Parameter prüfen
 # --------------------------------------------------
 
-if [[ $# -gt 1 ]]; then
+if [[ $# -gt 2 ]]; then
     echo "Aufruf:"
     echo "  ./deploy.sh"
-    echo "  ./deploy.sh 0.6.6"
+    echo '  ./deploy.sh 0.6.6 "Commit-Text"'
     exit 1
 fi
 
@@ -47,12 +50,16 @@ if [[ -n "$VERSION" ]]; then
         exit 1
     fi
 
+    if [[ -z "$COMMIT_MESSAGE" ]]; then
+        echo "FEHLER: Bei einem Release muss ein Commit-Text angegeben werden."
+        echo 'Aufruf: ./deploy.sh 0.6.6 "Commit-Text"'
+        exit 1
+    fi
+
     RELEASE=true
     TAG="v$VERSION"
 
 fi
-
-cd "$PROJECT"
 
 # --------------------------------------------------
 # Projekt prüfen
@@ -300,9 +307,7 @@ git add -A
 
 if ! git diff --cached --quiet; then
 
-    if [[ "$RELEASE" == true ]]; then
-        COMMIT_MESSAGE="Release $TAG Mehr Blindfundortanzeigen"
-    else
+    if [[ "$RELEASE" != true ]]; then
         COMMIT_MESSAGE="Development deployment"
     fi
 
@@ -344,7 +349,7 @@ if [[ "$RELEASE" == true ]]; then
 
     echo "8. Git-Tag $TAG erstellen ..."
 
-    git tag -a "$TAG" -m "Release $TAG"
+    git tag -a "$TAG" -m "$COMMIT_MESSAGE"
     git push origin "$TAG"
 
     echo "9. GitHub-Release veröffentlichen ..."
