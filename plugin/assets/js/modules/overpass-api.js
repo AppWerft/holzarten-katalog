@@ -53,7 +53,7 @@ export default class OverpassAPI {
     if (radius !== undefined) {
       const lat = Number(Array.isArray(gebiet) ? gebiet[0] : gebiet?.lat);
       const lng = Number(Array.isArray(gebiet) ? gebiet[1] : gebiet?.lng);
-
+      console.log(lat,lng);
       if (
         !Number.isFinite(lat) ||
         !Number.isFinite(lng) ||
@@ -68,7 +68,6 @@ export default class OverpassAPI {
       if (!Array.isArray(gebiet) || gebiet.length < 3) {
         throw new Error("Ungültiges Suchpolygon.");
       }
-
       const coordinates = gebiet
         .map(([lat, lng]) => {
           lat = Number(lat);
@@ -81,6 +80,7 @@ export default class OverpassAPI {
           return `${lat} ${lng}`;
         })
         .join(" ");
+      console.log(lat,lng);  
 
       filter = `(poly:"${coordinates}")`;
     }
