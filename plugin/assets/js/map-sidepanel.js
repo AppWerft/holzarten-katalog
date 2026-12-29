@@ -312,7 +312,7 @@ export class MapSidePanel {
             lng: coordinates[0],
           };
           console.log("item.addEventListener", coordinates[1]);
-          if (this.onSelect) this.onSelect(position);
+          if (this.onSelect) this.onSelect(latlng);
 
           const { zentralgemeinden, nachbarn } =
             this.mapMaske.getNachbargemeinden(latlng);
