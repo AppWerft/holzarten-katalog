@@ -183,12 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const sidePanelElement = sidePanelContent.render();
-      console.log("1. SidePanel erzeugt:", sidePanelElement);
-      console.log(
-        "2. Minikartencontainer:",
-        sidePanelContent.neighborMapContainer,
-      );
-      console.log("3. Leaflet-Karte:", sidePanelContent.neighborMap);
+    
       const sidePanel = new SidePanel(sidePanelElement, {
         panelPosition: "right",
         hasTabs: false,
@@ -208,10 +203,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       mapMaske.ready
         .then(() => {
-          console.log("4. MapMaske bereit");
-          console.log("GeoJSON-Features:", mapMaske.geojson?.features?.length);
-          console.log("Fundort:", mapMaske.latlng);
-
+         
           const raw = mapMaske.latlng;
 
           if (!raw) {
@@ -225,9 +217,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
           const { zentralgemeinden, nachbarn } =
             mapMaske.getNachbargemeinden(position);
-
-          console.log("Zentralgemeinden:", zentralgemeinden);
-          console.log("Nachbarn:", nachbarn);
 
           sidePanelContent.renderNachbargemeinden(zentralgemeinden, nachbarn);
 
