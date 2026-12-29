@@ -179,6 +179,7 @@ class HOLZKATALOG_Storage
         // Bildverzeichnisse innerhalb von data/
         wp_mkdir_p($base . 'data/' . self::WOOD_IMAGE_DIR);
         wp_mkdir_p($base . 'data/' . self::TREE_IMAGE_DIR);
+
         // Backup-Verzeichnis
         wp_mkdir_p($base . 'backups/');
 
@@ -203,6 +204,18 @@ class HOLZKATALOG_Storage
             }
         }
 
+        // Standard-Holzbilder unabhängig vom Katalog importieren.
+        $result = self::import_default_images(
+            HOLZKATALOG_PLUGIN_DIR . 'data/images/'
+        );
+
+        if (is_wp_error($result)) {
+            error_log(
+                'Holzkatalog Bilderimport: '
+                    . $result->get_error_message()
+            );
+        }
+
         // Fehlende Zusatzdateien anlegen.
         $files = [
             'overrides.json' => ['items' => []],
@@ -217,6 +230,7 @@ class HOLZKATALOG_Storage
                 self::write_json($path, $default);
             }
         }
+
         // Gemeinde-GeoJSON bereitstellen.
         $result = self::download_gemeinden_json();
 
@@ -295,7 +309,61 @@ class HOLZKATALOG_Storage
         }
         return true;
     }
+    /**
+     * Übernimmt mitgelieferte Holzbilder.
+     * Vorhandene Bilder werden nicht überschrieben.
+     */
+    public static function import_default_images($source)
+    {
+        $source = trailingslashit($source);
+        $target = self::wood_image_directory();
 
+        if (!is_dir($source)) {
+            return new WP_Error(
+                'defaults_images_directory',
+                'Das Bilderverzeichnis wurde nicht gefunden: ' . $source
+            );
+        }
+
+        if (!wp_mkdir_p($target)) {
+            return new WP_Error(
+                'defaults_images_target',
+                'Das Zielverzeichnis konnte nicht angelegt werden.'
+            );
+        }
+
+        $files = scandir($source);
+
+        if ($files === false) {
+            return new WP_Error(
+                'defaults_images',
+                'Das Bilderverzeichnis konnte nicht gelesen werden.'
+            );
+        }
+
+        foreach ($files as $filename) {
+            if ($filename === '.' || $filename === '..') {
+                continue;
+            }
+
+            $source_file = $source . $filename;
+            $target_file = $target . $filename;
+
+            if (
+                is_file($source_file)
+                && !file_exists($target_file)
+            ) {
+                if (!copy($source_file, $target_file)) {
+                    return new WP_Error(
+                        'defaults_image_copy',
+                        'Ein Bild konnte nicht importiert werden: ' . $filename
+                    );
+                }
+            }
+        }
+
+        return true;
+    }
     /**
      * URL eines Holzbildes zurückgeben.
      */
