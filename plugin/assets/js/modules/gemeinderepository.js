@@ -33,8 +33,7 @@ class GemeindeRepository {
     this.indexed = true;
   }
   async init(endpunkt) {
-    if (this.loaded) return;
-    console.log('endpunkt',endpunkt)
+    if (this.loaded) return; 
     let geojson = await this.cache.get(endpunkt);
 
     if (!geojson) {
