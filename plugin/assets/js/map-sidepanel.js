@@ -197,7 +197,7 @@ export class MapSidePanel {
 
         onEachFeature: (feature, layer) => {
           layer.bindTooltip(feature.properties.GEN ?? "", {
-            permanent: true,
+            permanent: false,
             direction: "center",
             className: "hk-neighbor-map-label",
           });
