@@ -100,13 +100,13 @@ export default class OverpassAPI {
 
     const result = await this.query(query);
     const geojson = osmtogeojson(result);
-    console.log('alle Wälder',geojson.length)
+    console.log('alle Wälder',geojson.features.length)
     geojson.features = geojson.features.filter(
       (feature) =>
         ["Polygon", "MultiPolygon"].includes(feature.geometry?.type) &&
         turf.area(feature) >= minarea,
     );
-    console.log('alle Wälder > '+ minarea/10000,geojson.length)
+    console.log('alle Wälder > '+ minarea/10000,+'ha',geojson.featureslength)
     return geojson;
   }
 }
