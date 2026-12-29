@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // --------------------------------------------------
     // Karte initialisieren
     // --------------------------------------------------
-   // mapContainer.style.visibility = "hidden";
+    mapContainer.style.visibility = "hidden";
     allowZoom = false;
     allowPan = false;
     const map = L.map(mapContainer, {
@@ -229,11 +229,11 @@ document.addEventListener("DOMContentLoaded", () => {
           console.log("Zentralgemeinden:", zentralgemeinden);
           console.log("Nachbarn:", nachbarn);
 
-       //   sidePanelContent.renderNachbargemeinden(zentralgemeinden,nachbarn);
+         sidePanelContent.renderNachbargemeinden(zentralgemeinden,nachbarn);
 
-        //  requestAnimationFrame(() => {
-        //    sidePanelContent.neighborMap.invalidateSize();
-        //  });
+          requestAnimationFrame(() => {
+            sidePanelContent.neighborMap.invalidateSize();
+          });
         })
         .catch((error) => {
           console.error("Initialisierung fehlgeschlagen:", error);
