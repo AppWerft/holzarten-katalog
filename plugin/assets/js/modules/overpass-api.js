@@ -62,8 +62,9 @@ export default class OverpassAPI {
       ) {
         throw new Error("Ungültige Koordinaten oder Suchradius.");
       }
-
+      console.log('Filter')
       filter = `(around:${radius},${lat},${lng})`;
+      console.log(filter)
     } else {
       if (!Array.isArray(gebiet) || gebiet.length < 3) {
         throw new Error("Ungültiges Suchpolygon.");
@@ -80,7 +81,7 @@ export default class OverpassAPI {
           return `${lat} ${lng}`;
         })
         .join(" ");
-      console.log(lat,lng);  
+      console.log(coordinates);  
 
       filter = `(poly:"${coordinates}")`;
     }
