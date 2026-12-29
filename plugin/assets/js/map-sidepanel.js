@@ -298,7 +298,7 @@ export class MapSidePanel {
             try {
               const waelder = await this.overpassapi.getWaldgebiete(latlng,1000);
 
-              console.log("Gefundene Waldstücke:", waelder);
+              console.log(JSON.stringify(waelder, null, 2));
 
               this.onSelect(latlng, waelder);
             } catch (error) {
