@@ -248,7 +248,7 @@ export class MapSidePanel {
     try {
       const params = new URLSearchParams({
         q: searchTerm,
-        limit: "20",
+        limit: "30",
         lang: "de",
         countrycode: "DE",
       });
