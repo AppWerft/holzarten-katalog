@@ -1,4 +1,4 @@
-import MapMaskeCache from "./mapmasken-cache.js";
+import MapMaskeCache from "./map-masken-cache.js";
 import * as turf from "../../vendor/turf.bundle.js";
 
 class GemeindeRepository {
