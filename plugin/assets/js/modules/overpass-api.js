@@ -96,6 +96,7 @@ export default class OverpassAPI {
         );
         out geom;
       `;
+      console.log(query)
 
     const result = await this.query(query);
 
