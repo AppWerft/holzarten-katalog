@@ -34,7 +34,6 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
           throw new Error(result.data);
         }
 
-        console.log("Marker-Einstellungen gespeichert:", result.data);
       })
       .catch((error) => {
         console.error("Speichern fehlgeschlagen:", error);
@@ -97,19 +96,7 @@ L.Control.MultiImageMarkerEditor = L.Control.extend({
       });
     });
 
-    // Speichern
-    /*container
-      .querySelector(".save-button")
-      .addEventListener("click", (event) => {
-        event.preventDefault();
-
-        const settings = {
-          ...this.options.multiimage,
-        };
-        console.log(">>>SAVE BUTTON geklickt", settings);
-
-        this.onSave(settings);
-      });*/
+    
     
     return container;
   },
