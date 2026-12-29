@@ -1,4 +1,4 @@
-class MapSearch {
+/*class MapSearch {
   constructor(container, options = {}, callbacks = {}) {
     this.container = container;
 
@@ -72,8 +72,7 @@ class MapSearch {
       }
 
       const data = await response.json();
- console.log('ANZAHL=',data)
- alert()
+ 
       if (this.searchController !== controller) return;
 
       this.searchResults.innerHTML = "";
@@ -99,10 +98,10 @@ class MapSearch {
         item.textContent = name;
 
         item.addEventListener("click", () => {
-          /*this.setPosition({
+          this.setPosition({
             lat: coordinates[1],
             lng: coordinates[0],
-          });*/
+          });
 
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
@@ -129,4 +128,4 @@ class MapSearch {
     clearTimeout(this.searchTimer);
     this.searchController?.abort();
   }
-}
+}*/
