@@ -100,6 +100,36 @@ export class MapSidePanel {
       touchZoom: false,
     });
 
+    // --------------------------------------------------
+    // Minikarte für Waldflächen
+    // --------------------------------------------------
+
+    this.forestMapContainer = document.createElement("div");
+    this.forestMapContainer.id = "hk-forest-map";
+    this.forestMapContainer.className = "hk-forest-map";
+
+    Object.assign(this.forestMapContainer.style, {
+      width: "100%",
+      height: "260px",
+      minHeight: "260px",
+      marginTop: "15px",
+      background: "#fff",
+      position: "relative",
+    });
+
+    searchContainer.appendChild(this.forestMapContainer);
+
+    this.forestMap = L.map(this.forestMapContainer, {
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      keyboard: false,
+      touchZoom: false,
+    });
+
     // Klicks und Scrollen nicht an übergeordnete Elemente weitergeben
     searchContainer.addEventListener("click", (event) => {
       event.stopPropagation();
