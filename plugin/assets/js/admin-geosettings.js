@@ -55,7 +55,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const width = parseInt(widthInput.value, 10) || 100;
     const height = parseInt(heightInput.value, 10) || 200;
     const radius = parseInt(radiusInput?.value, 10) || 0;
-    console.log('updatePreviewSize::height=',height)
+    
     previewMap.style.width = width + "%";
     previewMap.style.height = height + "px";
     previewMap.style.borderRadius = radius + "px";
@@ -137,7 +137,7 @@ document.addEventListener("DOMContentLoaded", function () {
     opacityRange: [0.5, 0],
     color: pingcolorInput?.value || "#555555",
   });
-  console.log(mapPinglayer)
+  
 
   // --------------------------------------------------
   // Inhalt der Vorschau ein-/ausblenden

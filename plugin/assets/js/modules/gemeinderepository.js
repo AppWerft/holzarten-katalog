@@ -130,7 +130,6 @@ class GemeindeRepository {
 
     if (!zentralgemeinden.length) {
       console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
-
       return {
         zentralgemeinden: [],
         nachbarn: [],

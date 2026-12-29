@@ -7,7 +7,7 @@ class MapSearchResults {
   }
 
   show(features) {
-    console.log('MapSearchResults::show')
+   
     if (!features?.length) return;
     this.clear();
     this.layer = L.geoJSON(

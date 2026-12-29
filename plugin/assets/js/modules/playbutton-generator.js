@@ -113,7 +113,7 @@ export class PlaybuttonGenerator {
       //   hideOnLeave:false,
       width: 150,
       onChange: () => {
-        console.log("onClose");
+       
         // Persistierung via Ajax:
         this.save();
       },
@@ -316,10 +316,7 @@ export class PlaybuttonGenerator {
     data.append("nonce", this.nonce);
     data.append("widget", this.widget);
     data.append("options", JSON.stringify(this.getOptions()));
-    console.log("SAVE – this.options:", this.options);
-    console.log("SAVE – getOptions():", this.getOptions());
-    console.log("SAVE – JSON:", JSON.stringify(this.getOptions()));
-    const response = await fetch(this.ajaxUrl, {
+     const response = await fetch(this.ajaxUrl, {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded",
@@ -328,7 +325,7 @@ export class PlaybuttonGenerator {
     });
 
     const result = await response.json();
-    console.log(result);
+   
 
     return result;
   }

@@ -1,4 +1,5 @@
 import * as L from "../es6/leaflet.js";
+import OverpassAPI from "./modules/overpass-api.js";
 
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
@@ -9,6 +10,8 @@ export class MapSidePanel {
     this.searchResults = null;
     this.clearButton = null;
     this.mapMaske = mapMaske;
+    this.waldLayer = null;
+    this.overpassapi = new OverpassAPI();
   }
 
   render() {
@@ -145,8 +148,6 @@ export class MapSidePanel {
     });
   }
   renderNachbargemeinden(zentralgemeinden, nachbarn = []) {
-    
-
     if (!zentralgemeinden?.length) {
       console.warn("Keine Zentralgemeinde");
       return;
@@ -214,7 +215,6 @@ export class MapSidePanel {
       },
     );
 
-   
     // Layer zur Minikarte hinzufügen
     this.neighborLayer.addTo(this.neighborMap);
 
@@ -262,7 +262,7 @@ export class MapSidePanel {
         throw new Error(`HTTP-Fehler: ${response.status}`);
       }
       const data = await response.json();
-      console.log(data)
+      console.log(data);
       if (this.searchController !== controller) return;
       this.searchResults.innerHTML = "";
       if (this.onFound) this.onFound(data.features);
@@ -287,15 +287,26 @@ export class MapSidePanel {
         item.className = "hk-search-result";
         item.textContent = name;
 
-        item.addEventListener("click", (event) => {
+        item.addEventListener("click", async (event) => {
           event.stopPropagation();
           const latlng = {
             lat: coordinates[1],
             lng: coordinates[0],
           };
           console.log("item.addEventListener", coordinates[1]);
-          if (this.onSelect) this.onSelect(latlng);
+          if (this.onSelect) {
+            try {
+              const waelder = await this.overpassapi.getWaldgebiete(latlng);
 
+              console.log("Gefundene Waldstücke:", waelder);
+
+              this.onSelect(latlng, waelder);
+            } catch (error) {
+              console.error("Waldsuche fehlgeschlagen:", error);
+              this.onSelect(latlng, null);
+            }
+            this.onSelect(latlng);
+          }
           const { zentralgemeinden, nachbarn } =
             this.mapMaske.getNachbargemeinden(latlng);
 

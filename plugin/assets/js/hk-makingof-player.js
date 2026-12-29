@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let playersettings = null;
     if (element.dataset.playersettings)
       playersettings = JSON.parse(element.dataset.playersettings);
-    console.log('Player auf Produkthomepage')
+  
     const videoPlayer = new HolzPlayer(
       element.dataset.videoUrl,
       element.dataset.posterUrl,

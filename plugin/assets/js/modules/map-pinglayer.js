@@ -30,7 +30,7 @@ class MapPingLayer {
   }
 
   enableDrag() {
-    console.log("enableDrag aufgerufen", this.latlng);
+   
 
     const color = this.pingcolor.substring(0, 7);
 

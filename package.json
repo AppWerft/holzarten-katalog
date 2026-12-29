@@ -37,6 +37,7 @@
   "devDependencies": {
     "@turf/boolean-touches": "^7.5.1",
     "@turf/line-overlap": "^7.5.1",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "osmtogeojson": "^3.0.0-beta.5"
   }
 }
