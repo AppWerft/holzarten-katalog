@@ -106,7 +106,7 @@ export default class OverpassAPI {
         ["Polygon", "MultiPolygon"].includes(feature.geometry?.type) &&
         turf.area(feature) >= minarea,
     );
-    console.log('alle Wälder > '+ minarea/10000,+'ha',geojson.featureslength)
+    console.log('alle Wälder > '+ minarea/10000,+'ha',geojson.features.length)
     return geojson;
   }
 }
