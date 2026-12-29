@@ -130,7 +130,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Kartenposition und Zoom im Admin speichern
 
     if (canEdit) {
-      function updateMapFields() {   
+      function updateMapFields() {
         zoomField.value = map.getZoom();
         if (typeof window.updateSaveButton === "function") {
           window.updateSaveButton();
@@ -144,9 +144,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // --------------------------------------------------
     // PingLayer
     // --------------------------------------------------
-   
+
     if (canEdit || true) {
-     
       const mapPingLayer = new MapPingLayer(map, [lat, lng], 2500, {
         color: pingColor,
         duration: 2500,
@@ -177,7 +176,7 @@ document.addEventListener("DOMContentLoaded", () => {
         onSelect: (latlng) => {
           setPosition(latlng);
           mapMaske.latlng = position;
-         
+
           mapSearchResults.clear();
         },
       });
@@ -201,17 +200,32 @@ document.addEventListener("DOMContentLoaded", () => {
         });
       }
 
-      mapMaske.ready.then(showMap).catch((error) => {
-        console.error("MapMaske konnte nicht geladen werden:", error);
-        setTimeout(showMap, 1500);
-      });
+      mapMaske.ready
+        .then(() => {
+          const raw = mapMaske.latlng;
+          if (!raw) return;
+          // MapMaske verwendet hier [lat, lng]
+          const position = Array.isArray(raw)
+            ? { lat: raw[0], lng: raw[1] }
+            : raw;
+          const { nachbarn } = mapMaske.getNachbargemeinden(position);
+          sidePanelContent.renderNachbargemeinden(nachbarn);
+          requestAnimationFrame(() => {
+            sidePanelContent.neighborMap.invalidateSize();
+          });
+        })
+        .catch((error) => {
+          console.error(
+            "Initialisierung der Gemeindekarte fehlgeschlagen:",
+            error,
+          );
+        });
 
       // --------------------------------------------------
       // Position setzen
       // --------------------------------------------------
 
       function setPosition(position) {
-
         mapMaske.setFundort(position);
         mapPingLayer.stop();
 
