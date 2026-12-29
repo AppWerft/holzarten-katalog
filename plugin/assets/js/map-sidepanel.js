@@ -85,6 +85,16 @@ export class MapSidePanel {
     this.neighborMapContainer.style = "width:100%";
 
     searchContainer.appendChild(this.neighborMapContainer);
+
+    Object.assign(this.neighborMapContainer.style, {
+      width: "100%",
+      height: "260px",
+      minHeight: "260px",
+      marginTop: "15px",
+      background: "#fff",
+      position: "relative",
+    });
+
     this.neighborMap = L.map(this.neighborMapContainer, {
       zoomControl: false,
       attributionControl: false,
@@ -94,13 +104,6 @@ export class MapSidePanel {
       boxZoom: false,
       keyboard: false,
       touchZoom: false,
-    });
-
-    Object.assign(this.neighborMapContainer.style, {
-      width: "100%",
-      height: "260px",
-      marginTop: "15px",
-      background: "#fff",
     });
 
     // Klicks und Scrollen nicht an übergeordnete Elemente weitergeben
