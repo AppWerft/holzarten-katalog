@@ -5,40 +5,33 @@ export default class OverpassAPI {
     this.endpoint = endpoint;
   }
 
-  async query(query, timeout = 30000) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeout);
+  async query(query) {
+  let lastError;
 
+  for (const endpoint of OVERPASS_ENDPOINTS) {
     try {
-      const response = await fetch(this.endpoint, {
+      const response = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
         },
         body: new URLSearchParams({ data: query }),
-        signal: controller.signal,
       });
 
       if (!response.ok) {
-        throw new Error(`Overpass API Fehler: HTTP ${response.status}`);
+        throw new Error(`HTTP ${response.status} bei ${endpoint}`);
       }
 
-      const data = await response.json();
+      return await response.json();
 
-      if (data.remark) {
-        throw new Error(`Overpass API: ${data.remark}`);
-      }
-
-      return data;
     } catch (error) {
-      if (error.name === "AbortError") {
-        throw new Error("Overpass-Abfrage: Zeitüberschreitung.");
-      }
-      throw error;
-    } finally {
-      clearTimeout(timer);
+      lastError = error;
+      console.warn("Overpass-Endpunkt fehlgeschlagen:", endpoint, error);
     }
   }
+
+  throw lastError;
+}
 
   /**
    * Waldgebiete suchen.
@@ -98,7 +91,7 @@ export default class OverpassAPI {
   out geom;
 `;
 
-console.log(query);
+
 
     const result = await this.query(query);
 
