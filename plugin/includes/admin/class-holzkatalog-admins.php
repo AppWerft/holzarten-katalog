@@ -41,7 +41,7 @@ class HOLZKATALOG_Admins
 
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::ADMIN,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::ADMIN,
             [],
             HOLZKATALOG_VERSION,
         );
@@ -49,7 +49,7 @@ class HOLZKATALOG_Admins
 
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
             [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
             HOLZKATALOG_VERSION,
             true

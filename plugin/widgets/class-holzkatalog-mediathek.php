@@ -66,16 +66,6 @@ class HOLZKATALOG_Mediathek
     public static function enqueue_assets()
     {
        
-        /*$player_config = [
-            'logoUrl'        => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
-            'videoUrl'       => '',
-            'posterUrl'      => '',
-            'provider'       => 'self',
-            'watermark' => get_option(HOLZKATALOG_OPTIONS::WATERMARK,[]),
-            'svgplaybutton' => get_option(HOLZKATALOG_OPTIONS::PLAYBUTTON, []),
-            'showPlayButton' => true,
-        ];
-*/
 
         $module_id = HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER;
 

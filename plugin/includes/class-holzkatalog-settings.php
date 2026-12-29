@@ -44,14 +44,14 @@ class HOLZKATALOG_Settings
 
                 wp_enqueue_style(
                     HOLZKATALOG_STYLE_HANDLES::SETTING,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
                     [],
                     HOLZKATALOG_VERSION
                 );
 
                 wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::RELATED,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::RELATED,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::RELATED,
                     [],
                     HOLZKATALOG_VERSION
                 );
@@ -62,14 +62,14 @@ class HOLZKATALOG_Settings
 
                 wp_enqueue_style(
                     HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND_KATALOG,
                     [],
                     HOLZKATALOG_VERSION
                 );
 
                 wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
                     [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                     HOLZKATALOG_VERSION,
                     true
@@ -77,7 +77,7 @@ class HOLZKATALOG_Settings
 
                 wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HOLZKATLOG_ADMIN_JS,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HOLZKATLOG_ADMIN_JS,
                     [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                     HOLZKATALOG_VERSION,
                     true
@@ -90,7 +90,7 @@ class HOLZKATALOG_Settings
 
                 wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::HOLZARTEN_SETTINGS,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::ADMIN_HOLZARTEN_SETTINGS,
                     [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                     HOLZKATALOG_VERSION,
                     true
@@ -98,7 +98,7 @@ class HOLZKATALOG_Settings
 
                 wp_enqueue_script(
                     HOLZKATALOG_SCRIPT_HANDLES::HK_KATALOG_HOLZ,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_KATALOG_HOLZ,
                     [HOLZKATALOG_SCRIPT_HANDLES::JQUERY],
                     HOLZKATALOG_VERSION,
                     true
@@ -106,7 +106,7 @@ class HOLZKATALOG_Settings
 
                 wp_enqueue_style(
                     HOLZKATALOG_STYLE_HANDLES::SETTING,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::ADMIN_HOLZARTEN_SETTINGS,
                     [],
                     HOLZKATALOG_VERSION
                 );
@@ -127,7 +127,7 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_Assets::enqueue_admin($hook);
                 wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_FUNDORTKARTE,
                     [],
                     HOLZKATALOG_VERSION,
 
@@ -137,30 +137,19 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_Assets::enqueue_frontend();
                 wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_FUNDORTKARTE,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_FUNDORTKARTE,
                     [],
                     HOLZKATALOG_VERSION
                 );
                 break;
             case 'holzartenkatalog_page_hk_settings_fundorte':
-                // Geosuche:
-
-
-                /*   wp_enqueue_script_module(
-                    HOLZKATALOG_SCRIPT_HANDLES::MAPPINGLAYER,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::MAPPINGLAYER,
-                    [
-                        HOLZKATALOG_SCRIPT_HANDLES::LEAFLET
-                    ],
-                    HOLZKATALOG_VERSION
-                    
-                );*/
+                
                 break;
             case 'holzartenkatalog_page_hk_darstellungen':
                 error_log('holzartenkatalog_page_hk_darstellungen bindet: ' . HOLZKATALOG_JS::ADMIN_GEOSETTINGS);
                 wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::ADMIN,
-                    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::ADMIN_GEOSETTINGS,
                     [],
                     HOLZKATALOG_VERSION
                 );

@@ -59,14 +59,14 @@ public static function shortcode(array $atts): string
         // Assets laden.
         wp_enqueue_style(
             'hk-tree-carousel',
-            HOLZKATALOG_PLUGIN_URL . 'assets/css/hk-tree-carousel.css',
+            HOLZKATALOG_PLUGIN_PATH . 'assets/css/hk-tree-carousel.css',
             [],
             HOLZKATALOG_VERSION
         );
 
         wp_enqueue_script_module(
             'hk-tree-carousel',
-            HOLZKATALOG_PLUGIN_URL . 'assets/js/hk-tree-carousel.js',
+            HOLZKATALOG_PLUGIN_PATH . 'assets/js/hk-tree-carousel.js',
             [],
             HOLZKATALOG_VERSION,          
         );

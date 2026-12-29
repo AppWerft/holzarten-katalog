@@ -39,8 +39,8 @@ class HOLZKATALOG_Assets
     {
         $config = [
             'assets' => [
-                'pluginUrl' => HOLZKATALOG_PLUGIN_URL,
-                'imageUrl'  => HOLZKATALOG_PLUGIN_URL . 'assets/images/',
+                'pluginUrl' => HOLZKATALOG_PLUGIN_PATH,
+                'imageUrl'  => HOLZKATALOG_PLUGIN_PATH. 'assets/images/',
             ],
 
             'ajax' => [
