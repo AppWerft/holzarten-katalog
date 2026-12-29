@@ -23,7 +23,17 @@ console.log(options)
     console.log("Indexiert:", gemeindeRepository.indexed);
     console.log("Gemeinden:", gemeindeRepository.featuresByAGS.size);
     console.log("Ortsname:", gemeindeRepository.getOrtsname("02000000"));
+const gemeinden = gemeindeRepository.getAGByPosition({
+  lat: 53.5511,
+  lng: 9.9937
+});
 
+console.table(
+  gemeinden.map(f => ({
+    AGS: f.properties.AGS,
+    Name: f.properties.GEN
+  }))
+);
     const isAdmin = Number(options.admin) === 1;
 
     // --------------------------------------------------
