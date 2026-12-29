@@ -1747,6 +1747,27 @@ function geomEach(geojson, callback) {
     featureIndex++;
   }
 }
+function geomReduce(geojson, callback, initialValue) {
+  var previousValue = initialValue;
+  geomEach(
+    geojson,
+    function(currentGeometry, featureIndex, featureProperties, featureBBox, featureId2) {
+      if (featureIndex === 0 && initialValue === void 0)
+        previousValue = currentGeometry;
+      else
+        previousValue = callback(
+          // @ts-expect-error: Known type conflict
+          previousValue,
+          currentGeometry,
+          featureIndex,
+          featureProperties,
+          featureBBox,
+          featureId2
+        );
+    }
+  );
+  return previousValue;
+}
 function flattenEach(geojson, callback) {
   geomEach(geojson, function(geometry, featureIndex, properties, bbox3, id) {
     var type = geometry === null ? null : geometry.type;
@@ -3331,7 +3352,68 @@ function compareCoords2(pair1, pair2) {
   return pair1[0] === pair2[0] && pair1[1] === pair2[1];
 }
 var index_default7 = booleanTouches;
+
+// node_modules/@turf/area/dist/esm/index.js
+function area(geojson) {
+  return geomReduce(
+    geojson,
+    (value, geom) => {
+      return value + calculateArea(geom);
+    },
+    0
+  );
+}
+function calculateArea(geom) {
+  let total = 0;
+  let i;
+  switch (geom.type) {
+    case "Polygon":
+      return polygonArea(geom.coordinates);
+    case "MultiPolygon":
+      for (i = 0; i < geom.coordinates.length; i++) {
+        total += polygonArea(geom.coordinates[i]);
+      }
+      return total;
+    case "Point":
+    case "MultiPoint":
+    case "LineString":
+    case "MultiLineString":
+      return 0;
+  }
+  return 0;
+}
+function polygonArea(coords) {
+  let total = 0;
+  if (coords && coords.length > 0) {
+    total += Math.abs(ringArea(coords[0]));
+    for (let i = 1; i < coords.length; i++) {
+      total -= Math.abs(ringArea(coords[i]));
+    }
+  }
+  return total;
+}
+var FACTOR = earthRadius * earthRadius / 2;
+var PI_OVER_180 = Math.PI / 180;
+function ringArea(coords) {
+  const coordsLength = coords.length - 1;
+  if (coordsLength <= 2) return 0;
+  let total = 0;
+  let i = 0;
+  while (i < coordsLength) {
+    const lower = coords[i];
+    const middle = coords[i + 1 === coordsLength ? 0 : i + 1];
+    const upper = coords[i + 2 >= coordsLength ? (i + 2) % coordsLength : i + 2];
+    const lowerX = lower[0] * PI_OVER_180;
+    const middleY = middle[1] * PI_OVER_180;
+    const upperX = upper[0] * PI_OVER_180;
+    total += (upperX - lowerX) * Math.sin(middleY);
+    i++;
+  }
+  return total * FACTOR;
+}
+var index_default8 = area;
 export {
+  index_default8 as area,
   index_default5 as bbox,
   index_default3 as booleanIntersects,
   index_default as booleanPointInPolygon,

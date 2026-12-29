@@ -6,6 +6,7 @@ import polygonToLine from "@turf/polygon-to-line";
 import lineOverlap from "@turf/line-overlap";
 import booleanTouches from "@turf/boolean-touches";
 import bbox from "@turf/bbox";
+import area from "@turf/area";
 export {
   booleanIntersects,
   booleanPointInPolygon,
@@ -14,7 +15,8 @@ export {
   point,
   polygonToLine,
   lineOverlap,
-  bbox 
+  bbox,
+  area
 };
 
 
