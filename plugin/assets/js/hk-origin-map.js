@@ -207,6 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       mapMaske.ready
         .then(() => {
+          return
           console.log("4. MapMaske bereit");
           console.log("GeoJSON-Features:", mapMaske.geojson?.features?.length);
           console.log("Fundort:", mapMaske.latlng);
