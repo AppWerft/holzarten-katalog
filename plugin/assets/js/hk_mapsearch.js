@@ -72,11 +72,11 @@ class MapSearch {
       }
 
       const data = await response.json();
-
+ console.log('ANZAHL=',data)
       if (this.searchController !== controller) return;
 
       this.searchResults.innerHTML = "";
-      console.log('ANZAHL=',data.features)
+     
       data.features.forEach((feature) => {
         const properties = feature.properties;
         const coordinates = feature.geometry.coordinates;
