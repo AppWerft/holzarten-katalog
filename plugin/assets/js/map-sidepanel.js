@@ -219,7 +219,12 @@ export class MapSidePanel {
       },
     );
 
+    // Layer zur Minikarte hinzufügen
+    // Layer zur Minikarte hinzufügen
     this.neighborLayer.addTo(this.neighborMap);
+
+    // Bounds der Gemeinden bestimmen
+    const bounds = this.neighborLayer.getBounds();
 
     console.log(
       "Gezeichnete Gemeinde-Features:",
@@ -229,16 +234,23 @@ export class MapSidePanel {
     requestAnimationFrame(() => {
       this.neighborMap.invalidateSize({ pan: false });
 
-      const bounds = this.neighborLayer.getBounds();
+      requestAnimationFrame(() => {
+        if (bounds.isValid()) {
+          this.neighborMap.fitBounds(bounds, {
+            padding: [15, 15],
+            maxZoom: 10,
+          });
+        }
 
-      console.log("Gemeinde-Bounds:", bounds.toBBoxString());
-
-      if (bounds.isValid()) {
-        this.neighborMap.fitBounds(bounds, {
-          padding: [15, 15],
-          maxZoom: 10,
+        console.log("Minikarte:", {
+          size: this.neighborMap.getSize(),
+          zoom: this.neighborMap.getZoom(),
+          svgPaths: this.neighborMapContainer.querySelectorAll(
+            ".leaflet-overlay-pane path",
+          ).length,
+          bounds: bounds.toBBoxString(),
         });
-      }
+      });
     });
   }
   async getPosition(searchTerm) {
