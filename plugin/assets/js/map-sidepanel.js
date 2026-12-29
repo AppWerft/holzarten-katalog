@@ -221,11 +221,6 @@ export class MapSidePanel {
     // Bounds der Gemeinden bestimmen
     const bounds = this.neighborLayer.getBounds();
 
-    console.log(
-      "Gezeichnete Gemeinde-Features:",
-      this.neighborLayer.getLayers().length,
-    );
-
     requestAnimationFrame(() => {
       this.neighborMap.invalidateSize({ pan: false });
 
@@ -267,6 +262,7 @@ export class MapSidePanel {
         throw new Error(`HTTP-Fehler: ${response.status}`);
       }
       const data = await response.json();
+      console.log(data)
       if (this.searchController !== controller) return;
       this.searchResults.innerHTML = "";
       if (this.onFound) this.onFound(data.features);
