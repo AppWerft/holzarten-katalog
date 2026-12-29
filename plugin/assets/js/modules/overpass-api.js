@@ -88,15 +88,13 @@ export default class OverpassAPI {
     }
 
     const query = `
-    [out:json][timeout:60];
-    (
-      way["landuse"="forest"]${filter};
-      relation["landuse"="forest"]${filter};
-      way["natural"="wood"]${filter};
-      relation["natural"="wood"]${filter};
-    );
-    out geom;
-  `;
+  [out:json][timeout:60];
+  (
+    way["landuse"="forest"]${filter};
+    relation["landuse"="forest"]${filter};
+  );
+  out geom;
+`;
 
     const result = await this.query(query);
     const geojson = osmtogeojson(result);
