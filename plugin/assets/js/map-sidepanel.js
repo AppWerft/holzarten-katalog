@@ -1,6 +1,6 @@
 import * as L from "../es6/leaflet.js";
 import OverpassAPI from "./modules/overpass-api.js";
-import * as turf from "../../vendor/turf.bundle.js";
+//import * as turf from "../../vendor/turf.bundle.js";
 
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
@@ -281,10 +281,14 @@ export class MapSidePanel {
         });
 
         layer.on("click", () => {
-          const center = turf.centerOfMass(feature);
-          const [lng, lat] = center.geometry.coordinates;
+          const bounds = layer.getBounds();
+          const center = bounds.getCenter();
 
-          const latlng = { lat, lng };
+          const latlng = {
+            lat: center.lat,
+            lng: center.lng,
+          };
+
 
           console.log("Waldfläche ausgewählt:", name, latlng);
 
