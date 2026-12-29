@@ -102,7 +102,7 @@ export default class OverpassAPI {
     
     const geojson = osmtogeojson(result);
 
-const MIN_FLAECHE = 10000; // 1 ha
+const MIN_FLAECHE = 30000; // 1 ha
 
 geojson.features = geojson.features.filter(feature =>
   ["Polygon", "MultiPolygon"].includes(feature.geometry?.type) &&
