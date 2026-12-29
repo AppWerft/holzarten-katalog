@@ -222,13 +222,13 @@ document.addEventListener("DOMContentLoaded", () => {
             ? { lat: raw[0], lng: raw[1] }
             : { lat: raw.lat, lng: raw.lng };
 
-          const result = mapMaske.getNachbargemeinden(position);
+          const { zentralgemeinden, nachbarn } = mapMaske.getNachbargemeinden(position);
 
-          console.log("5. Suchergebnis:", result);
-          console.log("Zentralgemeinden:", result.zentralgemeinden);
-          console.log("Nachbarn:", result.nachbarn);
+          
+          console.log("Zentralgemeinden:", zentralgemeinden);
+          console.log("Nachbarn:", nachbarn);
 
-          sidePanelContent.renderNachbargemeinden(result.nachbarn);
+          sidePanelContent.renderNachbargemeinden(zentralgemeinden,nachbarn);
 
           requestAnimationFrame(() => {
             sidePanelContent.neighborMap.invalidateSize();

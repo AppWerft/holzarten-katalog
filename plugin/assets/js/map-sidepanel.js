@@ -292,7 +292,7 @@ export class MapSidePanel {
 
         item.addEventListener("click", (event) => {
           event.stopPropagation();
-          const position = {
+          const latlng = {
             lat: coordinates[1],
             lng: coordinates[0],
           };
@@ -300,11 +300,9 @@ export class MapSidePanel {
           if (this.onSelect) this.onSelect(position);
 
           const { zentralgemeinden, nachbarn } =
-            this.mapMaske.getNachbargemeinden(position);
+            this.mapMaske.getNachbargemeinden(latlng);
 
-          this.renderNachbargemeinden(nachbarn);
-
-          this.renderNachbargemeinden(nachbarn);
+          this.renderNachbargemeinden(zentralgemeinden, nachbarn);
 
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
