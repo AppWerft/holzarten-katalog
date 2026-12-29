@@ -41,8 +41,9 @@ if (!defined('ABSPATH')) {
                     <td>
                         <?php
                         $image_file = $item['image_file'] ?? '';
-                        $image_url = HOLZKATALOG_Storage::image_url(
-                            $image_file
+                        $image_url = wp_parse_url(
+                            HOLZKATALOG_Storage::image_url($image_file),
+                            PHP_URL_PATH
                         );
 
                         $image_path = trailingslashit(
