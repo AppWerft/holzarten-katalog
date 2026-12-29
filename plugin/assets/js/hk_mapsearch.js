@@ -3,7 +3,7 @@ class MapSearch {
     this.container = container;
 
     this.options = {
-      limit: 10,
+      limit: 20,
       lang: "de",
       countrycode: "DE",
       delay: 350,
