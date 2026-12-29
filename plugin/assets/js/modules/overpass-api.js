@@ -1,9 +1,7 @@
 import osmtogeojson from "../../es6/osmtogeojson.js";
 
 export default class OverpassAPI {
-  constructor(
-    endpoint = "https://overpass.private.coffee/api/interpreter"
-  ) {
+  constructor(endpoint = "https://overpass.private.coffee/api/interpreter") {
     this.endpoint = endpoint;
   }
 
@@ -52,12 +50,8 @@ export default class OverpassAPI {
     let filter;
 
     if (radius !== undefined) {
-      const lat = Number(
-        Array.isArray(gebiet) ? gebiet[0] : gebiet?.lat
-      );
-      const lng = Number(
-        Array.isArray(gebiet) ? gebiet[1] : gebiet?.lng
-      );
+      const lat = Number(Array.isArray(gebiet) ? gebiet[0] : gebiet?.lat);
+      const lng = Number(Array.isArray(gebiet) ? gebiet[1] : gebiet?.lng);
 
       if (
         !Number.isFinite(lat) ||
@@ -69,36 +63,38 @@ export default class OverpassAPI {
       }
 
       filter = `(around:${radius},${lat},${lng})`;
-
     } else {
       if (!Array.isArray(gebiet) || gebiet.length < 3) {
         throw new Error("Ungültiges Suchpolygon.");
       }
 
-      const coordinates = gebiet.map(([lat, lng]) => {
-        lat = Number(lat);
-        lng = Number(lng);
+      const coordinates = gebiet
+        .map(([lat, lng]) => {
+          lat = Number(lat);
+          lng = Number(lng);
 
-        if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-          throw new Error("Ungültige Polygonkoordinaten.");
-        }
+          if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+            throw new Error("Ungültige Polygonkoordinaten.");
+          }
 
-        return `${lat} ${lng}`;
-      }).join(" ");
+          return `${lat} ${lng}`;
+        })
+        .join(" ");
 
       filter = `(poly:"${coordinates}")`;
     }
 
     const query = `
-      [out:json][timeout:25];
-      (
-        way["landuse"="forest"]${filter};
-        relation["landuse"="forest"]${filter};
-        way["natural"="wood"]${filter};
-        relation["natural"="wood"]${filter};
-      );
-      out body geom;
-    `;
+        [out:json][timeout:60];
+        (
+          way["landuse"="forest"](around:${radius},${lat},${lng});
+          relation["landuse"="forest"](around:${radius},${lat},${lng});
+
+          way["natural"="wood"](around:${radius},${lat},${lng});
+          relation["natural"="wood"](around:${radius},${lat},${lng});
+        );
+        out geom;
+      `;
 
     const result = await this.query(query);
 
