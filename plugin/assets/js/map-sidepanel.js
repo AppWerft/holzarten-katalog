@@ -296,6 +296,7 @@ export class MapSidePanel {
           console.log("item.addEventListener", coordinates[1]);
           if (this.onSelect) {
             try {
+              console.log(latlng)
               const waelder = await this.overpassapi.getWaldgebiete(latlng,500);
 
               console.log(JSON.stringify(waelder, null, 2));
