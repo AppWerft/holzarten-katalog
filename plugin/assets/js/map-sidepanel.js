@@ -1,6 +1,6 @@
 import * as L from "../es6/leaflet.js";
 import OverpassAPI from "./modules/overpass-api.js";
-//import * as turf from "../../vendor/turf.bundle.js";
+import * as turf from "../../vendor/turf.bundle.js";
 
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
