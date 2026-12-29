@@ -5,7 +5,6 @@ import { MapSidePanel } from "./map-sidepanel.js";
 import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
 import MapMaske from "./map-maske.js";
 import MapSearchResults from "./map-search-results.js";
-import gemeindeRepository from "./modules/gemeinderepository.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   const STANDARDPOSITION = [51.33, 12.42];
