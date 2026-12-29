@@ -182,7 +182,9 @@ document.addEventListener("DOMContentLoaded", () => {
       });
 
       const sidePanelElement = sidePanelContent.render();
-
+console.log("1. SidePanel erzeugt:", sidepanelElement);
+console.log("2. Minikartencontainer:", sidePanelContent.neighborMapContainer);
+console.log("3. Leaflet-Karte:", sidePanelContent.neighborMap);
       const sidePanel = new SidePanel(sidePanelElement, {
         panelPosition: "right",
         hasTabs: false,
