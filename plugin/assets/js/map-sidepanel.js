@@ -1,9 +1,6 @@
 import * as L from "../es6/leaflet.js";
 import OverpassAPI from "./modules/overpass-api.js";
 
-
-
-
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
     Object.assign(this, options);
@@ -299,8 +296,11 @@ export class MapSidePanel {
           console.log("item.addEventListener", coordinates[1]);
           if (this.onSelect) {
             try {
-              console.log(latlng)
-              const waelder = await this.overpassapi.getWaldgebiete(latlng,2500);
+              console.log(latlng);
+              const waelder = await this.overpassapi.getWaldgebiete(latlng, {
+                radius: 3*1000,   // km
+                minarea: 3*10000, // ha
+              });
 
               console.log(JSON.stringify(waelder, null, 2));
 
