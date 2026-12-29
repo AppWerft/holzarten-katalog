@@ -207,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       mapMaske.ready
         .then(() => {
-          return
+          
           console.log("4. MapMaske bereit");
           console.log("GeoJSON-Features:", mapMaske.geojson?.features?.length);
           console.log("Fundort:", mapMaske.latlng);
@@ -229,11 +229,11 @@ document.addEventListener("DOMContentLoaded", () => {
           console.log("Zentralgemeinden:", zentralgemeinden);
           console.log("Nachbarn:", nachbarn);
 
-          sidePanelContent.renderNachbargemeinden(zentralgemeinden,nachbarn);
+       //   sidePanelContent.renderNachbargemeinden(zentralgemeinden,nachbarn);
 
-          requestAnimationFrame(() => {
-            sidePanelContent.neighborMap.invalidateSize();
-          });
+        //  requestAnimationFrame(() => {
+        //    sidePanelContent.neighborMap.invalidateSize();
+        //  });
         })
         .catch((error) => {
           console.error("Initialisierung fehlgeschlagen:", error);
