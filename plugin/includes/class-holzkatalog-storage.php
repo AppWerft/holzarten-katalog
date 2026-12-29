@@ -80,7 +80,7 @@ class HOLZKATALOG_Storage
      */
     public static function download_gemeinden_json()
     {
-        $target = self::directory() . 'data/gemeinden.json.zip';
+        $target = self::directory() . 'data/gemeinden.json';
 
         // Vorhandene Datei nicht überschreiben.
         if (file_exists($target) && filesize($target) > 0) {
@@ -94,7 +94,7 @@ class HOLZKATALOG_Storage
             );
         }
 
-        $url = 'https://github.com/AppWerft/holzarten-katalog/raw/refs/heads/main/gemeinden.json.zip';
+        $url = 'https://github.com/AppWerft/holzarten-katalog/raw/refs/heads/main/gemeinden.json';
 
         $response = wp_remote_get($url, [
             'timeout'     => 60,
