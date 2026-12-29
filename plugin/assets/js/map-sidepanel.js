@@ -302,7 +302,7 @@ export class MapSidePanel {
                 minarea: 50*10000, // ha
               });
 
-              console.log(JSON.stringify(waelder, null, 2));
+              //console.log(JSON.stringify(waelder, null, 2));
 
               this.onSelect(latlng, waelder);
             } catch (error) {
