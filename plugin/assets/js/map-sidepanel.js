@@ -15,7 +15,7 @@ export class MapSidePanel {
     const { mapContainer, hasPosition } = this;
 
     const sidepanel = document.createElement("div");
-   
+
     sidepanel.id = "sidepanel";
     sidepanel.className = "sidepanel sidepanel-right closed";
 
@@ -83,7 +83,6 @@ export class MapSidePanel {
     this.neighborMapContainer.id = "hk-neighbor-map";
     this.neighborMapContainer.className = "hk-neighbor-map";
     this.neighborMapContainer.style = "width:100%";
-    
 
     searchContainer.appendChild(this.neighborMapContainer);
     this.neighborMap = L.map(this.neighborMapContainer, {
@@ -142,36 +141,39 @@ export class MapSidePanel {
       this.searchResults.innerHTML = "";
     });
   }
-  renderNachbargemeinden(nachbarn) {
-    const basisGemeinden = this.mapMaske.basisGemeinden || [];
-    if (!basisGemeinden.length) {
-      this.neighborLayer?.remove();
-      this.neighborLayer = null;
-      console.warn("Keine Ausgangsgemeinde vorhanden");
+  renderNachbargemeinden(zentralgemeinden, nachbarn = []) {
+    console.log("Minikarte:", {
+      zentralgemeinden: zentralgemeinden?.length,
+      nachbarn: nachbarn?.length,
+      mapSize: this.neighborMap.getSize(),
+      container: this.neighborMapContainer.getBoundingClientRect(),
+    });
+
+    if (!zentralgemeinden?.length) {
+      console.warn("Keine Zentralgemeinde");
       return;
     }
 
-    // Alten Layer entfernen
     this.neighborLayer?.remove();
 
-    // Features zusammenführen und Duplikate vermeiden
+    const basisIds = new Set(
+      zentralgemeinden.map((f) => String(f.properties.AGS)),
+    );
+
     const features = [
       ...new Map(
-        [...basisGemeinden, ...nachbarn].map((feature) => [
+        [...zentralgemeinden, ...nachbarn].map((feature) => [
           String(feature.properties.AGS),
           feature,
         ]),
       ).values(),
     ];
 
-    const basisIds = new Set(
-      basisGemeinden.map((f) => String(f.properties.AGS)),
-    );
-
     const getStyle = (feature) => {
       const ags = String(feature.properties.AGS);
       const isBase = basisIds.has(ags);
-      const selected = this.mapMaske.ausgewaehlteNachbarn.has(ags);
+
+      const selected = this.mapMaske.ausgewaehlteNachbarn?.has(ags) ?? false;
 
       return {
         color: isBase ? "#287A4C" : "#547B9B",
@@ -192,7 +194,7 @@ export class MapSidePanel {
 
         onEachFeature: (feature, layer) => {
           layer.bindTooltip(feature.properties.GEN ?? "", {
-            permanent: false,
+            permanent: true,
             direction: "center",
             className: "hk-neighbor-map-label",
           });
@@ -200,33 +202,40 @@ export class MapSidePanel {
           layer.on("click", () => {
             const ags = String(feature.properties.AGS);
 
-            // Ausgangsgemeinde nicht auswählbar
             if (basisIds.has(ags)) return;
 
             const selected = !this.mapMaske.ausgewaehlteNachbarn.has(ags);
 
             this.mapMaske.setNachbarAuswahl(feature, selected);
 
-            // Farben aktualisieren
             this.neighborLayer.eachLayer((item) => {
               item.setStyle(getStyle(item.feature));
             });
           });
         },
       },
-    ).addTo(this.neighborMap);
+    );
 
-    const bounds = this.neighborLayer.getBounds();
+    this.neighborLayer.addTo(this.neighborMap);
 
-    if (bounds.isValid()) {
-      this.neighborMap.fitBounds(bounds, {
-        padding: [0,0],
-        maxZoom: 14,
-      });
-    }
+    console.log(
+      "Gezeichnete Gemeinde-Features:",
+      this.neighborLayer.getLayers().length,
+    );
 
     requestAnimationFrame(() => {
-      this.neighborMap.invalidateSize();
+      this.neighborMap.invalidateSize({ pan: false });
+
+      const bounds = this.neighborLayer.getBounds();
+
+      console.log("Gemeinde-Bounds:", bounds.toBBoxString());
+
+      if (bounds.isValid()) {
+        this.neighborMap.fitBounds(bounds, {
+          padding: [15, 15],
+          maxZoom: 10,
+        });
+      }
     });
   }
   async getPosition(searchTerm) {
@@ -284,20 +293,17 @@ export class MapSidePanel {
         item.addEventListener("click", (event) => {
           event.stopPropagation();
           const position = {
-            
             lat: coordinates[1],
             lng: coordinates[0],
           };
-          console.log('item.addEventListener',coordinates[1]);
+          console.log("item.addEventListener", coordinates[1]);
           if (this.onSelect) this.onSelect(position);
 
           const { zentralgemeinden, nachbarn } =
             this.mapMaske.getNachbargemeinden(position);
 
           this.renderNachbargemeinden(nachbarn);
-         
 
-         
           this.renderNachbargemeinden(nachbarn);
 
           this.searchInput.value = name;
