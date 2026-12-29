@@ -98,6 +98,16 @@ export default class OverpassAPI {
 
     const result = await this.query(query);
 
-    return osmtogeojson(result);
+    
+    const geojson = osmtogeojson(result);
+
+const MIN_FLAECHE = 10000; // 1 ha
+
+geojson.features = geojson.features.filter(feature =>
+  ["Polygon", "MultiPolygon"].includes(feature.geometry?.type) &&
+  turf.area(feature) >= MIN_FLAECHE
+);
+
+return geojson;
   }
 }
