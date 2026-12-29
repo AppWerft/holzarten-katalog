@@ -207,23 +207,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
       mapMaske.ready
         .then(() => {
+          console.log("4. MapMaske bereit");
+          console.log("GeoJSON-Features:", mapMaske.geojson?.features?.length);
+          console.log("Fundort:", mapMaske.latlng);
+
           const raw = mapMaske.latlng;
-          if (!raw) return;
-          // MapMaske verwendet hier [lat, lng]
+
+          if (!raw) {
+            console.warn("Kein gespeicherter Fundort");
+            return;
+          }
+
           const position = Array.isArray(raw)
             ? { lat: raw[0], lng: raw[1] }
-            : raw;
-          const { nachbarn } = mapMaske.getNachbargemeinden(position);
-          sidePanelContent.renderNachbargemeinden(nachbarn);
+            : { lat: raw.lat, lng: raw.lng };
+
+          const result = mapMaske.getNachbargemeinden(position);
+
+          console.log("5. Suchergebnis:", result);
+          console.log("Zentralgemeinden:", result.zentralgemeinden);
+          console.log("Nachbarn:", result.nachbarn);
+
+          sidePanelContent.renderNachbargemeinden(result.nachbarn);
+
           requestAnimationFrame(() => {
             sidePanelContent.neighborMap.invalidateSize();
           });
         })
         .catch((error) => {
-          console.error(
-            "Initialisierung der Gemeindekarte fehlgeschlagen:",
-            error,
-          );
+          console.error("Initialisierung fehlgeschlagen:", error);
         });
 
       // --------------------------------------------------
