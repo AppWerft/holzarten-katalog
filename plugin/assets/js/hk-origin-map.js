@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
 console.log(options)
     //// REPOTEST 
-    await gemeindeRepository.init(options.endpunkt);
+    await gemeindeRepository.init(options.geojsonendpunkt);
     console.log("Geladen:", gemeindeRepository.loaded);
     console.log("Indexiert:", gemeindeRepository.indexed);
     console.log("Gemeinden:", gemeindeRepository.featuresByAGS.size);
