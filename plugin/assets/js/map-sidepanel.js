@@ -65,15 +65,6 @@ export class MapSidePanel {
     this.searchInput.autocomplete = "off";
     searchContainer.appendChild(this.searchInput);
 
-    // Löschen-Button
-    this.clearButton = document.createElement("button");
-    this.clearButton.innerHTML = "Fundort löschen";
-    this.clearButton.type = "button";
-    this.clearButton.className = "submit";
-    this.clearButton.title = "Geoposition löschen";
-    this.clearButton.hidden = !hasPosition;
-    //searchContainer.appendChild(this.clearButton);
-
     // Suchergebnisse
     this.searchResults = document.createElement("div");
     this.searchResults.id = "hk-origin-search-results";
@@ -126,9 +117,6 @@ export class MapSidePanel {
       { passive: true },
     );
 
-    // Ereignisse
-    this.clearButton.addEventListener("click", () => this.onClear());
-
     this.searchInput.addEventListener("input", () => {
       const searchTerm = this.searchInput.value.trim();
 
@@ -147,6 +135,7 @@ export class MapSidePanel {
       this.searchResults.innerHTML = "";
     });
   }
+
   renderNachbargemeinden(zentralgemeinden, nachbarn = []) {
     if (!zentralgemeinden?.length) {
       console.warn("Keine Zentralgemeinde");
@@ -234,6 +223,62 @@ export class MapSidePanel {
       });
     });
   }
+  renderWaldgebiete(waelder) {
+    this.waldLayer?.remove();
+
+    if (!waelder?.features?.length) {
+      return;
+    }
+
+    this.waldLayer = L.geoJSON(waelder, {
+      style: {
+        color: "#267A38",
+        weight: 1.5,
+        fillColor: "#55A85B",
+        fillOpacity: 0.4,
+      },
+
+      onEachFeature: (feature, layer) => {
+        const name =
+          feature.properties?.name ||
+          feature.properties?.official_name ||
+          "Unbenannter Wald";
+
+        layer.bindTooltip(name, {
+          sticky: true,
+          direction: "auto",
+        });
+
+        layer.on("click", () => {
+          const center = turf.centerOfMass(feature);
+          const [lng, lat] = center.geometry.coordinates;
+
+          const latlng = { lat, lng };
+
+          console.log("Waldfläche ausgewählt:", name, latlng);
+
+          this.onSelect?.(latlng);
+        });
+      },
+    });
+
+    this.waldLayer.addTo(this.forestMap);
+
+    const bounds = this.waldLayer.getBounds();
+
+    requestAnimationFrame(() => {
+      this.forestMap.invalidateSize({ pan: false });
+
+      requestAnimationFrame(() => {
+        if (bounds.isValid()) {
+          this.forestMap.fitBounds(bounds, {
+            padding: [15, 15],
+            maxZoom: 13,
+          });
+        }
+      });
+    });
+  }
   async getPosition(searchTerm) {
     this.searchController?.abort();
     const controller = new AbortController();
@@ -294,23 +339,20 @@ export class MapSidePanel {
             lng: coordinates[0],
           };
           console.log("item.addEventListener", coordinates[1]);
-          if (this.onSelect) {
-            try {
-              console.log(latlng);
-              const waelder = await this.overpassapi.getWaldgebiete(latlng, {
-                radius: 5*1000,   // km
-                minarea: 5*10000, // ha
-              });
+          try {
+            const waelder = await this.overpassapi.getWaldgebiete(latlng, {
+              radius: 5 * 1000,
+              minarea: 5 * 10000,
+            });
 
-              console.log(JSON.stringify(waelder, null, 2));
-
-              this.onSelect(latlng, waelder);
-            } catch (error) {
-              console.error("Waldsuche fehlgeschlagen:", error);
-              this.onSelect(latlng, null);
-            }
-            this.onSelect(latlng);
+            this.renderWaldgebiete(waelder);
+          } catch (error) {
+            console.error("Waldsuche fehlgeschlagen:", error);
+            this.renderWaldgebiete(null);
           }
+
+          // Ursprüngliche Photon-Position zunächst übernehmen
+          this.onSelect?.(latlng);
           const { zentralgemeinden, nachbarn } =
             this.mapMaske.getNachbargemeinden(latlng);
 
