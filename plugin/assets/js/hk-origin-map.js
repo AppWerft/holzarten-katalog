@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
       touchZoom: allowZoom,
       boxZoom: allowZoom,
       keyboard: allowZoom,
-      dragging: allowPan,
+      dragging: true,
       zoomControl: allowZoom,
     }).setView([lat, lng], initialZoom);
 
