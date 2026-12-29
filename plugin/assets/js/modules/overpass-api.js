@@ -87,17 +87,18 @@ export default class OverpassAPI {
     }
 
     const query = `
-        [out:json][timeout:60];
-        (
-          way["landuse"="forest"](around:${radius},${lat},${lng});
-          relation["landuse"="forest"](around:${radius},${lat},${lng});
+  [out:json][timeout:60];
+  (
+    way["landuse"="forest"]${filter};
+    relation["landuse"="forest"]${filter};
 
-          way["natural"="wood"](around:${radius},${lat},${lng});
-          relation["natural"="wood"](around:${radius},${lat},${lng});
-        );
-        out geom;
-      `;
-      console.log(query)
+    way["natural"="wood"]${filter};
+    relation["natural"="wood"]${filter};
+  );
+  out geom;
+`;
+
+console.log(query);
 
     const result = await this.query(query);
 
