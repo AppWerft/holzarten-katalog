@@ -145,12 +145,7 @@ export class MapSidePanel {
     });
   }
   renderNachbargemeinden(zentralgemeinden, nachbarn = []) {
-    console.log("Minikarte:", {
-      zentralgemeinden: zentralgemeinden?.length,
-      nachbarn: nachbarn?.length,
-      mapSize: this.neighborMap.getSize(),
-      container: this.neighborMapContainer.getBoundingClientRect(),
-    });
+    
 
     if (!zentralgemeinden?.length) {
       console.warn("Keine Zentralgemeinde");
@@ -219,7 +214,7 @@ export class MapSidePanel {
       },
     );
 
-    // Layer zur Minikarte hinzufügen
+   
     // Layer zur Minikarte hinzufügen
     this.neighborLayer.addTo(this.neighborMap);
 
@@ -241,15 +236,6 @@ export class MapSidePanel {
             maxZoom: 10,
           });
         }
-
-        console.log("Minikarte:", {
-          size: this.neighborMap.getSize(),
-          zoom: this.neighborMap.getZoom(),
-          svgPaths: this.neighborMapContainer.querySelectorAll(
-            ".leaflet-overlay-pane path",
-          ).length,
-          bounds: bounds.toBBoxString(),
-        });
       });
     });
   }
