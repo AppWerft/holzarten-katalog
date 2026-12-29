@@ -69,7 +69,7 @@ export class MapSidePanel {
     this.clearButton.className = "submit";
     this.clearButton.title = "Geoposition löschen";
     this.clearButton.hidden = !hasPosition;
-    searchContainer.appendChild(this.clearButton);
+    //searchContainer.appendChild(this.clearButton);
 
     // Suchergebnisse
     this.searchResults = document.createElement("div");
