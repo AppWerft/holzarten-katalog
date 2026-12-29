@@ -16,8 +16,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   async function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-
-    //// REPOTEST
+console.log(options)
+    //// REPOTEST 
     await gemeindeRepository.init(options.endpunkt);
     console.log("Geladen:", gemeindeRepository.loaded);
     console.log("Indexiert:", gemeindeRepository.indexed);
