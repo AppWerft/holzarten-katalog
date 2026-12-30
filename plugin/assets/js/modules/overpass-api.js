@@ -39,30 +39,39 @@ export default class OverpassAPI {
   }
 
   mergePolygonesAndGetFilter(polygons) {
-    const buffered = polygons.map((feature) => {
-      const geometry = feature.geometry;
+  const buffered = polygons.map((feature) => {
+    const geometry = feature.geometry;
 
-      if (!geometry || !["Polygon", "MultiPolygon"].includes(geometry.type)) {
-        throw new Error("Ungültige Gemeindegeometrie.");
-      }
-
-      return turf.buffer(feature, 0.01, {
-        units: "kilometers",
-      });
-    });
-
-    const merged = turf.union(turf.featureCollection(buffered));
-
-    if (!merged) {
-      throw new Error("Gemeindepolygone konnten nicht vereinigt werden.");
+    if (!geometry || !["Polygon", "MultiPolygon"].includes(geometry.type)) {
+      throw new Error("Ungültige Gemeindegeometrie.");
     }
 
-    const ring = merged.geometry.coordinates[0];
+    return turf.buffer(feature, 0.01, {
+      units: "kilometers",
+    });
+  });
 
-    const coordinates = ring.map(([lng, lat]) => `${lat} ${lng}`).join(" ");
+  const merged = turf.union(turf.featureCollection(buffered));
 
-    return `(poly:"${coordinates}")`;
+  if (!merged) {
+    throw new Error("Gemeindepolygone konnten nicht vereinigt werden.");
   }
+
+  // Geometrie vereinfachen
+  const simplified = turf.simplify(merged, {
+    tolerance: 0.0002, // 2 grad = 15–22m
+    highQuality: false,
+  });
+
+  // Außenring extrahieren
+  const ring = simplified.geometry.coordinates[0];
+
+  const coordinates = ring
+    .map(([lng, lat]) => `${lat} ${lng}`)
+    .join(" ");
+
+  return `(poly:"${coordinates}")`;
+}
 
   /**
    * Waldgebiete suchen.
