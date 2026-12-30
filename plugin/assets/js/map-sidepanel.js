@@ -126,7 +126,7 @@ L.tileLayer.provider("BaseMapDE.Grey",{
       "<h3>Waldflächenauswahl</h3><p>Durch Klick auf die Waldfläche kann der genaue Fundort angegeben werden.</p>";
     searchContainer.appendChild(this.forestMapDescrContainer);
     Object.assign(this.forestMapContainer.style, {
-      width: "110%",
+      width: "105%",
       height: "300px",
       minHeight: "260px",
       marginTop: "1px",
@@ -134,7 +134,7 @@ L.tileLayer.provider("BaseMapDE.Grey",{
       position: "relative",
     });
     Object.assign(this.forestMapContainer.style, {
-      width: "110%",
+      width: "105%",
       height: "300px",
       minHeight: "260px",
       marginTop: "1px",
