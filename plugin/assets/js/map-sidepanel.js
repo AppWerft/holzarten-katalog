@@ -90,7 +90,7 @@ export class MapSidePanel {
     searchContainer.appendChild(this.neighborMapContainer);
 
     Object.assign(this.neighborMapContainer.style, {
-      width: "110%",
+      width: "11  0%",
       height: "260px",
       minHeight: "260px",
       marginTop: "15px",
@@ -108,7 +108,7 @@ export class MapSidePanel {
       keyboard: false,
       touchZoom: false,
     });
-
+L.tileLayer.provider("BaseMapDE.Grey").addTo(this.neighborMap);
     // --------------------------------------------------
     // Minikarte für Waldflächen
     // --------------------------------------------------
