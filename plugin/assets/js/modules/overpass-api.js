@@ -38,9 +38,10 @@ export default class OverpassAPI {
     throw lastError;
   }
 
+  
   mergePolygonesAndGetFilter(polygons) {
-    const coordinates = polygons
-      .map(([lat, lng]) => {
+    const buffered = polygons.map((coords) => {
+      const ring = coords.map(([lat, lng]) => {
         lat = Number(lat);
         lng = Number(lng);
 
@@ -48,10 +49,28 @@ export default class OverpassAPI {
           throw new Error("Ungültige Polygonkoordinaten.");
         }
 
-        return `${lat} ${lng}`;
-      })
-      .join(" ");
-      return `(poly:"${coordinates}")`;
+        return [lng, lat];
+      });
+
+      // Ring schließen
+      if (ring[0][0] !== ring.at(-1)[0] || ring[0][1] !== ring.at(-1)[1]) {
+        ring.push([...ring[0]]);
+      }
+
+      return turf.buffer(turf.polygon([ring]), 0.01, { units: "kilometers" });
+    });
+
+    const merged = union(featureCollection(buffered));
+
+    if (!merged) {
+      throw new Error("Gemeindepolygone konnten nicht vereinigt werden.");
+    }
+
+    const ring = merged.geometry.coordinates[0];
+
+    const coordinates = ring.map(([lng, lat]) => `${lat} ${lng}`).join(" ");
+
+    return `(poly:"${coordinates}")`;
   }
 
   /**
@@ -61,6 +80,7 @@ export default class OverpassAPI {
    * Variante 2: getWaldgebiete(polygons)
    */
   async getWaldgebiete(gebiet, options = {}) {
+    console.log(gebiet);
     const { radius = 500, minarea = 10000 } = options;
 
     let filter;
@@ -82,8 +102,6 @@ export default class OverpassAPI {
       ) {
         throw new Error("Ungültige Koordinaten oder Suchradius.");
       }
-
-      
     } else {
       // Polygonabfrage:
       if (!Array.isArray(gebiet) || gebiet.length < 3) {
@@ -91,8 +109,6 @@ export default class OverpassAPI {
       }
 
       filter = this.mergePolygonesAndGetFilter(gebiet);
-
-      
     }
 
     const query = `
