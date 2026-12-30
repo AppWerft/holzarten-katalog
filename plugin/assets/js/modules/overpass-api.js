@@ -1,7 +1,6 @@
 import osmtogeojson from "../../es6/osmtogeojson.js";
 import * as turf from "../../es6/turf.js";
 
- 
 const OVERPASS_ENDPOINTS = [
   "https://overpass.private.coffee/api/interpreter",
   "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
@@ -26,7 +25,10 @@ export default class OverpassAPI {
         });
 
         if (!response.ok) {
-          throw new Error(`HTTP ${response.status} bei ${endpoint}`);
+          const details = await response.text();
+          throw new Error(
+            `HTTP ${response.status} bei ${endpoint}\n${details}`,
+          );
         }
 
         return await response.json();
@@ -40,39 +42,37 @@ export default class OverpassAPI {
   }
 
   mergePolygonesAndGetFilter(polygons) {
-  const buffered = polygons.map((feature) => {
-    const geometry = feature.geometry;
+    const buffered = polygons.map((feature) => {
+      const geometry = feature.geometry;
 
-    if (!geometry || !["Polygon", "MultiPolygon"].includes(geometry.type)) {
-      throw new Error("Ungültige Gemeindegeometrie.");
+      if (!geometry || !["Polygon", "MultiPolygon"].includes(geometry.type)) {
+        throw new Error("Ungültige Gemeindegeometrie.");
+      }
+
+      return turf.buffer(feature, 0.01, {
+        units: "kilometers",
+      });
+    });
+
+    const merged = turf.union(turf.featureCollection(buffered));
+
+    if (!merged) {
+      throw new Error("Gemeindepolygone konnten nicht vereinigt werden.");
     }
 
-    return turf.buffer(feature, 0.01, {
-      units: "kilometers",
+    // Geometrie vereinfachen
+    const simplified = turf.simplify(merged, {
+      tolerance: 0.0002, // 2 grad = 15–22m
+      highQuality: false,
     });
-  });
 
-  const merged = turf.union(turf.featureCollection(buffered));
+    // Außenring extrahieren
+    const ring = simplified.geometry.coordinates[0];
 
-  if (!merged) {
-    throw new Error("Gemeindepolygone konnten nicht vereinigt werden.");
+    const coordinates = ring.map(([lng, lat]) => `${lat} ${lng}`).join(" ");
+
+    return `(poly:"${coordinates}")`;
   }
-
-  // Geometrie vereinfachen
-  const simplified = turf.simplify(merged, {
-    tolerance: 0.0002, // 2 grad = 15–22m
-    highQuality: false,
-  });
-
-  // Außenring extrahieren
-  const ring = simplified.geometry.coordinates[0];
-
-  const coordinates = ring
-    .map(([lng, lat]) => `${lat} ${lng}`)
-    .join(" ");
-
-  return `(poly:"${coordinates}")`;
-}
 
   /**
    * Waldgebiete suchen.
