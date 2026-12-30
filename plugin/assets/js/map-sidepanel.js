@@ -124,7 +124,7 @@ export class MapSidePanel {
       "<h3>Waldflächenauswahl</h3><p>Durch Klick auf die Waldfläche kann der genaue Fundort angegeben werden.</p>";
     searchContainer.appendChild(this.forestMapDescrContainer);
     Object.assign(this.forestMapContainer.style, {
-      width: "110%",
+      width: "210%",
       height: "300px",
       minHeight: "260px",
       marginTop: "1px",
