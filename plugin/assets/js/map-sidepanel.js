@@ -152,7 +152,7 @@ L.tileLayer.provider("BaseMapDE.Grey").addTo(this.neighborMap);
       keyboard: false,
       touchZoom: false,
     });
-
+L.tileLayer.provider("BaseMapDE.Grey").addTo(this.forestMap);
     // Klicks und Scrollen nicht an übergeordnete Elemente weitergeben
     searchContainer.addEventListener("click", (event) => {
       event.stopPropagation();
