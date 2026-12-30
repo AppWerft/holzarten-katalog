@@ -109,7 +109,8 @@ export class MapSidePanel {
       keyboard: false,
       touchZoom: false,
     });
-    L.tileLayer.provider('Stadia_StamenTonerLite').addTo(map);
+    console.log(L.tileLayer.provider)
+    //L.tileLayer.provider('Stadia_StamenTonerLite').addTo(map);
 
     // --------------------------------------------------
     // Minikarte für Waldflächen
