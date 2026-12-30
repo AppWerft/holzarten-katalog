@@ -15167,8 +15167,10 @@ export {
   index_default7 as booleanTouches,
   index_default10 as buffer,
   index_default4 as circle,
+  featureCollection,
   index_default6 as lineOverlap,
   point,
+  polygon,
   index_default2 as polygonToLine,
   index_default9 as union
 };
