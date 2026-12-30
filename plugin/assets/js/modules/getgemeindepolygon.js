@@ -1,4 +1,4 @@
-import * as turf from "../../vendor/turf.bundle.js";
+import * as turf from "../../es6/turf.js";
 
 export default function getGemeindePolygon(features, latlng) {
 
