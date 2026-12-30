@@ -417,7 +417,7 @@ L.tileLayer.provider("BaseMapDE.Grey",{
           // 4. Waldsuche unabhängig im Hintergrund starten
           this.overpassapi
             .getWaldgebiete(latlng, {
-              radius: 5 * 1000,
+              radius: 15 * 1000,
               minarea: 5 * 10000,
             })
             .then((waelder) => {
