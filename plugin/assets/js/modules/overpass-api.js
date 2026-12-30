@@ -99,9 +99,10 @@ export default class OverpassAPI {
    */
   async getWaldgebiete(gebiet, options = {}) {
     console.log(gebiet);
+
     const { radius = 500, minarea = 10000 } = options;
 
-    let filter;
+    let filters;
 
     if (
       gebiet &&
@@ -120,42 +121,61 @@ export default class OverpassAPI {
       ) {
         throw new Error("Ungültige Koordinaten oder Suchradius.");
       }
+
+      // Suchkreis erzeugen
+      const circle = turf.circle([lng, lat], radius / 1000, {
+        steps: 32,
+        units: "kilometers",
+      });
+
+      filters = this.mergePolygonesAndGetFilter([circle]);
     } else {
-      // Polygonabfrage:
-      if (!Array.isArray(gebiet) || gebiet.length < 3) {
+      // Array von GeoJSON-Features
+      if (!Array.isArray(gebiet) || !gebiet.length) {
         throw new Error("Ungültiges Suchpolygon.");
       }
 
-      filter = this.mergePolygonesAndGetFilter(gebiet);
+      filters = this.mergePolygonesAndGetFilter(gebiet);
     }
+
+    const tags = [
+      'way["landuse"="forest"]',
+      'relation["landuse"="forest"]',
+      'way["natural"="wood"]',
+      'relation["natural"="wood"]',
+    ];
+
+    // Für jedes Teilpolygon eine eigene Abfrage erzeugen
+    const queries = filters.flatMap((filter) =>
+      tags.map((tag) => `${tag}${filter};`),
+    );
 
     const query = `
     [out:json][timeout:60];
     (
-      way["landuse"="forest"]${filter};
-      relation["landuse"="forest"]${filter};
-      way["natural"="wood"]${filter};
-      relation["natural"="wood"]${filter};
+      ${queries.join("\n")}
     );
     out geom;
   `;
 
-console.log("OVERPASS QUERY:\n" + query);
-  const result = await this.query(query);
+    console.log("OVERPASS QUERY:\n" + query);
+
+    const result = await this.query(query);
     const geojson = osmtogeojson(result);
-    console.log(
-      "alle Wälder im Radius " + radius / 1000 + "km",
-      geojson.features.length,
-    );
+
+    console.log("Wälder vor Flächenfilter:", geojson.features.length);
+
     geojson.features = geojson.features.filter(
       (feature) =>
         ["Polygon", "MultiPolygon"].includes(feature.geometry?.type) &&
         turf.area(feature) >= minarea,
     );
+
     console.log(
-      "alle Wälder > " + minarea / 10000 + "ha",
+      "Wälder über " + minarea / 10000 + " ha:",
       geojson.features.length,
     );
+
     return geojson;
   }
 }
