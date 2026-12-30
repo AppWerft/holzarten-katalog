@@ -108,7 +108,9 @@ export class MapSidePanel {
       keyboard: false,
       touchZoom: false,
     });
-L.tileLayer.provider("BaseMapDE.Grey").addTo(this.neighborMap);
+L.tileLayer.provider("BaseMapDE.Grey",{
+  opacity: 0.6
+}).addTo(this.neighborMap);
     // --------------------------------------------------
     // Minikarte für Waldflächen
     // --------------------------------------------------
@@ -153,7 +155,7 @@ L.tileLayer.provider("BaseMapDE.Grey").addTo(this.neighborMap);
       touchZoom: false,
     });
 L.tileLayer.provider("BaseMapDE.Grey",{
-  opacity: 0.6
+  opacity: 0.5
 }).addTo(this.forestMap);
     // Klicks und Scrollen nicht an übergeordnete Elemente weitergeben
     searchContainer.addEventListener("click", (event) => {
