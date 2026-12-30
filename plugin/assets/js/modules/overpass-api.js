@@ -26,6 +26,14 @@ export default class OverpassAPI {
 
         if (!response.ok) {
           const details = await response.text();
+
+          console.error("Overpass-Antwort:", {
+            endpoint,
+            status: response.status,
+            details,
+            query,
+          });
+
           throw new Error(
             `HTTP ${response.status} bei ${endpoint}\n${details}`,
           );
