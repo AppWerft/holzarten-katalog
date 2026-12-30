@@ -1,5 +1,3 @@
-
-
 import * as L from "../es6/leaflet.js";
 import gemeindeRepository from "./modules/gemeinderepository.js";
 
@@ -66,9 +64,7 @@ class MapMaske {
   }
 
   getAGByPosition(latlng = this.latlng) {
-    return gemeindeRepository.getAGByPosition(
-      this.normalizeLatLng(latlng)
-    );
+    return gemeindeRepository.getAGByPosition(this.normalizeLatLng(latlng));
   }
 
   // --------------------------------------------------
@@ -118,12 +114,13 @@ class MapMaske {
   // --------------------------------------------------
 
   getMaskFeatures() {
-    return [
-      ...this.basisGemeinden,
-      ...this.ausgewaehlteNachbarn.values(),
-    ];
+    return [...this.basisGemeinden, ...this.ausgewaehlteNachbarn.values()];
   }
-
+  getSelectedAGS() {
+    return this.getMaskFeatures().map((feature) =>
+      String(feature.properties.AGS),
+    );
+  }
   setNachbarAuswahl(feature, selected) {
     const ags = String(feature.properties.AGS);
 
@@ -134,6 +131,11 @@ class MapMaske {
     }
 
     this.maskFeatures = this.getMaskFeatures();
+    const field = document.getElementById("_hk_origin_ags");
+
+    if (field) {
+      field.value = JSON.stringify(this.getSelectedAGS());
+    }
     this.renderMask(this.maskFeatures);
   }
 
@@ -154,9 +156,7 @@ class MapMaske {
     const bounds = L.latLngBounds([]);
 
     const features =
-      geojson.type === "FeatureCollection"
-        ? geojson.features
-        : [geojson];
+      geojson.type === "FeatureCollection" ? geojson.features : [geojson];
 
     features.forEach(({ geometry }) => {
       if (!geometry) return;
@@ -169,7 +169,6 @@ class MapMaske {
             bounds.extend([lat, lng]);
           });
         });
-
       } else if (geometry.type === "MultiPolygon") {
         geometry.coordinates.forEach((polygon) => {
           holes.push(...polygon);
@@ -194,12 +193,12 @@ class MapMaske {
 
     const width = L.CRS.EPSG3857.distance(
       L.latLng(sw.lat, sw.lng),
-      L.latLng(sw.lat, ne.lng)
+      L.latLng(sw.lat, ne.lng),
     );
 
     const height = L.CRS.EPSG3857.distance(
       L.latLng(sw.lat, sw.lng),
-      L.latLng(ne.lat, sw.lng)
+      L.latLng(ne.lat, sw.lng),
     );
 
     const ratio = height > 0 ? width / height : 1;
@@ -234,11 +233,7 @@ class MapMaske {
   // --------------------------------------------------
 
   render() {
-    if (
-      !this.visible ||
-      !gemeindeRepository.loaded ||
-      !this.latlng
-    ) {
+    if (!this.visible || !gemeindeRepository.loaded || !this.latlng) {
       return;
     }
 
@@ -299,10 +294,7 @@ class MapMaske {
     const minHeight = 350;
     const maxHeight = 900;
 
-    const height = Math.max(
-      minHeight,
-      Math.min(width / ratio, maxHeight)
-    );
+    const height = Math.max(minHeight, Math.min(width / ratio, maxHeight));
 
     container.style.height = `${height}px`;
 
@@ -320,7 +312,7 @@ class MapMaske {
       {
         padding: [0, 0],
         maxZoom: 18,
-      }
+      },
     );
 
     container.style.visibility = "visible";
