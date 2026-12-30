@@ -139,9 +139,9 @@ export default class OverpassAPI {
     );
     out geom;
   `;
-    console.log("Overpass-Filterlänge:", filter.length);
-    console.log("Overpass-Filter:", filter);
-    const result = await this.query(query);
+
+console.log("OVERPASS QUERY:\n" + query);
+  const result = await this.query(query);
     const geojson = osmtogeojson(result);
     console.log(
       "alle Wälder im Radius " + radius / 1000 + "km",
