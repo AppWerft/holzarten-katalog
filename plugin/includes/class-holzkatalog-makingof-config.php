@@ -100,8 +100,7 @@ class HOLZKATALOG_MakingOf_Config
                     true
                 ) ? $options['vertical'] : 'center',
             ];
-            error_log('POSTajax=' . $option_name);
-            error_log(print_r($options,true));
+            error_log('SAVE '. $option_name.print_r($options,true));
             update_option($option_name, $options);
             update_option(HOLZKATALOG_OPTIONS::WATERMARK, $options);
                  error_log(print_r(get_option($option_name),true));
