@@ -38,26 +38,17 @@ export default class OverpassAPI {
     throw lastError;
   }
 
-  
   mergePolygonesAndGetFilter(polygons) {
-    const buffered = polygons.map((coords) => {
-      const ring = coords.map(([lat, lng]) => {
-        lat = Number(lat);
-        lng = Number(lng);
+    const buffered = polygons.map((feature) => {
+      const geometry = feature.geometry;
 
-        if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-          throw new Error("Ungültige Polygonkoordinaten.");
-        }
-
-        return [lng, lat];
-      });
-
-      // Ring schließen
-      if (ring[0][0] !== ring.at(-1)[0] || ring[0][1] !== ring.at(-1)[1]) {
-        ring.push([...ring[0]]);
+      if (!geometry || !["Polygon", "MultiPolygon"].includes(geometry.type)) {
+        throw new Error("Ungültige Gemeindegeometrie.");
       }
 
-      return turf.buffer(turf.polygon([ring]), 0.01, { units: "kilometers" });
+      return turf.buffer(feature, 0.01, {
+        units: "kilometers",
+      });
     });
 
     const merged = union(featureCollection(buffered));
