@@ -1,11 +1,12 @@
 import osmtogeojson from "../../es6/osmtogeojson.js";
 import * as turf from "../../es6/turf.js";
 
+ 
 const OVERPASS_ENDPOINTS = [
-  "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
+  "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "https://overpass-api.de/api/interpreter",
 ];
-
 export default class OverpassAPI {
   constructor(endpoint = "https://overpass.private.coffee/api/interpreter") {
     this.endpoint = endpoint;
