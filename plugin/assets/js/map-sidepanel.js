@@ -289,7 +289,6 @@ export class MapSidePanel {
             lng: center.lng,
           };
 
-
           console.log("Waldfläche ausgewählt:", name, latlng);
 
           this.onSelect?.(latlng);
@@ -367,37 +366,41 @@ export class MapSidePanel {
         item.className = "hk-search-result";
         item.textContent = name;
 
+        // Klick auf Fundortauswahl:
         item.addEventListener("click", async (event) => {
           event.stopPropagation();
+
           const latlng = {
             lat: coordinates[1],
             lng: coordinates[0],
           };
-          console.log("item.addEventListener", coordinates[1]);
-          try {
-            const waelder = await this.overpassapi.getWaldgebiete(latlng, {
-              radius: 5 * 1000,
-              minarea: 5 * 10000,
-            });
 
-            this.renderWaldgebiete(waelder);
-          } catch (error) {
-            console.error("Waldsuche fehlgeschlagen:", error);
-            this.renderWaldgebiete(null);
-          }
-
-          // Ursprüngliche Photon-Position zunächst übernehmen
+          // 1. Ursprüngliche Photon-Position übernehmen
           this.onSelect?.(latlng);
+
+          // 2. Nachbargemeinden sofort ermitteln und rendern
           const { zentralgemeinden, nachbarn } =
             this.mapMaske.getNachbargemeinden(latlng);
 
           this.renderNachbargemeinden(zentralgemeinden, nachbarn);
 
+          // 3. Suchfeld aufräumen
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
 
-          this.searchInput.value = name;
-          this.searchResults.innerHTML = "";
+          // 4. Waldsuche unabhängig im Hintergrund starten
+          this.overpassapi
+            .getWaldgebiete(latlng, {
+              radius: 5 * 1000,
+              minarea: 5 * 10000,
+            })
+            .then((waelder) => {
+              this.renderWaldgebiete(waelder);
+            })
+            .catch((error) => {
+              console.error("Waldsuche fehlgeschlagen:", error);
+              this.renderWaldgebiete(null);
+            });
         });
 
         this.searchResults.appendChild(item);
