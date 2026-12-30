@@ -30,7 +30,7 @@ wp_enqueue_style(
             type="hidden"
             id="_hk_origin_ags"
             name="hk_origin_ags"
-            value="<?php echo esc_attr($item['ags'] ?? []); ?>">
+            value="<?php echo esc_attr(wp_json_encode($item['ags'] ?? [])); ?>">
         <input
             type="hidden"
             name="hk_fundort_id"

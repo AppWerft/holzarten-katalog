@@ -25,9 +25,49 @@ class MapMaske {
 
   async init(endpunkt) {
     await gemeindeRepository.init(endpunkt);
+    this.restoreSelection();
     this.render();
   }
+  restoreSelection() {
+    const field = document.getElementById("_hk_origin_ags");
 
+    if (!field?.value) return;
+
+    let savedAGS;
+
+    try {
+      savedAGS = JSON.parse(field.value);
+    } catch (error) {
+      console.warn("Ungültige AGS-Liste:", error);
+      return;
+    }
+
+    if (!Array.isArray(savedAGS)) return;
+
+    // Zentralgemeinden anhand der Koordinaten ermitteln
+    this.basisGemeinden = this.getAGByPosition();
+
+    const zentraleAGS = new Set(
+      this.basisGemeinden.map((feature) => String(feature.properties.AGS)),
+    );
+
+    this.ausgewaehlteNachbarn.clear();
+
+    // Gespeicherte Nachbargemeinden wiederherstellen
+    for (const ags of savedAGS) {
+      const id = String(ags);
+
+      if (zentraleAGS.has(id)) continue;
+
+      const feature = gemeindeRepository.featuresByAGS.get(id);
+
+      if (feature) {
+        this.ausgewaehlteNachbarn.set(id, feature);
+      }
+    }
+
+    this.maskFeatures = this.getMaskFeatures();
+  }
   normalizeLatLng(latlng) {
     if (!latlng) return null;
 
