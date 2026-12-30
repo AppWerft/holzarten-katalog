@@ -1,9 +1,11 @@
 import osmtogeojson from "../../es6/osmtogeojson.js";
 import * as turf from "../../vendor/turf.bundle.js";
+
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
 ];
+
 export default class OverpassAPI {
   constructor(endpoint = "https://overpass.private.coffee/api/interpreter") {
     this.endpoint = endpoint;
@@ -36,11 +38,27 @@ export default class OverpassAPI {
     throw lastError;
   }
 
+  mergePolygonesAndGetFilter(polygons) {
+    const coordinates = polygons
+      .map(([lat, lng]) => {
+        lat = Number(lat);
+        lng = Number(lng);
+
+        if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+          throw new Error("Ungültige Polygonkoordinaten.");
+        }
+
+        return `${lat} ${lng}`;
+      })
+      .join(" ");
+      return `(poly:"${coordinates}")`;
+  }
+
   /**
    * Waldgebiete suchen.
    *
    * Variante 1: getWaldgebiete(latlng, radius)
-   * Variante 2: getWaldgebiete(polygon)
+   * Variante 2: getWaldgebiete(polygons)
    */
   async getWaldgebiete(gebiet, options = {}) {
     const { radius = 500, minarea = 10000 } = options;
@@ -65,26 +83,16 @@ export default class OverpassAPI {
         throw new Error("Ungültige Koordinaten oder Suchradius.");
       }
 
-      filter = `(around:${radius},${lat},${lng})`;
+      
     } else {
+      // Polygonabfrage:
       if (!Array.isArray(gebiet) || gebiet.length < 3) {
         throw new Error("Ungültiges Suchpolygon.");
       }
 
-      const coordinates = gebiet
-        .map(([lat, lng]) => {
-          lat = Number(lat);
-          lng = Number(lng);
+      filter = this.mergePolygonesAndGetFilter(gebiet);
 
-          if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-            throw new Error("Ungültige Polygonkoordinaten.");
-          }
-
-          return `${lat} ${lng}`;
-        })
-        .join(" ");
-
-      filter = `(poly:"${coordinates}")`;
+      
     }
 
     const query = `
@@ -100,13 +108,19 @@ export default class OverpassAPI {
 
     const result = await this.query(query);
     const geojson = osmtogeojson(result);
-    console.log('alle Wälder im Radius '+ radius/1000+'km',geojson.features.length)
+    console.log(
+      "alle Wälder im Radius " + radius / 1000 + "km",
+      geojson.features.length,
+    );
     geojson.features = geojson.features.filter(
       (feature) =>
         ["Polygon", "MultiPolygon"].includes(feature.geometry?.type) &&
         turf.area(feature) >= minarea,
     );
-    console.log('alle Wälder > '+ minarea/10000+'ha',geojson.features.length)
+    console.log(
+      "alle Wälder > " + minarea / 10000 + "ha",
+      geojson.features.length,
+    );
     return geojson;
   }
 }
