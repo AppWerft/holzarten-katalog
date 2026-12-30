@@ -30,7 +30,7 @@ class MapMaske {
   }
   restoreSelection() {
     const field = document.getElementById("_hk_origin_ags");
-
+    console.log(field)
     if (!field?.value) return;
 
     let savedAGS;
@@ -41,7 +41,7 @@ class MapMaske {
       console.warn("Ungültige AGS-Liste:", error);
       return;
     }
-
+    console.log(savedAGS);
     if (!Array.isArray(savedAGS)) return;
 
     // Zentralgemeinden anhand der Koordinaten ermitteln
@@ -60,7 +60,7 @@ class MapMaske {
       if (zentraleAGS.has(id)) continue;
 
       const feature = gemeindeRepository.featuresByAGS.get(id);
-
+      console.log(feature)
       if (feature) {
         this.ausgewaehlteNachbarn.set(id, feature);
       }
