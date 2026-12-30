@@ -89,7 +89,7 @@ export class MapSidePanel {
     searchContainer.appendChild(this.neighborMapContainer);
 
     Object.assign(this.neighborMapContainer.style, {
-      width: "11  0%",
+      width: "110%",
       height: "260px",
       minHeight: "260px",
       marginTop: "15px",
