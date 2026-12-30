@@ -117,9 +117,9 @@ export class MapSidePanel {
     this.forestMapContainer = document.createElement("div");
     this.forestMapContainer.id = "hk-forest-map";
     this.forestMapContainer.className = "hk-forest-map";
-this.forestMapDescContainer = document.createElement("div");
-    this.forestMapDescContainer.id = "hk-forest-map-descr";
-    this.forestMapDescContainer.className = "hk-forest-map-descr";
+this.forestMapDescrContainer = document.createElement("div");
+    this.forestMapDescrContainer.id = "hk-forest-map-descr";
+    this.forestMapDescrContainer.className = "hk-forest-map-descr";
 
     Object.assign(this.forestMapContainer.style, {
       width: "110%",
