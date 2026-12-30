@@ -116,12 +116,13 @@ export class MapSidePanel {
     this.forestMapContainer = document.createElement("div");
     this.forestMapContainer.id = "hk-forest-map";
     this.forestMapContainer.className = "hk-forest-map";
-    /*
-this.forestMapDescrContainer = document.createElement("div");
+
+    this.forestMapDescrContainer = document.createElement("div");
     this.forestMapDescrContainer.id = "hk-forest-map-descr";
     this.forestMapDescrContainer.className = "hk-forest-map-descr";
-    searchContainer.innerHTML="<h3>Waldflächenauswahl</h3><p>Durch Klick auf die Waldfläche kann der genaue Fundort angegeben werden.</p>"
-searchContainer.appendChild(this.forestMapDescrContainer);*/
+    this.forestMapDescrContainer.innerHTML =
+      "<h3>Waldflächenauswahl</h3><p>Durch Klick auf die Waldfläche kann der genaue Fundort angegeben werden.</p>";
+    searchContainer.appendChild(this.forestMapDescrContainer);
     Object.assign(this.forestMapContainer.style, {
       width: "110%",
       height: "300px",
