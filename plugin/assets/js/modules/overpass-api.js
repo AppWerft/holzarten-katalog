@@ -69,7 +69,7 @@ export default class OverpassAPI {
     }
 
     const simplified = turf.simplify(merged, {
-      tolerance: 0.0002,
+      tolerance: 0.0005,
       highQuality: false,
     });
 
