@@ -171,18 +171,28 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomField,
         hasPosition,
         mapContainer,
-        onFound: (features) => {}, //mapSearchResults.show(features),
+
+        onFound: (features) => {},
         onClear: () => mapSearchResults.clear(),
+
+        // Normale Ortssuche: vollständige Positionsänderung
         onSelect: (latlng) => {
           setPosition(latlng);
           mapMaske.latlng = latlng;
+          mapSearchResults.clear();
+        },
 
+        // Waldgebiet: nur Fundort aktualisieren
+        onSelectWaldgebiet: (latlng) => {
+          latField.value = latlng.lat;
+          lngField.value = latlng.lng;
+
+          mapMaske.latlng = latlng;
           mapSearchResults.clear();
         },
       });
-
       const sidePanelElement = sidePanelContent.render();
-    
+
       const sidePanel = new SidePanel(sidePanelElement, {
         panelPosition: "right",
         hasTabs: false,
@@ -202,7 +212,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       mapMaske.ready
         .then(() => {
-         
           const raw = mapMaske.latlng;
 
           if (!raw) {
