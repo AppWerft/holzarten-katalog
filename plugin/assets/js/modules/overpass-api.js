@@ -1,5 +1,5 @@
 import osmtogeojson from "../../es6/osmtogeojson.js";
-import * as turf from "../../vendor/turf.bundle.js";
+import * as turf from "../../es6/turf.js";
 
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
