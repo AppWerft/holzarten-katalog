@@ -1,5 +1,6 @@
 import * as L from "../es6/leaflet.js";
 import OverpassAPI from "./modules/overpass-api.js";
+import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 //import * as turf from "../../vendor/turf.bundle.js";
 
 export class MapSidePanel {
@@ -16,6 +17,13 @@ export class MapSidePanel {
   }
 
   render() {
+    var BaseMapDE_Grey = L.tileLayer(
+      "https://sgx.geodatenzentrum.de/wmts_basemapde/tile/1.0.0/de_basemapde_web_raster_grau/default/GLOBAL_WEBMERCATOR/{z}/{y}/{x}.png",
+      {
+        attribution:
+          'Map data: &copy; <a href="http://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>',
+      },
+    );
     const { mapContainer, hasPosition } = this;
 
     const sidepanel = document.createElement("div");
@@ -79,12 +87,12 @@ export class MapSidePanel {
     this.neighborMapContainer.className = "hk-neighbor-map";
     this.neighborMapContainer.style = "width:100%";
 
-
     this.neighborDescr = document.createElement("div");
     this.neighborDescr.id = "hk-neighbor-descr";
     this.neighborDescr.className = "hk-neighbor-descr";
     this.neighborDescr.style = "width:100%";
-    this.neighborDescr.innerHTML="<h3>Auswahl der Nachbargemeinden</h3><p>Durch Klick auf die Nchbargemeinden kann die Fläche des Fundorts angepasst werden.</p>";
+    this.neighborDescr.innerHTML =
+      "<h3>Auswahl der Nachbargemeinden</h3><p>Durch Klick auf die Nchbargemeinden kann die Fläche des Fundorts angepasst werden.</p>";
     searchContainer.appendChild(this.neighborDescr);
     searchContainer.appendChild(this.neighborMapContainer);
 
@@ -107,6 +115,7 @@ export class MapSidePanel {
       keyboard: false,
       touchZoom: false,
     });
+    L.tileLayer.provider('BaseMapDE_Grey').addTo(map);
 
     // --------------------------------------------------
     // Minikarte für Waldflächen
