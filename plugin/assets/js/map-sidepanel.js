@@ -84,7 +84,7 @@ export class MapSidePanel {
     this.neighborDescr.id = "hk-neighbor-descr";
     this.neighborDescr.className = "hk-neighbor-descr";
     this.neighborDescr.style = "width:100%";
-    this.neighborDescr.innerHTML="Duech Klick auf die Nchbargemeinden kann die Fläche des Fundorts angepasst werden.";
+    this.neighborDescr.innerHTML="<h3>Auswahl der Nachbargemeinden</h3><p>Durch Klick auf die Nchbargemeinden kann die Fläche des Fundorts angepasst werden.</p>";
     searchContainer.appendChild(this.neighborDescr);
     searchContainer.appendChild(this.neighborMapContainer);
 
