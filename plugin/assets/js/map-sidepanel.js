@@ -108,9 +108,11 @@ export class MapSidePanel {
       keyboard: false,
       touchZoom: false,
     });
-L.tileLayer.provider("BaseMapDE.Grey",{
-  opacity: 0.6
-}).addTo(this.neighborMap);
+    L.tileLayer
+      .provider("BaseMapDE.Grey", {
+        opacity: 0.6,
+      })
+      .addTo(this.neighborMap);
     // --------------------------------------------------
     // Minikarte für Waldflächen
     // --------------------------------------------------
@@ -154,9 +156,11 @@ L.tileLayer.provider("BaseMapDE.Grey",{
       keyboard: false,
       touchZoom: false,
     });
-L.tileLayer.provider("BaseMapDE.Grey",{
-  opacity: 0.5
-}).addTo(this.forestMap);
+    L.tileLayer
+      .provider("BaseMapDE.Grey", {
+        opacity: 0.5,
+      })
+      .addTo(this.forestMap);
     // Klicks und Scrollen nicht an übergeordnete Elemente weitergeben
     searchContainer.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -416,8 +420,7 @@ L.tileLayer.provider("BaseMapDE.Grey",{
 
           // 4. Waldsuche unabhängig im Hintergrund starten
           this.overpassapi
-            .getWaldgebiete(latlng, {
-              radius: 15 * 1000,
+            .getWaldgebiete([...zentralgemeinden, ...nachbarn], {
               minarea: 5 * 10000,
             })
             .then((waelder) => {
