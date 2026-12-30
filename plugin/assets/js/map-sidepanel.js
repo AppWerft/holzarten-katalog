@@ -1,7 +1,6 @@
 import * as L from "../es6/leaflet.js";
 import OverpassAPI from "./modules/overpass-api.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
-//import * as turf from "../../vendor/turf.bundle.js";
 
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
@@ -345,6 +344,9 @@ export class MapSidePanel {
   }
   async getPosition(searchTerm) {
     this.searchController?.abort();
+    // Bisherige Waldflächen entfernen
+    this.waldLayer?.remove();
+    this.waldLayer = null;
     const controller = new AbortController();
     this.searchController = controller;
     this.searchResults.innerHTML = `
