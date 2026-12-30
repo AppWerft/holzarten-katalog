@@ -109,9 +109,7 @@ export class MapSidePanel {
       keyboard: false,
       touchZoom: false,
     });
-    console.log(L.tileLayer.provider)
-    //L.tileLayer.provider('Stadia_StamenTonerLite').addTo(map);
-
+    
     // --------------------------------------------------
     // Minikarte für Waldflächen
     // --------------------------------------------------
@@ -119,16 +117,20 @@ export class MapSidePanel {
     this.forestMapContainer = document.createElement("div");
     this.forestMapContainer.id = "hk-forest-map";
     this.forestMapContainer.className = "hk-forest-map";
+this.forestMapDescContainer = document.createElement("div");
+    this.forestMapDescContainer.id = "hk-forest-map-descr";
+    this.forestMapDescContainer.className = "hk-forest-map-descr";
 
     Object.assign(this.forestMapContainer.style, {
-      width: "100%",
-      height: "260px",
+      width: "110%",
+      height: "300px",
       minHeight: "260px",
-      marginTop: "15px",
+      marginTop: "1px",
       background: "#fff",
       position: "relative",
     });
-
+    searchContainer.innerHTML="<h3>Waldflächenauswahl</h3><p>Durch Klick auf die Waldfläche kann der genaue Fundort angegeben werden.</p>"
+searchContainer.appendChild(this.forestMapDescrContainer);
     searchContainer.appendChild(this.forestMapContainer);
 
     this.forestMap = L.map(this.forestMapContainer, {
