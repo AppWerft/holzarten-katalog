@@ -83,20 +83,13 @@ export class MapSidePanel {
     this.neighborDescr = document.createElement("div");
     this.neighborDescr.id = "hk-neighbor-descr";
     this.neighborDescr.className = "hk-neighbor-descr";
-    this.neighborDescr.style = "width:100%";
+    this.neighborDescr.style = "width:110%";
     this.neighborDescr.innerHTML =
       "<h3>Auswahl der Nachbargemeinden</h3><p>Durch Klick auf die Nchbargemeinden kann die Fläche des Fundorts angepasst werden.</p>";
     searchContainer.appendChild(this.neighborDescr);
     searchContainer.appendChild(this.neighborMapContainer);
 
-    Object.assign(this.neighborMapContainer.style, {
-      width: "100%",
-      height: "260px",
-      minHeight: "260px",
-      marginTop: "15px",
-      background: "#fff",
-      position: "relative",
-    });
+    
 
     this.neighborMap = L.map(this.neighborMapContainer, {
       zoomControl: false,
@@ -124,7 +117,15 @@ export class MapSidePanel {
       "<h3>Waldflächenauswahl</h3><p>Durch Klick auf die Waldfläche kann der genaue Fundort angegeben werden.</p>";
     searchContainer.appendChild(this.forestMapDescrContainer);
     Object.assign(this.forestMapContainer.style, {
-      width: "210%",
+      width: "110%",
+      height: "300px",
+      minHeight: "260px",
+      marginTop: "1px",
+      background: "#fff",
+      position: "relative",
+    });
+    Object.assign(this.forestMapContainer.style, {
+      width: "110%",
       height: "300px",
       minHeight: "260px",
       marginTop: "1px",
