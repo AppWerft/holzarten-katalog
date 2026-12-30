@@ -56,9 +56,16 @@ class HOLZKATALOG_Fundorte
             'id'          => $id,
             'name'        => sanitize_text_field($item['name']),
             'description' => sanitize_textarea_field($item['description'] ?? ''),
+            'streetview'  => esc_url_raw($item['streetview'] ?? ''),
             'lat'         => is_numeric($item['lat'] ?? null) ? (float) $item['lat'] : null,
             'lng'         => is_numeric($item['lng'] ?? null) ? (float) $item['lng'] : null,
             'zoom'        => absint($item['zoom'] ?? 13),
+            'ags'         => is_array($item['ags'] ?? null)
+                ? array_values(array_unique(array_map(
+            'sanitize_text_field',
+            $item['ags']
+        )))
+        : [],
         ];
 
         $found = false;
