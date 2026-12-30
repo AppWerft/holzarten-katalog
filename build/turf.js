@@ -13,6 +13,7 @@ import bbox from "@turf/bbox";
 import area from "@turf/area";
 import union from "@turf/union";
 import buffer from "@turf/buffer";
+import simplify from "@turf/simplify";
 
 export {
   booleanIntersects,
@@ -28,4 +29,5 @@ export {
   area,
   union,
   buffer,
+  simplify
 };

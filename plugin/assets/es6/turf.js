@@ -8464,6 +8464,18 @@ function getGeom(geojson) {
   }
   return geojson;
 }
+function getType(geojson, _name) {
+  if (geojson.type === "FeatureCollection") {
+    return "FeatureCollection";
+  }
+  if (geojson.type === "GeometryCollection") {
+    return "GeometryCollection";
+  }
+  if (geojson.type === "Feature" && geojson.geometry !== null) {
+    return geojson.geometry.type;
+  }
+  return geojson.type;
+}
 
 // node_modules/@turf/boolean-point-in-polygon/dist/esm/index.js
 function booleanPointInPolygon(point2, polygon2, options = {}) {
@@ -9794,10 +9806,10 @@ var RBush = class {
    *
    * tree.remove(poly);
    */
-  remove(feature2, equals) {
+  remove(feature2, equals2) {
     if (feature2.type !== "Feature") throw new Error("invalid feature");
     feature2.bbox = feature2.bbox ? feature2.bbox : bbox(feature2);
-    this.tree.remove(feature2, equals);
+    this.tree.remove(feature2, equals2);
     return this;
   }
   /**
@@ -15159,6 +15171,346 @@ function defineProjection(geojson) {
   return azimuthalEquidistant_default().rotate(rotation).scale(earthRadius);
 }
 var index_default10 = buffer;
+
+// node_modules/@turf/clean-coords/dist/esm/index.js
+function cleanCoords(geojson, options = {}) {
+  var mutate = typeof options === "object" ? options.mutate : options;
+  if (!geojson) throw new Error("geojson is required");
+  var type = getType(geojson);
+  var newCoords = [];
+  switch (type) {
+    case "LineString":
+      newCoords = cleanLine(geojson, type);
+      break;
+    case "MultiLineString":
+    case "Polygon":
+      getCoords(geojson).forEach(function(line) {
+        newCoords.push(cleanLine(line, type));
+      });
+      break;
+    case "MultiPolygon":
+      getCoords(geojson).forEach(function(polygons) {
+        var polyPoints = [];
+        polygons.forEach(function(ring) {
+          polyPoints.push(cleanLine(ring, type));
+        });
+        newCoords.push(polyPoints);
+      });
+      break;
+    case "Point":
+      return geojson;
+    case "MultiPoint":
+      var existing = {};
+      getCoords(geojson).forEach(function(coord) {
+        var key = coord.join("-");
+        if (!Object.prototype.hasOwnProperty.call(existing, key)) {
+          newCoords.push(coord);
+          existing[key] = true;
+        }
+      });
+      break;
+    default:
+      throw new Error(type + " geometry not supported");
+  }
+  if (geojson.coordinates) {
+    if (mutate === true) {
+      geojson.coordinates = newCoords;
+      return geojson;
+    }
+    return { type, coordinates: newCoords };
+  } else {
+    if (mutate === true) {
+      geojson.geometry.coordinates = newCoords;
+      return geojson;
+    }
+    return feature({ type, coordinates: newCoords }, geojson.properties, {
+      bbox: geojson.bbox,
+      id: geojson.id
+    });
+  }
+}
+function cleanLine(line, type) {
+  const points = getCoords(line);
+  if (points.length === 2 && !equals(points[0], points[1])) return points;
+  const newPoints = [];
+  let a = 0, b = 1, c = 2;
+  newPoints.push(points[a]);
+  while (c < points.length) {
+    if (booleanPointOnLine(points[b], lineString([points[a], points[c]]))) {
+      b = c;
+    } else {
+      newPoints.push(points[b]);
+      a = b;
+      b++;
+      c = b;
+    }
+    c++;
+  }
+  newPoints.push(points[b]);
+  if (type === "Polygon" || type === "MultiPolygon") {
+    if (booleanPointOnLine(
+      newPoints[0],
+      lineString([newPoints[1], newPoints[newPoints.length - 2]])
+    )) {
+      newPoints.shift();
+      newPoints.pop();
+      newPoints.push(newPoints[0]);
+    }
+    if (newPoints.length < 4) {
+      throw new Error("invalid polygon, fewer than 4 points");
+    }
+    if (!equals(newPoints[0], newPoints[newPoints.length - 1])) {
+      throw new Error("invalid polygon, first and last points not equal");
+    }
+  }
+  return newPoints;
+}
+function equals(pt1, pt2) {
+  return pt1[0] === pt2[0] && pt1[1] === pt2[1];
+}
+
+// node_modules/@turf/clone/dist/esm/index.js
+function clone2(geojson) {
+  if (!geojson) {
+    throw new Error("geojson is required");
+  }
+  switch (geojson.type) {
+    case "Feature":
+      return cloneFeature(geojson);
+    case "FeatureCollection":
+      return cloneFeatureCollection(geojson);
+    case "Point":
+    case "LineString":
+    case "Polygon":
+    case "MultiPoint":
+    case "MultiLineString":
+    case "MultiPolygon":
+    case "GeometryCollection":
+      return cloneGeometry(geojson);
+    default:
+      throw new Error("unknown GeoJSON type");
+  }
+}
+function cloneFeature(geojson) {
+  const cloned = { type: "Feature" };
+  Object.keys(geojson).forEach((key) => {
+    switch (key) {
+      case "type":
+      case "properties":
+      case "geometry":
+        return;
+      default:
+        cloned[key] = geojson[key];
+    }
+  });
+  cloned.properties = cloneProperties(geojson.properties);
+  if (geojson.geometry == null) {
+    cloned.geometry = null;
+  } else {
+    cloned.geometry = cloneGeometry(geojson.geometry);
+  }
+  return cloned;
+}
+function cloneProperties(properties) {
+  const cloned = {};
+  if (!properties) {
+    return cloned;
+  }
+  Object.keys(properties).forEach((key) => {
+    const value = properties[key];
+    if (typeof value === "object") {
+      if (value === null) {
+        cloned[key] = null;
+      } else if (Array.isArray(value)) {
+        cloned[key] = value.map((item) => {
+          return item;
+        });
+      } else {
+        cloned[key] = cloneProperties(value);
+      }
+    } else {
+      cloned[key] = value;
+    }
+  });
+  return cloned;
+}
+function cloneFeatureCollection(geojson) {
+  const cloned = { type: "FeatureCollection" };
+  Object.keys(geojson).forEach((key) => {
+    switch (key) {
+      case "type":
+      case "features":
+        return;
+      default:
+        cloned[key] = geojson[key];
+    }
+  });
+  cloned.features = geojson.features.map((feature2) => {
+    return cloneFeature(feature2);
+  });
+  return cloned;
+}
+function cloneGeometry(geometry) {
+  const geom = { type: geometry.type };
+  if (geometry.bbox) {
+    geom.bbox = geometry.bbox;
+  }
+  if (geometry.type === "GeometryCollection") {
+    geom.geometries = geometry.geometries.map((g) => {
+      return cloneGeometry(g);
+    });
+    return geom;
+  }
+  geom.coordinates = deepSlice(geometry.coordinates);
+  return geom;
+}
+function deepSlice(coords) {
+  const cloned = coords;
+  if (typeof cloned[0] !== "object") {
+    return cloned.slice();
+  }
+  return cloned.map((coord) => {
+    return deepSlice(coord);
+  });
+}
+
+// node_modules/@turf/simplify/dist/esm/index.js
+function getSqDist(p1, p2) {
+  var dx = p1[0] - p2[0], dy = p1[1] - p2[1];
+  return dx * dx + dy * dy;
+}
+function getSqSegDist(p, p1, p2) {
+  var x = p1[0], y = p1[1], dx = p2[0] - x, dy = p2[1] - y;
+  if (dx !== 0 || dy !== 0) {
+    var t = ((p[0] - x) * dx + (p[1] - y) * dy) / (dx * dx + dy * dy);
+    if (t > 1) {
+      x = p2[0];
+      y = p2[1];
+    } else if (t > 0) {
+      x += dx * t;
+      y += dy * t;
+    }
+  }
+  dx = p[0] - x;
+  dy = p[1] - y;
+  return dx * dx + dy * dy;
+}
+function simplifyRadialDist(points, sqTolerance) {
+  var prevPoint = points[0], newPoints = [prevPoint], point2;
+  for (var i = 1, len = points.length; i < len; i++) {
+    point2 = points[i];
+    if (getSqDist(point2, prevPoint) > sqTolerance) {
+      newPoints.push(point2);
+      prevPoint = point2;
+    }
+  }
+  if (prevPoint !== point2) newPoints.push(point2);
+  return newPoints;
+}
+function simplifyDPStep(points, first, last, sqTolerance, simplified) {
+  var maxSqDist = sqTolerance, index;
+  for (var i = first + 1; i < last; i++) {
+    var sqDist = getSqSegDist(points[i], points[first], points[last]);
+    if (sqDist > maxSqDist) {
+      index = i;
+      maxSqDist = sqDist;
+    }
+  }
+  if (maxSqDist > sqTolerance) {
+    if (index - first > 1)
+      simplifyDPStep(points, first, index, sqTolerance, simplified);
+    simplified.push(points[index]);
+    if (last - index > 1)
+      simplifyDPStep(points, index, last, sqTolerance, simplified);
+  }
+}
+function simplifyDouglasPeucker(points, sqTolerance) {
+  var last = points.length - 1;
+  var simplified = [points[0]];
+  simplifyDPStep(points, 0, last, sqTolerance, simplified);
+  simplified.push(points[last]);
+  return simplified;
+}
+function simplify(points, tolerance, highestQuality) {
+  if (points.length <= 2) return points;
+  var sqTolerance = tolerance !== void 0 ? tolerance * tolerance : 1;
+  points = highestQuality ? points : simplifyRadialDist(points, sqTolerance);
+  points = simplifyDouglasPeucker(points, sqTolerance);
+  return points;
+}
+function simplify2(geojson, options = {}) {
+  var _a2, _b2, _c;
+  options = options != null ? options : {};
+  if (!isObject(options)) throw new Error("options is invalid");
+  const tolerance = (_a2 = options.tolerance) != null ? _a2 : 1;
+  const highQuality = (_b2 = options.highQuality) != null ? _b2 : false;
+  const mutate = (_c = options.mutate) != null ? _c : false;
+  if (!geojson) throw new Error("geojson is required");
+  if (tolerance && tolerance < 0) throw new Error("invalid tolerance");
+  if (mutate !== true) geojson = clone2(geojson);
+  geomEach(geojson, function(geom) {
+    simplifyGeom(geom, tolerance, highQuality);
+  });
+  return geojson;
+}
+function simplifyGeom(geometry, tolerance, highQuality) {
+  const type = geometry.type;
+  if (type === "Point" || type === "MultiPoint") return geometry;
+  cleanCoords(geometry, { mutate: true });
+  if (type !== "GeometryCollection") {
+    switch (type) {
+      case "LineString":
+        geometry.coordinates = simplify(
+          geometry.coordinates,
+          tolerance,
+          highQuality
+        );
+        break;
+      case "MultiLineString":
+        geometry.coordinates = geometry.coordinates.map(
+          (lines) => simplify(lines, tolerance, highQuality)
+        );
+        break;
+      case "Polygon":
+        geometry.coordinates = simplifyPolygon(
+          geometry.coordinates,
+          tolerance,
+          highQuality
+        );
+        break;
+      case "MultiPolygon":
+        geometry.coordinates = geometry.coordinates.map(
+          (rings) => simplifyPolygon(rings, tolerance, highQuality)
+        );
+    }
+  }
+  return geometry;
+}
+function simplifyPolygon(coordinates, tolerance, highQuality) {
+  return coordinates.map(function(ring) {
+    if (ring.length < 4) {
+      throw new Error("invalid polygon");
+    }
+    let ringTolerance = tolerance;
+    let simpleRing = simplify(ring, ringTolerance, highQuality);
+    while (!checkValidity(simpleRing) && ringTolerance >= Number.EPSILON) {
+      ringTolerance -= ringTolerance * 0.01;
+      simpleRing = simplify(ring, ringTolerance, highQuality);
+    }
+    if (!checkValidity(simpleRing)) {
+      return ring;
+    }
+    if (simpleRing[simpleRing.length - 1][0] !== simpleRing[0][0] || simpleRing[simpleRing.length - 1][1] !== simpleRing[0][1]) {
+      simpleRing.push(simpleRing[0]);
+    }
+    return simpleRing;
+  });
+}
+function checkValidity(ring) {
+  if (ring.length < 3) return false;
+  return !(ring.length === 3 && ring[2][0] === ring[0][0] && ring[2][1] === ring[0][1]);
+}
+var index_default11 = simplify2;
 export {
   index_default8 as area,
   index_default5 as bbox,
@@ -15172,5 +15524,6 @@ export {
   point,
   polygon,
   index_default2 as polygonToLine,
+  index_default11 as simplify,
   index_default9 as union
 };
