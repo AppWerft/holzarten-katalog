@@ -223,8 +223,6 @@ class HOLZKATALOG_Settings
 
             ]
         );
-        error_log('PINGSIZE-Konstante: ' . HOLZKATALOG_OPTIONS::PINGSIZE);
-        error_log('Settings: ' . print_r($settings, true));
         $options = [
             HOLZKATALOG_OPTIONS::ADMIN => $admin ? 1 : 0,
             HOLZKATALOG_OPTIONS::PINGCOLOR    => $settings[HOLZKATALOG_OPTIONS::PINGCOLOR],
@@ -656,9 +654,9 @@ class HOLZKATALOG_Settings
 
         $map_settings['multiimage'] = $multiimage;
         $map_settings['nichtfundort'] = $nichtfundort;
-        error_log(print_r($map_settings, true));
+        
         update_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, $map_settings);
-
+        error_log('SAVE '. 'HOLZKATALOG_OPTIONS::MAP_SETTING'.print_r($map_settings,true));
         wp_send_json_success($map_settings);
     }
     private static function get_map_providers(): array
