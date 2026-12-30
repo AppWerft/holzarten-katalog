@@ -145,7 +145,7 @@ L.tileLayer.provider("BaseMapDE.Grey",{
     searchContainer.appendChild(this.forestMapContainer);
 
     this.forestMap = L.map(this.forestMapContainer, {
-      zoomControl: false,
+      zoomControl: true,
       attributionControl: false,
       dragging: false,
       scrollWheelZoom: false,
