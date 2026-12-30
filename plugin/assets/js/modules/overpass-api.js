@@ -68,21 +68,27 @@ export default class OverpassAPI {
       throw new Error("Gemeindepolygone konnten nicht vereinigt werden.");
     }
 
-    // Geometrie vereinfachen
     const simplified = turf.simplify(merged, {
-      tolerance: 0.0002, // 2 grad = 15–22m
+      tolerance: 0.0002,
       highQuality: false,
     });
 
-    // Außenring extrahieren
-    const ring = simplified.geometry.coordinates[0];
+    const geometry = simplified.geometry;
 
-    const coordinates = ring.map(([lng, lat]) => `${lat} ${lng}`).join(" ");
-console.log("Ringpunkte:", ring.length);
-console.log("Koordinatenpaare:", ring.slice(0, 5));
-console.log("Filterkoordinaten:", coordinates.split(" ").length);
-console.log("Filter:", coordinates);
-    return `(poly:"${coordinates}")`;
+    // Einheitliche Struktur: Array von Polygonen
+    const polygonsArray =
+      geometry.type === "Polygon"
+        ? [geometry.coordinates]
+        : geometry.coordinates;
+
+    // Für jedes Polygon nur den Außenring verwenden
+    return polygonsArray.map((polygon) => {
+      const ring = polygon[0];
+
+      const coordinates = ring.map(([lng, lat]) => `${lat} ${lng}`).join(" ");
+
+      return `(poly:"${coordinates}")`;
+    });
   }
 
   /**
