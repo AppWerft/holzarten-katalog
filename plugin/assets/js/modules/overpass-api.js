@@ -51,7 +51,7 @@ export default class OverpassAPI {
       });
     });
 
-    const merged = turf.union(featureCollection(buffered));
+    const merged = turf.union(turf.featureCollection(buffered));
 
     if (!merged) {
       throw new Error("Gemeindepolygone konnten nicht vereinigt werden.");
