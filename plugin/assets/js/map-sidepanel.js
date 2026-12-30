@@ -83,13 +83,20 @@ export class MapSidePanel {
     this.neighborDescr = document.createElement("div");
     this.neighborDescr.id = "hk-neighbor-descr";
     this.neighborDescr.className = "hk-neighbor-descr";
-    this.neighborDescr.style = "width:110%";
+    this.neighborDescr.style = "width:100%";
     this.neighborDescr.innerHTML =
       "<h3>Auswahl der Nachbargemeinden</h3><p>Durch Klick auf die Nchbargemeinden kann die Fläche des Fundorts angepasst werden.</p>";
     searchContainer.appendChild(this.neighborDescr);
     searchContainer.appendChild(this.neighborMapContainer);
 
-    
+    Object.assign(this.neighborMapContainer.style, {
+      width: "110%",
+      height: "260px",
+      minHeight: "260px",
+      marginTop: "15px",
+      background: "#fff",
+      position: "relative",
+    });
 
     this.neighborMap = L.map(this.neighborMapContainer, {
       zoomControl: false,
