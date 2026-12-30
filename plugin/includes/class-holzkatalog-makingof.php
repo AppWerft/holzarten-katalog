@@ -148,7 +148,6 @@ class HOLZKATALOG_MakingOf
             add_filter(
                 'script_module_data_' . $player_module_id,
                 static function (array $data) use ($player_config): array {
-                    error_log('MakingOf Modul-Datenfilter ausgeführt');
                     return array_merge($data, $player_config);
                 }
             );
@@ -157,11 +156,9 @@ class HOLZKATALOG_MakingOf
                 'script_module_data_' . $editor_module_id,
                 static function (array $data) use ($player_config): array {
                     $data = array_merge($data, $player_config);
-                    error_log('MakingOf Modul-Daten: ' . wp_json_encode($data));
                     return $data;
                 }
             );
-            error_log('//////  script_module_data_' . $editor_module_id);
             include HOLZKATALOG_PLUGIN_DIR .
                 'templates/backend/making-of-editor.php';
         } else {
@@ -256,7 +253,6 @@ class HOLZKATALOG_MakingOf
         $settings = isset($_POST['options'])
             ? json_decode(wp_unslash($_POST['options']), true)
             : null;
-        error_log('HK DECODED: ' . print_r($settings, true));
         if (!is_array($settings)) {
             wp_send_json_error('Ungültige Einstellungen.');
         }

@@ -222,8 +222,7 @@ final class HOLZKATALOG_ENQUEUE
 
         $css = HOLZKATALOG_PLUGIN_DIR . 'assets/css/' . $handle . '.css';
         $js  = HOLZKATALOG_PLUGIN_DIR . 'assets/js/' . $handle . '.js';
-        error_log($js);
-        error_log($css);
+       
 
         if (is_file($css)) {
             wp_enqueue_style(

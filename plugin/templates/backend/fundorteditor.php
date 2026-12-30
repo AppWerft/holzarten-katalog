@@ -28,6 +28,11 @@ wp_enqueue_style(
             value="<?php echo esc_attr($item['zoom'] ?? 13); ?>">
         <input
             type="hidden"
+            id="_hk_origin_ags"
+            name="hk_origin_ags"
+            value="<?php echo esc_attr($item['ags'] ?? []); ?>">
+        <input
+            type="hidden"
             name="hk_fundort_id"
             value="<?php echo esc_attr($item['id'] ?? ''); ?>">
 
@@ -63,7 +68,7 @@ wp_enqueue_style(
                             placeholder="Beschreibung des Holzeinschlagplatzes"
                             class="large-text pickerfield"
                             rows="3"><?php echo esc_textarea(trim($item['description'] ?? '')); ?></textarea>
-                        
+
                     </td>
                 <tr hidden>
                     <th scope="row">

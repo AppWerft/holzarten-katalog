@@ -414,7 +414,7 @@ class HOLZKATALOG_WC_Origin
                 data-options="' . $json . '"
             ></div>
         </div>';
-        error_log($html);
+     
         return $html;
     }
     /**
@@ -528,5 +528,8 @@ class HOLZKATALOG_WC_Origin
         $product->delete_meta_data('_hk_origin_lat');
         $product->delete_meta_data('_hk_origin_lng');
         $product->delete_meta_data('_hk_origin_zoom');
+        $product->delete_meta_data('_hk_origin_ags');
+        $product->save();
+        
     }
 }

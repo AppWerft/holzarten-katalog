@@ -51,8 +51,7 @@ class HOLZKATALOG_MakingOf_Config
                 get_option($option_name, []),
                 $defaults
             );
-            error_log('GETajax');
-            error_log(print_r($options,true));
+          
             wp_send_json_success($options);
         }
 
@@ -103,7 +102,7 @@ class HOLZKATALOG_MakingOf_Config
             error_log('SAVE '. $option_name.print_r($options,true));
             update_option($option_name, $options);
             update_option(HOLZKATALOG_OPTIONS::WATERMARK, $options);
-                 error_log(print_r(get_option($option_name),true));
+            error_log('SAVE '. 'HOLZKATALOG_OPTIONS::WATERMARK'.print_r($options,true));
             wp_send_json_success($options);
         }
 
@@ -180,8 +179,7 @@ class HOLZKATALOG_MakingOf_Config
         add_filter(
             'script_module_data_' . $player_module_id,
             static function (array $data) use ($player_config): array {
-                error_log('MakingOf Modul-Datenfilter ausgeführt');
-
+            
                 return array_merge($data, $player_config);
             }
         );

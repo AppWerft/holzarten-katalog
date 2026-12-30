@@ -100,7 +100,7 @@ class HOLZKATALOG_Menu
         }
     }
     public function enqueue_assets(string $hook): void
-    {   error_log('enqueue_assets=hook: ' . $hook);
+    {  
         $assets = [
             // hook ist key
             

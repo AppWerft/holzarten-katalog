@@ -143,7 +143,7 @@ class HOLZKATALOG_Settings
                 );
                 break;
             case 'holzartenkatalog_page_hk_settings_fundorte':
-                
+
                 break;
             case 'holzartenkatalog_page_hk_darstellungen':
                 error_log('holzartenkatalog_page_hk_darstellungen bindet: ' . HOLZKATALOG_JS::ADMIN_GEOSETTINGS);
@@ -253,7 +253,7 @@ class HOLZKATALOG_Settings
             ></div>
         </div>
     ';
-        error_log($html);
+
         return $html;
     }
 
@@ -285,7 +285,6 @@ class HOLZKATALOG_Settings
         if (file_exists($template)) {
             include $template;
         }
-        error_log('render_fundortliste  fertig');
     }
     private static function extractiframesource(string $foo): string
     {
@@ -363,8 +362,21 @@ class HOLZKATALOG_Settings
             'zoom'        => isset($_POST['hk_origin_zoom'])
                 ? wp_unslash($_POST['hk_origin_zoom'])
                 : 13,
+            'ags' => isset($_POST['hk_origin_ags'])
+                ? (
+                    is_array($ags = json_decode(
+                        wp_unslash($_POST['hk_origin_ags']),
+                        true
+                    ))
+                    ? array_values(array_unique(array_map(
+                        'sanitize_text_field',
+                        $ags
+                    )))
+                    : []
+                )
+                : []
         ];
-
+        error_log('SAVE: '. print_r($item,true));
         $id = HOLZKATALOG_Fundorte::save($item);
 
         if (!$id) {
@@ -382,7 +394,7 @@ class HOLZKATALOG_Settings
         $template = HOLZKATALOG_PLUGIN_DIR . 'templates/backend/holzarten.php';
         if (file_exists($template)) {
             include $template;
-        } else error_log($template . ' nicht gefunden');
+        }
     }
 
     public static function sanitize_katalog($input)
@@ -612,7 +624,7 @@ class HOLZKATALOG_Settings
     {
         check_ajax_referer('hk_marker_settings', 'nonce');
         if (!current_user_can('manage_woocommerce')) {
-            error_log('MULTIIMAGE: Keine Berechtigung');
+
             wp_send_json_error('Keine Berechtigung.', 403);
         }
         $settings = isset($_POST['settings'])
@@ -637,7 +649,7 @@ class HOLZKATALOG_Settings
 
         $nichtfundort = [
             'fillColor' => sanitize_hex_color($blind['fillColor'] ?? ''),
-            'opacity'   => round(max(0, min(1, (float) ($blind['opacity'] ?? 1))),2),
+            'opacity'   => round(max(0, min(1, (float) ($blind['opacity'] ?? 1))), 2),
             'radius'    => max(5, min(50, (int) ($blind['radius'] ?? 10))),
             'weight'    =>  max(0, min(5, (int) ($blind['weight'] ?? 1))),
         ];
@@ -654,9 +666,9 @@ class HOLZKATALOG_Settings
 
         $map_settings['multiimage'] = $multiimage;
         $map_settings['nichtfundort'] = $nichtfundort;
-        
+
         update_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, $map_settings);
-        error_log('SAVE '. 'HOLZKATALOG_OPTIONS::MAP_SETTING'.print_r($map_settings,true));
+        error_log('SAVE ' . 'HOLZKATALOG_OPTIONS::MAP_SETTING' . print_r($map_settings, true));
         wp_send_json_success($map_settings);
     }
     private static function get_map_providers(): array
