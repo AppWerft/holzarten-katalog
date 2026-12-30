@@ -17,7 +17,6 @@ export class MapSidePanel {
   }
 
   render() {
-   
     const { mapContainer, hasPosition } = this;
 
     const sidepanel = document.createElement("div");
@@ -109,7 +108,7 @@ export class MapSidePanel {
       keyboard: false,
       touchZoom: false,
     });
-    
+
     // --------------------------------------------------
     // Minikarte für Waldflächen
     // --------------------------------------------------
@@ -117,10 +116,12 @@ export class MapSidePanel {
     this.forestMapContainer = document.createElement("div");
     this.forestMapContainer.id = "hk-forest-map";
     this.forestMapContainer.className = "hk-forest-map";
+    /*
 this.forestMapDescrContainer = document.createElement("div");
     this.forestMapDescrContainer.id = "hk-forest-map-descr";
     this.forestMapDescrContainer.className = "hk-forest-map-descr";
-
+    searchContainer.innerHTML="<h3>Waldflächenauswahl</h3><p>Durch Klick auf die Waldfläche kann der genaue Fundort angegeben werden.</p>"
+searchContainer.appendChild(this.forestMapDescrContainer);*/
     Object.assign(this.forestMapContainer.style, {
       width: "110%",
       height: "300px",
@@ -129,8 +130,7 @@ this.forestMapDescrContainer = document.createElement("div");
       background: "#fff",
       position: "relative",
     });
-    searchContainer.innerHTML="<h3>Waldflächenauswahl</h3><p>Durch Klick auf die Waldfläche kann der genaue Fundort angegeben werden.</p>"
-searchContainer.appendChild(this.forestMapDescrContainer);
+
     searchContainer.appendChild(this.forestMapContainer);
 
     this.forestMap = L.map(this.forestMapContainer, {
