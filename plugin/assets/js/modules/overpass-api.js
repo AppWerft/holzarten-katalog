@@ -78,7 +78,10 @@ export default class OverpassAPI {
     const ring = simplified.geometry.coordinates[0];
 
     const coordinates = ring.map(([lng, lat]) => `${lat} ${lng}`).join(" ");
-
+console.log("Ringpunkte:", ring.length);
+console.log("Koordinatenpaare:", ring.slice(0, 5));
+console.log("Filterkoordinaten:", coordinates.split(" ").length);
+console.log("Filter:", coordinates);
     return `(poly:"${coordinates}")`;
   }
 
