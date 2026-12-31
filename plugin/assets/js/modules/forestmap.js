@@ -10,6 +10,8 @@ export default function ForestMap(getGemeinden, onSelect) {
   // Hauptcontainer
   const searchContainer = document.createElement("div");
   searchContainer.className = "hk-forest-search";
+  searchContainer.id = "hk-forest-search";
+  
 
   // Suchbutton
   const forestSearchButton = document.createElement("button");
@@ -25,7 +27,7 @@ export default function ForestMap(getGemeinden, onSelect) {
   // Kartencontainer
   let forestMapContainer = null;
 
-  function clear() {
+  function clearWaldflächen() {
     // Wald-Layer entfernen
     if (waldLayer) {
       waldLayer.remove();
@@ -33,12 +35,12 @@ export default function ForestMap(getGemeinden, onSelect) {
     }
 
     // Waldcontainer leeren
-    const container = document.getElementById("hk-forest-container");
+    const container = document.getElementById("hk-forest-search");
 
     if (container) {
       container.innerHTML = "";
       container.style.display = "none";
-    }
+    } else console.warn('kein hk-forest-search');
 
     // Alte Ergebnisse zurücksetzen
     this.waldgebiete = [];

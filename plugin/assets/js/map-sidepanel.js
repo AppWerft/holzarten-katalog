@@ -161,8 +161,7 @@ export class MapSidePanel {
     this.searchInput.addEventListener("focus", () => {
       this.searchInput.value = "";
       this.searchResults.innerHTML = "";
-      console.log("CLEAR!!");
-      this.forestMap?.clear();
+     
     });
   }
 
