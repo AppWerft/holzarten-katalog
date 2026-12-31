@@ -1,10 +1,5 @@
 <div class="wrap">
-    <?php
-    HOLZKATALOG_Adminheader::render(
-        'Produktdetail-Darstellung',
-        'Hier kann die Reihenfolge der zusätzlichen Produktdetails festgelegt werden.'
-    );
-    ?>
+   
     <form method="post" action="options.php">
         <?php settings_fields('hk_product_detail_settings_group'); ?>
         <fieldset class="hk-settings-section">
