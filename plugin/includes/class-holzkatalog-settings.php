@@ -132,6 +132,13 @@ class HOLZKATALOG_Settings
                     HOLZKATALOG_VERSION,
 
                 );
+                wp_enqueue_script_module(
+                    HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
+                    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_ORIGIN_MAP,
+                    [],
+                    HOLZKATALOG_VERSION,
+
+                );
                 break;
             case 'index.php':  // Dashboard
                 HOLZKATALOG_Assets::enqueue_frontend();
@@ -243,7 +250,7 @@ class HOLZKATALOG_Settings
         ];
         $json = esc_attr(wp_json_encode($options));
 
-        $html = 'XXXXX
+        $html = '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
