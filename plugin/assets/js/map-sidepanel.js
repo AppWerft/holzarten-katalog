@@ -2,7 +2,7 @@ import * as L from "../es6/leaflet.js";
 
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 import ForestMap from "./modules/forestmap.js";
-
+alert()
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
     Object.assign(this, options);
@@ -47,7 +47,7 @@ export class MapSidePanel {
       sidepanel.querySelector(".sidepanel-content"),
       hasPosition,
     );
-    alert();
+    
     return sidepanel;
   }
 
