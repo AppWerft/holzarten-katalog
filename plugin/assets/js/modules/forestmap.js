@@ -24,7 +24,25 @@ export default function ForestMap(getGemeinden, onSelect) {
 
   // Kartencontainer
   let forestMapContainer = null;
+ 
+  function clear() {
+    // Wald-Layer entfernen
+    if (this.waldLayer) {
+        this.waldLayer.remove();
+        this.waldLayer = null;
+    }
 
+    // Waldcontainer leeren
+    const container = document.getElementById("hk-forest-container");
+
+    if (container) {
+        container.innerHTML = "";
+        container.style.display = "none";
+    }
+
+    // Alte Ergebnisse zurücksetzen
+    this.waldgebiete = [];
+}
   // Waldflächen rendern
   function renderWaldgebiete(waelder) {
     waldLayer?.remove();
