@@ -1,10 +1,10 @@
 import * as L from "../es6/leaflet.js";
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
 import MapPingLayer from "./modules/map-pinglayer.js";
-import { MapSidePanel } from "./map-sidepanel.js";
+import { MapSidePanel } from "./modules/smap-sidepanel.js";
 import { SidePanel } from "../vendor/leaflet/leaflet.sidepanel.js";
-import MapMaske from "./map-maske.js";
-import MapSearchResults from "./map-search-results.js";
+import MapMaske from "./modules/map-maske.js";
+import MapSearchResults from "./modules/map-search-results.js";
  alert()
 document.addEventListener("DOMContentLoaded", () => {
  
