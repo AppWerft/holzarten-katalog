@@ -1,36 +1,156 @@
 <div class="wrap">
-   
+
     <form method="post" action="options.php">
+
         <?php settings_fields('hk_product_detail_settings_group'); ?>
+
         <fieldset class="hk-settings-section">
-            <legend>Reihenfolge der Blöcke auf der Produktdetailseite</legend>
+
+            <legend>Darstellung der Produktinformationen</legend>
+
+            <?php
+            $labels = [
+                'wood'      => 'Holzart',
+                'origin'    => 'Fundort',
+                'making_of' => 'Making-of-Video',
+            ];
+
+            $positions = [
+                'after'   => 'Nach der Produktbeschreibung',
+                'before'  => 'Vor der Produktbeschreibung',
+                'summary' => 'In der Produktzusammenfassung',
+            ];
+            ?>
+
             <ul id="hk-product-details-sortable">
-                <?php foreach ($settings['order'] as $item) : ?>
+
+                <?php foreach ($settings['order'] as $item) :
+
+                    $enabled = $settings['enabled'][$item] ?? true;
+                    $position = $settings['positions'][$item] ?? 'after';
+
+                ?>
+
                     <li
                         draggable="true"
                         class="hk-sortable-item"
-                        data-id="<?php echo esc_attr($item); ?>">
-                        <span class="dashicons dashicons-menu"></span>
-                        <?php
-                        echo esc_html([
-                            'wood'      => 'Holzart',
-                            'origin'    => 'Fundort',
-                            'making_of' => 'Making-of-Video',
-                        ][$item] ?? $item);
-                        ?>
+                        data-id="<?php echo esc_attr($item); ?>"
+                    >
+
+                        <div class="hk-sortable-header">
+
+                            <span class="dashicons dashicons-menu"></span>
+
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    name="<?php echo esc_attr(self::OPTION); ?>[enabled][<?php echo esc_attr($item); ?>]"
+                                    value="1"
+                                    <?php checked($enabled); ?>
+                                >
+
+                                <strong>
+                                    <?php echo esc_html($labels[$item] ?? $item); ?>
+                                </strong>
+                            </label>
+
+                        </div>
+
+                        <div class="hk-sortable-position">
+
+                            <label>
+                                Position:
+                                <select
+                                    name="<?php echo esc_attr(self::OPTION); ?>[positions][<?php echo esc_attr($item); ?>]"
+                                >
+
+                                    <?php foreach ($positions as $value => $label) : ?>
+
+                                        <option
+                                            value="<?php echo esc_attr($value); ?>"
+                                            <?php selected($position, $value); ?>
+                                        >
+                                            <?php echo esc_html($label); ?>
+                                        </option>
+
+                                    <?php endforeach; ?>
+
+                                </select>
+                            </label>
+
+                        </div>
+
                     </li>
+
                 <?php endforeach; ?>
+
             </ul>
+
         </fieldset>
+
         <input
             type="hidden"
             id="hk-product-details-order"
             name="<?php echo esc_attr(self::OPTION); ?>[order]"
-            value="<?php echo esc_attr(implode(',', $settings['order'])); ?>">
+            value="<?php echo esc_attr(implode(',', $settings['order'])); ?>"
+        >
 
         <?php submit_button(); ?>
+
     </form>
+
 </div>
+
+<style>
+
+.hk-settings-section {
+    border: 1px solid #ccc;
+    padding: 15px 20px;
+    margin: 20px 0;
+    background: #fff;
+}
+
+.hk-settings-section > legend {
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0 8px;
+    background-color: #eee;
+    border-radius: 3px;
+}
+
+#hk-product-details-sortable {
+    max-width: 650px;
+}
+
+.hk-sortable-item {
+    padding: 12px 15px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    background: #f9f9f9;
+    cursor: move;
+}
+
+.hk-sortable-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hk-sortable-header .dashicons {
+    color: #888;
+    cursor: grab;
+}
+
+.hk-sortable-position {
+    margin: 10px 0 0 30px;
+}
+
+.hk-sortable-position select {
+    margin-left: 8px;
+    min-width: 230px;
+}
+
+</style>
 <style>
 .hk-settings-section {
     border: 1px solid #ccc;
