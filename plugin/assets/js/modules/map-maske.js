@@ -39,9 +39,7 @@ class MapMaske {
       console.warn("Ungültige AGS-Liste:", error);
       return;
     }
-    console.log(savedAGS);
     if (!Array.isArray(savedAGS)) return;
-
     // Zentralgemeinden anhand der Koordinaten ermitteln
     this.basisGemeinden = this.getAGByPosition();
 
