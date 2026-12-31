@@ -1,8 +1,8 @@
 import * as L from "../es6/leaflet.js";
 
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
-import ForestMap from "./modules/forestmap.js";
-alert()
+import ForestMap from "../modules/forestmap.js";
+
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
     Object.assign(this, options);
