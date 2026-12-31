@@ -19,7 +19,11 @@ BASE = Path(__file__).resolve().parent
 GEMEINDEN_DATEI = BASE / "gemeinden.json"
 AUSGABE = BASE / "waldgebiete"
 
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
+OVERPASS_URLS = [
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass-api.de/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+]
 
 MIN_FLAECHE = 50_000
 PAUSE = 10
@@ -124,7 +128,6 @@ def abfragen(geometry):
     poly_filters = []
 
     for ring in polygon_rings(vereinfachte):
-
         poly = overpass_poly(ring)
 
         poly_filters.append(
@@ -144,10 +147,18 @@ def abfragen(geometry):
 
     for versuch in range(MAX_VERSUCHE):
 
-        try:
+        # Bei jedem Versuch den nächsten Server verwenden
+        url = OVERPASS_URLS[
+            versuch % len(OVERPASS_URLS)
+        ]
 
+        print(
+            f"    Overpass-Server: {url}"
+        )
+
+        try:
             response = session.post(
-                OVERPASS_URL,
+                url,
                 data={"data": query},
                 timeout=240
             )
@@ -159,34 +170,20 @@ def abfragen(geometry):
         except Exception as e:
 
             if versuch == MAX_VERSUCHE - 1:
-                print(
-                    f"    Endgültig fehlgeschlagen: {e}"
-                )
+                print(f"    Alle Versuche fehlgeschlagen: {e}")
                 break
 
-            # Standard: exponentielles Backoff
             wartezeit = min(
-                60 * (2 ** versuch),
+                30 * (2 ** versuch),
                 900
             )
-
-            # Retry-After bei HTTP 429 berücksichtigen
-            if isinstance(e, requests.HTTPError):
-                if e.response is not None:
-                    retry = e.response.headers.get("Retry-After")
-
-                    if retry and retry.isdigit():
-                        wartezeit = max(
-                            wartezeit,
-                            int(retry)
-                        )
 
             wartezeit += random.uniform(5, 20)
 
             print(
                 f"    Fehler: {e}\n"
-                f"    Neuer Versuch in "
-                f"{int(wartezeit)} Sekunden."
+                f"    Wechsel zum nächsten Server. "
+                f"Wartezeit: {int(wartezeit)} Sekunden."
             )
 
             time.sleep(wartezeit)
