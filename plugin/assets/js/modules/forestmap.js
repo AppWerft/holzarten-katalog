@@ -24,25 +24,25 @@ export default function ForestMap(getGemeinden, onSelect) {
 
   // Kartencontainer
   let forestMapContainer = null;
- 
+
   function clear() {
     // Wald-Layer entfernen
-    if (this.waldLayer) {
-        this.waldLayer.remove();
-        this.waldLayer = null;
+    if (waldLayer) {
+      waldLayer.remove();
+      waldLayer = null;
     }
 
     // Waldcontainer leeren
     const container = document.getElementById("hk-forest-container");
 
     if (container) {
-        container.innerHTML = "";
-        container.style.display = "none";
+      container.innerHTML = "";
+      container.style.display = "none";
     }
 
     // Alte Ergebnisse zurücksetzen
     this.waldgebiete = [];
-}
+  }
   // Waldflächen rendern
   function renderWaldgebiete(waelder) {
     waldLayer?.remove();
@@ -107,37 +107,35 @@ export default function ForestMap(getGemeinden, onSelect) {
 
   // Suche starten
   async function searchForests() {
-  forestSearchButton.disabled = true;
-  forestSearchButton.textContent = "Waldflächen werden gesucht …";
+    forestSearchButton.disabled = true;
+    forestSearchButton.textContent = "Waldflächen werden gesucht …";
 
-  try {
-    const gemeinden = getGemeinden();
+    try {
+      const gemeinden = getGemeinden();
 
-    const waelder = await overpassapi.getWaldgebiete(gemeinden, {
-      minarea: 5 * 10000,
-    });
+      const waelder = await overpassapi.getWaldgebiete(gemeinden, {
+        minarea: 5 * 10000,
+      });
 
-    renderWaldgebiete(waelder);
+      renderWaldgebiete(waelder);
 
-    const count = waelder?.features?.length ?? 0;
+      const count = waelder?.features?.length ?? 0;
 
-    forestMapDescrContainer.innerHTML = count
-      ? `<h3>Waldflächenauswahl</h3>
+      forestMapDescrContainer.innerHTML = count
+        ? `<h3>Waldflächenauswahl</h3>
          <p>${count} Waldflächen gefunden.
          Durch Klick auf eine Waldfläche kann der Fundort festgelegt werden.</p>`
-      : "<p>Im ausgewählten Gebiet wurden keine passenden Waldflächen gefunden.</p>";
+        : "<p>Im ausgewählten Gebiet wurden keine passenden Waldflächen gefunden.</p>";
+    } catch (error) {
+      console.error("Waldsuche fehlgeschlagen:", error);
 
-  } catch (error) {
-    console.error("Waldsuche fehlgeschlagen:", error);
-
-    forestMapDescrContainer.innerHTML =
-      "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
-
-  } finally {
-    forestSearchButton.disabled = false;
-    forestSearchButton.textContent = "Fundort im Waldgebiet suchen";
+      forestMapDescrContainer.innerHTML =
+        "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
+    } finally {
+      forestSearchButton.disabled = false;
+      forestSearchButton.textContent = "Fundort im Waldgebiet suchen";
+    }
   }
-}
 
   // Karte erst beim ersten Klick erzeugen
   function initializeForestMap() {

@@ -164,6 +164,7 @@ searchContainer.appendChild(this.forestMapContainer);
       this.searchInput.value = "";
       this.searchResults.innerHTML = "";
     });
+    console.log('CLEAR!!')
     this.forestMap?.clear();
   }
 
