@@ -16,7 +16,7 @@ export default function ForestMap(getGemeinden, onSelect) {
   // Suchbutton
   const forestSearchButton = document.createElement("button");
   forestSearchButton.type = "button";
-  forestSearchButton.textContent = "Fundort im Waldgebiet suchen";
+  forestSearchButton.textContent = "Waldgebiete in gewählten Gemeinden suchen";
   forestSearchButton.className = "button";
 
   searchContainer.appendChild(forestSearchButton);
