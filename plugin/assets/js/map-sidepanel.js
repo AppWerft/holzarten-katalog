@@ -342,6 +342,7 @@ export class MapSidePanel {
       });
     });
   }
+
   async getPosition(searchTerm) {
     this.searchController?.abort();
     // Bisherige Waldflächen entfernen
@@ -373,7 +374,7 @@ export class MapSidePanel {
         throw new Error(`HTTP-Fehler: ${response.status}`);
       }
       const data = await response.json();
-      console.log(data);
+     
       if (this.searchController !== controller) return;
       this.searchResults.innerHTML = "";
       if (this.onFound) this.onFound(data.features);
@@ -420,18 +421,7 @@ export class MapSidePanel {
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
 
-          // 4. Waldsuche unabhängig im Hintergrund starten
-          this.overpassapi
-            .getWaldgebiete([...zentralgemeinden, ...nachbarn], {
-              minarea: 5 * 10000,
-            })
-            .then((waelder) => {
-              this.renderWaldgebiete(waelder);
-            })
-            .catch((error) => {
-              console.error("Waldsuche fehlgeschlagen:", error);
-              this.renderWaldgebiete(null);
-            });
+          
         });
 
         this.searchResults.appendChild(item);
@@ -448,6 +438,47 @@ export class MapSidePanel {
       if (this.searchController === controller) {
         this.searchController = null;
       }
+    }
+  }
+  async searchWaldgebiete() {
+    const zentralgemeinden = this.mapMaske.zentralgemeinden;
+    const nachbarn = this.mapMaske.nachbarn ?? [];
+
+    if (!zentralgemeinden?.length) {
+      this.forestMapDescrContainer.innerHTML =
+        "<p>Bitte zuerst einen Fundort auswählen.</p>";
+      return;
+    }
+
+    this.forestSearchButton.disabled = true;
+    this.forestSearchButton.textContent = "Waldflächen werden gesucht …";
+
+    this.forestMapDescrContainer.innerHTML =
+      "<p>Suche nach Waldflächen im ausgewählten Gebiet …</p>";
+
+    try {
+      const waelder = await this.overpassapi.getWaldgebiete(
+        [...zentralgemeinden, ...nachbarn],
+        {
+          minarea: 5 * 10000,
+        },
+      );
+
+      this.renderWaldgebiete(waelder);
+
+      const count = waelder?.features?.length ?? 0;
+
+      this.forestMapDescrContainer.innerHTML = count
+        ? `<h3>Waldflächenauswahl</h3>
+         <p>${count} Waldflächen gefunden. Durch Klick auf eine Waldfläche kann der Fundort festgelegt werden.</p>`
+        : "<p>Im ausgewählten Gebiet wurden keine passenden Waldflächen gefunden.</p>";
+    } catch (error) {
+      console.error("Waldsuche fehlgeschlagen:", error);
+      this.forestMapDescrContainer.innerHTML =
+        "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
+    } finally {
+      this.forestSearchButton.disabled = false;
+      this.forestSearchButton.textContent = "Fundort im Waldgebiet suchen";
     }
   }
 }

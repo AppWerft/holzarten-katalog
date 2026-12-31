@@ -23,11 +23,7 @@ class HOLZKATALOG_Frontend
             'wp_enqueue_scripts',
             [$this, 'enqueue_frontend_assets']
         );
-        add_action(
-            'woocommerce_single_product_summary',
-            [$this, 'render_product_details'],
-            25
-        );
+        
         add_action(
             'woocommerce_after_single_product_summary',
             [HOLZKATALOG_Related_Products::instance(), 'render'],
@@ -60,13 +56,13 @@ class HOLZKATALOG_Frontend
             HOLZKATALOG_VERSION,
             true
         );
-       
+
         wp_enqueue_script_module(
-    HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
-    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_FUNDORTKARTE,
-    [],
-    HOLZKATALOG_VERSION
-);
+            HOLZKATALOG_SCRIPT_HANDLES::FUNDORTKARTE,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_FUNDORTKARTE,
+            [],
+            HOLZKATALOG_VERSION
+        );
 
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND,
@@ -324,53 +320,19 @@ class HOLZKATALOG_Frontend
         return $html;
     }
 
-    public static function render_product_details()
+
+    public function render_before()
     {
-        if (!function_exists('wc_get_product')) {
-            return;
-        }
+        $this->render_product_details('before');
+    }
 
-        $product = wc_get_product(get_the_ID());
+    public function render_after()
+    {
+        $this->render_product_details('after');
+    }
 
-        if (!$product) {
-            return;
-        }
-
-        $settings = wp_parse_args(
-            get_option(HOLZKATALOG_PRODUCTDETAILS::OPTION, []),
-            [
-                'order' => [
-                    'making_of',
-                    'wood',
-                    'origin',
-                ],
-            ]
-        );
-
-        $order = $settings['order'];
-
-        if (is_string($order)) {
-            $order = explode(',', $order);
-        }
-
-        $templates = [
-            'making_of' => 'making-of.php',
-            'wood'      => 'wood.php',
-            'origin'    => 'origin.php',
-        ];
-        $renderer = HOLZKATALOG_WC_Origin::instance();
-        foreach ($order as $section) {
-            if (!isset($templates[$section])) {
-                continue;
-            }
-
-            $template = HOLZKATALOG_PLUGIN_DIR
-                . 'templates/frontend/product-details/'
-                . $templates[$section];
-
-            if (file_exists($template)) {
-                include $template;
-            }
-        }
+    public function render_summary()
+    {
+        $this->render_product_details('summary');
     }
 }

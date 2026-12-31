@@ -159,29 +159,53 @@ class HOLZKATALOG_Productdetails
     /**
      * Module entsprechend ihrer Position ausgeben
      */
+
     public function render_product_details($position)
     {
-        if (!is_product()) {
+        if (!function_exists('wc_get_product') || !is_product()) {
+            return;
+        }
+
+        $product = wc_get_product(get_queried_object_id());
+
+        if (!$product) {
             return;
         }
 
         $settings = self::get_settings();
 
-        foreach ($settings['order'] as $item) {
+        $templates = [
+            'making_of' => 'making-of.php',
+            'wood'      => 'wood.php',
+            'origin'    => 'origin.php',
+        ];
 
-            // Modul deaktiviert?
-            if (empty($settings['enabled'][$item])) {
+        // Bestehende Renderer-Initialisierung beibehalten
+        $renderer = HOLZKATALOG_WC_Origin::instance();
+
+        foreach ($settings['order'] as $section) {
+
+            // Unbekanntes Modul überspringen
+            if (!isset($templates[$section])) {
                 continue;
             }
 
-            // Richtige Position?
-            if (($settings['positions'][$item] ?? 'after') !== $position) {
+            // Deaktiviertes Modul überspringen
+            if (empty($settings['enabled'][$section])) {
                 continue;
             }
 
-            // Shortcode ausführen
-            if (isset(self::SHORTCODES[$item])) {
-                echo do_shortcode(self::SHORTCODES[$item]);
+            // Nur Module der aktuellen Position ausgeben
+            if (($settings['positions'][$section] ?? 'after') !== $position) {
+                continue;
+            }
+
+            $template = HOLZKATALOG_PLUGIN_DIR
+                . 'templates/frontend/product-details/'
+                . $templates[$section];
+
+            if (file_exists($template)) {
+                include $template;
             }
         }
     }
