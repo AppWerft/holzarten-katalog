@@ -135,7 +135,7 @@ export default function ForestMap(getGemeinden, onSelect) {
         "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
     } finally {
       forestSearchButton.disabled = false;
-      forestSearchButton.textContent = "Fundort im Waldgebiet suchen";
+      forestSearchButton.textContent = "Waldgebiete in ausgewählten Gemeinden suchen";
     }
   }
 
