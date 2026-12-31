@@ -68,10 +68,6 @@ class HOLZKATALOG_Fundorte
         : [],
         ];
 
-cat ~/.ssh/roman-deploy.pub | ssh hosting235134@202.61.233.246 \
-'umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys; chmod 700 ~/.ssh; chmod 600 ~/.ssh/authorized_keys'
-
-
         $found = false;
 
         foreach ($items as $index => $existing) {
