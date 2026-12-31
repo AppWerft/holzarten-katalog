@@ -95,7 +95,19 @@
             value="<?php echo esc_attr(implode(',', $settings['order'])); ?>"
         >
 
-        <?php submit_button(); ?>
+       <p class="submit">
+    <a class="button"
+        href="<?php echo esc_url(admin_url('admin.php?page=hk_darstellungen#productdetails')); ?>">
+        Abbrechen
+    </a>
+    <button type="submit"
+        name="hk_save_product-details"
+        id="hk_save_product-details"
+
+        class="button button-primary">
+        Speichern
+    </button>
+</p>
 
     </form>
 
@@ -150,8 +162,6 @@
     min-width: 230px;
 }
 
-</style>
-<style>
 .hk-settings-section {
     border: 1px solid #ccc;
     padding: 15px 20px;
