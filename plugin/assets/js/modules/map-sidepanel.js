@@ -161,6 +161,8 @@ searchContainer.appendChild(this.forestMapContainer);
     });
 
     this.searchInput.addEventListener("focus", () => {
+       console.log("CLEAR!!");
+      this.forestMap?.clear();
       this.searchInput.value = "";
       this.searchResults.innerHTML = "";
     });
