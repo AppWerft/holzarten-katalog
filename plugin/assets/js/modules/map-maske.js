@@ -31,11 +31,8 @@ class MapMaske {
   }
   restoreSelection() {
     const field = document.getElementById("_hk_origin_ags");
-    console.log(field)
     if (!field?.value) return;
-
     let savedAGS;
-
     try {
       savedAGS = JSON.parse(field.value);
     } catch (error) {
