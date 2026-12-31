@@ -42,14 +42,12 @@ export class MapSidePanel {
       </div>
       
     `;
-
     mapContainer.appendChild(sidepanel);
-
     this.renderSearch(
       sidepanel.querySelector(".sidepanel-content"),
       hasPosition,
     );
-
+    alert();
     return sidepanel;
   }
 
