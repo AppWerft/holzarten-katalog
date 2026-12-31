@@ -358,21 +358,6 @@ searchContainer.appendChild(this.forestMapContainer);
       }
     }
   }
-  async searchWaldgebiete() {
-    const zentralgemeinden = this.mapMaske.zentralgemeinden;
-    const nachbarn = this.mapMaske.nachbarn ?? [];
-
-    if (!zentralgemeinden?.length) {
-      this.forestMapDescrContainer.innerHTML =
-        "<p>Bitte zuerst einen Fundort auswählen.</p>";
-      return;
-    }
-
-    this.forestSearchButton.disabled = true;
-    this.forestSearchButton.textContent = "Waldflächen werden gesucht …";
-
-    this.forestMapDescrContainer.innerHTML =
-      "<p>Suche nach Waldflächen im ausgewählten Gebiet …</p>";
-  }
+  
     
 }
