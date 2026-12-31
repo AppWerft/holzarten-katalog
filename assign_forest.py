@@ -3,15 +3,20 @@ import json
 import time
 from pathlib import Path
 
-from shapely.geometry import shape, mapping
-from shapely.geometry import Polygon, MultiPolygon, GeometryCollection
+from shapely.geometry import (
+    shape,
+    mapping,
+    Polygon,
+    MultiPolygon,
+    GeometryCollection
+)
 from shapely.strtree import STRtree
 from shapely import transform as shapely_transform
 from pyproj import Transformer
 
 
 # --------------------------------------------------
-# Pfade
+# Einstellungen
 # --------------------------------------------------
 
 BASE = Path(__file__).resolve().parent
@@ -22,58 +27,140 @@ AUSGABE = BASE / "waldgebiete"
 
 AUSGABE.mkdir(parents=True, exist_ok=True)
 
+# Google Encoded Polyline
+POLYLINE_PRECISION = 5
+
+# Vereinfachung in Metern
+SIMPLIFY_TOLERANCE = 5
+
 
 # --------------------------------------------------
-# Koordinatentransformation für Flächenberechnung
+# Koordinatentransformation
 # --------------------------------------------------
 
-transformer = Transformer.from_crs(
+to_metric = Transformer.from_crs(
     "EPSG:4326",
     "EPSG:3035",
     always_xy=True
 ).transform
 
+to_wgs84 = Transformer.from_crs(
+    "EPSG:3035",
+    "EPSG:4326",
+    always_xy=True
+).transform
 
-def flaechengeometrie(geom):
-    """Entfernt nicht-polygonale Bestandteile."""
 
-    if geom.is_empty:
-        return None
+# --------------------------------------------------
+# Google Encoded Polyline
+# --------------------------------------------------
 
-    if isinstance(geom, (Polygon, MultiPolygon)):
-        return geom
+def encode_polyline(coordinates, precision=5):
+    """
+    Kodiert GeoJSON-Koordinaten (lon, lat)
+    als Google Encoded Polyline.
+    """
 
-    if isinstance(geom, GeometryCollection):
-        teile = []
+    factor = 10 ** precision
 
-        for teil in geom.geoms:
-            polygon = flaechengeometrie(teil)
+    result = []
+    previous_lat = 0
+    previous_lng = 0
 
-            if polygon is not None:
-                if isinstance(polygon, Polygon):
-                    teile.append(polygon)
-                else:
-                    teile.extend(polygon.geoms)
+    for lng, lat, *_ in coordinates:
 
-        if not teile:
-            return None
+        current_lat = round(lat * factor)
+        current_lng = round(lng * factor)
 
-        return MultiPolygon(teile)
+        delta_lat = current_lat - previous_lat
+        delta_lng = current_lng - previous_lng
+
+        previous_lat = current_lat
+        previous_lng = current_lng
+
+        for value in (delta_lat, delta_lng):
+
+            value = ~(value << 1) if value < 0 else (value << 1)
+
+            while value >= 0x20:
+                result.append(chr((0x20 | (value & 0x1F)) + 63))
+                value >>= 5
+
+            result.append(chr(value + 63))
+
+    return "".join(result)
+
+
+def encode_polygon(polygon):
+    """
+    Kodiert alle Ringe eines Polygons.
+    Erster Ring = Außenrand, weitere Ringe = Löcher.
+    """
+
+    return [
+        encode_polyline(ring.coords, POLYLINE_PRECISION)
+        for ring in polygon.interiors
+        for ring in []
+    ] if False else [
+        encode_polyline(polygon.exterior.coords, POLYLINE_PRECISION),
+        *[
+            encode_polyline(ring.coords, POLYLINE_PRECISION)
+            for ring in polygon.interiors
+        ]
+    ]
+
+
+def encode_geometry(geom):
+    """
+    Erhält Polygon- und MultiPolygon-Struktur.
+    """
+
+    if isinstance(geom, Polygon):
+        return {
+            "type": "Polygon",
+            "coordinates": encode_polygon(geom)
+        }
+
+    if isinstance(geom, MultiPolygon):
+        return {
+            "type": "MultiPolygon",
+            "coordinates": [
+                encode_polygon(polygon)
+                for polygon in geom.geoms
+            ]
+        }
 
     return None
 
 
-def berechne_flaeche(geom):
-    projected = shapely_transform(
-        geom,
-        transformer,
-        interleaved=False
-    )
-    return projected.area
+# --------------------------------------------------
+# Polygonbestandteile extrahieren
+# --------------------------------------------------
+
+def polygon_parts(geom):
+
+    if geom is None or geom.is_empty:
+        return []
+
+    if isinstance(geom, Polygon):
+        return [geom]
+
+    if isinstance(geom, MultiPolygon):
+        return list(geom.geoms)
+
+    if isinstance(geom, GeometryCollection):
+        result = []
+
+        for part in geom.geoms:
+            result.extend(polygon_parts(part))
+
+        return result
+
+    return []
 
 
 # --------------------------------------------------
-# Daten laden
+# Waldflächen laden
 # --------------------------------------------------
 
 print("Lade Waldflächen ...")
@@ -87,6 +174,7 @@ wald_geometrien = []
 wald_eigenschaften = []
 
 for feature in waelder:
+
     try:
         geom = shape(feature["geometry"])
 
@@ -94,7 +182,9 @@ for feature in waelder:
             continue
 
         wald_geometrien.append(geom)
-        wald_eigenschaften.append(feature.get("properties", {}))
+        wald_eigenschaften.append(
+            feature.get("properties", {})
+        )
 
     except Exception as e:
         print("Waldgeometrie übersprungen:", e)
@@ -102,6 +192,11 @@ for feature in waelder:
 
 print("Erstelle räumlichen Index ...")
 baum = STRtree(wald_geometrien)
+
+
+# --------------------------------------------------
+# Gemeinden laden
+# --------------------------------------------------
 
 print("Lade Gemeinden ...")
 
@@ -112,7 +207,7 @@ print(f"Gemeinden: {len(gemeinden):,}")
 
 
 # --------------------------------------------------
-# Zuordnung
+# Zuordnung und Kodierung
 # --------------------------------------------------
 
 start = time.time()
@@ -132,6 +227,7 @@ for nummer, gemeinde in enumerate(gemeinden, start=1):
         continue
 
     try:
+
         gemeinde_geom = shape(gemeinde["geometry"])
 
         if not gemeinde_geom.is_valid:
@@ -141,12 +237,12 @@ for nummer, gemeinde in enumerate(gemeinden, start=1):
             fehler += 1
             continue
 
-        # Nur räumlich mögliche Waldflächen abfragen
         kandidaten = baum.query(gemeinde_geom)
 
         features = []
 
         for index in kandidaten:
+
             wald_geom = wald_geometrien[index]
 
             if not gemeinde_geom.intersects(wald_geom):
@@ -155,35 +251,87 @@ for nummer, gemeinde in enumerate(gemeinden, start=1):
             # Waldfläche an Gemeindegrenze abschneiden
             schnitt = wald_geom.intersection(gemeinde_geom)
 
-            schnitt = flaechengeometrie(schnitt)
+            teile = polygon_parts(schnitt)
 
-            if schnitt is None or schnitt.is_empty:
+            if not teile:
                 continue
 
-            flaeche = berechne_flaeche(schnitt)
+            schnitt = (
+                teile[0]
+                if len(teile) == 1
+                else MultiPolygon(teile)
+            )
 
-            eigenschaften = dict(wald_eigenschaften[index])
+            # In Meter umwandeln
+            metric = shapely_transform(
+                schnitt,
+                to_metric,
+                interleaved=False
+            )
 
-            # Fläche bezieht sich jetzt auf den Gemeindeanteil
+            # Vereinfachen
+            metric = metric.simplify(
+                SIMPLIFY_TOLERANCE,
+                preserve_topology=True
+            )
+
+            if metric.is_empty:
+                continue
+
+            # Zurück nach WGS84
+            schnitt = shapely_transform(
+                metric,
+                to_wgs84,
+                interleaved=False
+            )
+
+            teile = polygon_parts(schnitt)
+
+            if not teile:
+                continue
+
+            schnitt = (
+                teile[0]
+                if len(teile) == 1
+                else MultiPolygon(teile)
+            )
+
+            # Fläche nach Vereinfachung berechnen
+            flaeche = metric.area
+
+            eigenschaften = dict(
+                wald_eigenschaften[index]
+            )
+
             eigenschaften["area_m2"] = round(flaeche, 2)
-            eigenschaften["area_ha"] = round(flaeche / 10000, 4)
+            eigenschaften["area_ha"] = round(
+                flaeche / 10000, 4
+            )
             eigenschaften["AGS"] = ags
             eigenschaften["gemeinde"] = props.get("GEN", "")
+
+            encoded_geometry = encode_geometry(schnitt)
+
+            if encoded_geometry is None:
+                continue
 
             features.append({
                 "type": "Feature",
                 "properties": eigenschaften,
-                "geometry": mapping(schnitt)
+                "geometry": encoded_geometry
             })
 
-        # Für jede Gemeinde eine Datei erzeugen,
-        # auch wenn sie keine Waldflächen enthält.
+        # Datei pro AGS schreiben
         ziel = AUSGABE / f"{ags}.geojson"
 
         with open(ziel, "w", encoding="utf-8") as f:
+
             json.dump(
                 {
                     "type": "FeatureCollection",
+                    "encoding": "google-encoded-polyline",
+                    "precision": POLYLINE_PRECISION,
+                    "simplify_meters": SIMPLIFY_TOLERANCE,
                     "features": features
                 },
                 f,
@@ -198,10 +346,12 @@ for nummer, gemeinde in enumerate(gemeinden, start=1):
             leere_gemeinden += 1
 
     except Exception as e:
+
         fehler += 1
         print(f"Fehler bei {ags}: {e}")
 
     if nummer % 250 == 0:
+
         dauer = time.time() - start
 
         print(
@@ -217,7 +367,8 @@ for nummer, gemeinde in enumerate(gemeinden, start=1):
 # Abschluss
 # --------------------------------------------------
 
-print("\nZuordnung abgeschlossen.")
+print("\nZuordnung und Kodierung abgeschlossen.")
+
 print({
     "gemeinden": gespeicherte_gemeinden,
     "waldstuecke": gespeicherte_waldstuecke,
