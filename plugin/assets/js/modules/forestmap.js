@@ -1,5 +1,5 @@
 import OverpassAPI from "./overpass-api.js";
-import * as L from "../es6/leaflet.js";
+import * as L from "../../es6/leaflet.js";
 
 export default function ForestMap(getGemeinden, onSelect) {
   let waldLayer = null;
