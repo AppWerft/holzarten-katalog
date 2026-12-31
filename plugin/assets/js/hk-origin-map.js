@@ -7,15 +7,15 @@ import MapMaske from "./map-maske.js";
 import MapSearchResults from "./map-search-results.js";
 
 document.addEventListener("DOMContentLoaded", () => {
+  alert()
   const STANDARDPOSITION = [51.33, 12.42];
   // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
   document
     .querySelectorAll(".hk-origin-map, #hk-origin-map")
     .forEach(initOriginMap);
-  alert()
+  
   async function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
-
     const isAdmin = Number(options.admin) === 1;
 
     // --------------------------------------------------
