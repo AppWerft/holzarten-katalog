@@ -3,7 +3,13 @@
     <form method="post" action="options.php">
 
         <?php settings_fields('hk_product_detail_settings_group'); ?>
-
+<input
+    type="hidden"
+    name="_wp_http_referer"
+    value="<?php echo esc_attr(
+        admin_url('admin.php?page=hk_darstellungen#hk-tab-hk_darstellungen_productdetails')
+    ); ?>"
+>
         <fieldset class="hk-settings-section">
 
             <legend>Darstellung der Produktinformationen</legend>
