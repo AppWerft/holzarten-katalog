@@ -22,7 +22,7 @@ class HOLZKATALOG_Fundortkarte
 
     public static function render($height = '720px')
     {
-        error_log('HOLZKATALOG_Fundortkarte::render()');
+       
         self::enqueue_assets();
 
         ob_start();
@@ -55,7 +55,7 @@ class HOLZKATALOG_Fundortkarte
                 data-urne="' . esc_url(plugins_url('assets/images/urne.webp', HOLZKATALOG_PLUGIN_FILE)) . '"
                 style="height:' . esc_attr($height) . '"
             ></div>';
-        error_log(print_r($fundorte,true));
+      
         if (is_admin()) {
             echo '<p>
             Diese Karte mit den Links zu den an den Fundorten gefertigten Urnen

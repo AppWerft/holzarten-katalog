@@ -164,10 +164,9 @@ function initFundortkarten(scope = document) {
           `,
         )
         .join("");
-        console.log(fundort)
+     
       const html = `
         <b>${fundort.name}</b>
-
         <div class="hk-fundort-urnen hk-produktanzeige">
           ${
             products.length
@@ -175,14 +174,12 @@ function initFundortkarten(scope = document) {
               : "<i>Derweil keine Urnen von diesem Standort</i>"
           }
         </div>
-
+        <p class="hk-fundort-description">
+                ${fundort.description || ""}
+              </p>
         ${
           editurl
             ? `
-              <p class="hk-fundort-description">
-                ${fundort.description || ""}
-              </p>
-
               <button
                 class="hk-fundort-edit button button-primary"
                 data-id="${fundort.id}">
