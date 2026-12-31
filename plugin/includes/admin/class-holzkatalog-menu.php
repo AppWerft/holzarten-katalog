@@ -42,6 +42,10 @@ class HOLZKATALOG_Menu
                 'related'=> [
                     'title' => 'Ähnliche Produkte',
                     'callback' => 'render_related_darstellung',
+                ],
+                'produktdetail'=> [
+                    'title' => 'Produktdetailseite',
+                    'callbacl' => 'render_produktdetail_darstellung'
                 ]
                 
             ],
@@ -295,5 +299,9 @@ class HOLZKATALOG_Menu
     private function render_related_darstellung()
     {
        HOLZKATALOG_Settings::render_related();
+    }
+    private function render_produktdetail_darstellung()
+    {
+       echo 'in Arbeit';
     }
 }
