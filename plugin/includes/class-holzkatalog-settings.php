@@ -243,7 +243,7 @@ class HOLZKATALOG_Settings
         ];
         $json = esc_attr(wp_json_encode($options));
 
-        $html = '
+        $html = 'XXXXX
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
