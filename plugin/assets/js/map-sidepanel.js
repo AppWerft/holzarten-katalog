@@ -373,6 +373,6 @@ searchContainer.appendChild(this.forestMapContainer);
 
     this.forestMapDescrContainer.innerHTML =
       "<p>Suche nach Waldflächen im ausgewählten Gebiet …</p>";
-
+  }
     
 }
