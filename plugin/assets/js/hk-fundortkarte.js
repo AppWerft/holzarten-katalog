@@ -29,6 +29,7 @@ function initFundortkarten(scope = document) {
     // Im Admin-Editor mehr Platz für die Karte lassen
     const padding = editurl ? 300 : 40;
 
+    // Fundorte mit Texten einlesen.
     const fundorte = JSON.parse(container.dataset.fundorte || "[]");
     const mapsettings = JSON.parse(container.dataset.mapsettings || "{}");
     const urneUrl = container.dataset.urne;
@@ -163,7 +164,7 @@ function initFundortkarten(scope = document) {
           `,
         )
         .join("");
-
+        console.log(fundort)
       const html = `
         <b>${fundort.name}</b>
 
