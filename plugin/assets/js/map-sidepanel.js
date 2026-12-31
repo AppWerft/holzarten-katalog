@@ -1,6 +1,7 @@
 import * as L from "../es6/leaflet.js";
-import OverpassAPI from "./modules/overpass-api.js";
+
 import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
+import ForestMap from "./modules/forestmap.js";
 
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
@@ -12,7 +13,6 @@ export class MapSidePanel {
     this.clearButton = null;
     this.mapMaske = mapMaske;
     this.waldLayer = null;
-    this.overpassapi = new OverpassAPI();
   }
 
   render() {
@@ -112,55 +112,33 @@ export class MapSidePanel {
         opacity: 0.6,
       })
       .addTo(this.neighborMap);
+
     // --------------------------------------------------
     // Minikarte für Waldflächen
     // --------------------------------------------------
 
-    this.forestMapContainer = document.createElement("div");
-    this.forestMapContainer.id = "hk-forest-map";
-    this.forestMapContainer.className = "hk-forest-map";
+   // --------------------------------------------------
+// Waldflächensuche
+// --------------------------------------------------
 
-    this.forestMapDescrContainer = document.createElement("div");
-    this.forestMapDescrContainer.id = "hk-forest-map-descr";
-    this.forestMapDescrContainer.className = "hk-forest-map-descr";
-    this.forestMapDescrContainer.innerHTML =
-      "<h3>Waldflächenauswahl</h3><p>Durch Klick auf die Waldfläche kann der genaue Fundort angegeben werden.</p>";
-    searchContainer.appendChild(this.forestMapDescrContainer);
-    Object.assign(this.forestMapContainer.style, {
-      width: "105%",
-      height: "300px",
-      minHeight: "260px",
-      marginTop: "1px",
-      background: "#fff",
-      position: "relative",
-    });
-    Object.assign(this.forestMapContainer.style, {
-      width: "105%",
-      height: "300px",
-      minHeight: "260px",
-      marginTop: "1px",
-      background: "#fff",
-      position: "relative",
-    });
+this.forestMapContainer = ForestMap(
+  () => {
+    const zentral = this.mapMaske.zentralgemeinden ?? [];
 
-    searchContainer.appendChild(this.forestMapContainer);
+    const nachbarn = [
+      ...(this.mapMaske.ausgewaehlteNachbarn?.values() ?? [])
+    ];
 
-    this.forestMap = L.map(this.forestMapContainer, {
-      zoomControl: false,
-      attributionControl: false,
-      dragging: true,
-      scrollWheelZoom: false,
-      doubleClickZoom: true,
-      boxZoom: true,
-      keyboard: false,
-      touchZoom: false,
-    });
-    L.tileLayer
-      .provider("BaseMapDE.Grey", {
-        opacity: 0.5,
-      })
-      .addTo(this.forestMap);
-    // Klicks und Scrollen nicht an übergeordnete Elemente weitergeben
+    return [...zentral, ...nachbarn];
+  },
+  (latlng) => {
+    // Nur Fundortposition aktualisieren!
+    this.onSelect?.(latlng);
+  }
+);
+
+searchContainer.appendChild(this.forestMapContainer);
+
     searchContainer.addEventListener("click", (event) => {
       event.stopPropagation();
     });
@@ -283,65 +261,7 @@ export class MapSidePanel {
       });
     });
   }
-  renderWaldgebiete(waelder) {
-    this.waldLayer?.remove();
-
-    if (!waelder?.features?.length) {
-      return;
-    }
-
-    this.waldLayer = L.geoJSON(waelder, {
-      style: {
-        color: "#267A38",
-        weight: 1.5,
-        fillColor: "#55A85B",
-        fillOpacity: 0.4,
-      },
-
-      onEachFeature: (feature, layer) => {
-        const name =
-          feature.properties?.name ||
-          feature.properties?.official_name ||
-          "Unbenannter Wald";
-
-        layer.bindTooltip(name, {
-          sticky: true,
-          direction: "auto",
-        });
-
-        layer.on("click", () => {
-          const bounds = layer.getBounds();
-          const center = bounds.getCenter();
-
-          const latlng = {
-            lat: center.lat,
-            lng: center.lng,
-          };
-
-          console.log("Waldfläche ausgewählt:", name, latlng);
-
-          this.onSelect?.(latlng);
-        });
-      },
-    });
-
-    this.waldLayer.addTo(this.forestMap);
-
-    const bounds = this.waldLayer.getBounds();
-
-    requestAnimationFrame(() => {
-      this.forestMap.invalidateSize({ pan: false });
-
-      requestAnimationFrame(() => {
-        if (bounds.isValid()) {
-          this.forestMap.fitBounds(bounds, {
-            padding: [15, 15],
-            maxZoom: 13,
-          });
-        }
-      });
-    });
-  }
+  
 
   async getPosition(searchTerm) {
     this.searchController?.abort();
@@ -374,7 +294,7 @@ export class MapSidePanel {
         throw new Error(`HTTP-Fehler: ${response.status}`);
       }
       const data = await response.json();
-     
+
       if (this.searchController !== controller) return;
       this.searchResults.innerHTML = "";
       if (this.onFound) this.onFound(data.features);
@@ -420,8 +340,6 @@ export class MapSidePanel {
           // 3. Suchfeld aufräumen
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
-
-          
         });
 
         this.searchResults.appendChild(item);
@@ -456,29 +374,5 @@ export class MapSidePanel {
     this.forestMapDescrContainer.innerHTML =
       "<p>Suche nach Waldflächen im ausgewählten Gebiet …</p>";
 
-    try {
-      const waelder = await this.overpassapi.getWaldgebiete(
-        [...zentralgemeinden, ...nachbarn],
-        {
-          minarea: 5 * 10000,
-        },
-      );
-
-      this.renderWaldgebiete(waelder);
-
-      const count = waelder?.features?.length ?? 0;
-
-      this.forestMapDescrContainer.innerHTML = count
-        ? `<h3>Waldflächenauswahl</h3>
-         <p>${count} Waldflächen gefunden. Durch Klick auf eine Waldfläche kann der Fundort festgelegt werden.</p>`
-        : "<p>Im ausgewählten Gebiet wurden keine passenden Waldflächen gefunden.</p>";
-    } catch (error) {
-      console.error("Waldsuche fehlgeschlagen:", error);
-      this.forestMapDescrContainer.innerHTML =
-        "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
-    } finally {
-      this.forestSearchButton.disabled = false;
-      this.forestSearchButton.textContent = "Fundort im Waldgebiet suchen";
-    }
-  }
+    
 }

@@ -1,0 +1,178 @@
+import OverpassAPI from "./modules/overpass-api.js";
+import * as L from "../es6/leaflet.js";
+
+export default function ForestMap(getGemeinden, onSelect) {
+  let waldLayer = null;
+  let forestMap = null;
+
+  const overpassapi = new OverpassAPI();
+
+  // Hauptcontainer
+  const searchContainer = document.createElement("div");
+  searchContainer.className = "hk-forest-search";
+
+  // Suchbutton
+  const forestSearchButton = document.createElement("button");
+  forestSearchButton.type = "button";
+  forestSearchButton.textContent = "Fundort im Waldgebiet suchen";
+  forestSearchButton.className = "button";
+
+  searchContainer.appendChild(forestSearchButton);
+
+  // Beschreibung
+  let forestMapDescrContainer = null;
+
+  // Kartencontainer
+  let forestMapContainer = null;
+
+  // Waldflächen rendern
+  function renderWaldgebiete(waelder) {
+    waldLayer?.remove();
+    waldLayer = null;
+
+    if (!waelder?.features?.length) {
+      return;
+    }
+
+    waldLayer = L.geoJSON(waelder, {
+      style: {
+        color: "#267A38",
+        weight: 1.5,
+        fillColor: "#55A85B",
+        fillOpacity: 0.4,
+      },
+
+      onEachFeature: (feature, layer) => {
+        const name =
+          feature.properties?.name ||
+          feature.properties?.official_name ||
+          "Unbenannter Wald";
+
+        layer.bindTooltip(name, {
+          sticky: true,
+          direction: "auto",
+        });
+
+        layer.on("click", () => {
+          const bounds = layer.getBounds();
+          const center = bounds.getCenter();
+
+          const latlng = {
+            lat: center.lat,
+            lng: center.lng,
+          };
+
+          console.log("Waldfläche ausgewählt:", name, latlng);
+
+          onSelect?.(latlng);
+        });
+      },
+    });
+
+    waldLayer.addTo(forestMap);
+
+    const bounds = waldLayer.getBounds();
+
+    requestAnimationFrame(() => {
+      forestMap.invalidateSize({ pan: false });
+
+      requestAnimationFrame(() => {
+        if (bounds.isValid()) {
+          forestMap.fitBounds(bounds, {
+            padding: [15, 15],
+            maxZoom: 13,
+          });
+        }
+      });
+    });
+  }
+
+  // Suche starten
+  async function searchForests() {
+  forestSearchButton.disabled = true;
+  forestSearchButton.textContent = "Waldflächen werden gesucht …";
+
+  try {
+    const gemeinden = getGemeinden();
+
+    const waelder = await overpassapi.getWaldgebiete(gemeinden, {
+      minarea: 5 * 10000,
+    });
+
+    renderWaldgebiete(waelder);
+
+    const count = waelder?.features?.length ?? 0;
+
+    forestMapDescrContainer.innerHTML = count
+      ? `<h3>Waldflächenauswahl</h3>
+         <p>${count} Waldflächen gefunden.
+         Durch Klick auf eine Waldfläche kann der Fundort festgelegt werden.</p>`
+      : "<p>Im ausgewählten Gebiet wurden keine passenden Waldflächen gefunden.</p>";
+
+  } catch (error) {
+    console.error("Waldsuche fehlgeschlagen:", error);
+
+    forestMapDescrContainer.innerHTML =
+      "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
+
+  } finally {
+    forestSearchButton.disabled = false;
+    forestSearchButton.textContent = "Fundort im Waldgebiet suchen";
+  }
+}
+
+  // Karte erst beim ersten Klick erzeugen
+  function initializeForestMap() {
+    if (forestMap) return;
+
+    forestMapDescrContainer = document.createElement("div");
+    forestMapDescrContainer.id = "hk-forest-map-descr";
+    forestMapDescrContainer.className = "hk-forest-map-descr";
+
+    forestMapDescrContainer.innerHTML =
+      "<h3>Waldflächenauswahl</h3>" +
+      "<p>Suche nach Waldflächen im ausgewählten Gemeindegebiet.</p>";
+
+    forestMapContainer = document.createElement("div");
+    forestMapContainer.id = "hk-forest-map";
+    forestMapContainer.className = "hk-forest-map";
+
+    Object.assign(forestMapContainer.style, {
+      width: "100%",
+      height: "300px",
+      minHeight: "260px",
+      marginTop: "8px",
+      background: "#fff",
+      position: "relative",
+    });
+
+    searchContainer.appendChild(forestMapDescrContainer);
+    searchContainer.appendChild(forestMapContainer);
+
+    forestMap = L.map(forestMapContainer, {
+      zoomControl: false,
+      attributionControl: false,
+      dragging: true,
+      scrollWheelZoom: false,
+      doubleClickZoom: true,
+      boxZoom: true,
+      keyboard: false,
+      touchZoom: false,
+    });
+
+    L.tileLayer
+      .provider("BaseMapDE.Grey", {
+        opacity: 0.5,
+      })
+      .addTo(forestMap);
+  }
+
+  // Button-Ereignis
+  forestSearchButton.addEventListener("click", async () => {
+    initializeForestMap();
+
+    await searchForests();
+  });
+
+  return searchContainer;
+}
