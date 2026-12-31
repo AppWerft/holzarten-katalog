@@ -1,4 +1,5 @@
-import * as L from "../../assets/es6/leaflet.js";
+
+import * as L from "../es6/leaflet.js";
 import gemeindeRepository from "./gemeinderepository.js";
 
 class MapMaske {
