@@ -139,6 +139,7 @@ class HOLZKATALOG_Settings
                     HOLZKATALOG_VERSION,
 
                 );
+                error_log(HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_ORIGIN_MAP);
                 break;
             case 'index.php':  // Dashboard
                 HOLZKATALOG_Assets::enqueue_frontend();
