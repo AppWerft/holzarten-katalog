@@ -1,5 +1,5 @@
 // wir sind hier:  assets/js/modules
-import * as L from "../../assets/es6/leaflet.js";
+import * as L from "../../assets/X";
 import gemeindeRepository from "./modules/gemeinderepository.js";
 
 class MapMaske {
