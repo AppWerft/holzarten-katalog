@@ -53,15 +53,11 @@ class MapMaske {
     );
 
     this.ausgewaehlteNachbarn.clear();
-
     // Gespeicherte Nachbargemeinden wiederherstellen
     for (const ags of savedAGS) {
       const id = String(ags);
-
       if (zentraleAGS.has(id)) continue;
-
       const feature = gemeindeRepository.featuresByAGS.get(id);
-      console.log(feature )
       if (feature) {
         this.ausgewaehlteNachbarn.set(id, feature);
       }
