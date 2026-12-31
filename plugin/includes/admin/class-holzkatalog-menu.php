@@ -302,6 +302,6 @@ class HOLZKATALOG_Menu
     }
     private function render_productdetails_darstellung()
     {
-       echo 'in Arbeit';
+       HOLZKATALOG_Productdetails::render();
     }
 }
