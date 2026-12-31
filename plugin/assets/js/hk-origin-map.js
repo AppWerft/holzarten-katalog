@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document
     .querySelectorAll(".hk-origin-map, #hk-origin-map")
     .forEach(initOriginMap);
-
+  alert()
   async function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
 
