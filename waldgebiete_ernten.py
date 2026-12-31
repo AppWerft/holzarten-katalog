@@ -21,6 +21,7 @@ AUSGABE = BASE / "waldgebiete"
 
 OVERPASS_URLS = [
     "https://overpass.private.coffee/api/interpreter",
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     "https://overpass-api.de/api/interpreter",
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
 ]
