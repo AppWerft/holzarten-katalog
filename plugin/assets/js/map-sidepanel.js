@@ -113,13 +113,7 @@ export class MapSidePanel {
       })
       .addTo(this.neighborMap);
 
-    // --------------------------------------------------
-    // Minikarte für Waldflächen
-    // --------------------------------------------------
-
-   // --------------------------------------------------
-// Waldflächensuche
-// --------------------------------------------------
+   
 
 this.forestMapContainer = ForestMap(
   () => {
@@ -262,7 +256,6 @@ searchContainer.appendChild(this.forestMapContainer);
     });
   }
   
-
   async getPosition(searchTerm) {
     this.searchController?.abort();
     // Bisherige Waldflächen entfernen
