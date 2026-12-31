@@ -130,7 +130,6 @@ class HOLZKATALOG_Settings
                     HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_FUNDORTKARTE,
                     [],
                     HOLZKATALOG_VERSION,
-
                 );
                 wp_enqueue_script_module(
                     HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
