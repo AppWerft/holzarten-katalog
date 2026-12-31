@@ -24,9 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const latField = isAdmin ? document.getElementById("_hk_origin_lat") : null;
     const lngField = isAdmin ? document.getElementById("_hk_origin_lng") : null;
-    const zoomField = isAdmin
-      ? document.getElementById("_hk_origin_zoom")
-      : null;
+    const agsField = isAdmin ? document.getElementById("_hk_origin_ags") : null;
+    
+    const zoomField = isAdmin? document.getElementById("_hk_origin_zoom"): null;
 
     const canEdit = isAdmin && latField && lngField;
 

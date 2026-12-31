@@ -60,7 +60,7 @@ class MapMaske {
       if (zentraleAGS.has(id)) continue;
 
       const feature = gemeindeRepository.featuresByAGS.get(id);
-      console.log(feature)
+      console.log(feature )
       if (feature) {
         this.ausgewaehlteNachbarn.set(id, feature);
       }
