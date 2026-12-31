@@ -103,7 +103,6 @@
     <button type="submit"
         name="hk_save_product-details"
         id="hk_save_product-details"
-
         class="button button-primary">
         Speichern
     </button>
@@ -112,7 +111,69 @@
     </form>
 
 </div>
+<script>document.addEventListener("DOMContentLoaded", () => {
+  const list = document.getElementById("hk-product-details-sortable");
+  const input = document.getElementById("hk-product-details-order");
 
+  if (!list || !input) {
+    console.error('es fehlt list oder input');
+    return;
+                                    }
+  let draggedItem = null;
+
+  function updateOrder() {
+    input.value = [...list.querySelectorAll(".hk-sortable-item")]
+      .map(item => item.dataset.id)
+      .join(",");
+  }
+
+  list.addEventListener("dragstart", event => {
+    const item = event.target.closest(".hk-sortable-item");
+
+    if (!item) return;
+
+    draggedItem = item;
+
+    event.dataTransfer.effectAllowed = "move";
+    event.dataTransfer.setData("text/plain", item.dataset.id);
+
+    requestAnimationFrame(() => {
+      item.classList.add("is-dragging");
+    });
+  });
+
+  list.addEventListener("dragover", event => {
+    event.preventDefault();
+
+    if (!draggedItem) return;
+
+    const target = event.target.closest(".hk-sortable-item");
+
+    if (!target || target === draggedItem) return;
+
+    const rect = target.getBoundingClientRect();
+    const after = event.clientY > rect.top + rect.height / 2;
+
+    list.insertBefore(
+      draggedItem,
+      after ? target.nextElementSibling : target
+    );
+  });
+
+  list.addEventListener("drop", event => {
+    event.preventDefault();
+    updateOrder();
+  });
+
+  list.addEventListener("dragend", () => {
+    draggedItem?.classList.remove("is-dragging");
+    draggedItem = null;
+
+    updateOrder();
+  });
+
+  updateOrder();
+});</script>
 <style>
 
 .hk-settings-section {
