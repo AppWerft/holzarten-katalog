@@ -1,7 +1,4 @@
-// wir sind hier:    assets/js/modules
-// leaflet liegt in  assets/es6/leaflet.js
 import * as L from "../../es6/leaflet.js";
-
 import gemeindeRepository from "./modules/gemeinderepository.js";
 
 class MapMaske {
