@@ -1,6 +1,6 @@
-import * as L from "../es6/leaflet.js";
+import * as L from "../../es6/leaflet.js";
 
-import tileLayerProvider from "../vendor/leaflet/leaflet-providers.js";
+import tileLayerProvider from "../../vendor/leaflet/leaflet-providers.js";
 import ForestMap from "../modules/forestmap.js";
 
 export class MapSidePanel {
