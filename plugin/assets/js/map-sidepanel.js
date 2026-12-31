@@ -47,7 +47,7 @@ export class MapSidePanel {
       sidepanel.querySelector(".sidepanel-content"),
       hasPosition,
     );
-    
+
     return sidepanel;
   }
 
@@ -111,25 +111,23 @@ export class MapSidePanel {
       })
       .addTo(this.neighborMap);
 
-   
+    this.forestMapContainer = ForestMap(
+      () => {
+        const zentral = this.mapMaske.zentralgemeinden ?? [];
 
-this.forestMapContainer = ForestMap(
-  () => {
-    const zentral = this.mapMaske.zentralgemeinden ?? [];
+        const nachbarn = [
+          ...(this.mapMaske.ausgewaehlteNachbarn?.values() ?? []),
+        ];
 
-    const nachbarn = [
-      ...(this.mapMaske.ausgewaehlteNachbarn?.values() ?? [])
-    ];
+        return [...zentral, ...nachbarn];
+      },
+      (latlng) => {
+        // Nur Fundortposition aktualisieren!
+        this.onSelect?.(latlng);
+      },
+    );
 
-    return [...zentral, ...nachbarn];
-  },
-  (latlng) => {
-    // Nur Fundortposition aktualisieren!
-    this.onSelect?.(latlng);
-  }
-);
-
-searchContainer.appendChild(this.forestMapContainer);
+    searchContainer.appendChild(this.forestMapContainer);
 
     searchContainer.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -163,9 +161,9 @@ searchContainer.appendChild(this.forestMapContainer);
     this.searchInput.addEventListener("focus", () => {
       this.searchInput.value = "";
       this.searchResults.innerHTML = "";
+      console.log("CLEAR!!");
+      this.forestMap?.clear();
     });
-    console.log('CLEAR!!')
-    this.forestMap?.clear();
   }
 
   renderNachbargemeinden(zentralgemeinden, nachbarn = []) {
@@ -255,7 +253,7 @@ searchContainer.appendChild(this.forestMapContainer);
       });
     });
   }
-  
+
   async getPosition(searchTerm) {
     this.searchController?.abort();
     // Bisherige Waldflächen entfernen
@@ -351,6 +349,4 @@ searchContainer.appendChild(this.forestMapContainer);
       }
     }
   }
-  
-    
 }
