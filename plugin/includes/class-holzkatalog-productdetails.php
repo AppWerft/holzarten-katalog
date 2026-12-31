@@ -44,7 +44,6 @@ class HOLZKATALOG_Productdetails
     private function __construct()
     {
         // Backend
-        add_action('admin_menu', [$this, 'add_menu']);
         add_action('admin_init', [$this, 'register_settings']);
 
         // Produktdetailseite
