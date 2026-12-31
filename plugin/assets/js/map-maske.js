@@ -1,5 +1,5 @@
 import * as L from "../es6/leaflet.js";
-import gemeindeRepository from "./gemeinderepository.js";
+import gemeindeRepository from "./modules/gemeinderepository.js";
 
 class MapMaske {
   constructor(map, latlng, geojsonendpunkt) {
