@@ -133,9 +133,9 @@ class MapMaske {
 
     // 1. Interne Position aktualisieren
     this.latlng = position;
-    console.log('this.pingLayer',this.pingLayer)
+
     // 2. PingLayer verschieben
-    this.pingLayer?.setLatLng(position);
+    this.pingLayer?.setPosition(position);
 
     // 3. Hidden-Felder aktualisieren
     const latInput = document.querySelector('[name="hk_fundort_lat"]');
