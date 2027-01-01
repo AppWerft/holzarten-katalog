@@ -55,8 +55,8 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   }
   // Waldflächen rendern
   function renderWaldgebiete(waelder) {
-    console.log(typeof waldLayer)
-    console.log(waldLayer)
+    console.log(typeof waldLayer);
+    console.log(waldLayer);
     waldLayer?.remove();
     waldLayer = null;
     if (!waelder?.features?.length) {
@@ -120,8 +120,15 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
     for (const feature of data.features ?? []) {
       const geometry = feature.geometry;
 
-      const decodeRing = (encoded) =>
-        decode(encoded, precision).map(([lat, lng]) => [lng, lat]);
+      console.log("Kodierte Geometrie:", geometry);
+
+      const decodeRing = (encoded) => {
+        const result = decode(encoded, precision);
+
+        console.log("Decoder-Ergebnis:", result);
+
+        return result.map(([lat, lng]) => [lng, lat]);
+      };
 
       if (geometry.type === "Polygon") {
         geometry.coordinates = geometry.coordinates.map(decodeRing);
@@ -132,6 +139,8 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
           polygon.map(decodeRing),
         );
       }
+
+      console.log("Dekodierte Geometrie:", geometry);
     }
 
     return data;
