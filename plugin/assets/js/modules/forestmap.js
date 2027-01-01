@@ -2,7 +2,7 @@ import * as L from "../../es6/leaflet.js";
 import { decode } from "../../es6/polyline-codec-entry.js";
 
 export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
-  let waldLayer = new Map();
+  let waldLayer = null;
   let forestMap = null;
   console.log("Forestmap: ", waldstueckefolder);
 
