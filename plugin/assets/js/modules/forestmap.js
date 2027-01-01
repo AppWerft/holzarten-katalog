@@ -114,7 +114,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
     });
   }
 
-  // Suche starten
+ 
   // Suche starten
   async function searchForests() {
     forestSearchButton.disabled = true;
@@ -141,7 +141,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
 
       console.log("Geladene Waldflächen:", waelder.features.length);
 
-      renderWaldgebiete(waelder);
+      //renderWaldgebiete(waelder);
 
       const count = waelder.features.length;
 
