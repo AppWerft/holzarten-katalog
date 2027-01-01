@@ -235,6 +235,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
       })
       .addTo(forestMap);
   }
+  
   initializeForestMap();
   searchContainer.refresh = searchForests;
   return searchContainer;
