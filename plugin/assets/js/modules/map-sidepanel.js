@@ -14,7 +14,7 @@ export class MapSidePanel {
     this.mapMaske = mapMaske;
     this.waldLayer = null;
     this.waldstueckefolder = options.waldstueckefolder;
-    console.log(options);
+    
   }
 
   render() {
@@ -113,10 +113,10 @@ export class MapSidePanel {
       })
       .addTo(this.neighborMap);
 
+    // Muster: function ForestMap(getGemeinden, onSelect, waldstueckefolder)  
     this.forestMapContainer = ForestMap(
       () => {
         const zentral = this.mapMaske.zentralgemeinden ?? [];
-
         const nachbarn = [
           ...(this.mapMaske.ausgewaehlteNachbarn?.values() ?? []),
         ];
@@ -124,8 +124,8 @@ export class MapSidePanel {
         return [...zentral, ...nachbarn];
       },
       (latlng) => {
-        (this.onSelect?.(latlng), this.waldstueckefolder);
-      },
+        (this.onSelect?.(latlng));
+      },this.waldstueckefolder
     );
 
     searchContainer.appendChild(this.forestMapContainer);
