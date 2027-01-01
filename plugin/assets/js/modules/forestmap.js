@@ -27,6 +27,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
 
   async function ladeWaldgebiete(ags) {
     const url = `${waldstueckefolder}/${ags}.json`;
+    console.log(url)
     const response = await fetch(url);
     if (!response.ok) {
       throw new Error(`Fehler beim Laden von ${ags}: HTTP ${response.status}`);
