@@ -164,15 +164,10 @@ document.addEventListener("DOMContentLoaded", () => {
         [lat, lng],
         options.geojsonendpunkt,
         () => {
-          console.log("Callback sidePanelContent:", sidePanelContent);
-          console.log(
-            "Callback-Methode:",
-            typeof sidePanelContent?.refreshWaldgebiete,
-          );
+          console.log("WALD-CALLBACK AUSGELÖST");
+          console.log("Typ:", typeof sidePanelContent?.refreshWaldgebiete);
 
-          if (typeof sidePanelContent?.refreshWaldgebiete === "function") {
-            sidePanelContent.refreshWaldgebiete();
-          }
+          sidePanelContent?.refreshWaldgebiete?.();
         },
         // () => sidePanelContent?.refreshWaldgebiete(),
       );
