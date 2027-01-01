@@ -326,7 +326,7 @@ class HOLZKATALOG_Storage
             // Nur Dateinamen auswerten.
             $filename = basename(str_replace('\\', '/', $entry));
 
-            if (!preg_match('/^\d{8}\.geojson$/D', $filename)) {
+            if (!preg_match('/^\d{8}\.json$/D', $filename)) {
                 continue;
             }
 
