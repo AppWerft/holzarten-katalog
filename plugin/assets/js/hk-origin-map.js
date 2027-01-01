@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomField,
         hasPosition,
         mapContainer,
-        options.waldstueckefolder,
+        waldstueckefolder:options.waldstueckefolder,
 
         onFound: (features) => {},
         onClear: () => mapSearchResults.clear(),
