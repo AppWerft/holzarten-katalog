@@ -6,7 +6,6 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   let forestMap = null;
   let searchVersion = 0;
 
-
   // Hauptcontainer
   const searchContainer = document.createElement("div");
   searchContainer.className = "hk-forest-search";
@@ -45,6 +44,15 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
     // Alte Ergebnisse zurücksetzen
     this.waldgebiete = [];
   }
+  function getWaldTyp(properties = {}) {
+    const typen = {
+        broadleaved: "🌳 Laubwald",
+        needleleaved: "🌲 Nadelwald",
+        mixed: "🌳🌲 Mischwald",
+    };
+
+    return typen[properties.leaf_type] ?? "";
+}
   // Waldflächen rendern
   function renderWaldgebiete(waelder) {
     waldLayer?.remove();
@@ -67,9 +75,9 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
           feature.properties?.official_name ||
           "Unbenannter Wald";
 
-        layer.bindTooltip(name, {
+        layer.bindTooltip(`${name}<br>${getWaldTyp(feature.properties)}`, {
           sticky: true,
-          direction: "auto",
+          direction: "top",
         });
 
         layer.on("click", () => {
@@ -119,7 +127,6 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
           polygon.map(decodeRing),
         );
       }
-
     }
 
     return data;
