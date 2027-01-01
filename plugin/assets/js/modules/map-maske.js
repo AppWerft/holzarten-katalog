@@ -118,7 +118,7 @@ updatePingPosition(latlng) {
 
     // 1. Interne Position aktualisieren
     this.latlng = position;
-
+  console.log(this.pingLayer)
     // 2. PingLayer verschieben
     this.pingLayer?.setLatLng(position);
 
