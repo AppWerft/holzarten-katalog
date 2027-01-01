@@ -122,8 +122,8 @@ export class MapSidePanel {
         return [...zentral, ...nachbarn];
       },  // onClick in ForestMap:
       (latlng) => {
-        this.mapMaske.setPosition?.(latlng);
-     //   this.onSelect?.(latlng);
+       this.mapMaske.updatePingPosition(latlng);
+    
       },
       this.waldstueckefolder,
     );
