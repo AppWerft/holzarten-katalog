@@ -2,10 +2,16 @@ import * as L from "../../es6/leaflet.js";
 import gemeindeRepository from "./gemeinderepository.js";
 
 class MapMaske {
-  constructor(map, latlng, geojsonendpunkt, onGemeindenChanged = null,pingLayer) {
+  constructor(
+    map,
+    latlng,
+    geojsonendpunkt,
+    onGemeindenChanged = null,
+    pingLayer,
+  ) {
     this.map = map;
     this.latlng = this.normalizeLatLng(latlng);
-    this.pingLayer=pingLayer;
+    this.pingLayer = pingLayer;
     this.basisGemeinden = [];
     this.nachbarFeatures = [];
     this.ausgewaehlteNachbarn = new Map();
@@ -27,7 +33,7 @@ class MapMaske {
     await gemeindeRepository.init(endpunkt);
     this.restoreSelection();
     this.render();
-   // this.onGemeindenChanged?.();
+    // this.onGemeindenChanged?.();
   }
   restoreSelection() {
     const field = document.getElementById("_hk_origin_ags");
@@ -113,12 +119,21 @@ class MapMaske {
     this.visible = true;
     this.render();
   }
-updatePingPosition(latlng) {
+
+  updatePingPosition(latlng) {
     const position = this.normalizeLatLng(latlng);
+
+    if (
+      !position ||
+      !Number.isFinite(position.lat) ||
+      !Number.isFinite(position.lng)
+    ) {
+      return;
+    }
 
     // 1. Interne Position aktualisieren
     this.latlng = position;
-  console.log(this.pingLayer)
+    console.log('this.pingLayer',this.pingLayer)
     // 2. PingLayer verschieben
     this.pingLayer?.setLatLng(position);
 
@@ -128,7 +143,8 @@ updatePingPosition(latlng) {
 
     if (latInput) latInput.value = position.lat;
     if (lngInput) lngInput.value = position.lng;
-}
+  }
+
   setPosition(latlng) {
     this.latlng = this.normalizeLatLng(latlng);
     this.visible = true;
