@@ -45,14 +45,14 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
     this.waldgebiete = [];
   }
   function getWaldTyp(properties = {}) {
-    console.log(properties)
+    console.log(properties.tags.leaftype)
     const typen = {
         broadleaved: "🌳 Laubwald",
         needleleaved: "🌲 Nadelwald",
         mixed: "🌳🌲 Mischwald",
     };
 
-    return typen[properties.leaf_type] ?? "";
+    return typen[properties.tags.leaf_type] ?? "";
 }
   // Waldflächen rendern
   function renderWaldgebiete(waelder) {
