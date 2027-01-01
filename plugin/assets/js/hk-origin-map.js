@@ -16,7 +16,6 @@ document.addEventListener("DOMContentLoaded", () => {
   async function initOriginMap(mapContainer) {
     const options = JSON.parse(mapContainer.dataset.options || "{}");
     const isAdmin = Number(options.admin) === 1;
-    console.log(options);
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
     // --------------------------------------------------
@@ -164,16 +163,11 @@ document.addEventListener("DOMContentLoaded", () => {
         [lat, lng],
         options.geojsonendpunkt,
         () => {
-          console.log("WALD-CALLBACK AUSGELÖST");
-          console.log("Typ:", typeof sidePanelContent?.refreshWaldgebiete);
-
+      
           sidePanelContent?.refreshWaldgebiete?.();
         },
         // () => sidePanelContent?.refreshWaldgebiete(),
       );
-
-      console.log("hk-origin-map: ", options.waldstueckefolder);
-
       sidePanelContent = new MapSidePanel(mapMaske, {
         map,
         mapPingLayer,
@@ -204,13 +198,7 @@ document.addEventListener("DOMContentLoaded", () => {
         },
       });
 
-      console.log("SidePanel-Instanz:", sidePanelContent);
-      console.log("Methode:", typeof sidePanelContent.refreshWaldgebiete);
-      console.log(
-        "Prototyp:",
-        Object.getOwnPropertyNames(Object.getPrototypeOf(sidePanelContent)),
-      );
-      const sidePanelElement = sidePanelContent.render();
+     const sidePanelElement = sidePanelContent.render();
 
       const sidePanel = new SidePanel(sidePanelElement, {
         panelPosition: "right",
