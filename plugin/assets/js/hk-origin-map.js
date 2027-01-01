@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .forEach(initOriginMap);
   
   async function initOriginMap(mapContainer) {
+    console.log(mapContainer.dataset)
     const waldstueckefolder = mapContainer.dataset.waldstueckefolder;
     const options = JSON.parse(mapContainer.dataset.options || "{}");
     const isAdmin = Number(options.admin) === 1;
