@@ -148,9 +148,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
 
   // Suche starten
   async function searchForests() {
-    forestSearchButton.disabled = true;
-    forestSearchButton.textContent = "Waldflächen werden geladen …";
-
+   
     try {
       const gemeinden = getGemeinden();
 
@@ -189,13 +187,10 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
       forestMapDescrContainer.innerHTML =
         "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
     } finally {
-      forestSearchButton.disabled = false;
-      forestSearchButton.textContent =
-        "Waldgebiete in ausgewählten Gemeinden suchen";
+     
     }
   }
 
-  // Karte erst beim ersten Klick erzeugen
   function initializeForestMap() {
     if (forestMap) return;
 
@@ -242,11 +237,10 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   }
 
   // Button-Ereignis
-  forestSearchButton.addEventListener("click", async () => {
     initializeForestMap();
 
-    await searchForests();
-  });
-
+    searchForests();
+ 
+  searchContainer.refresh = searchForests;
   return searchContainer;
 }
