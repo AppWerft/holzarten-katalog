@@ -240,8 +240,177 @@ class HOLZKATALOG_Storage
                     . $result->get_error_message()
             );
         }
-    }
+        // Waldgebiete bereitstellen.
+        $result = self::download_waldgebiete_zip();
 
+        if (is_wp_error($result)) {
+            error_log(
+                'Holzkatalog Waldgebiete: '
+                    . $result->get_error_message()
+            );
+        }
+    }
+    /**
+     * Lädt die Waldgebiete von GitHub und installiert
+     * die einzelnen AGS-GeoJSON-Dateien.
+     *
+     * Die Installation erfolgt nur einmal.
+     *
+     * @return true|WP_Error
+     */
+    public static function download_waldgebiete_zip()
+    {
+        $base = self::directory();
+
+        $target = $base . 'data/waldgebiete-deutschland/';
+        $marker = $target . '.installed';
+
+        // Bereits installiert?
+        if (file_exists($marker)) {
+            return true;
+        }
+
+        wp_mkdir_p($target);
+
+        // ZIP aus dem aktuellen main-Branch laden.
+        $url = 'https://raw.githubusercontent.com/AppWerft/holzarten-katalog/main/waldgebiete-deutschland.zip';
+
+        $zip_file = download_url($url, 300);
+
+        if (is_wp_error($zip_file)) {
+            return $zip_file;
+        }
+
+        if (!class_exists('ZipArchive')) {
+            @unlink($zip_file);
+
+            return new WP_Error(
+                'zip_unavailable',
+                'Die PHP-Erweiterung ZipArchive ist nicht verfügbar.'
+            );
+        }
+
+        $zip = new ZipArchive();
+
+        $opened = $zip->open($zip_file);
+
+        if ($opened !== true) {
+            @unlink($zip_file);
+
+            return new WP_Error(
+                'zip_open_failed',
+                'Das Waldgebiete-Archiv konnte nicht geöffnet werden.'
+            );
+        }
+
+        // Temporäres Installationsverzeichnis.
+        $temp = trailingslashit(get_temp_dir())
+            . 'hk-wald-' . wp_generate_password(12, false, false) . '/';
+
+        wp_mkdir_p($temp);
+
+        $count = 0;
+        $errors = [];
+
+        // Nur gültige AGS-Dateien übernehmen.
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+
+            $entry = $zip->getNameIndex($i);
+
+            if (!$entry) {
+                continue;
+            }
+
+            // ZIP kann die Dateien direkt oder in waldgebiete/
+            // enthalten. Es wird nur der Dateiname ausgewertet.
+            $filename = basename(str_replace('\\', '/', $entry));
+
+            if (!preg_match('/^\d{8}\.geojson$/D', $filename)) {
+                continue;
+            }
+
+            $input = $zip->getStream($entry);
+
+            if (!$input) {
+                $errors[] = $filename;
+                continue;
+            }
+
+            $output = fopen($temp . $filename, 'wb');
+
+            if (!$output) {
+                fclose($input);
+                $errors[] = $filename;
+                continue;
+            }
+
+            $copied = stream_copy_to_stream($input, $output);
+
+            fclose($input);
+            fclose($output);
+
+            if ($copied === false) {
+                @unlink($temp . $filename);
+                $errors[] = $filename;
+                continue;
+            }
+
+            $count++;
+        }
+
+        $zip->close();
+        @unlink($zip_file);
+
+        // Keine oder unvollständig lesbare Daten?
+        if ($count === 0 || !empty($errors)) {
+
+            foreach (glob($temp . '*') ?: [] as $file) {
+                @unlink($file);
+            }
+
+            @rmdir($temp);
+
+            return new WP_Error(
+                'wald_import_failed',
+                sprintf(
+                    'Waldgebiete konnten nicht vollständig installiert werden. '
+                        . 'Gefunden: %d, Fehler: %d.',
+                    $count,
+                    count($errors)
+                )
+            );
+        }
+
+        // Dateien ins endgültige Verzeichnis verschieben.
+        foreach (glob($temp . '*.geojson') ?: [] as $file) {
+
+            $filename = basename($file);
+
+            if (!rename($file, $target . $filename)) {
+                $errors[] = $filename;
+            }
+        }
+
+        @rmdir($temp);
+
+        if (!empty($errors)) {
+            return new WP_Error(
+                'wald_move_failed',
+                'Einige Waldgebietsdateien konnten nicht verschoben werden.'
+            );
+        }
+
+        // Installation markieren.
+        file_put_contents(
+            $marker,
+            wp_json_encode([
+                'installed' => current_time('mysql'),
+                'files'     => $count
+            ])
+        );
+
+        return true;
+    }
     /**
      * Importiert den mitgelieferten Initialbestand aus dem Plugin-Verzeichnis.
      */
