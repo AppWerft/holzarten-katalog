@@ -164,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
         options.geojsonendpunkt,
         20,
       );
-      console.log('hk-origin-map: ',optionZoom.waldstueckefolder);
+      console.log('hk-origin-map: ',options.waldstueckefolder);
       const sidePanelContent = new MapSidePanel(mapMaske, {
         map,
         mapPingLayer,
