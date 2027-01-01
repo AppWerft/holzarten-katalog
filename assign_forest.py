@@ -23,7 +23,7 @@ BASE = Path(__file__).resolve().parent
 
 WALD_DATEI = BASE / "waldgebiete-deutschland.geojson"
 GEMEINDEN_DATEI = BASE / "gemeinden.json"
-AUSGABE = BASE / "waldgebiete"
+AUSGABE = BASE / "waldgebiete-deutschland"
 
 AUSGABE.mkdir(parents=True, exist_ok=True)
 
@@ -322,7 +322,7 @@ for nummer, gemeinde in enumerate(gemeinden, start=1):
             })
 
         # Datei pro AGS schreiben
-        ziel = AUSGABE / f"{ags}.geojson"
+        ziel = AUSGABE / f"{ags}.json"
 
         with open(ziel, "w", encoding="utf-8") as f:
 

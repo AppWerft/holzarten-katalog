@@ -1,5 +1,7 @@
 <?php
-
+if (!defined('ABSPATH')) {
+    exit;
+}
 class HOLZKATALOG_MakingOf
 {
     private $settings = [];

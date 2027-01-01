@@ -1,5 +1,7 @@
 <?php
-
+if (!defined('ABSPATH')) {
+    exit;
+}
 class HOLZKATALOG_Settings
 {
     private static $instance = null;

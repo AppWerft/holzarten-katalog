@@ -240,6 +240,8 @@ class HOLZKATALOG_Storage
                     . $result->get_error_message()
             );
         }
+
+
         // Waldgebiete bereitstellen.
         $result = self::download_waldgebiete_zip();
 
@@ -258,6 +260,7 @@ class HOLZKATALOG_Storage
      *
      * @return true|WP_Error
      */
+
     public static function download_waldgebiete_zip()
     {
         $base = self::directory();
@@ -291,7 +294,6 @@ class HOLZKATALOG_Storage
         }
 
         $zip = new ZipArchive();
-
         $opened = $zip->open($zip_file);
 
         if ($opened !== true) {
@@ -321,13 +323,15 @@ class HOLZKATALOG_Storage
                 continue;
             }
 
-            // ZIP kann die Dateien direkt oder in waldgebiete/
-            // enthalten. Es wird nur der Dateiname ausgewertet.
+            // Nur Dateinamen auswerten.
             $filename = basename(str_replace('\\', '/', $entry));
 
             if (!preg_match('/^\d{8}\.geojson$/D', $filename)) {
                 continue;
             }
+
+            // Zieldatei direkt mit .json-Endung anlegen.
+            $new_filename = preg_replace('/\.geojson$/i', '.json', $filename);
 
             $input = $zip->getStream($entry);
 
@@ -336,7 +340,7 @@ class HOLZKATALOG_Storage
                 continue;
             }
 
-            $output = fopen($temp . $filename, 'wb');
+            $output = fopen($temp . $new_filename, 'wb');
 
             if (!$output) {
                 fclose($input);
@@ -350,11 +354,10 @@ class HOLZKATALOG_Storage
             fclose($output);
 
             if ($copied === false) {
-                @unlink($temp . $filename);
+                @unlink($temp . $new_filename);
                 $errors[] = $filename;
                 continue;
             }
-
             $count++;
         }
 
@@ -373,8 +376,7 @@ class HOLZKATALOG_Storage
             return new WP_Error(
                 'wald_import_failed',
                 sprintf(
-                    'Waldgebiete konnten nicht vollständig installiert werden. '
-                        . 'Gefunden: %d, Fehler: %d.',
+                    'Waldgebiete konnten nicht vollständig installiert werden. Gefunden: %d, Fehler: %d.',
                     $count,
                     count($errors)
                 )
@@ -382,13 +384,16 @@ class HOLZKATALOG_Storage
         }
 
         // Dateien ins endgültige Verzeichnis verschieben.
-        foreach (glob($temp . '*.geojson') ?: [] as $file) {
-
+        foreach (glob($temp . '*.json') ?: [] as $file) {
             $filename = basename($file);
+            $destination = $target . $filename;
 
-            if (!rename($file, $target . $filename)) {
+            if (!copy($file, $destination)) {
                 $errors[] = $filename;
+                continue;
             }
+
+            @unlink($file);
         }
 
         @rmdir($temp);
@@ -399,7 +404,18 @@ class HOLZKATALOG_Storage
                 'Einige Waldgebietsdateien konnten nicht verschoben werden.'
             );
         }
+        // GeoJSON-Dateien in JSON umbenennen.
+        foreach (glob($target . '*.geojson') ?: [] as $file) {
 
+            $new_file = substr($file, 0, -8) . '.json';
+
+            if (!rename($file, $new_file)) {
+                return new WP_Error(
+                    'wald_rename_failed',
+                    'Datei konnte nicht umbenannt werden: ' . basename($file)
+                );
+            }
+        }
         // Installation markieren.
         file_put_contents(
             $marker,
@@ -411,6 +427,7 @@ class HOLZKATALOG_Storage
 
         return true;
     }
+
     /**
      * Importiert den mitgelieferten Initialbestand aus dem Plugin-Verzeichnis.
      */
