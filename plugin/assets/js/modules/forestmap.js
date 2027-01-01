@@ -1,4 +1,5 @@
 import * as L from "../../es6/leaflet.js";
+import { decode } from "../../es6/polyline-codec-entry.js";
 
 export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   let waldLayer = new Map();
@@ -37,7 +38,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   function clearWaldflächen() {
     // Wald-Layer entfernen
     if (waldLayer) {
-     // waldLayer.remove();
+      // waldLayer.remove();
       waldLayer = null;
     }
 
@@ -54,9 +55,8 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   }
   // Waldflächen rendern
   function renderWaldgebiete(waelder) {
-    //waldLayer?.remove();
-    //waldLayer = null;
-
+    waldLayer?.remove();
+    waldLayer = null;
     if (!waelder?.features?.length) {
       return;
     }
@@ -97,9 +97,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
     });
 
     waldLayer.addTo(forestMap);
-
     const bounds = waldLayer.getBounds();
-
     requestAnimationFrame(() => {
       forestMap.invalidateSize({ pan: false });
 
@@ -114,7 +112,29 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
     });
   }
 
- 
+  function decodeWaldgebiete(data) {
+    const precision = data.precision ?? 5;
+
+    for (const feature of data.features ?? []) {
+      const geometry = feature.geometry;
+
+      const decodeRing = (encoded) =>
+        decode(encoded, precision).map(([lat, lng]) => [lng, lat]);
+
+      if (geometry.type === "Polygon") {
+        geometry.coordinates = geometry.coordinates.map(decodeRing);
+      }
+
+      if (geometry.type === "MultiPolygon") {
+        geometry.coordinates = geometry.coordinates.map((polygon) =>
+          polygon.map(decodeRing),
+        );
+      }
+    }
+
+    return data;
+  }
+
   // Suche starten
   async function searchForests() {
     forestSearchButton.disabled = true;
