@@ -3,7 +3,7 @@ import * as L from "../../es6/leaflet.js";
 export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   let waldLayer = new Map();
   let forestMap = null;
-
+  console.log('Forestmap: ',waldstueckefolder) 
 
 
   // Hauptcontainer
