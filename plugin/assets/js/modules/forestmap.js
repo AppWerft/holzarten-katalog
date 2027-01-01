@@ -11,14 +11,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   searchContainer.className = "hk-forest-search";
   searchContainer.id = "hk-forest-search";
 
-  // Suchbutton
-  const forestSearchButton = document.createElement("button");
-  forestSearchButton.type = "button";
-  forestSearchButton.textContent = "Waldgebiete in gewählten Gemeinden suchen";
-  forestSearchButton.className = "button";
-
-  searchContainer.appendChild(forestSearchButton);
-
+  
   // Beschreibung
   let forestMapDescrContainer = null;
 
