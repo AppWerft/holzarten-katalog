@@ -113,7 +113,22 @@ class MapMaske {
     this.visible = true;
     this.render();
   }
+updatePingPosition(latlng) {
+    const position = this.normalizeLatLng(latlng);
 
+    // 1. Interne Position aktualisieren
+    this.latlng = position;
+
+    // 2. PingLayer verschieben
+    this.pingLayer?.setLatLng(position);
+
+    // 3. Hidden-Felder aktualisieren
+    const latInput = document.querySelector('[name="hk_fundort_lat"]');
+    const lngInput = document.querySelector('[name="hk_fundort_lng"]');
+
+    if (latInput) latInput.value = position.lat;
+    if (lngInput) lngInput.value = position.lng;
+}
   setPosition(latlng) {
     this.latlng = this.normalizeLatLng(latlng);
     this.visible = true;

@@ -258,7 +258,7 @@ class HOLZKATALOG_Settings
         
 
         
-        $html = 'SETTINGS
+        $html = '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
