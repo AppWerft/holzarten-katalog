@@ -55,6 +55,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   }
   // Waldflächen rendern
   function renderWaldgebiete(waelder) {
+    console.log(typeof waldLayer)
     waldLayer?.remove();
     waldLayer = null;
     if (!waelder?.features?.length) {
