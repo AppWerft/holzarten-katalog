@@ -23,6 +23,7 @@ class MapMaske {
     this.maskenfarbe = "#ffffff";
     this.onGemeindenChanged = onGemeindenChanged;
     this.ready = this.init(geojsonendpunkt);
+    console.log('constructor::',this.pingLayer)
   }
 
   // --------------------------------------------------
