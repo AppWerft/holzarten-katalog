@@ -1,6 +1,6 @@
 import * as L from "../../es6/leaflet.js";
 import gemeindeRepository from "./gemeinderepository.js";
-console.log("Übergabe mapPingLayer:", mapPingLayer);
+
 class MapMaske {
   constructor(
     map,
