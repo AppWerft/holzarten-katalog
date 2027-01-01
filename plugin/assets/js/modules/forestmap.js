@@ -1,6 +1,6 @@
 import * as L from "../../es6/leaflet.js";
 
-export default function ForestMap(getGemeinden, onSelect) {
+export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   let waldLayer = new Map();
   let forestMap = null;
 
@@ -10,7 +10,6 @@ export default function ForestMap(getGemeinden, onSelect) {
   const searchContainer = document.createElement("div");
   searchContainer.className = "hk-forest-search";
   searchContainer.id = "hk-forest-search";
-  
 
   // Suchbutton
   const forestSearchButton = document.createElement("button");
@@ -26,6 +25,15 @@ export default function ForestMap(getGemeinden, onSelect) {
   // Kartencontainer
   let forestMapContainer = null;
 
+  async function ladeWaldgebiete(ags) {
+    const url = `${waldstueckefolder}/${ags}.json`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Fehler beim Laden von ${ags}: HTTP ${response.status}`);
+    }
+    return await response.json();
+  }
+
   function clearWaldflächen() {
     // Wald-Layer entfernen
     if (waldLayer) {
@@ -39,7 +47,7 @@ export default function ForestMap(getGemeinden, onSelect) {
     if (container) {
       container.innerHTML = "";
       container.style.display = "none";
-    } else console.warn('kein hk-forest-search');
+    } else console.warn("kein hk-forest-search");
 
     // Alte Ergebnisse zurücksetzen
     this.waldgebiete = [];
@@ -114,9 +122,10 @@ export default function ForestMap(getGemeinden, onSelect) {
     try {
       const gemeinden = getGemeinden();
 
-      const waelder = await overpassapi.getWaldgebiete(gemeinden, {
-        minarea: 5 * 10000,
-      });
+      for (const gemeinde of gemeinden) {
+        const ags = gemeinde.properties.AGS;
+        const daten = await ladeWaldgebiete(ags);
+      }
 
       renderWaldgebiete(waelder);
 
@@ -134,7 +143,8 @@ export default function ForestMap(getGemeinden, onSelect) {
         "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
     } finally {
       forestSearchButton.disabled = false;
-      forestSearchButton.textContent = "Waldgebiete in ausgewählten Gemeinden suchen";
+      forestSearchButton.textContent =
+        "Waldgebiete in ausgewählten Gemeinden suchen";
     }
   }
 

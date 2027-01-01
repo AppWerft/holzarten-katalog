@@ -324,15 +324,14 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_VERSION,
             true
         );
-        
-       
+
+
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [],
             HOLZKATALOG_VERSION
         );
-
     }
 
     public function enqueue_geosuche_assets($hook)
@@ -359,13 +358,13 @@ class HOLZKATALOG_WC_Origin
             true
         );
 
-       
+
 
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
             HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [],
-            HOLZKATALOG_VERSION       
+            HOLZKATALOG_VERSION
         );
     }
     // wird auch im FE aufgerufen:
@@ -376,7 +375,7 @@ class HOLZKATALOG_WC_Origin
             [
                 HOLZKATALOG_OPTIONS::PINGCOLOR    => '#4285F4',
                 HOLZKATALOG_OPTIONS::PINGSIZE    => 20,
-                
+
                 HOLZKATALOG_OPTIONS::MASKENFARBE    => '#ffffffaa',
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,
@@ -401,10 +400,12 @@ class HOLZKATALOG_WC_Origin
             HOLZKATALOG_OPTIONS::ALLOW_PAN  => $settings[HOLZKATALOG_OPTIONS::ALLOW_PAN],
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM],
             HOLZKATALOG_OPTIONS::GEOJSON => HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::GEOJSON_GEMEINDEN
-       
-            ];
+
+        ];
         $json = esc_attr(wp_json_encode($options));
-        
+        $upload_dir = wp_upload_dir();
+        $wald_url = trailingslashit($upload_dir['baseurl'])
+            . 'holzarten-daten/data/waldgebiete-deutschland/';
         $html = '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
@@ -412,9 +413,10 @@ class HOLZKATALOG_WC_Origin
                 class="hk-origin-map"
                 data-geo="' . esc_attr($lat . ',' . $lng) . '"
                 data-options="' . $json . '"
+                data-waldstueckefolder="' . esc_url($wald_url) . '"     
             ></div>
         </div>';
-     
+
         return $html;
     }
     /**
@@ -530,6 +532,5 @@ class HOLZKATALOG_WC_Origin
         $product->delete_meta_data('_hk_origin_zoom');
         $product->delete_meta_data('_hk_origin_ags');
         $product->save();
-        
     }
 }
