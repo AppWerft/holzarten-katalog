@@ -163,7 +163,6 @@ document.addEventListener("DOMContentLoaded", () => {
         [lat, lng],
         options.geojsonendpunkt,
         () => {
-      
           sidePanelContent?.refreshWaldgebiete?.();
         },
         // () => sidePanelContent?.refreshWaldgebiete(),
@@ -198,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
         },
       });
 
-     const sidePanelElement = sidePanelContent.render();
+      const sidePanelElement = sidePanelContent.render();
 
       const sidePanel = new SidePanel(sidePanelElement, {
         panelPosition: "right",
@@ -234,7 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
             mapMaske.getNachbargemeinden(position);
 
           sidePanelContent.renderNachbargemeinden(zentralgemeinden, nachbarn);
-
+          sidePanelContent.refreshWaldgebiete();
           requestAnimationFrame(() => {
             sidePanelContent.neighborMap.invalidateSize();
           });
