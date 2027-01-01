@@ -16,10 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
   
   async function initOriginMap(mapContainer) {
     console.log(mapContainer.dataset)
-    const waldstueckefolder = mapContainer.dataset.waldstueckefolder;
     const options = JSON.parse(mapContainer.dataset.options || "{}");
     const isAdmin = Number(options.admin) === 1;
-
+    console.log(options)
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
     // --------------------------------------------------

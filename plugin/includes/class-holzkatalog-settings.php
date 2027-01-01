@@ -211,7 +211,9 @@ class HOLZKATALOG_Settings
     }
 
     public static function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
-    {
+    {   $upload_dir = wp_upload_dir();
+        $wald_url = trailingslashit($upload_dir['baseurl'])
+            . 'holzarten-daten/data/waldgebiete-deutschland/';
         $settings = wp_parse_args(
             get_option(HOLZKATALOG_OPTIONS::MAP_SETTINGS, []),
             [
@@ -232,6 +234,7 @@ class HOLZKATALOG_Settings
 
             ]
         );
+      
         $options = [
             HOLZKATALOG_OPTIONS::ADMIN => $admin ? 1 : 0,
             HOLZKATALOG_OPTIONS::PINGCOLOR    => $settings[HOLZKATALOG_OPTIONS::PINGCOLOR],
@@ -240,6 +243,7 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::MASKENFARBE  => $settings[HOLZKATALOG_OPTIONS::MASKENFARBE],
 
             HOLZKATALOG_OPTIONS::TILE_PROVIDER => $settings[HOLZKATALOG_OPTIONS::TILE_PROVIDER],
+            'waldstueckefolder'=>$wald_url,
             HOLZKATALOG_OPTIONS::ZOOM  => $zoom,
             HOLZKATALOG_OPTIONS::HEIGHT  => (int) $settings[HOLZKATALOG_OPTIONS::HEIGHT],
             HOLZKATALOG_OPTIONS::WIDTH  => $settings[HOLZKATALOG_OPTIONS::WIDTH],
@@ -251,10 +255,9 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
-        $upload_dir = wp_upload_dir();
+        
 
-        $wald_url = trailingslashit($upload_dir['baseurl'])
-            . 'holzarten-daten/data/waldgebiete-deutschland/';
+        
         $html = 'SETTINGS
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
@@ -262,7 +265,6 @@ class HOLZKATALOG_Settings
                 class="hk-origin-map"
                 data-geo="' . esc_attr($lat . ',' . $lng) . '"
                 data-options="' . $json . '"
-                data-waldstueckefolder="' . esc_url($wald_url) . '"
             ></div>
         </div>
     ';
