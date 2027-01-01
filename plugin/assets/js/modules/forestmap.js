@@ -37,7 +37,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   function clearWaldflächen() {
     // Wald-Layer entfernen
     if (waldLayer) {
-      waldLayer.remove();
+     // waldLayer.remove();
       waldLayer = null;
     }
 
