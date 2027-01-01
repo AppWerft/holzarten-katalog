@@ -5,7 +5,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   let waldLayer = null;
   let forestMap = null;
   let searchVersion = 0;
-  console.log("Forestmap: ", waldstueckefolder);
+
 
   // Hauptcontainer
   const searchContainer = document.createElement("div");
@@ -155,9 +155,6 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
       }
 
       if (version !== searchVersion) return;
-
-      console.log("Geladene Waldflächen:", waelder.features.length);
-
       renderWaldgebiete(waelder);
 
       const count = waelder.features.length;
@@ -169,8 +166,6 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
         : "<p>Im ausgewählten Gebiet wurden keine passenden Waldflächen gefunden.</p>";
     } catch (error) {
       if (version !== searchVersion) return;
-
-      console.error("Waldsuche fehlgeschlagen:", error);
 
       forestMapDescrContainer.innerHTML =
         "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
