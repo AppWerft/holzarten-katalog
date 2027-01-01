@@ -154,7 +154,6 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
     try {
       const gemeinden = getGemeinden();
 
-      // Gemeinsame FeatureCollection
       const waelder = {
         type: "FeatureCollection",
         features: [],
@@ -164,6 +163,9 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
         const ags = gemeinde.properties.AGS;
 
         const daten = await ladeWaldgebiete(ags);
+
+        // Encoded Polylines dekodieren
+        decodeWaldgebiete(daten);
 
         if (daten.features?.length) {
           waelder.features.push(...daten.features);
