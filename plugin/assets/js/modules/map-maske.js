@@ -2,10 +2,10 @@ import * as L from "../../es6/leaflet.js";
 import gemeindeRepository from "./gemeinderepository.js";
 
 class MapMaske {
-  constructor(map, latlng, geojsonendpunkt, onGemeindenChanged = null) {
+  constructor(map, latlng, geojsonendpunkt, onGemeindenChanged = null,pingLayer) {
     this.map = map;
     this.latlng = this.normalizeLatLng(latlng);
-
+    this.pingLayer=pingLayer;
     this.basisGemeinden = [];
     this.nachbarFeatures = [];
     this.ausgewaehlteNachbarn = new Map();
