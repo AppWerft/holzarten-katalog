@@ -4,6 +4,7 @@ import { decode } from "../../es6/polyline-codec-entry.js";
 export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   let waldLayer = null;
   let forestMap = null;
+  let searchVersion = 0;
   console.log("Forestmap: ", waldstueckefolder);
 
   // Hauptcontainer
@@ -11,7 +12,6 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   searchContainer.className = "hk-forest-search";
   searchContainer.id = "hk-forest-search";
 
-  
   // Beschreibung
   let forestMapDescrContainer = null;
 
@@ -141,7 +141,10 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
 
   // Suche starten
   async function searchForests() {
-   
+    const version = ++searchVersion;
+
+    forestMapDescrContainer.innerHTML = "<p>Waldflächen werden geladen …</p>";
+
     try {
       const gemeinden = getGemeinden();
 
@@ -151,17 +154,21 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
       };
 
       for (const gemeinde of gemeinden) {
-        const ags = gemeinde.properties.AGS;
+        if (version !== searchVersion) return;
 
+        const ags = gemeinde.properties.AGS;
         const daten = await ladeWaldgebiete(ags);
 
-        // Encoded Polylines dekodieren
+        if (version !== searchVersion) return;
+
         decodeWaldgebiete(daten);
 
         if (daten.features?.length) {
           waelder.features.push(...daten.features);
         }
       }
+
+      if (version !== searchVersion) return;
 
       console.log("Geladene Waldflächen:", waelder.features.length);
 
@@ -175,12 +182,12 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
          Durch Klick auf eine Waldfläche kann der Fundort festgelegt werden.</p>`
         : "<p>Im ausgewählten Gebiet wurden keine passenden Waldflächen gefunden.</p>";
     } catch (error) {
+      if (version !== searchVersion) return;
+
       console.error("Waldsuche fehlgeschlagen:", error);
 
       forestMapDescrContainer.innerHTML =
         "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
-    } finally {
-     
     }
   }
 
@@ -228,12 +235,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
       })
       .addTo(forestMap);
   }
-
-  // Button-Ereignis
-    initializeForestMap();
-
-    searchForests();
- 
+  initializeForestMap();
   searchContainer.refresh = searchForests;
   return searchContainer;
 }

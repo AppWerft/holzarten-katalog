@@ -1,9 +1,8 @@
-
 import * as L from "../../es6/leaflet.js";
 import gemeindeRepository from "./gemeinderepository.js";
 
 class MapMaske {
-  constructor(map, latlng, geojsonendpunkt) {
+  constructor(map, latlng, geojsonendpunkt, onGemeindenChanged = null) {
     this.map = map;
     this.latlng = this.normalizeLatLng(latlng);
 
@@ -16,7 +15,7 @@ class MapMaske {
 
     this.visible = true;
     this.maskenfarbe = "#ffffff";
-
+    this.onGemeindenChanged = onGemeindenChanged;
     this.ready = this.init(geojsonendpunkt);
   }
 
@@ -28,6 +27,7 @@ class MapMaske {
     await gemeindeRepository.init(endpunkt);
     this.restoreSelection();
     this.render();
+   // this.onGemeindenChanged?.();
   }
   restoreSelection() {
     const field = document.getElementById("_hk_origin_ags");
@@ -169,6 +169,9 @@ class MapMaske {
       field.value = JSON.stringify(this.getSelectedAGS());
     }
     this.renderMask(this.maskFeatures);
+
+    // Waldflächen entsprechend der neuen Gemeindeauswahl laden
+    this.onGemeindenChanged?.();
   }
 
   // --------------------------------------------------

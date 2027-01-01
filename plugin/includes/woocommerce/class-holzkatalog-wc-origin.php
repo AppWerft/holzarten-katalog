@@ -406,7 +406,7 @@ class HOLZKATALOG_WC_Origin
         $upload_dir = wp_upload_dir();
         $wald_url = trailingslashit($upload_dir['baseurl'])
             . 'holzarten-daten/data/waldgebiete-deutschland/';
-        $html = '
+        $html = 'HOLZKATALOG_WC_ORIGIN
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"

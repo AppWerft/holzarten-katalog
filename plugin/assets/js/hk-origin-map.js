@@ -158,11 +158,13 @@ document.addEventListener("DOMContentLoaded", () => {
         mapPingLayer.start();
       }
       const mapSearchResults = new MapSearchResults(map);
+      
       const mapMaske = new MapMaske(
         map,
         [lat, lng],
         options.geojsonendpunkt,
-        20,
+        () => sidePanelContent?.refreshWaldgebiete()
+
       );
       console.log('hk-origin-map: ',options.waldstueckefolder);
       const sidePanelContent = new MapSidePanel(mapMaske, {
