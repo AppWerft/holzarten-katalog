@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
     .forEach(initOriginMap);
   
   async function initOriginMap(mapContainer) {
+    const waldstueckefolder = mapContainer.dataset.waldstueckefolder;
     const options = JSON.parse(mapContainer.dataset.options || "{}");
     const isAdmin = Number(options.admin) === 1;
 
@@ -163,6 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
         options.geojsonendpunkt,
         20,
       );
+      console.log('hk-origin-map: ',waldstueckefolder);
       const sidePanelContent = new MapSidePanel(mapMaske, {
         map,
         mapPingLayer,
@@ -171,6 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomField,
         hasPosition,
         mapContainer,
+        waldstueckefolder,
 
         onFound: (features) => {},
         onClear: () => mapSearchResults.clear(),
