@@ -78,14 +78,10 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
         layer.on("click", () => {
           const bounds = layer.getBounds();
           const center = bounds.getCenter();
-
           const latlng = {
             lat: center.lat,
             lng: center.lng,
           };
-
-          console.log("Waldfläche ausgewählt:", name, latlng);
-
           onSelect?.(latlng);
         });
       },

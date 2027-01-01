@@ -116,15 +116,14 @@ export class MapSidePanel {
     this.forestMapContainer = ForestMap(
       () => {
         const zentral = this.mapMaske.basisGemeinden ?? [];
-
         const nachbarn = [
           ...(this.mapMaske.ausgewaehlteNachbarn?.values() ?? []),
         ];
-
         return [...zentral, ...nachbarn];
-      },
+      },  // onClick in ForestMap:
       (latlng) => {
-        this.onSelect?.(latlng);
+        this.mapMaske.setPosition?.(latlng);
+     //   this.onSelect?.(latlng);
       },
       this.waldstueckefolder,
     );
