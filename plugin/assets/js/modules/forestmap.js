@@ -3,8 +3,7 @@ import * as L from "../../es6/leaflet.js";
 export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   let waldLayer = new Map();
   let forestMap = null;
-  console.log('Forestmap: ',waldstueckefolder) 
-
+  console.log("Forestmap: ", waldstueckefolder);
 
   // Hauptcontainer
   const searchContainer = document.createElement("div");
@@ -27,7 +26,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
 
   async function ladeWaldgebiete(ags) {
     const url = `${waldstueckefolder}/${ags}.json`;
-    console.log(url)
+    console.log(url);
     const response = await fetch(url);
     if (!response.ok) {
       throw new Error(`Fehler beim Laden von ${ags}: HTTP ${response.status}`);
@@ -116,50 +115,105 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   }
 
   // Suche starten
-async function searchForests() {
-  forestSearchButton.disabled = true;
-  forestSearchButton.textContent = "Waldflächen werden geladen …";
+  // Suche starten
+  async function searchForests() {
+    forestSearchButton.disabled = true;
+    forestSearchButton.textContent = "Waldflächen werden geladen …";
 
-  try {
-    const gemeinden = getGemeinden();
+    try {
+      const gemeinden = getGemeinden();
 
-    // Gemeinsame FeatureCollection
-    const waelder = {
-      type: "FeatureCollection",
-      features: [],
-    };
+      // Gemeinsame FeatureCollection
+      const waelder = {
+        type: "FeatureCollection",
+        features: [],
+      };
 
-    for (const gemeinde of gemeinden) {
-      const ags = gemeinde.properties.AGS;
+      for (const gemeinde of gemeinden) {
+        const ags = gemeinde.properties.AGS;
 
-      const daten = await ladeWaldgebiete(ags);
+        const daten = await ladeWaldgebiete(ags);
 
-      if (daten.features?.length) {
-        waelder.features.push(...daten.features);
+        if (daten.features?.length) {
+          waelder.features.push(...daten.features);
+        }
       }
-    }
 
-    console.log("Geladene Waldflächen:", waelder.features.length);
+      console.log("Geladene Waldflächen:", waelder.features.length);
 
-    renderWaldgebiete(waelder);
+      renderWaldgebiete(waelder);
 
-    const count = waelder.features.length;
+      const count = waelder.features.length;
 
-    forestMapDescrContainer.innerHTML = count
-      ? `<h3>Waldflächenauswahl</h3>
+      forestMapDescrContainer.innerHTML = count
+        ? `<h3>Waldflächenauswahl</h3>
          <p>${count} Waldflächen gefunden.
          Durch Klick auf eine Waldfläche kann der Fundort festgelegt werden.</p>`
-      : "<p>Im ausgewählten Gebiet wurden keine passenden Waldflächen gefunden.</p>";
+        : "<p>Im ausgewählten Gebiet wurden keine passenden Waldflächen gefunden.</p>";
+    } catch (error) {
+      console.error("Waldsuche fehlgeschlagen:", error);
 
-  } catch (error) {
-    console.error("Waldsuche fehlgeschlagen:", error);
+      forestMapDescrContainer.innerHTML =
+        "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
+    } finally {
+      forestSearchButton.disabled = false;
+      forestSearchButton.textContent =
+        "Waldgebiete in ausgewählten Gemeinden suchen";
+    }
+  }
+
+  // Karte erst beim ersten Klick erzeugen
+  function initializeForestMap() {
+    if (forestMap) return;
+
+    forestMapDescrContainer = document.createElement("div");
+    forestMapDescrContainer.id = "hk-forest-map-descr";
+    forestMapDescrContainer.className = "hk-forest-map-descr";
 
     forestMapDescrContainer.innerHTML =
-      "<p>Die Waldsuche ist fehlgeschlagen. Bitte erneut versuchen.</p>";
+      "<h3>Waldflächenauswahl</h3>" +
+      "<p>Suche nach Waldflächen im ausgewählten Gemeindegebiet.</p>";
 
-  } finally {
-    forestSearchButton.disabled = false;
-    forestSearchButton.textContent =
-      "Waldgebiete in ausgewählten Gemeinden suchen";
+    forestMapContainer = document.createElement("div");
+    forestMapContainer.id = "hk-forest-map";
+    forestMapContainer.className = "hk-forest-map";
+
+    Object.assign(forestMapContainer.style, {
+      width: "100%",
+      height: "300px",
+      minHeight: "260px",
+      marginTop: "8px",
+      background: "#fff",
+      position: "relative",
+    });
+
+    searchContainer.appendChild(forestMapDescrContainer);
+    searchContainer.appendChild(forestMapContainer);
+
+    forestMap = L.map(forestMapContainer, {
+      zoomControl: false,
+      attributionControl: false,
+      dragging: true,
+      scrollWheelZoom: false,
+      doubleClickZoom: true,
+      boxZoom: true,
+      keyboard: false,
+      touchZoom: false,
+    });
+
+    L.tileLayer
+      .provider("BaseMapDE.Grey", {
+        opacity: 0.5,
+      })
+      .addTo(forestMap);
   }
+
+  // Button-Ereignis
+  forestSearchButton.addEventListener("click", async () => {
+    initializeForestMap();
+
+    await searchForests();
+  });
+
+  return searchContainer;
 }
