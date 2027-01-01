@@ -112,14 +112,8 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
 
     for (const feature of data.features ?? []) {
       const geometry = feature.geometry;
-
-      console.log("Kodierte Geometrie:", geometry);
-
       const decodeRing = (encoded) => {
         const result = decode(encoded, precision);
-
-        console.log("Decoder-Ergebnis:", result);
-
         return result.map(([lat, lng]) => [lng, lat]);
       };
 
@@ -133,7 +127,6 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
         );
       }
 
-      console.log("Dekodierte Geometrie:", geometry);
     }
 
     return data;
@@ -235,7 +228,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
       })
       .addTo(forestMap);
   }
-  
+
   initializeForestMap();
   searchContainer.refresh = searchForests;
   return searchContainer;
