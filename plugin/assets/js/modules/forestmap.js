@@ -4,7 +4,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
   let waldLayer = new Map();
   let forestMap = null;
 
-  const overpassapi = new OverpassAPI();
+
 
   // Hauptcontainer
   const searchContainer = document.createElement("div");
