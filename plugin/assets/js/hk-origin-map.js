@@ -7,18 +7,16 @@ import MapMaske from "./modules/map-maske.js";
 import MapSearchResults from "./modules/map-search-results.js";
 
 document.addEventListener("DOMContentLoaded", () => {
- 
   const STANDARDPOSITION = [51.33, 12.42];
   // ID bleibt aus Kompatibilitätsgründen ebenfalls berücksichtigt.
   document
     .querySelectorAll(".hk-origin-map, #hk-origin-map")
     .forEach(initOriginMap);
-  
+
   async function initOriginMap(mapContainer) {
-    
     const options = JSON.parse(mapContainer.dataset.options || "{}");
     const isAdmin = Number(options.admin) === 1;
-    console.log(options)
+    console.log(options);
     // --------------------------------------------------
     // Admin-Felder (existieren nur im Backend)
     // --------------------------------------------------
@@ -26,8 +24,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const latField = isAdmin ? document.getElementById("_hk_origin_lat") : null;
     const lngField = isAdmin ? document.getElementById("_hk_origin_lng") : null;
     const agsField = isAdmin ? document.getElementById("_hk_origin_ags") : null;
-    
-    const zoomField = isAdmin? document.getElementById("_hk_origin_zoom"): null;
+
+    const zoomField = isAdmin
+      ? document.getElementById("_hk_origin_zoom")
+      : null;
 
     const canEdit = isAdmin && latField && lngField;
 
@@ -158,16 +158,16 @@ document.addEventListener("DOMContentLoaded", () => {
         mapPingLayer.start();
       }
       const mapSearchResults = new MapSearchResults(map);
-      
+      let sidePanelContent = null;
       const mapMaske = new MapMaske(
         map,
         [lat, lng],
         options.geojsonendpunkt,
-        () => sidePanelContent?.refreshWaldgebiete()
-
+        () => sidePanelContent?.refreshWaldgebiete(),
       );
-      console.log('hk-origin-map: ',options.waldstueckefolder);
-      const sidePanelContent = new MapSidePanel(mapMaske, {
+      console.log("hk-origin-map: ", options.waldstueckefolder);
+
+      sidePanelContent = new MapSidePanel(mapMaske, {
         map,
         mapPingLayer,
         latField,
@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
         zoomField,
         hasPosition,
         mapContainer,
-        waldstueckefolder:options.waldstueckefolder,
+        waldstueckefolder: options.waldstueckefolder,
 
         onFound: (features) => {},
         onClear: () => mapSearchResults.clear(),
@@ -196,6 +196,13 @@ document.addEventListener("DOMContentLoaded", () => {
           mapSearchResults.clear();
         },
       });
+
+      console.log("SidePanel-Instanz:", sidePanelContent);
+      console.log("Methode:", typeof sidePanelContent.refreshWaldgebiete);
+      console.log(
+        "Prototyp:",
+        Object.getOwnPropertyNames(Object.getPrototypeOf(sidePanelContent)),
+      );
       const sidePanelElement = sidePanelContent.render();
 
       const sidePanel = new SidePanel(sidePanelElement, {

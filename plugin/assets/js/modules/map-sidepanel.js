@@ -14,7 +14,6 @@ export class MapSidePanel {
     this.mapMaske = mapMaske;
     this.waldLayer = null;
     this.waldstueckefolder = options.waldstueckefolder;
-    
   }
 
   render() {
@@ -113,10 +112,11 @@ export class MapSidePanel {
       })
       .addTo(this.neighborMap);
 
-    // Muster: function ForestMap(getGemeinden, onSelect, waldstueckefolder)  
+    // Muster: function ForestMap(getGemeinden, onSelect, waldstueckefolder)
     this.forestMapContainer = ForestMap(
       () => {
-        const zentral = this.mapMaske.zentralgemeinden ?? [];
+        const zentral = this.mapMaske.basisGemeinden ?? [];
+
         const nachbarn = [
           ...(this.mapMaske.ausgewaehlteNachbarn?.values() ?? []),
         ];
@@ -124,8 +124,9 @@ export class MapSidePanel {
         return [...zentral, ...nachbarn];
       },
       (latlng) => {
-        (this.onSelect?.(latlng));
-      },this.waldstueckefolder
+        this.onSelect?.(latlng);
+      },
+      this.waldstueckefolder,
     );
 
     searchContainer.appendChild(this.forestMapContainer);
@@ -166,19 +167,19 @@ export class MapSidePanel {
       this.searchResults.innerHTML = "";
     });
   }
-
+  refreshWaldgebiete() {
+    this.forestMapContainer?.refresh?.();
+  }
+  
   renderNachbargemeinden(zentralgemeinden, nachbarn = []) {
     if (!zentralgemeinden?.length) {
       console.warn("Keine Zentralgemeinde");
       return;
     }
-
     this.neighborLayer?.remove();
-
     const basisIds = new Set(
       zentralgemeinden.map((f) => String(f.properties.AGS)),
     );
-
     const features = [
       ...new Map(
         [...zentralgemeinden, ...nachbarn].map((feature) => [
