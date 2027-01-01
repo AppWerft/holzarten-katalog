@@ -163,8 +163,20 @@ document.addEventListener("DOMContentLoaded", () => {
         map,
         [lat, lng],
         options.geojsonendpunkt,
-        () => sidePanelContent?.refreshWaldgebiete(),
+        () => {
+          console.log("Callback sidePanelContent:", sidePanelContent);
+          console.log(
+            "Callback-Methode:",
+            typeof sidePanelContent?.refreshWaldgebiete,
+          );
+
+          if (typeof sidePanelContent?.refreshWaldgebiete === "function") {
+            sidePanelContent.refreshWaldgebiete();
+          }
+        },
+        // () => sidePanelContent?.refreshWaldgebiete(),
       );
+
       console.log("hk-origin-map: ", options.waldstueckefolder);
 
       sidePanelContent = new MapSidePanel(mapMaske, {
