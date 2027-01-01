@@ -251,14 +251,18 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
+        $upload_dir = wp_upload_dir();
 
-        $html = '
+        $wald_url = trailingslashit($upload_dir['baseurl'])
+            . 'holzarten-daten/data/waldgebiete-deutschland/';
+        $html = 'SETTINGS
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
                 id="hk-origin-map"
                 class="hk-origin-map"
                 data-geo="' . esc_attr($lat . ',' . $lng) . '"
                 data-options="' . $json . '"
+                data-waldstueckefolder="' . esc_url($wald_url) . '"
             ></div>
         </div>
     ';
@@ -385,7 +389,7 @@ class HOLZKATALOG_Settings
                 )
                 : []
         ];
-        error_log('SAVE: '. print_r($item,true));
+        error_log('SAVE: ' . print_r($item, true));
         $id = HOLZKATALOG_Fundorte::save($item);
 
         if (!$id) {
