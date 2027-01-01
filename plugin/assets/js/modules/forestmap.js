@@ -45,6 +45,7 @@ export default function ForestMap(getGemeinden, onSelect, waldstueckefolder) {
     this.waldgebiete = [];
   }
   function getWaldTyp(properties = {}) {
+    console.log(properties)
     const typen = {
         broadleaved: "🌳 Laubwald",
         needleleaved: "🌲 Nadelwald",
