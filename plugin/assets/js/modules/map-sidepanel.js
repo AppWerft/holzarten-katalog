@@ -13,7 +13,8 @@ export class MapSidePanel {
     this.clearButton = null;
     this.mapMaske = mapMaske;
     this.waldLayer = null;
-    this.waldstueckefolder = null;
+    this.waldstueckefolder = options.waldstueckefolder;
+    console.log(options);
   }
 
   render() {
@@ -123,8 +124,7 @@ export class MapSidePanel {
         return [...zentral, ...nachbarn];
       },
       (latlng) => {
-        (this.onSelect?.(latlng), 
-        this.waldstueckefolder);
+        (this.onSelect?.(latlng), this.waldstueckefolder);
       },
     );
 
