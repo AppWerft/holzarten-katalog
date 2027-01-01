@@ -1,4 +1,3 @@
-
 <?php
 
 class HOLZKATALOG_Productdetails

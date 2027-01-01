@@ -323,15 +323,12 @@ class HOLZKATALOG_Storage
                 continue;
             }
 
-            // Nur Dateinamen auswerten.
+            // Nur achtstellige AGS-Dateien mit .json-Endung
             $filename = basename(str_replace('\\', '/', $entry));
 
             if (!preg_match('/^\d{8}\.json$/D', $filename)) {
                 continue;
             }
-
-            // Zieldatei direkt mit .json-Endung anlegen.
-            $new_filename = preg_replace('/\.geojson$/i', '.json', $filename);
 
             $input = $zip->getStream($entry);
 
@@ -340,7 +337,7 @@ class HOLZKATALOG_Storage
                 continue;
             }
 
-            $output = fopen($temp . $new_filename, 'wb');
+            $output = fopen($temp . $filename, 'wb');
 
             if (!$output) {
                 fclose($input);
@@ -354,10 +351,11 @@ class HOLZKATALOG_Storage
             fclose($output);
 
             if ($copied === false) {
-                @unlink($temp . $new_filename);
+                @unlink($temp . $filename);
                 $errors[] = $filename;
                 continue;
             }
+
             $count++;
         }
 
