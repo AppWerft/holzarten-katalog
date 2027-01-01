@@ -4,14 +4,16 @@ import gemeindeRepository from "./gemeinderepository.js";
 class MapMaske {
   constructor(
     map,
+    pingLayer,
     latlng,
     geojsonendpunkt,
-    onGemeindenChanged = null,
-    pingLayer,
+    onGemeindenChanged = null, 
   ) {
     this.map = map;
-    this.latlng = this.normalizeLatLng(latlng);
     this.pingLayer = pingLayer;
+    console.log('constructor::',this.pingLayer)
+
+    this.latlng = this.normalizeLatLng(latlng);
     this.basisGemeinden = [];
     this.nachbarFeatures = [];
     this.ausgewaehlteNachbarn = new Map();
@@ -23,7 +25,7 @@ class MapMaske {
     this.maskenfarbe = "#ffffff";
     this.onGemeindenChanged = onGemeindenChanged;
     this.ready = this.init(geojsonendpunkt);
-    console.log('constructor::',this.pingLayer)
+    
   }
 
   // --------------------------------------------------

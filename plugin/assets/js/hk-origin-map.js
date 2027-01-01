@@ -158,14 +158,15 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       const mapSearchResults = new MapSearchResults(map);
       let sidePanelContent = null;
+
       const mapMaske = new MapMaske(
         map,
+        mapPingLayer,
         [lat, lng],
         options.geojsonendpunkt,
         () => {
           sidePanelContent?.refreshWaldgebiete?.();
-        },
-        // () => sidePanelContent?.refreshWaldgebiete(),
+        },      
       );
       sidePanelContent = new MapSidePanel(mapMaske, {
         map,
