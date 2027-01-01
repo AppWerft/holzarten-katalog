@@ -5,7 +5,6 @@ from pathlib import Path
 
 from shapely.geometry import (
     shape,
-    mapping,
     Polygon,
     MultiPolygon,
     GeometryCollection
@@ -56,10 +55,6 @@ to_wgs84 = Transformer.from_crs(
 # --------------------------------------------------
 
 def encode_polyline(coordinates, precision=5):
-    """
-    Kodiert GeoJSON-Koordinaten (lon, lat)
-    als Google Encoded Polyline.
-    """
 
     factor = 10 ** precision
 
@@ -83,7 +78,9 @@ def encode_polyline(coordinates, precision=5):
             value = ~(value << 1) if value < 0 else (value << 1)
 
             while value >= 0x20:
-                result.append(chr((0x20 | (value & 0x1F)) + 63))
+                result.append(
+                    chr((0x20 | (value & 0x1F)) + 63)
+                )
                 value >>= 5
 
             result.append(chr(value + 63))
@@ -92,28 +89,23 @@ def encode_polyline(coordinates, precision=5):
 
 
 def encode_polygon(polygon):
-    """
-    Kodiert alle Ringe eines Polygons.
-    Erster Ring = Außenrand, weitere Ringe = Löcher.
-    """
 
     return [
-        encode_polyline(ring.coords, POLYLINE_PRECISION)
-        for ring in polygon.interiors
-        for ring in []
-    ] if False else [
-        encode_polyline(polygon.exterior.coords, POLYLINE_PRECISION),
+        encode_polyline(
+            polygon.exterior.coords,
+            POLYLINE_PRECISION
+        ),
         *[
-            encode_polyline(ring.coords, POLYLINE_PRECISION)
+            encode_polyline(
+                ring.coords,
+                POLYLINE_PRECISION
+            )
             for ring in polygon.interiors
         ]
     ]
 
 
 def encode_geometry(geom):
-    """
-    Erhält Polygon- und MultiPolygon-Struktur.
-    """
 
     if isinstance(geom, Polygon):
         return {
@@ -149,6 +141,7 @@ def polygon_parts(geom):
         return list(geom.geoms)
 
     if isinstance(geom, GeometryCollection):
+
         result = []
 
         for part in geom.geoms:
@@ -182,6 +175,7 @@ for feature in waelder:
             continue
 
         wald_geometrien.append(geom)
+
         wald_eigenschaften.append(
             feature.get("properties", {})
         )
@@ -224,104 +218,125 @@ for nummer, gemeinde in enumerate(gemeinden, start=1):
 
     if not ags:
         fehler += 1
+        print(f"Gemeinde {nummer}: Keine AGS vorhanden")
         continue
 
     try:
 
+        # Gemeindegeometrie laden
         gemeinde_geom = shape(gemeinde["geometry"])
 
+        # Ungültige Geometrien reparieren
         if not gemeinde_geom.is_valid:
             gemeinde_geom = gemeinde_geom.buffer(0)
 
+        # Leere Geometrien behandeln
         if gemeinde_geom.is_empty:
-            fehler += 1
-            continue
-
-        kandidaten = baum.query(gemeinde_geom)
+            print(f"Leere Gemeindegeometrie: {ags}")
+            gemeinde_geom = None
 
         features = []
 
-        for index in kandidaten:
+        # Nur Gemeinden mit gültiger Geometrie verarbeiten
+        if gemeinde_geom is not None:
 
-            wald_geom = wald_geometrien[index]
+            kandidaten = baum.query(gemeinde_geom)
 
-            if not gemeinde_geom.intersects(wald_geom):
-                continue
+            for index in kandidaten:
 
-            # Waldfläche an Gemeindegrenze abschneiden
-            schnitt = wald_geom.intersection(gemeinde_geom)
+                wald_geom = wald_geometrien[index]
 
-            teile = polygon_parts(schnitt)
+                if not gemeinde_geom.intersects(wald_geom):
+                    continue
 
-            if not teile:
-                continue
+                # Waldfläche an Gemeindegrenze abschneiden
+                schnitt = wald_geom.intersection(
+                    gemeinde_geom
+                )
 
-            schnitt = (
-                teile[0]
-                if len(teile) == 1
-                else MultiPolygon(teile)
-            )
+                teile = polygon_parts(schnitt)
 
-            # In Meter umwandeln
-            metric = shapely_transform(
-                schnitt,
-                to_metric,
-                interleaved=False
-            )
+                if not teile:
+                    continue
 
-            # Vereinfachen
-            metric = metric.simplify(
-                SIMPLIFY_TOLERANCE,
-                preserve_topology=True
-            )
+                schnitt = (
+                    teile[0]
+                    if len(teile) == 1
+                    else MultiPolygon(teile)
+                )
 
-            if metric.is_empty:
-                continue
+                # In Meter umwandeln
+                metric = shapely_transform(
+                    schnitt,
+                    to_metric,
+                    interleaved=False
+                )
 
-            # Zurück nach WGS84
-            schnitt = shapely_transform(
-                metric,
-                to_wgs84,
-                interleaved=False
-            )
+                # Vereinfachen
+                metric = metric.simplify(
+                    SIMPLIFY_TOLERANCE,
+                    preserve_topology=True
+                )
 
-            teile = polygon_parts(schnitt)
+                if metric.is_empty:
+                    continue
 
-            if not teile:
-                continue
+                # Zurück nach WGS84
+                schnitt = shapely_transform(
+                    metric,
+                    to_wgs84,
+                    interleaved=False
+                )
 
-            schnitt = (
-                teile[0]
-                if len(teile) == 1
-                else MultiPolygon(teile)
-            )
+                teile = polygon_parts(schnitt)
 
-            # Fläche nach Vereinfachung berechnen
-            flaeche = metric.area
+                if not teile:
+                    continue
 
-            eigenschaften = dict(
-                wald_eigenschaften[index]
-            )
+                schnitt = (
+                    teile[0]
+                    if len(teile) == 1
+                    else MultiPolygon(teile)
+                )
 
-            eigenschaften["area_m2"] = round(flaeche, 2)
-            eigenschaften["area_ha"] = round(
-                flaeche / 10000, 4
-            )
-            eigenschaften["AGS"] = ags
-            eigenschaften["gemeinde"] = props.get("GEN", "")
+                # Fläche nach Vereinfachung berechnen
+                flaeche = metric.area
 
-            encoded_geometry = encode_geometry(schnitt)
+                eigenschaften = dict(
+                    wald_eigenschaften[index]
+                )
 
-            if encoded_geometry is None:
-                continue
+                eigenschaften["area_m2"] = round(
+                    flaeche, 2
+                )
 
-            features.append({
-                "type": "Feature",
-                "properties": eigenschaften,
-                "geometry": encoded_geometry
-            })
+                eigenschaften["area_ha"] = round(
+                    flaeche / 10000, 4
+                )
 
+                eigenschaften["AGS"] = ags
+                eigenschaften["gemeinde"] = props.get(
+                    "GEN", ""
+                )
+
+                encoded_geometry = encode_geometry(
+                    schnitt
+                )
+
+                if encoded_geometry is None:
+                    continue
+
+                features.append({
+                    "type": "Feature",
+                    "properties": eigenschaften,
+                    "geometry": encoded_geometry
+                })
+
+        # --------------------------------------------------
         # Datei pro AGS schreiben
+        # Auch wenn keine Waldflächen vorhanden sind!
+        # --------------------------------------------------
+
         ziel = AUSGABE / f"{ags}.json"
 
         with open(ziel, "w", encoding="utf-8") as f:
@@ -350,6 +365,7 @@ for nummer, gemeinde in enumerate(gemeinden, start=1):
         fehler += 1
         print(f"Fehler bei {ags}: {e}")
 
+    # Fortschrittsanzeige
     if nummer % 250 == 0:
 
         dauer = time.time() - start
@@ -358,6 +374,7 @@ for nummer, gemeinde in enumerate(gemeinden, start=1):
             f"[{nummer:,}/{len(gemeinden):,}] "
             f"Dateien: {gespeicherte_gemeinden:,} | "
             f"Waldstücke: {gespeicherte_waldstuecke:,} | "
+            f"Leere Gemeinden: {leere_gemeinden:,} | "
             f"Fehler: {fehler} | "
             f"{dauer:.1f} Sekunden"
         )
