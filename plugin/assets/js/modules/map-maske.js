@@ -11,7 +11,7 @@ class MapMaske {
   ) {
     this.map = map;
     this.pingLayer = pingLayer;
-    console.log('constructor::',this.pingLayer)
+   
 
     this.latlng = this.normalizeLatLng(latlng);
     this.basisGemeinden = [];
@@ -124,6 +124,8 @@ class MapMaske {
   }
 
   updatePingPosition(latlng) {
+    
+    console.log('updatePingPosition::',this.pingLayer)
     const position = this.normalizeLatLng(latlng);
 
     if (
