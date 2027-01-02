@@ -339,6 +339,9 @@ export class MapSidePanel {
         this.searchResults.appendChild(heading);
 
         // Treffer dieser Region
+        const displayedNames = new Set();
+
+features.forEach((feature) => {
         features.forEach((feature) => {
           const properties = feature.properties;
           const coordinates = feature.geometry.coordinates;
@@ -356,6 +359,8 @@ export class MapSidePanel {
             .join(" ");
 
           const name = [...uniqueParts, address].filter(Boolean).join(", ");
+          if (displayedNames.has(name)) return;
+displayedNames.add(name);
           console.log(name);
           const item = document.createElement("div");
 
