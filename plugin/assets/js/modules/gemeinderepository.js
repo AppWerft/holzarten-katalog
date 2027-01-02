@@ -171,7 +171,7 @@ class GemeindeRepository {
     };
   }
 
-  getAGByPosition(latlng, km = 50) {
+  getAGByPosition(latlng, km = 20) {
     if (!this.loaded || !this.geojson) {
       throw new Error("Gemeindedaten sind noch nicht geladen.");
     }
