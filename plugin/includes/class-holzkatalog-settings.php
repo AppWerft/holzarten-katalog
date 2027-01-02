@@ -221,7 +221,7 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_OPTIONS::PINGSIZE    => 20,
                 HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeeeff',
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
-                HOLZKATALOG_OPTIONS::HEIGHT  => 200,
+                HOLZKATALOG_OPTIONS::HEIGHT  => 300,
                 HOLZKATALOG_OPTIONS::WIDTH  => 400,
                 HOLZKATALOG_OPTIONS::RADIUS  => 0,
                 HOLZKATALOG_OPTIONS::POSITION => 'left',
@@ -255,9 +255,7 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
-        
-
-        
+                error_log(print_r($json,true));
         $html = '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
