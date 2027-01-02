@@ -255,7 +255,7 @@ class HOLZKATALOG_Settings
             HOLZKATALOG_OPTIONS::ALLOW_ZOOM  => $settings[HOLZKATALOG_OPTIONS::ALLOW_ZOOM]
         ];
         $json = esc_attr(wp_json_encode($options));
-                error_log(print_r($json,true));
+                error_log(print_r($options,true));
         $html = '
         <div class="hk-origin-map-wrapper" id="hk-origin-map-wrapper">
             <div
