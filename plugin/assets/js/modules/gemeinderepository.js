@@ -101,7 +101,6 @@ class GemeindeRepository {
     });
 
     const point = turf.point([latlng.lng, latlng.lat]);
-
     const latDelta = 100 / 111.32;
     const lngDelta = 100 / (111.32 * Math.cos((latlng.lat * Math.PI) / 180));
 
@@ -172,42 +171,63 @@ class GemeindeRepository {
     };
   }
 
-  getAGByPosition(latlng) {
+  getAGByPosition(latlng, km = 50) {
     if (!this.loaded || !this.geojson) {
       throw new Error("Gemeindedaten sind noch nicht geladen.");
     }
+
     const lat = Number(Array.isArray(latlng) ? latlng[0] : latlng?.lat);
     const lng = Number(Array.isArray(latlng) ? latlng[1] : latlng?.lng);
+
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
       console.warn("Ungültige Fundortkoordinaten:", latlng);
       return [];
     }
+
     const point = turf.point([lng, lat]);
-    const features = this.geojson.features;
-    const kandidaten = features.filter((feature) => {
+
+    // Suchkreis um den Fundort
+    const suchkreis = turf.circle(point, km, {
+      units: "kilometers",
+      steps: 32,
+    });
+
+    // Bounding Box des Suchkreises
+    const bounds = turf.bbox(suchkreis);
+
+    const kandidaten = this.geojson.features.filter((feature) => {
       if (!feature._bounds) {
         feature._bounds = turf.bbox(feature);
       }
+
       const [minLng, minLat, maxLng, maxLat] = feature._bounds;
-      return lng >= minLng && lng <= maxLng && lat >= minLat && lat <= maxLat;
+      const [sMinLng, sMinLat, sMaxLng, sMaxLat] = bounds;
+
+      return !(
+        maxLng < sMinLng ||
+        minLng > sMaxLng ||
+        maxLat < sMinLat ||
+        minLat > sMaxLat
+      );
     });
+
+    // Alle Gemeinden, die den Suchkreis schneiden
     return kandidaten.filter((feature) =>
-      turf.booleanPointInPolygon(point, feature),
+      turf.booleanIntersects(suchkreis, feature),
     );
   }
-  getAlleReisegebiete() {
-  if (!this.geojson?.features) return [];
 
-  return [
-    ...new Set(
-      this.geojson.features
-        .map((feature) =>
-          feature.properties.destatis?.travel_desc
-        )
-        .filter(Boolean)
-    ),
-  ].sort((a, b) => a.localeCompare(b, "de"));
-}
+  getAlleReisegebiete() {
+    if (!this.geojson?.features) return [];
+
+    return [
+      ...new Set(
+        this.geojson.features
+          .map((feature) => feature.properties.destatis?.travel_desc)
+          .filter(Boolean),
+      ),
+    ].sort((a, b) => a.localeCompare(b, "de"));
+  }
 }
 
 const gemeindeRepository = new GemeindeRepository();
