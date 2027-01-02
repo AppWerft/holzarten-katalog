@@ -11,8 +11,6 @@ class MapMaske {
   ) {
     this.map = map;
     this.pingLayer = pingLayer;
-   
-
     this.latlng = this.normalizeLatLng(latlng);
     this.basisGemeinden = [];
     this.nachbarFeatures = [];
@@ -34,10 +32,9 @@ class MapMaske {
 
   async init(endpunkt) {
     await gemeindeRepository.init(endpunkt);
-   // console.log(gemeindeRepository.getAlleReisegebiete()) ;
+ 
     this.restoreSelection();
     this.render();
-    // this.onGemeindenChanged?.();
   }
   restoreSelection() {
     const field = document.getElementById("_hk_origin_ags");

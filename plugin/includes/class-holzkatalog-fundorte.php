@@ -13,37 +13,15 @@ class HOLZKATALOG_Fundorte
      * Alle Fundorte laden.
      */
     public static function get_all()
-{
-    $data = HOLZKATALOG_Storage::read_json(self::FILE);
+    {
+        $data = HOLZKATALOG_Storage::read_json(self::FILE);
 
-    if (!is_array($data) || !isset($data['items']) || !is_array($data['items'])) {
-        return [];
-    }
-
-    $items = array_values($data['items']);
-
-    $home_url = home_url();
-    $home_host = wp_parse_url($home_url, PHP_URL_HOST);
-
-    foreach ($items as &$item) {
-        foreach ($item as &$value) {
-            if (
-                is_string($value) &&
-                filter_var($value, FILTER_VALIDATE_URL)
-            ) {
-                $url_host = wp_parse_url($value, PHP_URL_HOST);
-
-                if ($url_host === $home_host) {
-                    $value = wp_make_link_relative($value);
-                }
-            }
+        if (!is_array($data) || !isset($data['items']) || !is_array($data['items'])) {
+            return [];
         }
-        unset($value);
-    }
-    unset($item);
 
-    return $items;
-}
+        return array_values($data['items']);
+    }
 
     /**
      * Einzelnen Fundort anhand seiner ID laden.

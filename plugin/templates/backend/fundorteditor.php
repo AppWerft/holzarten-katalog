@@ -28,10 +28,6 @@ wp_enqueue_style(
         <input class="pickerfield" type="hidden" id="_hk_origin_zoom" name="hk_origin_zoom"
             value="<?php echo esc_attr($item['zoom'] ?? 13); ?>">
 
-        <?php
-        error_log('LOAD ITEM: ' . print_r($item, true));
-        error_log('LOAD AGS: ' . print_r($item['ags'] ?? null, true));
-        ?>
         <input
             type="hidden"
             id="_hk_origin_ags"

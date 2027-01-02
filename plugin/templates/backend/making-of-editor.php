@@ -23,7 +23,7 @@ $playbuttons = [
 
 ];
 
-$playbutton = HOLZKATALOG_PLUGIN_URL . 'assets/images/holz-playbutton.svg';
+$playbutton = HOLZKATALOG_PLUGIN_PATH . 'assets/images/holz-playbutton.svg';
 $max_upload = wp_max_upload_size();
 ?>
 <div class="wrap">
