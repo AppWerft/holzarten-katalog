@@ -319,7 +319,7 @@ class HOLZKATALOG_WC_Origin
         // D3V4
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::D3,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::D3V5,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::D3V5,
             [HOLZKATALOG_SCRIPT_HANDLES::LEAFLET],
             HOLZKATALOG_VERSION,
             true
@@ -328,7 +328,7 @@ class HOLZKATALOG_WC_Origin
 
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [],
             HOLZKATALOG_VERSION
         );
@@ -345,14 +345,14 @@ class HOLZKATALOG_WC_Origin
 
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLET,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::LEAFLET,
             [],
             '1.9.4'
         );
 
         wp_enqueue_script(
             HOLZKATALOG_SCRIPT_HANDLES::LEAFLET,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::LEAFLET,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::LEAFLET,
             [],
             '1.9.4',
             true
@@ -362,7 +362,7 @@ class HOLZKATALOG_WC_Origin
 
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::HK_ORIGIN_MAP,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [],
             HOLZKATALOG_VERSION
         );

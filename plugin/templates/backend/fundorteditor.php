@@ -4,13 +4,13 @@ if (!defined('ABSPATH')) {
 }
 wp_enqueue_style(
     'hk-sidepanel',
-    HOLZKATALOG_PLUGIN_URL . 'assets/css/hk-sidepanel.css',
+    HOLZKATALOG_PLUGIN_PATH . 'assets/css/hk-sidepanel.css',
     [],
     HOLZKATALOG_VERSION
 );
 wp_enqueue_style(
     'hk-streetview-preview',
-    HOLZKATALOG_PLUGIN_URL . 'assets/js/hk-streetview-livepreview.js    ',
+    HOLZKATALOG_PLUGIN_PATH . 'assets/js/hk-streetview-livepreview.js    ',
     [],
     HOLZKATALOG_VERSION
 );
@@ -102,14 +102,14 @@ wp_enqueue_style(
 
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::LEAFLETSIDEPANEL,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::LEAFLETSIDEPANEL,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::LEAFLETSIDEPANEL,
             [],
             HOLZKATALOG_VERSION
         );
 
         wp_enqueue_script_module(
             HOLZKATALOG_SCRIPT_HANDLES::ORIGIN_MAP,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_ORIGIN_MAP,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_ORIGIN_MAP,
             [],
             HOLZKATALOG_VERSION
         );

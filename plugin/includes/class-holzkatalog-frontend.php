@@ -48,7 +48,7 @@ class HOLZKATALOG_Frontend
     {
         wp_enqueue_style(
             HOLZKATALOG_STYLE_HANDLES::FRONTEND_KATALOG,
-            HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_CSS::FRONTEND_KATALOG,
+            HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_CSS::FRONTEND_KATALOG,
             [],
             HOLZKATALOG_VERSION
         );
