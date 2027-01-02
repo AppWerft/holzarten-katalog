@@ -34,6 +34,7 @@ class MapMaske {
 
   async init(endpunkt) {
     await gemeindeRepository.init(endpunkt);
+    console.log(gemeindeRepository.getAlleReisegebiete());
     this.restoreSelection();
     this.render();
     // this.onGemeindenChanged?.();

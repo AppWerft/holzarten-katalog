@@ -133,7 +133,7 @@ class GemeindeRepository {
       .map((gemeinde) => gemeinde.properties.destatis?.travel_desc)
       .filter(Boolean);
 
-    console.log(typeof reisegebiet,Array.isArray(reisegebiet),"Reisegebiet:", reisegebiet,reisegebiet.pop());
+    console.log(reisegebiet.pop());
 
     if (!zentralgemeinden.length) {
       console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
@@ -195,6 +195,19 @@ class GemeindeRepository {
       turf.booleanPointInPolygon(point, feature),
     );
   }
+  getAlleReisegebiete() {
+  if (!this.geojson?.features) return [];
+
+  return [
+    ...new Set(
+      this.geojson.features
+        .map((feature) =>
+          feature.properties.destatis?.travel_desc
+        )
+        .filter(Boolean)
+    ),
+  ].sort((a, b) => a.localeCompare(b, "de"));
+}
 }
 
 const gemeindeRepository = new GemeindeRepository();
