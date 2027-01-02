@@ -75,7 +75,7 @@ if (!defined('ABSPATH')) {
                                 if ($provider === 'self') : ?>
                                     <div
                                         class="hk-making-of-list-preview"
-                                        data-video-url="<?php echo esc_url($this->secure_url($item['url'] ?? '')); ?>"
+                                        data-video-url="<?php echo esc_url($item['url'] ?? ''); ?>"
                                         data-playbutton="<?php echo !empty($item['show_play_button']) ? '1' : '0'; ?>"
                                         data-video-url="<?php echo esc_attr(wp_make_link_relative($item['url'] ?? '')); ?>"
                                         data-poster-url="<?php echo esc_attr(wp_make_link_relative($item['thumbnail'] ?? '')); ?>">
