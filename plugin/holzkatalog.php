@@ -146,7 +146,7 @@ add_action('admin_notices', function () {
 
     delete_transient('hk_activation_notice');
 
-    echo '<div style="background-color:darkgreen;color:white!important" class="notice notice-info is-dismissible">';
+    echo '<div style="background-color:green;color:white!important" class="notice notice-info is-dismissible">';
     echo '<p><strong>Holzarten-Katalog:</strong> ';
     echo 'Die Aktivierung kann aufgrund der Initialisierung und des Downloads der Gemeindedaten etwas länger dauern. ';
     echo 'Bitte warten Sie, bis der Vorgang abgeschlossen ist.</p>';
