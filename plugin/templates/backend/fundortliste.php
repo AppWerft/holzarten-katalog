@@ -23,7 +23,7 @@ if (!defined('ABSPATH')) {
                 <th>Beschreibung</th>
                 <th>Produkte</th>
                 <th>Koordinaten</th>
-                <th>Zoomlevel</th>
+                <th>Karte</th>
                 <th>Aktionen</th>
             </tr>
         </thead>
@@ -88,11 +88,7 @@ if (!defined('ABSPATH')) {
                         ?>
                     </td>
                     <td>
-                        <?php
-                        if (!empty($item['zoom'])) {
-                            echo esc_html($item['zoom']);
-                        }
-                        ?>
+                        <div style="width:200px;height:180px"></div>
                     </td>
                     <td>
                         <a href="<?php echo esc_url(
