@@ -83,7 +83,7 @@ if (!defined('ABSPATH')) {
                     <td>
                         <?php
                         error_log(print_r($item,true));
-                        HOLZKATALOG_Settings::render_geomap(6,false, $item->lat, $item->lng)
+                        HOLZKATALOG_Settings::render_geomap(6,false, $item['lat'], $item['lng'])
                         ?>
                     </td>
                     <td>
