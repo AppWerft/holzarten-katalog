@@ -135,6 +135,24 @@ HOLZKATALOG_Settings::init();
 
 define('HOLZKATALOG_URL', set_url_scheme(plugin_dir_url(__FILE__), 'https'));
 
+register_activation_hook(__FILE__, function () {
+    set_transient('hk_activation_notice', true, 60);
+});
+add_action('admin_notices', function () {
+
+    if (!get_transient('hk_activation_notice')) {
+        return;
+    }
+
+    delete_transient('hk_activation_notice');
+
+    echo '<div class="notice notice-info is-dismissible">';
+    echo '<p><strong>Holzarten-Katalog:</strong> ';
+    echo 'Die Aktivierung kann aufgrund der Initialisierung und des Downloads der Gemeindedaten etwas länger dauern. ';
+    echo 'Bitte warten Sie, bis der Vorgang abgeschlossen ist.</p>';
+    echo '</div>';
+
+});
 
 register_activation_hook(
     HOLZKATALOG_PLUGIN_FILE,
