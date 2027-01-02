@@ -353,7 +353,7 @@ export class MapSidePanel {
               ].filter(Boolean),
             ),
           ].join(", ");
-
+          console.log(name)
           const item = document.createElement("div");
 
           item.className = "hk-search-result";
