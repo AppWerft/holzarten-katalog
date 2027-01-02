@@ -19,9 +19,9 @@ if (!defined('ABSPATH')) {
     <table class="wp-list-table widefat striped" style="table-layout:auto;">>
     <colgroup>
         <col style="width:15%;">
-        <col style="width:15%;">
         <col style="width:20%;">
-        <col style="width:40%;">
+        <col style="width:20%;">
+        <col style="width:30%;">
         <col style="width:10%;">
     </colgroup>    
     <thead>
@@ -87,7 +87,7 @@ if (!defined('ABSPATH')) {
                     </td>
 
                     
-                    <td><div style="border:1px solid red">
+                    <td><div>
                         <?php
                        
                         echo HOLZKATALOG_Settings::render_geomap(6,false, $item['lat'], $item['lng'],'100%')
