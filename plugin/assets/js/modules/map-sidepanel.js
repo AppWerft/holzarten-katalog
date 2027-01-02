@@ -120,10 +120,9 @@ export class MapSidePanel {
           ...(this.mapMaske.ausgewaehlteNachbarn?.values() ?? []),
         ];
         return [...zentral, ...nachbarn];
-      },  // onClick in ForestMap:
+      }, // onClick in ForestMap:
       (latlng) => {
-       this.mapMaske.updatePingPosition(latlng);
-    
+        this.mapMaske.updatePingPosition(latlng);
       },
       this.waldstueckefolder,
     );
@@ -169,7 +168,7 @@ export class MapSidePanel {
   refreshWaldgebiete() {
     this.forestMapContainer?.refresh?.();
   }
-  
+
   renderNachbargemeinden(zentralgemeinden, nachbarn = []) {
     if (!zentralgemeinden?.length) {
       console.warn("Keine Zentralgemeinde");
@@ -329,8 +328,10 @@ export class MapSidePanel {
             this.mapMaske.getNachbargemeinden(latlng);
 
           this.renderNachbargemeinden(zentralgemeinden, nachbarn);
+          // 3. Waldkarte mit neuem Gemeindegebiet aktualisieren
+          this.mapMaske.onGemeindenChanged?.();
 
-          // 3. Suchfeld aufräumen
+          // 4. Suchfeld aufräumen
           this.searchInput.value = name;
           this.searchResults.innerHTML = "";
         });
