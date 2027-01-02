@@ -128,12 +128,12 @@ class GemeindeRepository {
       turf.booleanPointInPolygon(point, feature),
     );
 
+    // Reisegebiet der Zentralgemeinde
     const reisegebiet = zentralgemeinden
-      .map((gemeinde) =>
-        gemeindeRepository.getReisegebiet(String(gemeinde.properties.AGS)),
-      )
+      .map((gemeinde) => gemeinde.properties.TravelDesc)
       .filter(Boolean);
-    console.log(reisegebiet);
+
+    console.log("Reisegebiet:", reisegebiet);
 
     if (!zentralgemeinden.length) {
       console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
