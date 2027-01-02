@@ -1,9 +1,8 @@
 import * as L from "../../es6/leaflet.js";
 
 import tileLayerProvider from "../../vendor/leaflet/leaflet-providers.js";
-import ForestMap from "./forestmap.js";
-
-import MapSearchResults from "./mapsearchresults.js";
+import ForestMap from "../modules/forestmap.js";
+import gemeindeRepository from "./gemeinderepository.js";
 
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
@@ -53,30 +52,7 @@ export class MapSidePanel {
 
     return sidepanel;
   }
-  selectSearchResult(feature, name) {
-    const coordinates = feature.geometry.coordinates;
 
-    const latlng = {
-      lat: coordinates[1],
-      lng: coordinates[0],
-    };
-
-    // Position übernehmen
-    this.onSelect?.(latlng);
-
-    // Nachbargemeinden ermitteln
-    const { zentralgemeinden, nachbarn } =
-      this.mapMaske.getNachbargemeinden(latlng);
-
-    this.renderNachbargemeinden(zentralgemeinden, nachbarn);
-
-    // Gemeindeänderungen weitergeben
-    this.mapMaske.onGemeindenChanged?.();
-
-    // Suchergebnis abschließen
-    this.searchInput.value = name;
-    this.searchResults.innerHTML = "";
-  }
   renderSearch(container, hasPosition) {
     const searchContainer = document.createElement("div");
     searchContainer.className = "hk-origin-search-control";
@@ -94,12 +70,6 @@ export class MapSidePanel {
     this.searchResults = document.createElement("div");
     this.searchResults.id = "hk-origin-search-results";
     searchContainer.appendChild(this.searchResults);
-    this.mapSearchResults = new MapSearchResults(this.searchResults, {
-      onSelect: (feature, name) => {
-        this.selectSearchResult(feature, name);
-      },
-    });
-
     // --------------------------------------------------
     // Minikarte für Nachbargemeinden
     // --------------------------------------------------
@@ -287,17 +257,17 @@ export class MapSidePanel {
 
   async getPosition(searchTerm) {
     this.searchController?.abort();
-
     // Bisherige Waldflächen entfernen
     this.forestMap?.clearWaldflächen();
     this.waldLayer?.remove();
     this.waldLayer = null;
-
     const controller = new AbortController();
     this.searchController = controller;
-
     this.searchResults.innerHTML = `
-    <div class="hk-search-loading">Suche läuft ...</div>
+    <div class="hk-search-loading">
+      <span class="hk-search-spinner"></span>
+      <span>Suche läuft …</span>
+    </div>
   `;
 
     try {
@@ -308,7 +278,7 @@ export class MapSidePanel {
         countrycode: "DE",
       });
 
-      const url = `https://photon.komoot.io/api/?${params}`;
+      let url = `https://photon.komoot.io/api/?${params}`;
 
       const response = await fetch(url, {
         signal: controller.signal,
@@ -317,16 +287,136 @@ export class MapSidePanel {
       if (!response.ok) {
         throw new Error(`HTTP-Fehler: ${response.status}`);
       }
-
       const data = await response.json();
 
-      // Wurde inzwischen eine neuere Suche gestartet?
       if (this.searchController !== controller) return;
+      this.searchResults.innerHTML = "";
+      if (this.onFound) this.onFound(data.features);
 
-      this.onFound?.(data.features);
+      const groups = new Map();
 
-      // Gruppierung, Sortierung und Darstellung
-      this.mapSearchResults.render(data.features);
+      // 1. Photon-Treffer den Tourismusregionen zuordnen
+      data.features.forEach((feature) => {
+        const [lng, lat] = feature.geometry.coordinates;
+        const gemeinden = gemeindeRepository.getAGByPosition([lat, lng]);
+        const travelDesc =
+          gemeinden[0]?.properties.destatis?.travel_desc ?? "Weitere Regionen";
+
+        if (!groups.has(travelDesc)) {
+          groups.set(travelDesc, []);
+        }
+        groups.get(travelDesc).push(feature);
+      });
+
+      // 2. Regionen alphabetisch sortieren
+      const sortedGroups = [...groups.entries()].sort(([a], [b]) =>
+        a.localeCompare(b, "de"),
+      );
+
+      // 3. Ergebnisliste aufbauen
+      sortedGroups.forEach(([region, features]) => {
+        // Treffer sortieren: Orte zuerst, Straßen danach
+       
+        features.sort((a, b) => {
+          const getPriority = (feature) => {
+            const p = feature.properties;
+
+            // Eindeutige Ortsobjekte
+            if (
+              [
+                "city",
+                "town",
+                "village",
+                "municipality",
+                "hamlet",
+                "locality",
+              ].includes(p.type)
+            ) {
+              return 0;
+            }
+
+            // Andere geografische Objekte
+            if (["district", "suburb", "borough", "county"].includes(p.type)) {
+              return 1;
+            }
+
+            // Straßen und Adressen
+            if (p.street || p.housenumber || p.osm_value === "residential") {
+              return 2;
+            }
+
+            return 1;
+          };
+
+          const priorityA = getPriority(a);
+          const priorityB = getPriority(b);
+
+          if (priorityA !== priorityB) {
+            return priorityA - priorityB;
+          }
+
+          return (a.properties.name || "").localeCompare(
+            b.properties.name || "",
+            "de",
+          );
+        });
+        // Zwischenüberschrift
+        const heading = document.createElement("div");
+        heading.className = "hk-search-region";
+        heading.textContent = region;
+        this.searchResults.appendChild(heading);
+
+        // Treffer dieser Region
+        features.forEach((feature) => {
+          const properties = feature.properties;
+          const coordinates = feature.geometry.coordinates;
+
+          const name = [
+            properties.name,
+            properties.street,
+            properties.housenumber,
+            properties.postcode,
+            properties.city,
+          ]
+            .filter(Boolean)
+            .join(", ");
+
+
+            
+          const item = document.createElement("div");
+
+          item.className = "hk-search-result";
+          item.textContent = name;
+
+          // Klick auf Fundortauswahl
+          item.addEventListener("click", async (event) => {
+            event.stopPropagation();
+
+            const latlng = {
+              lat: coordinates[1],
+              lng: coordinates[0],
+            };
+
+            // 1. Ursprüngliche Photon-Position übernehmen
+            this.onSelect?.(latlng);
+
+            // 2. Nachbargemeinden sofort ermitteln und rendern
+            const { zentralgemeinden, nachbarn } =
+              this.mapMaske.getNachbargemeinden(latlng);
+
+            this.renderNachbargemeinden(zentralgemeinden, nachbarn);
+
+            // 3. Waldkarte mit neuem Gemeindegebiet aktualisieren
+            this.mapMaske.onGemeindenChanged?.();
+
+            // 4. Suchfeld aufräumen
+            this.searchInput.value = name;
+            this.searchResults.innerHTML = "";
+          });
+
+          this.searchResults.appendChild(item);
+        });
+      });
     } catch (error) {
       if (error.name !== "AbortError") {
         console.error("Fehler bei der Ortssuche:", error);
