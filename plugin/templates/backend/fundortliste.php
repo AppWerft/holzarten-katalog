@@ -80,7 +80,7 @@ if (!defined('ABSPATH')) {
                     </td>
 
                     
-                    <td>
+                    <td width="360">
                         <?php
                        
                         echo HOLZKATALOG_Settings::render_geomap(6,false, $item['lat'], $item['lng'],'100%')
