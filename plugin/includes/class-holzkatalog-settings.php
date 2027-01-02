@@ -210,7 +210,7 @@ class HOLZKATALOG_Settings
         exit;
     }
 
-    public static function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '')
+    public static function render_geomap($zoom = 6, $admin = true, $lat = '', $lng = '',$width=320)
     {   $upload_dir = wp_upload_dir();
         $wald_url = trailingslashit($upload_dir['baseurl'])
             . 'holzarten-daten/data/waldgebiete-deutschland/';
@@ -222,7 +222,7 @@ class HOLZKATALOG_Settings
                 HOLZKATALOG_OPTIONS::MASKENFARBE => '#eeeeeeff',
                 HOLZKATALOG_OPTIONS::TILE_PROVIDER => 'OpenStreetMap.Mapnik',
                 HOLZKATALOG_OPTIONS::HEIGHT  => 200,
-                HOLZKATALOG_OPTIONS::WIDTH  => 100,
+                HOLZKATALOG_OPTIONS::WIDTH  => 300,
                 HOLZKATALOG_OPTIONS::RADIUS  => 0,
                 HOLZKATALOG_OPTIONS::POSITION => 'left',
                 HOLZKATALOG_OPTIONS::ALLOW_ZOOM => 1,
