@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
 
     <hr class="wp-header-end">
     <br>
-    <table class="wp-list-table widefat fixed striped">
+    <table class="wp-list-table widefat striped" style="table-layout:auto;">>
         <thead>
             <tr>
                 <th>Bezeichnung</th>
