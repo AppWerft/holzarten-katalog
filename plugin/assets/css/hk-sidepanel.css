@@ -84,7 +84,8 @@
   margin-top: 8px;
   font-weight: 600;
   font-size: 0.65rem;
-  color: var(--hk-primary);
+  background-color: #555;
+  color: white;
   border-bottom: 1px solid var(--hk-border);
 }
 
