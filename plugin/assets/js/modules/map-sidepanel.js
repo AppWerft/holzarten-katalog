@@ -317,12 +317,30 @@ export class MapSidePanel {
       );
 
       // 3. Ergebnisliste aufbauen
-      sortedGroups.forEach(([region, features]) => {
-        // Zwischenüberschrift
-        const heading = document.createElement("div");
-        heading.className = "hk-search-region";
-        heading.textContent = region;
-        this.searchResults.appendChild(heading);
+     // 3. Ergebnisliste aufbauen
+sortedGroups.forEach(([region, features]) => {
+
+  // Treffer sortieren: Orte zuerst, Straßen danach
+  features.sort((a, b) => {
+    const isPlace = (feature) =>
+      ["city", "town", "village", "municipality", "hamlet"]
+        .includes(feature.properties.type);
+
+    const placeA = isPlace(a) ? 0 : 1;
+    const placeB = isPlace(b) ? 0 : 1;
+
+    if (placeA !== placeB) {
+      return placeA - placeB;
+    }
+
+    return (a.properties.name || "").localeCompare(
+      b.properties.name || "",
+      "de"
+    );
+  });
+
+  // Ab hier dein bisheriger Code:
+  // Zwischenüberschrift
 
         // Treffer dieser Region
         features.forEach((feature) => {
