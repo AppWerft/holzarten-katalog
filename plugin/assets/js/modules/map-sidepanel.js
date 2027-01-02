@@ -381,6 +381,21 @@ export class MapSidePanel {
             .filter(Boolean)
             .join(", ");
 
+          if (!groups.has(region)) {
+            groups.set(region, {
+              features: [],
+              names: new Set(),
+            });
+          }
+
+          const group = groups.get(region);
+
+          // Identische Anzeige innerhalb derselben Region vermeiden
+          if (group.names.has(name)) return;
+
+          group.names.add(name);
+          group.features.push(feature);
+
           const item = document.createElement("div");
 
           item.className = "hk-search-result";
