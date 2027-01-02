@@ -88,7 +88,11 @@ if (!defined('ABSPATH')) {
                         ?>
                     </td>
                     <td>
-                        <div style="width:200px;height:180px"></div>
+                        <div 
+                            style="width:320px;height:240px"
+                            data-settings=""
+                        
+                        ></div>
                     </td>
                     <td>
                         <a href="<?php echo esc_url(
