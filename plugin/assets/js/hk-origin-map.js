@@ -177,7 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
         hasPosition,
         mapContainer,
         waldstueckefolder: options.waldstueckefolder,
-        gemeindeRepository: GemeindeRepository,
+       
 
         onFound: (features) => {},
         onClear: () => mapSearchResults.clear(),

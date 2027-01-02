@@ -2,6 +2,7 @@ import * as L from "../../es6/leaflet.js";
 
 import tileLayerProvider from "../../vendor/leaflet/leaflet-providers.js";
 import ForestMap from "../modules/forestmap.js";
+import gemeindeRepository from "./gemeinderepository.js";
 
 export class MapSidePanel {
   constructor(mapMaske, options = {}) {
@@ -14,7 +15,7 @@ export class MapSidePanel {
     this.mapMaske = mapMaske;
     this.waldLayer = null;
     this.waldstueckefolder = options.waldstueckefolder;
-     this.gemeindeRepository = options.gemeindeRepository;
+   
   }
 
   render() {
@@ -299,8 +300,7 @@ export class MapSidePanel {
       data.features.forEach((feature) => {
         const [lng, lat] = feature.geometry.coordinates;
 
-        const gemeinden = this.gemeindeRepository.getAGByPosition([lat, lng]);
-
+       const gemeinden = gemeindeRepository.getAGByPosition([lat, lng]);
         const travelDesc =
           gemeinden[0]?.properties.destatis?.travel_desc ?? "Weitere Regionen";
 
