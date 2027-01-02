@@ -1,6 +1,4 @@
 import * as L from "../../es6/leaflet.js";
-
-//import tileLayerProvider from "../../vendor/leaflet/leaflet-providers.js";
 import ForestMap from "./forestmap.js";
 import gemeindeRepository from "./gemeinderepository.js";
 
@@ -296,70 +294,48 @@ export class MapSidePanel {
       const groups = new Map();
 
       // 1. Photon-Treffer den Tourismusregionen zuordnen
-      data.features.forEach((feature) => {
+
+      // Photon-Treffer den Tourismusregionen zuordnen
+      const groups = new Map();
+
+      data.features.forEach((feature, index) => {
         const [lng, lat] = feature.geometry.coordinates;
         const gemeinden = gemeindeRepository.getAGByPosition([lat, lng]);
+
         const travelDesc =
           gemeinden[0]?.properties.destatis?.travel_desc ?? "Weitere Regionen";
 
         if (!groups.has(travelDesc)) {
-          groups.set(travelDesc, []);
+          groups.set(travelDesc, {
+            features: [],
+            score: 0,
+            count: 0,
+          });
         }
-        groups.get(travelDesc).push(feature);
+
+        const group = groups.get(travelDesc);
+
+        group.features.push(feature);
+
+        // Photon-Rangfolge in einen Relevanzwert umwandeln
+        group.score += 1 / (index + 1);
+        group.count++;
       });
 
-      // 2. Regionen alphabetisch sortieren
-      const sortedGroups = [...groups.entries()].sort(([a], [b]) =>
-        a.localeCompare(b, "de"),
-      );
+      // Gruppen nach durchschnittlicher Relevanz sortieren
+      const sortedGroups = [...groups.entries()]
+        .map(([region, group]) => ({
+          region,
+          features: group.features,
+          score: group.score / group.count,
+        }))
+        .sort((a, b) => b.score - a.score);
 
       // 3. Ergebnisliste aufbauen
-      sortedGroups.forEach(([region, features]) => {
+      sortedGroups.forEach(({ region, features }) => {
         // Treffer sortieren: Orte zuerst, Straßen danach
-       
-        features.sort((a, b) => {
-          const getPriority = (feature) => {
-            const p = feature.properties;
 
-            // Eindeutige Ortsobjekte
-            if (
-              [
-                "city",
-                "town",
-                "village",
-                "municipality",
-                "hamlet",
-                "locality",
-              ].includes(p.type)
-            ) {
-              return 0;
-            }
-
-            // Andere geografische Objekte
-            if (["district", "suburb", "borough", "county"].includes(p.type)) {
-              return 1;
-            }
-
-            // Straßen und Adressen
-            if (p.street || p.housenumber || p.osm_value === "residential") {
-              return 2;
-            }
-
-            return 1;
-          };
-
-          const priorityA = getPriority(a);
-          const priorityB = getPriority(b);
-
-          if (priorityA !== priorityB) {
-            return priorityA - priorityB;
-          }
-
-          return (a.properties.name || "").localeCompare(
-            b.properties.name || "",
-            "de",
-          );
-        });
+      
         // Zwischenüberschrift
         const heading = document.createElement("div");
         heading.className = "hk-search-region";
@@ -381,8 +357,6 @@ export class MapSidePanel {
             .filter(Boolean)
             .join(", ");
 
-
-            
           const item = document.createElement("div");
 
           item.className = "hk-search-result";
