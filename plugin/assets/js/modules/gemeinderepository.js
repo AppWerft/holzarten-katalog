@@ -33,7 +33,7 @@ class GemeindeRepository {
     this.indexed = true;
   }
   async init(endpunkt) {
-    if (this.loaded) return; 
+    if (this.loaded) return;
     let geojson = await this.cache.get(endpunkt);
 
     if (!geojson) {
@@ -127,6 +127,13 @@ class GemeindeRepository {
     const zentralgemeinden = kandidaten.filter((feature) =>
       turf.booleanPointInPolygon(point, feature),
     );
+
+    const reisegebiet = zentralgemeinden
+      .map((gemeinde) =>
+        gemeindeRepository.getReisegebiet(String(gemeinde.properties.AGS)),
+      )
+      .filter(Boolean);
+    console.log(reisegebiet);
 
     if (!zentralgemeinden.length) {
       console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
