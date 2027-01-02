@@ -14,6 +14,7 @@ export class MapSidePanel {
     this.mapMaske = mapMaske;
     this.waldLayer = null;
     this.waldstueckefolder = options.waldstueckefolder;
+     this.gemeindeRepository = options.gemeindeRepository;
   }
 
   render() {
