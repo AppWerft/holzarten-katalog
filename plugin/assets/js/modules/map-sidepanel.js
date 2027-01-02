@@ -291,8 +291,6 @@ export class MapSidePanel {
       this.searchResults.innerHTML = "";
       if (this.onFound) this.onFound(data.features);
 
-      
-
       // 1. Photon-Treffer den Tourismusregionen zuordnen
 
       const groups = new Map();
@@ -334,7 +332,6 @@ export class MapSidePanel {
       sortedGroups.forEach(({ region, features }) => {
         // Treffer sortieren: Orte zuerst, Straßen danach
 
-      
         // Zwischenüberschrift
         const heading = document.createElement("div");
         heading.className = "hk-search-region";
@@ -345,16 +342,17 @@ export class MapSidePanel {
         features.forEach((feature) => {
           const properties = feature.properties;
           const coordinates = feature.geometry.coordinates;
-
           const name = [
-            properties.name,
-            properties.street,
-            properties.housenumber,
-            properties.postcode,
-            properties.city,
-          ]
-            .filter(Boolean)
-            .join(", ");
+            ...new Set(
+              [
+                properties.name,
+                properties.street,
+                properties.housenumber,
+                properties.postcode,
+                properties.city,
+              ].filter(Boolean),
+            ),
+          ].join(", ");
 
           const item = document.createElement("div");
 
