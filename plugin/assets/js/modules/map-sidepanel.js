@@ -360,7 +360,7 @@ features.forEach((feature) => {
 
           const name = [...uniqueParts, address].filter(Boolean).join(", ");
           if (displayedNames.has(name)) return;
-displayedNames.add(name);
+          displayedNames.add(name);
           console.log(name);
           const item = document.createElement("div");
 
