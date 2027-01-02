@@ -298,7 +298,6 @@ export class MapSidePanel {
       // 1. Photon-Treffer den Tourismusregionen zuordnen
       data.features.forEach((feature) => {
         const [lng, lat] = feature.geometry.coordinates;
-
         const gemeinden = gemeindeRepository.getAGByPosition([lat, lng]);
         const travelDesc =
           gemeinden[0]?.properties.destatis?.travel_desc ?? "Weitere Regionen";
@@ -306,7 +305,6 @@ export class MapSidePanel {
         if (!groups.has(travelDesc)) {
           groups.set(travelDesc, []);
         }
-
         groups.get(travelDesc).push(feature);
       });
 
@@ -317,6 +315,25 @@ export class MapSidePanel {
 
       // 3. Ergebnisliste aufbauen
       sortedGroups.forEach(([region, features]) => {
+        // Treffer sortieren: Orte zuerst, Straßen danach
+        features.sort((a, b) => {
+          const isPlace = (feature) =>
+            ["city", "town", "village", "municipality", "hamlet"].includes(
+              feature.properties.type,
+            );
+
+          const placeA = isPlace(a) ? 0 : 1;
+          const placeB = isPlace(b) ? 0 : 1;
+
+          if (placeA !== placeB) {
+            return placeA - placeB;
+          }
+
+          return (a.properties.name || "").localeCompare(
+            b.properties.name || "",
+            "de",
+          );
+        });
         // Zwischenüberschrift
         const heading = document.createElement("div");
         heading.className = "hk-search-region";
