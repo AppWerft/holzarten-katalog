@@ -132,7 +132,7 @@ class GemeindeRepository {
     const reisegebiet = zentralgemeinden
       .map((gemeinde) => gemeinde.properties.TravelDesc)
       .filter(Boolean);
-    console.log(zentralgemeinden[0].properties)
+    console.log(zentralgemeinden[0].properties.destatis)
     console.log("Reisegebiet:", reisegebiet);
 
     if (!zentralgemeinden.length) {
