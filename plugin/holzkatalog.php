@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Tree Species Catalog
  * Description: Extends woocommerce with a catalog of woods and harvesting location.
- * Version: 1.1.16
+ * Version: 1.1.17
  * Author: Appwerft
  * Requires Plugins: woocommerce
  * Text Domain: holzarten-katalog
@@ -15,7 +15,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('HOLZKATALOG_VERSION', '1.1.16');
+define('HOLZKATALOG_VERSION', '1.1.17');
 define('HOLZKATALOG_PLUGIN_FILE', __FILE__);
 define('HOLZKATALOG_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('HOLZKATALOG_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -146,7 +146,7 @@ add_action('admin_notices', function () {
 
     delete_transient('hk_activation_notice');
 
-    echo '<div style="background-color:#88ff88;color:white!important" class="notice notice-info is-dismissible">';
+    echo '<div style="background-color:#77ff77;color:white!important" class="notice notice-info is-dismissible">';
     echo '<p><strong>Holzarten-Katalog:</strong> ';
     echo 'Die Aktivierung kann aufgrund der Initialisierung und des Downloads der Gemeindedaten etwas länger dauern. ';
     echo 'Bitte warten Sie, bis der Vorgang abgeschlossen ist.</p>';
