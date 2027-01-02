@@ -342,18 +342,21 @@ export class MapSidePanel {
         features.forEach((feature) => {
           const properties = feature.properties;
           const coordinates = feature.geometry.coordinates;
-          const name = [
-            ...new Set(
-              [
-                properties.name,
-                properties.street,
-                properties.housenumber,
-                properties.postcode,
-                properties.city,
-              ].filter(Boolean),
-            ),
-          ].join(", ");
-          console.log(name)
+          const parts = [
+            properties.name,
+            properties.street,
+            properties.housenumber,
+          ].filter(Boolean);
+
+          // Doppelte Bestandteile entfernen
+          const uniqueParts = [...new Set(parts)];
+
+          const address = [properties.postcode, properties.city]
+            .filter(Boolean)
+            .join(" ");
+
+          const name = [...uniqueParts, address].filter(Boolean).join(", ");
+          console.log(name);
           const item = document.createElement("div");
 
           item.className = "hk-search-result";
