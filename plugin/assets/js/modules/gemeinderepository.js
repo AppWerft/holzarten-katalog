@@ -132,7 +132,8 @@ class GemeindeRepository {
     const reisegebiet = zentralgemeinden
       .map((gemeinde) => gemeinde.properties.destatis?.travel_desc)
       .filter(Boolean);
-    console.log("Reisegebiet:", reisegebiet);
+
+    console.log(typeof reisegebiet,Array.isArray(reisegebiet),"Reisegebiet:", reisegebiet);
 
     if (!zentralgemeinden.length) {
       console.warn("Keine Gemeinde am Fundort gefunden:", latlng);
