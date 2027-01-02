@@ -291,11 +291,10 @@ export class MapSidePanel {
       this.searchResults.innerHTML = "";
       if (this.onFound) this.onFound(data.features);
 
-      const groups = new Map();
+      
 
       // 1. Photon-Treffer den Tourismusregionen zuordnen
 
-      // Photon-Treffer den Tourismusregionen zuordnen
       const groups = new Map();
 
       data.features.forEach((feature, index) => {
