@@ -258,6 +258,7 @@ export class MapSidePanel {
   async getPosition(searchTerm) {
     this.searchController?.abort();
     // Bisherige Waldflächen entfernen
+    this.forestMap?.clearWaldflächen();
     this.waldLayer?.remove();
     this.waldLayer = null;
     const controller = new AbortController();
