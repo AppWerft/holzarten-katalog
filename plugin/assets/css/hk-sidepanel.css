@@ -78,3 +78,16 @@
     padding: 1rem;
     box-sizing: border-box;
 }
+
+.hk-search-region {
+  padding: 9px 10px 5px;
+  margin-top: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--hk-primary);
+  border-bottom: 1px solid var(--hk-border);
+}
+
+.hk-search-region:first-child {
+  margin-top: 0;
+}

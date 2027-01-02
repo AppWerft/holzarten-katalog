@@ -276,6 +276,7 @@ export class MapSidePanel {
         lang: "de",
         countrycode: "DE",
       });
+
       let url = `https://photon.komoot.io/api/?${params}`;
 
       const response = await fetch(url, {
@@ -291,52 +292,85 @@ export class MapSidePanel {
       this.searchResults.innerHTML = "";
       if (this.onFound) this.onFound(data.features);
 
+      const groups = new Map();
+
+      // 1. Photon-Treffer den Tourismusregionen zuordnen
       data.features.forEach((feature) => {
-        const properties = feature.properties;
-        const coordinates = feature.geometry.coordinates;
+        const [lng, lat] = feature.geometry.coordinates;
 
-        const name = [
-          properties.name,
-          properties.street,
-          properties.housenumber,
-          properties.postcode,
-          properties.city,
-          properties.country,
-        ]
-          .filter(Boolean)
-          .join(", ");
+        const gemeinden = this.gemeindeRepository.getAGByPosition([lat, lng]);
 
-        const item = document.createElement("div");
+        const travelDesc =
+          gemeinden[0]?.properties.destatis?.travel_desc ?? "Weitere Regionen";
 
-        item.className = "hk-search-result";
-        item.textContent = name;
+        if (!groups.has(travelDesc)) {
+          groups.set(travelDesc, []);
+        }
 
-        // Klick auf Fundortauswahl:
-        item.addEventListener("click", async (event) => {
-          event.stopPropagation();
+        groups.get(travelDesc).push(feature);
+      });
 
-          const latlng = {
-            lat: coordinates[1],
-            lng: coordinates[0],
-          };
+      // 2. Regionen alphabetisch sortieren
+      const sortedGroups = [...groups.entries()].sort(([a], [b]) =>
+        a.localeCompare(b, "de"),
+      );
 
-          // 1. Ursprüngliche Photon-Position übernehmen
-          this.onSelect?.(latlng);
+      // 3. Ergebnisliste aufbauen
+      sortedGroups.forEach(([region, features]) => {
+        // Zwischenüberschrift
+        const heading = document.createElement("div");
+        heading.className = "hk-search-region";
+        heading.textContent = region;
+        this.searchResults.appendChild(heading);
 
-          // 2. Nachbargemeinden sofort ermitteln und rendern
-          const { zentralgemeinden, nachbarn } =
-            this.mapMaske.getNachbargemeinden(latlng);
+        // Treffer dieser Region
+        features.forEach((feature) => {
+          const properties = feature.properties;
+          const coordinates = feature.geometry.coordinates;
 
-          this.renderNachbargemeinden(zentralgemeinden, nachbarn);
-          // 3. Waldkarte mit neuem Gemeindegebiet aktualisieren
-          this.mapMaske.onGemeindenChanged?.();
+          const name = [
+            properties.name,
+            properties.street,
+            properties.housenumber,
+            properties.postcode,
+            properties.city,
+          ]
+            .filter(Boolean)
+            .join(", ");
 
-          // 4. Suchfeld aufräumen
-          this.searchInput.value = name;
-          this.searchResults.innerHTML = "";
+          const item = document.createElement("div");
+
+          item.className = "hk-search-result";
+          item.textContent = name;
+
+          // Klick auf Fundortauswahl
+          item.addEventListener("click", async (event) => {
+            event.stopPropagation();
+
+            const latlng = {
+              lat: coordinates[1],
+              lng: coordinates[0],
+            };
+
+            // 1. Ursprüngliche Photon-Position übernehmen
+            this.onSelect?.(latlng);
+
+            // 2. Nachbargemeinden sofort ermitteln und rendern
+            const { zentralgemeinden, nachbarn } =
+              this.mapMaske.getNachbargemeinden(latlng);
+
+            this.renderNachbargemeinden(zentralgemeinden, nachbarn);
+
+            // 3. Waldkarte mit neuem Gemeindegebiet aktualisieren
+            this.mapMaske.onGemeindenChanged?.();
+
+            // 4. Suchfeld aufräumen
+            this.searchInput.value = name;
+            this.searchResults.innerHTML = "";
+          });
+
+          this.searchResults.appendChild(item);
         });
-
-        this.searchResults.appendChild(item);
       });
     } catch (error) {
       if (error.name !== "AbortError") {
