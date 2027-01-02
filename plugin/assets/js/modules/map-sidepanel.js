@@ -360,7 +360,7 @@ export class MapSidePanel {
           if (displayedNames.has(name)) return;
           displayedNames.add(name);
 
-          console.log(name);
+          
           const item = document.createElement("div");
 
           item.className = "hk-search-result";
