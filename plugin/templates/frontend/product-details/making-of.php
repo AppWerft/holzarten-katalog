@@ -17,7 +17,7 @@ if (!$video || empty($video['url'])) {
 
 wp_enqueue_script_module(
     HOLZKATALOG_SCRIPT_HANDLES::MAKINGOF_PLAYER,
-    HOLZKATALOG_PLUGIN_URL . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
+    HOLZKATALOG_PLUGIN_PATH . HOLZKATALOG_JS::HK_MAKING_OF_PLAYER,
     [],
     HOLZKATALOG_VERSION,
 
@@ -29,7 +29,7 @@ $playersettings = [
     'nonce'         => wp_create_nonce('hk_widget_options'),
 ];
 
-
+error_log(wp_make_link_relative($video['url']));
 ?>
 <div class="hk-making-of-wrapper">
     <?php if ($provider === 'self') : ?>
