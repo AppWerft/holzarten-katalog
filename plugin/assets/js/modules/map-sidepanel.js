@@ -1,7 +1,7 @@
 import * as L from "../../es6/leaflet.js";
 
-import tileLayerProvider from "../../vendor/leaflet/leaflet-providers.js";
-import ForestMap from "../modules/forestmap.js";
+//import tileLayerProvider from "../../vendor/leaflet/leaflet-providers.js";
+import ForestMap from "./forestmap.js";
 import gemeindeRepository from "./gemeinderepository.js";
 
 export class MapSidePanel {
