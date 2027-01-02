@@ -22,7 +22,7 @@ if (!defined('ABSPATH')) {
                 <th>Bezeichnung</th>
                 <th>Beschreibung</th>
                 <th>Produkte</th>
-                <th>Koordinaten</th>
+               
                 <th>Karte</th>
                 <th>Aktionen</th>
             </tr>
@@ -79,14 +79,7 @@ if (!defined('ABSPATH')) {
                         <?php endif; ?>
                     </td>
 
-                    <td>
-                        <?php
-                        echo esc_html(
-                            ($item['lat'] ?? '') . ', '
-                                . ($item['lng'] ?? '')
-                        );
-                        ?>
-                    </td>
+                    
                     <td>
                         <div 
                             style="width:320px;height:240px"
