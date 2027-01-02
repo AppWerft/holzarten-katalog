@@ -316,17 +316,43 @@ export class MapSidePanel {
       // 3. Ergebnisliste aufbauen
       sortedGroups.forEach(([region, features]) => {
         // Treffer sortieren: Orte zuerst, Straßen danach
+        // Treffer sortieren: Ortsnamen zuerst, Straßen danach
         features.sort((a, b) => {
-          const isPlace = (feature) =>
-            ["city", "town", "village", "municipality", "hamlet"].includes(
-              feature.properties.type,
-            );
+          const getPriority = (feature) => {
+            const p = feature.properties;
 
-          const placeA = isPlace(a) ? 0 : 1;
-          const placeB = isPlace(b) ? 0 : 1;
+            // Eindeutige Ortsobjekte
+            if (
+              [
+                "city",
+                "town",
+                "village",
+                "municipality",
+                "hamlet",
+                "locality",
+              ].includes(p.type)
+            ) {
+              return 0;
+            }
 
-          if (placeA !== placeB) {
-            return placeA - placeB;
+            // Andere geografische Objekte
+            if (["district", "suburb", "borough", "county"].includes(p.type)) {
+              return 1;
+            }
+
+            // Straßen und Adressen
+            if (p.street || p.housenumber || p.osm_value === "residential") {
+              return 2;
+            }
+
+            return 1;
+          };
+
+          const priorityA = getPriority(a);
+          const priorityB = getPriority(b);
+
+          if (priorityA !== priorityB) {
+            return priorityA - priorityB;
           }
 
           return (a.properties.name || "").localeCompare(
